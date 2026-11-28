@@ -11,7 +11,7 @@
     },
     {
       "class": "Warrior",
-      "level": 43,
+      "level": 44,
       "name": "Ancient Spawn",
       "spec": "Fury",
       "specChecked": 1795901985,
@@ -82,7 +82,7 @@
     },
     {
       "class": "Priest",
-      "level": 30,
+      "level": 31,
       "name": "Blairy Witch",
       "spec": "Shadow",
       "specChecked": 1795877691,
@@ -127,7 +127,7 @@
     },
     {
       "class": "Druid",
-      "level": 40,
+      "level": 41,
       "name": "Catriel Agartha",
       "spec": "Feral",
       "specChecked": 1795859666,
@@ -135,7 +135,7 @@
     },
     {
       "class": "Rogue",
-      "level": 55,
+      "level": 56,
       "name": "Cool Shoeshine",
       "rank": "Peon Plus",
       "spec": "Combat",
@@ -179,7 +179,7 @@
     },
     {
       "class": "Shaman",
-      "level": 28,
+      "level": 29,
       "name": "Diavolo Noctis",
       "rank": "Peon Plus",
       "spec": "Enhancement",
@@ -287,7 +287,7 @@
     },
     {
       "class": "Druid",
-      "level": 21,
+      "level": 23,
       "name": "Gizu Lepwn",
       "rank": "Fresh Peon",
       "spec": "Feral",
@@ -314,7 +314,7 @@
     },
     {
       "class": "Warrior",
-      "level": 40,
+      "level": 41,
       "name": "Gree Malkin",
       "rank": "Peon Plus",
       "spec": "Protection",
@@ -331,14 +331,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/hellsaken-soulrend"
     },
     {
-      "class": "Hunter",
-      "level": 33,
-      "name": "Honda Africa",
-      "spec": "Marksmanship",
-      "specChecked": 1795859666,
-      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/honda-africa"
-    },
-    {
       "class": "Rogue",
       "level": 27,
       "name": "Hwan Ker",
@@ -348,7 +340,7 @@
     },
     {
       "class": "Paladin",
-      "level": 38,
+      "level": 39,
       "name": "Ji Mbo",
       "rank": "Peon Plus",
       "spec": "Retribution",
@@ -400,7 +392,7 @@
     },
     {
       "class": "Warlock",
-      "level": 45,
+      "level": 46,
       "name": "Lam Ram",
       "spec": "Affliction",
       "specChecked": 1795880364,
@@ -521,7 +513,7 @@
     },
     {
       "class": "Priest",
-      "level": 55,
+      "level": 57,
       "name": "Old Ubay",
       "rank": "Peon Plus",
       "spec": "Shadow",
@@ -546,7 +538,7 @@
     },
     {
       "class": "Priest",
-      "level": 48,
+      "level": 49,
       "name": "Pater Patapios",
       "spec": "Shadow",
       "specChecked": 1795835819,
@@ -554,7 +546,7 @@
     },
     {
       "class": "Shaman",
-      "level": 30,
+      "level": 31,
       "name": "Pepis Tatis",
       "rank": "Side Hustle",
       "spec": "Enhancement",
@@ -652,7 +644,7 @@
     },
     {
       "class": "Rogue",
-      "level": 55,
+      "level": 56,
       "name": "Sira Levila",
       "signupRole": "Melee",
       "signupSeen": 1795824000,
@@ -689,7 +681,7 @@
     },
     {
       "class": "Rogue",
-      "level": 42,
+      "level": 43,
       "name": "Sukuba Sinstitched",
       "spec": "Subtlety",
       "specChecked": 1795862356,
@@ -697,7 +689,7 @@
     },
     {
       "class": "Shaman",
-      "level": 37,
+      "level": 38,
       "name": "Tahuln Stickyhoof",
       "spec": "Restoration",
       "specChecked": 1795862356,
@@ -860,13 +852,13 @@
     },
     {
       "class": "Shaman",
-      "level": 54,
+      "level": 55,
       "name": "Zephyr Windscar",
       "spec": "Enhancement",
       "specChecked": 1795873171,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zephyr-windscar"
     }
   ],
-  "retrievedAt": "2026-11-28T19:54:51Z",
+  "retrievedAt": "2026-11-28T23:12:36Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
