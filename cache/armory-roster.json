@@ -19,7 +19,7 @@
     },
     {
       "class": "Mage",
-      "level": 54,
+      "level": 55,
       "name": "Aranith Jr",
       "signupRole": "Ranged",
       "signupSeen": 1795910400,
@@ -30,7 +30,7 @@
     },
     {
       "class": "Druid",
-      "level": 33,
+      "level": 34,
       "name": "Areni Rue",
       "spec": "Feral",
       "specChecked": 1795946093,
@@ -38,7 +38,7 @@
     },
     {
       "class": "Hunter",
-      "level": 38,
+      "level": 39,
       "name": "Balan Stickyhoof",
       "rank": "Peon Plus",
       "spec": "Beast Mastery",
@@ -99,7 +99,7 @@
     },
     {
       "class": "Priest",
-      "level": 55,
+      "level": 56,
       "name": "Bruce Martin",
       "signupRole": "Healer",
       "signupSeen": 1795910400,
@@ -152,7 +152,7 @@
     },
     {
       "class": "Shaman",
-      "level": 54,
+      "level": 55,
       "name": "Dark Tuga",
       "rank": "Peon Plus",
       "spec": "Enhancement",
@@ -179,7 +179,7 @@
     },
     {
       "class": "Shaman",
-      "level": 29,
+      "level": 30,
       "name": "Diavolo Noctis",
       "rank": "Peon Plus",
       "spec": "Enhancement",
@@ -271,7 +271,7 @@
     },
     {
       "class": "Druid",
-      "level": 41,
+      "level": 42,
       "name": "Gambino Ragehoof",
       "spec": "Feral",
       "specChecked": 1795946093,
@@ -287,7 +287,7 @@
     },
     {
       "class": "Druid",
-      "level": 24,
+      "level": 26,
       "name": "Gizu Lepwn",
       "rank": "Fresh Peon",
       "spec": "Feral",
@@ -501,7 +501,7 @@
     },
     {
       "class": "Hunter",
-      "level": 58,
+      "level": 59,
       "name": "N\u00edco Rob\u00ecn",
       "rank": "Peon Plus",
       "signupRole": "Ranged",
@@ -513,7 +513,7 @@
     },
     {
       "class": "Priest",
-      "level": 59,
+      "level": 60,
       "name": "Old Ubay",
       "rank": "Peon Plus",
       "spec": "Shadow",
@@ -620,7 +620,7 @@
     },
     {
       "class": "Mage",
-      "level": 40,
+      "level": 41,
       "name": "Rufus Thornbury",
       "rank": "Peon Plus",
       "spec": "Frost",
@@ -647,7 +647,7 @@
     },
     {
       "class": "Rogue",
-      "level": 57,
+      "level": 58,
       "name": "Sira Levila",
       "signupRole": "Melee",
       "signupSeen": 1795910400,
@@ -692,7 +692,7 @@
     },
     {
       "class": "Shaman",
-      "level": 38,
+      "level": 39,
       "name": "Tahuln Stickyhoof",
       "spec": "Restoration",
       "specChecked": 1795948787,
@@ -703,6 +703,9 @@
       "level": 60,
       "name": "Tealiz Dapwn",
       "rank": "Peon Plus",
+      "signupRole": "Ranged",
+      "signupSeen": 1795910400,
+      "signupSpec": "Marksmanship",
       "spec": "Marksmanship",
       "specChecked": 1795948787,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/tealiz-dapwn"
@@ -855,13 +858,13 @@
     },
     {
       "class": "Shaman",
-      "level": 55,
+      "level": 56,
       "name": "Zephyr Windscar",
       "spec": "Enhancement",
       "specChecked": 1795960446,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zephyr-windscar"
     }
   ],
-  "retrievedAt": "2026-11-29T17:54:11Z",
+  "retrievedAt": "2026-11-29T20:54:30Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
