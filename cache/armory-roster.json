@@ -11,7 +11,7 @@
     },
     {
       "class": "Warrior",
-      "level": 44,
+      "level": 45,
       "name": "Ancient Spawn",
       "spec": "Fury",
       "specChecked": 1795901985,
@@ -30,7 +30,7 @@
     },
     {
       "class": "Druid",
-      "level": 32,
+      "level": 33,
       "name": "Areni Rue",
       "spec": "Feral",
       "specChecked": 1795946093,
@@ -38,7 +38,7 @@
     },
     {
       "class": "Hunter",
-      "level": 37,
+      "level": 38,
       "name": "Balan Stickyhoof",
       "rank": "Peon Plus",
       "spec": "Beast Mastery",
@@ -82,7 +82,7 @@
     },
     {
       "class": "Priest",
-      "level": 32,
+      "level": 33,
       "name": "Blairy Witch",
       "spec": "Shadow",
       "specChecked": 1795965179,
@@ -135,7 +135,7 @@
     },
     {
       "class": "Rogue",
-      "level": 57,
+      "level": 58,
       "name": "Cool Shoeshine",
       "rank": "Peon Plus",
       "spec": "Subtlety",
@@ -188,7 +188,7 @@
     },
     {
       "class": "Warrior",
-      "level": 37,
+      "level": 38,
       "name": "Dimitron Anton",
       "spec": "Protection",
       "specChecked": 1795946093,
@@ -416,7 +416,7 @@
     },
     {
       "class": "Rogue",
-      "level": 43,
+      "level": 44,
       "name": "Lilith Pierce",
       "spec": "Combat",
       "specChecked": 1795888494,
@@ -513,7 +513,7 @@
     },
     {
       "class": "Priest",
-      "level": 58,
+      "level": 59,
       "name": "Old Ubay",
       "rank": "Peon Plus",
       "spec": "Shadow",
@@ -531,7 +531,7 @@
     },
     {
       "class": "Priest",
-      "level": 9,
+      "level": 11,
       "name": "Papabocman Archbishop",
       "rank": "Side Hustle",
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/papabocman-archbishop"
@@ -564,7 +564,7 @@
     },
     {
       "class": "Mage",
-      "level": 27,
+      "level": 28,
       "name": "Prophet Nostradamous",
       "rank": "Peon Plus",
       "spec": "Arcane",
@@ -620,7 +620,7 @@
     },
     {
       "class": "Mage",
-      "level": 39,
+      "level": 40,
       "name": "Rufus Thornbury",
       "rank": "Peon Plus",
       "spec": "Frost",
@@ -647,7 +647,7 @@
     },
     {
       "class": "Rogue",
-      "level": 56,
+      "level": 57,
       "name": "Sira Levila",
       "signupRole": "Melee",
       "signupSeen": 1795910400,
@@ -790,7 +790,7 @@
     },
     {
       "class": "Shaman",
-      "level": 50,
+      "level": 51,
       "name": "Velaelyn Khora",
       "spec": "Restoration",
       "specChecked": 1795972299,
@@ -862,6 +862,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zephyr-windscar"
     }
   ],
-  "retrievedAt": "2026-11-29T14:39:38Z",
+  "retrievedAt": "2026-11-29T17:54:11Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
