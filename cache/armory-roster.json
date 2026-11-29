@@ -314,7 +314,7 @@
     },
     {
       "class": "Warrior",
-      "level": 41,
+      "level": 42,
       "name": "Gree Malkin",
       "rank": "Peon Plus",
       "spec": "Protection",
@@ -501,7 +501,7 @@
     },
     {
       "class": "Hunter",
-      "level": 57,
+      "level": 58,
       "name": "N\u00edco Rob\u00ecn",
       "rank": "Peon Plus",
       "signupRole": "Ranged",
@@ -582,7 +582,7 @@
     },
     {
       "class": "Paladin",
-      "level": 34,
+      "level": 35,
       "name": "Ravenheart Sorrowlight",
       "rank": "Peon Plus",
       "spec": "Protection",
@@ -859,6 +859,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zephyr-windscar"
     }
   ],
-  "retrievedAt": "2026-11-29T08:27:55Z",
+  "retrievedAt": "2026-11-29T11:39:32Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
