@@ -19,7 +19,7 @@
     },
     {
       "class": "Mage",
-      "level": 53,
+      "level": 54,
       "name": "Aranith Jr",
       "signupRole": "Ranged",
       "signupSeen": 1795910400,
@@ -30,7 +30,7 @@
     },
     {
       "class": "Druid",
-      "level": 31,
+      "level": 32,
       "name": "Areni Rue",
       "spec": "Feral",
       "specChecked": 1795859666,
@@ -82,7 +82,7 @@
     },
     {
       "class": "Priest",
-      "level": 31,
+      "level": 32,
       "name": "Blairy Witch",
       "spec": "Shadow",
       "specChecked": 1795877691,
@@ -90,7 +90,7 @@
     },
     {
       "class": "Shaman",
-      "level": 59,
+      "level": 60,
       "name": "Bonkmaster Flex",
       "rank": "Peon Plus",
       "spec": "Enhancement",
@@ -99,7 +99,7 @@
     },
     {
       "class": "Priest",
-      "level": 54,
+      "level": 55,
       "name": "Bruce Martin",
       "signupRole": "Healer",
       "signupSeen": 1795910400,
@@ -127,7 +127,7 @@
     },
     {
       "class": "Druid",
-      "level": 41,
+      "level": 42,
       "name": "Catriel Agartha",
       "spec": "Feral",
       "specChecked": 1795859666,
@@ -262,7 +262,7 @@
     },
     {
       "class": "Hunter",
-      "level": 50,
+      "level": 51,
       "name": "Fintzgar Trapstampler",
       "rank": "Benefits Admin",
       "spec": "Beast Mastery",
@@ -332,7 +332,7 @@
     },
     {
       "class": "Rogue",
-      "level": 27,
+      "level": 28,
       "name": "Hwan Ker",
       "spec": "Assassination",
       "specChecked": 1795859666,
@@ -513,7 +513,7 @@
     },
     {
       "class": "Priest",
-      "level": 57,
+      "level": 58,
       "name": "Old Ubay",
       "rank": "Peon Plus",
       "spec": "Shadow",
@@ -531,7 +531,7 @@
     },
     {
       "class": "Priest",
-      "level": 7,
+      "level": 9,
       "name": "Papabocman Archbishop",
       "rank": "Side Hustle",
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/papabocman-archbishop"
@@ -591,7 +591,7 @@
     },
     {
       "class": "Warrior",
-      "level": 50,
+      "level": 51,
       "name": "Retail Enjoyers",
       "rank": "Peon Plus",
       "spec": "Protection",
@@ -706,7 +706,7 @@
     },
     {
       "class": "Hunter",
-      "level": 57,
+      "level": 58,
       "name": "Temu Rexar",
       "spec": "Beast Mastery",
       "specChecked": 1795859666,
@@ -859,6 +859,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zephyr-windscar"
     }
   ],
-  "retrievedAt": "2026-11-29T02:19:59Z",
+  "retrievedAt": "2026-11-29T05:25:21Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
