@@ -85,7 +85,7 @@
       "level": 32,
       "name": "Blairy Witch",
       "spec": "Shadow",
-      "specChecked": 1795877691,
+      "specChecked": 1795965179,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/blairy-witch"
     },
     {
@@ -594,6 +594,9 @@
       "level": 51,
       "name": "Retail Enjoyers",
       "rank": "Peon Plus",
+      "signupRole": "Tank",
+      "signupSeen": 1795910400,
+      "signupSpec": "Protection",
       "spec": "Protection",
       "specChecked": 1795948787,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/retail-enjoyers"
