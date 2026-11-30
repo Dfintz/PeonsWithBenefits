@@ -110,7 +110,7 @@
     },
     {
       "class": "Druid",
-      "level": 51,
+      "level": 52,
       "name": "Bully Thorne",
       "spec": "Feral",
       "specChecked": 1795984782,
@@ -161,7 +161,7 @@
     },
     {
       "class": "Druid",
-      "level": 45,
+      "level": 46,
       "name": "Deadly Pastrami",
       "rank": "Peon Plus",
       "spec": "Feral",
@@ -245,7 +245,7 @@
     },
     {
       "class": "Paladin",
-      "level": 56,
+      "level": 57,
       "name": "Emeline Thefake",
       "rank": "Peon Plus",
       "spec": "Retribution",
@@ -279,7 +279,7 @@
     },
     {
       "class": "Druid",
-      "level": 53,
+      "level": 54,
       "name": "Ginko Mushimaster",
       "spec": "Feral",
       "specChecked": 1796033791,
@@ -348,7 +348,7 @@
     },
     {
       "class": "Paladin",
-      "level": 39,
+      "level": 40,
       "name": "Ji Mbo",
       "rank": "Peon Plus",
       "spec": "Retribution",
@@ -447,7 +447,7 @@
     },
     {
       "class": "Rogue",
-      "level": 45,
+      "level": 46,
       "name": "Lilith Pierce",
       "spec": "Combat",
       "specChecked": 1795976157,
@@ -484,6 +484,15 @@
       "spec": "Protection",
       "specChecked": 1796036063,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/mauri-kreth"
+    },
+    {
+      "class": "Druid",
+      "level": 31,
+      "name": "Meliora Velaelyn",
+      "rank": "Fresh Peon",
+      "spec": "Restoration",
+      "specChecked": 1796056085,
+      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/meliora-velaelyn"
     },
     {
       "class": "Shaman",
@@ -577,7 +586,7 @@
     },
     {
       "class": "Druid",
-      "level": 9,
+      "level": 12,
       "name": "Paws Jenkins",
       "rank": "Side Hustle",
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/paws-jenkins"
@@ -704,7 +713,7 @@
     },
     {
       "class": "Warlock",
-      "level": 46,
+      "level": 47,
       "name": "Solarnoctis Lomeelen",
       "rank": "Peon Plus",
       "spec": "Demonology",
@@ -796,7 +805,7 @@
     },
     {
       "class": "Hunter",
-      "level": 36,
+      "level": 37,
       "name": "Turok Nergash",
       "spec": "Marksmanship",
       "specChecked": 1795996468,
@@ -902,6 +911,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zephyr-windscar"
     }
   ],
-  "retrievedAt": "2026-11-30T13:16:47Z",
+  "retrievedAt": "2026-11-30T16:28:05Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
