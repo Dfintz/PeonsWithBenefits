@@ -2,6 +2,12 @@
   "members": [
     {
       "class": "Paladin",
+      "level": 9,
+      "name": "Aldren Vercceti",
+      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/aldren-vercceti"
+    },
+    {
+      "class": "Paladin",
       "level": 16,
       "name": "Alexbeav Scourgelight",
       "rank": "Side Hustle",
@@ -38,7 +44,7 @@
     },
     {
       "class": "Hunter",
-      "level": 39,
+      "level": 40,
       "name": "Balan Stickyhoof",
       "rank": "Peon Plus",
       "spec": "Beast Mastery",
@@ -82,7 +88,7 @@
     },
     {
       "class": "Priest",
-      "level": 33,
+      "level": 34,
       "name": "Blairy Witch",
       "spec": "Shadow",
       "specChecked": 1796051702,
@@ -99,7 +105,7 @@
     },
     {
       "class": "Priest",
-      "level": 57,
+      "level": 58,
       "name": "Bruce Martin",
       "signupRole": "Healer",
       "signupSeen": 1795996800,
@@ -135,7 +141,7 @@
     },
     {
       "class": "Rogue",
-      "level": 59,
+      "level": 60,
       "name": "Cool Shoeshine",
       "rank": "Peon Plus",
       "spec": "Subtlety",
@@ -161,7 +167,7 @@
     },
     {
       "class": "Druid",
-      "level": 46,
+      "level": 47,
       "name": "Deadly Pastrami",
       "rank": "Peon Plus",
       "spec": "Feral",
@@ -170,7 +176,7 @@
     },
     {
       "class": "Priest",
-      "level": 34,
+      "level": 35,
       "name": "Detroit Ishorde",
       "rank": "Peon Plus",
       "spec": "Discipline",
@@ -601,6 +607,13 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/pepis-tatis"
     },
     {
+      "class": "Rogue",
+      "level": 5,
+      "name": "Pickpocket Jenkins",
+      "rank": "Fresh Peon",
+      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/pickpocket-jenkins"
+    },
+    {
       "class": "Priest",
       "level": 34,
       "name": "Porph Prest",
@@ -659,7 +672,7 @@
     },
     {
       "class": "Warlock",
-      "level": 30,
+      "level": 31,
       "name": "River Pixies",
       "spec": "Affliction",
       "specChecked": 1796036063,
@@ -697,7 +710,7 @@
     },
     {
       "class": "Rogue",
-      "level": 58,
+      "level": 59,
       "name": "Sira Levila",
       "signupRole": "Melee",
       "signupSeen": 1795996800,
@@ -742,7 +755,7 @@
     },
     {
       "class": "Shaman",
-      "level": 39,
+      "level": 40,
       "name": "Tahuln Stickyhoof",
       "spec": "Restoration",
       "specChecked": 1796036063,
@@ -843,7 +856,7 @@
     },
     {
       "class": "Shaman",
-      "level": 51,
+      "level": 52,
       "name": "Velaelyn Khora",
       "spec": "Restoration",
       "specChecked": 1796058845,
@@ -859,7 +872,7 @@
     },
     {
       "class": "Priest",
-      "level": 39,
+      "level": 40,
       "name": "Vicar Abracadaver",
       "spec": "Discipline",
       "specChecked": 1796037285,
@@ -914,6 +927,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zephyr-windscar"
     }
   ],
-  "retrievedAt": "2026-11-30T16:28:05Z",
+  "retrievedAt": "2026-11-30T19:39:57Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
