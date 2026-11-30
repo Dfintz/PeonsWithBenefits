@@ -17,7 +17,7 @@
     },
     {
       "class": "Warrior",
-      "level": 46,
+      "level": 47,
       "name": "Ancient Spawn",
       "spec": "Fury",
       "specChecked": 1796075648,
@@ -25,7 +25,7 @@
     },
     {
       "class": "Mage",
-      "level": 55,
+      "level": 56,
       "name": "Aranith Jr",
       "signupRole": "Ranged",
       "signupSeen": 1795996800,
@@ -41,6 +41,14 @@
       "spec": "Feral",
       "specChecked": 1796033791,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/areni-rue"
+    },
+    {
+      "class": "Hunter",
+      "level": 51,
+      "name": "Aurenia Syriani",
+      "spec": "Beast Mastery",
+      "specChecked": 1796079254,
+      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/aurenia-syriani"
     },
     {
       "class": "Hunter",
@@ -158,7 +166,7 @@
     },
     {
       "class": "Shaman",
-      "level": 56,
+      "level": 57,
       "name": "Dark Tuga",
       "rank": "Peon Plus",
       "spec": "Enhancement",
@@ -251,7 +259,7 @@
     },
     {
       "class": "Paladin",
-      "level": 57,
+      "level": 58,
       "name": "Emeline Thefake",
       "rank": "Peon Plus",
       "spec": "Retribution",
@@ -285,7 +293,7 @@
     },
     {
       "class": "Druid",
-      "level": 54,
+      "level": 55,
       "name": "Ginko Mushimaster",
       "spec": "Feral",
       "specChecked": 1796033791,
@@ -293,7 +301,7 @@
     },
     {
       "class": "Druid",
-      "level": 26,
+      "level": 27,
       "name": "Gizu Lepwn",
       "rank": "Fresh Peon",
       "spec": "Feral",
@@ -354,6 +362,14 @@
     },
     {
       "class": "Paladin",
+      "level": 59,
+      "name": "Ittoryu Kokoro",
+      "spec": "Retribution",
+      "specChecked": 1796079254,
+      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/ittoryu-kokoro"
+    },
+    {
+      "class": "Paladin",
       "level": 40,
       "name": "Ji Mbo",
       "rank": "Peon Plus",
@@ -379,8 +395,16 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/jjs-xd"
     },
     {
+      "class": "Druid",
+      "level": 60,
+      "name": "Johnny Oak",
+      "spec": "Balance",
+      "specChecked": 1796079254,
+      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/johnny-oak"
+    },
+    {
       "class": "Hunter",
-      "level": 34,
+      "level": 35,
       "name": "Joseyybear Lovey",
       "spec": "Beast Mastery",
       "specChecked": 1795999130,
@@ -414,7 +438,7 @@
     },
     {
       "class": "Shaman",
-      "level": 26,
+      "level": 27,
       "name": "Kraft Angel",
       "spec": "Enhancement",
       "specChecked": 1795999130,
@@ -518,6 +542,14 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/moist-pasture"
     },
     {
+      "class": "Druid",
+      "level": 59,
+      "name": "Moolaree Moonwhisper",
+      "spec": "Feral",
+      "specChecked": 1796079254,
+      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/moolaree-moonwhisper"
+    },
+    {
       "class": "Warrior",
       "level": 38,
       "name": "Morgruul Strife",
@@ -584,7 +616,7 @@
     },
     {
       "class": "Priest",
-      "level": 49,
+      "level": 50,
       "name": "Pater Patapios",
       "spec": "Shadow",
       "specChecked": 1796008804,
@@ -624,7 +656,7 @@
     },
     {
       "class": "Mage",
-      "level": 28,
+      "level": 29,
       "name": "Prophet Nostradamous",
       "rank": "Peon Plus",
       "spec": "Arcane",
@@ -642,7 +674,7 @@
     },
     {
       "class": "Paladin",
-      "level": 36,
+      "level": 37,
       "name": "Ravenheart Sorrowlight",
       "rank": "Peon Plus",
       "spec": "Protection",
@@ -651,7 +683,7 @@
     },
     {
       "class": "Warrior",
-      "level": 53,
+      "level": 54,
       "name": "Retail Enjoyers",
       "rank": "Peon Plus",
       "signupRole": "Tank",
@@ -729,7 +761,7 @@
     },
     {
       "class": "Warlock",
-      "level": 47,
+      "level": 48,
       "name": "Solarnoctis Lomeelen",
       "rank": "Peon Plus",
       "spec": "Demonology",
@@ -754,8 +786,16 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/sukuba-sinstitched"
     },
     {
+      "class": "Druid",
+      "level": 60,
+      "name": "Sylphina Elysia",
+      "spec": "Feral",
+      "specChecked": 1796079254,
+      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/sylphina-elysia"
+    },
+    {
       "class": "Shaman",
-      "level": 40,
+      "level": 41,
       "name": "Tahuln Stickyhoof",
       "spec": "Restoration",
       "specChecked": 1796036063,
@@ -803,7 +843,7 @@
     },
     {
       "class": "Druid",
-      "level": 32,
+      "level": 33,
       "name": "Truespoon Wildmane",
       "rank": "Peon Plus",
       "spec": "Feral",
@@ -872,7 +912,7 @@
     },
     {
       "class": "Priest",
-      "level": 40,
+      "level": 41,
       "name": "Vicar Abracadaver",
       "spec": "Discipline",
       "specChecked": 1796037285,
@@ -920,13 +960,13 @@
     },
     {
       "class": "Shaman",
-      "level": 57,
+      "level": 58,
       "name": "Zephyr Windscar",
       "spec": "Enhancement",
       "specChecked": 1796046860,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zephyr-windscar"
     }
   ],
-  "retrievedAt": "2026-11-30T19:39:57Z",
+  "retrievedAt": "2026-11-30T22:54:14Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
