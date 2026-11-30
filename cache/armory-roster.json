@@ -11,7 +11,7 @@
     },
     {
       "class": "Warrior",
-      "level": 45,
+      "level": 46,
       "name": "Ancient Spawn",
       "spec": "Fury",
       "specChecked": 1795988388,
@@ -22,7 +22,7 @@
       "level": 55,
       "name": "Aranith Jr",
       "signupRole": "Ranged",
-      "signupSeen": 1795910400,
+      "signupSeen": 1795996800,
       "signupSpec": "Frost",
       "spec": "Frost",
       "specChecked": 1795946093,
@@ -59,7 +59,7 @@
       "name": "Bird Ironfur",
       "rank": "Fresh Peon",
       "spec": "Feral",
-      "specChecked": 1795910071,
+      "specChecked": 1795999130,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/bird-ironfur"
     },
     {
@@ -99,10 +99,10 @@
     },
     {
       "class": "Priest",
-      "level": 56,
+      "level": 57,
       "name": "Bruce Martin",
       "signupRole": "Healer",
-      "signupSeen": 1795910400,
+      "signupSeen": 1795996800,
       "signupSpec": "Discipline",
       "spec": "Shadow",
       "specChecked": 1795922255,
@@ -127,7 +127,7 @@
     },
     {
       "class": "Druid",
-      "level": 42,
+      "level": 43,
       "name": "Catriel Agartha",
       "spec": "Feral",
       "specChecked": 1795946093,
@@ -188,7 +188,7 @@
     },
     {
       "class": "Warrior",
-      "level": 38,
+      "level": 39,
       "name": "Dimitron Anton",
       "spec": "Protection",
       "specChecked": 1795946093,
@@ -279,7 +279,7 @@
     },
     {
       "class": "Druid",
-      "level": 52,
+      "level": 53,
       "name": "Ginko Mushimaster",
       "spec": "Feral",
       "specChecked": 1795946093,
@@ -296,7 +296,7 @@
     },
     {
       "class": "Mage",
-      "level": 25,
+      "level": 26,
       "name": "Goozmo Magickus",
       "rank": "Peon Plus",
       "spec": "Frost",
@@ -339,6 +339,14 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/hwan-ker"
     },
     {
+      "class": "Priest",
+      "level": 48,
+      "name": "Integral Gramxi",
+      "spec": "Shadow",
+      "specChecked": 1795999130,
+      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/integral-gramxi"
+    },
+    {
       "class": "Paladin",
       "level": 39,
       "name": "Ji Mbo",
@@ -352,7 +360,7 @@
       "level": 60,
       "name": "Jjs Jjs",
       "spec": "Elemental",
-      "specChecked": 1795910071,
+      "specChecked": 1795999130,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/jjs-jjs"
     },
     {
@@ -363,6 +371,14 @@
       "spec": "Protection",
       "specChecked": 1795988388,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/jjs-xd"
+    },
+    {
+      "class": "Hunter",
+      "level": 34,
+      "name": "Joseyybear Lovey",
+      "spec": "Beast Mastery",
+      "specChecked": 1795999130,
+      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/joseyybear-lovey"
     },
     {
       "class": "Warrior",
@@ -391,12 +407,27 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/khata-sinweaver"
     },
     {
+      "class": "Shaman",
+      "level": 26,
+      "name": "Kraft Angel",
+      "spec": "Enhancement",
+      "specChecked": 1795999130,
+      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/kraft-angel"
+    },
+    {
       "class": "Warlock",
-      "level": 46,
+      "level": 47,
       "name": "Lam Ram",
       "spec": "Affliction",
       "specChecked": 1795966766,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/lam-ram"
+    },
+    {
+      "class": "Paladin",
+      "level": 15,
+      "name": "Lemons Cakes",
+      "specChecked": 1795999130,
+      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/lemons-cakes"
     },
     {
       "class": "Shaman",
@@ -408,7 +439,7 @@
     },
     {
       "class": "Mage",
-      "level": 46,
+      "level": 47,
       "name": "Lichard Rottingham",
       "spec": "Arcane",
       "specChecked": 1795968857,
@@ -416,7 +447,7 @@
     },
     {
       "class": "Rogue",
-      "level": 44,
+      "level": 45,
       "name": "Lilith Pierce",
       "spec": "Combat",
       "specChecked": 1795976157,
@@ -493,7 +524,7 @@
       "level": 53,
       "name": "No Fears",
       "signupRole": "Healer",
-      "signupSeen": 1795910400,
+      "signupSeen": 1795996800,
       "signupSpec": "Restoration",
       "spec": "Restoration",
       "specChecked": 1795929254,
@@ -501,11 +532,11 @@
     },
     {
       "class": "Hunter",
-      "level": 59,
+      "level": 60,
       "name": "N\u00edco Rob\u00ecn",
       "rank": "Peon Plus",
       "signupRole": "Ranged",
-      "signupSeen": 1795910400,
+      "signupSeen": 1795996800,
       "signupSpec": "Beastmastery",
       "spec": "Beast Mastery",
       "specChecked": 1795948787,
@@ -582,7 +613,7 @@
     },
     {
       "class": "Paladin",
-      "level": 35,
+      "level": 36,
       "name": "Ravenheart Sorrowlight",
       "rank": "Peon Plus",
       "spec": "Protection",
@@ -595,7 +626,7 @@
       "name": "Retail Enjoyers",
       "rank": "Peon Plus",
       "signupRole": "Tank",
-      "signupSeen": 1795910400,
+      "signupSeen": 1795996800,
       "signupSpec": "Protection",
       "spec": "Protection",
       "specChecked": 1795948787,
@@ -650,7 +681,7 @@
       "level": 58,
       "name": "Sira Levila",
       "signupRole": "Melee",
-      "signupSeen": 1795910400,
+      "signupSeen": 1795996800,
       "signupSpec": "Subtlety",
       "spec": "Combat",
       "specChecked": 1795948787,
@@ -666,7 +697,7 @@
     },
     {
       "class": "Warlock",
-      "level": 45,
+      "level": 46,
       "name": "Solarnoctis Lomeelen",
       "rank": "Peon Plus",
       "spec": "Demonology",
@@ -684,7 +715,7 @@
     },
     {
       "class": "Rogue",
-      "level": 43,
+      "level": 44,
       "name": "Sukuba Sinstitched",
       "spec": "Subtlety",
       "specChecked": 1795948787,
@@ -704,7 +735,7 @@
       "name": "Tealiz Dapwn",
       "rank": "Peon Plus",
       "signupRole": "Ranged",
-      "signupSeen": 1795910400,
+      "signupSeen": 1795996800,
       "signupSpec": "Marksmanship",
       "spec": "Marksmanship",
       "specChecked": 1795948787,
@@ -712,7 +743,7 @@
     },
     {
       "class": "Hunter",
-      "level": 58,
+      "level": 59,
       "name": "Temu Rexar",
       "spec": "Beast Mastery",
       "specChecked": 1795946093,
@@ -724,7 +755,7 @@
       "name": "Tick Tock",
       "rank": "Peon Plus",
       "signupRole": "Ranged",
-      "signupSeen": 1795910400,
+      "signupSeen": 1795996800,
       "signupSpec": "Affliction",
       "spec": "Affliction",
       "specChecked": 1795948787,
@@ -849,7 +880,7 @@
     },
     {
       "class": "Rogue",
-      "level": 31,
+      "level": 32,
       "name": "Zarkos Vsall",
       "rank": "Peon Plus",
       "spec": "Combat",
@@ -858,13 +889,13 @@
     },
     {
       "class": "Shaman",
-      "level": 56,
+      "level": 57,
       "name": "Zephyr Windscar",
       "spec": "Enhancement",
       "specChecked": 1795960446,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zephyr-windscar"
     }
   ],
-  "retrievedAt": "2026-11-29T20:54:30Z",
+  "retrievedAt": "2026-11-30T00:38:50Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
