@@ -2,8 +2,10 @@
   "members": [
     {
       "class": "Paladin",
-      "level": 9,
+      "level": 10,
       "name": "Aldren Vercceti",
+      "spec": "Retribution",
+      "specChecked": 1796124734,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/aldren-vercceti"
     },
     {
@@ -132,7 +134,7 @@
     },
     {
       "class": "Druid",
-      "level": 52,
+      "level": 53,
       "name": "Bully Thorne",
       "spec": "Feral",
       "specChecked": 1796072086,
@@ -149,7 +151,7 @@
     },
     {
       "class": "Druid",
-      "level": 44,
+      "level": 45,
       "name": "Catriel Agartha",
       "spec": "Feral",
       "specChecked": 1796120454,
@@ -259,7 +261,7 @@
     },
     {
       "class": "Paladin",
-      "level": 22,
+      "level": 23,
       "name": "Eizala Northborn",
       "spec": "Protection",
       "specChecked": 1796120454,
@@ -313,7 +315,7 @@
       "name": "Gizu Lepwn",
       "rank": "Fresh Peon",
       "spec": "Feral",
-      "specChecked": 1796037965,
+      "specChecked": 1796124734,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/gizu-lepwn"
     },
     {
@@ -451,6 +453,14 @@
       "spec": "Enhancement",
       "specChecked": 1796086211,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/kraft-angel"
+    },
+    {
+      "class": "Shaman",
+      "level": 52,
+      "name": "Kwt Segamsa",
+      "spec": "Enhancement",
+      "specChecked": 1796124734,
+      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/kwt-segamsa"
     },
     {
       "class": "Warlock",
@@ -764,7 +774,7 @@
     },
     {
       "class": "Priest",
-      "level": 32,
+      "level": 33,
       "name": "Soinier Allied",
       "spec": "Discipline",
       "specChecked": 1796122548,
@@ -923,7 +933,7 @@
     },
     {
       "class": "Priest",
-      "level": 41,
+      "level": 42,
       "name": "Vicar Abracadaver",
       "spec": "Shadow",
       "specChecked": 1796123942,
@@ -986,6 +996,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zombie-git"
     }
   ],
-  "retrievedAt": "2026-12-01T08:26:47Z",
+  "retrievedAt": "2026-12-01T11:32:14Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
