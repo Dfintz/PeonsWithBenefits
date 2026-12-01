@@ -134,7 +134,7 @@
     },
     {
       "class": "Druid",
-      "level": 53,
+      "level": 54,
       "name": "Bully Thorne",
       "spec": "Feral",
       "specChecked": 1796072086,
@@ -185,7 +185,7 @@
     },
     {
       "class": "Druid",
-      "level": 47,
+      "level": 48,
       "name": "Deadly Pastrami",
       "rank": "Peon Plus",
       "spec": "Feral",
@@ -222,6 +222,7 @@
       "class": "Shaman",
       "level": 36,
       "name": "Dingy Bingy",
+      "rank": "Side Hustle",
       "spec": "Enhancement",
       "specChecked": 1796120454,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/dingy-bingy"
@@ -269,7 +270,7 @@
     },
     {
       "class": "Paladin",
-      "level": 58,
+      "level": 59,
       "name": "Emeline Thefake",
       "rank": "Peon Plus",
       "spec": "Retribution",
@@ -349,7 +350,7 @@
       "class": "Warlock",
       "level": 26,
       "name": "Hellsaken Soulrend",
-      "rank": "Peon Plus",
+      "rank": "Side Hustle",
       "spec": "Affliction",
       "specChecked": 1796120454,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/hellsaken-soulrend"
@@ -364,7 +365,7 @@
     },
     {
       "class": "Priest",
-      "level": 50,
+      "level": 51,
       "name": "Integral Gramxi",
       "spec": "Shadow",
       "specChecked": 1796086211,
@@ -635,7 +636,7 @@
     },
     {
       "class": "Priest",
-      "level": 50,
+      "level": 51,
       "name": "Pater Patapios",
       "spec": "Shadow",
       "specChecked": 1796095525,
@@ -688,7 +689,7 @@
       "class": "Rogue",
       "level": 46,
       "name": "Rat Toe",
-      "rank": "Peon Plus",
+      "rank": "Side Hustle",
       "spec": "Assassination",
       "specChecked": 1796122548,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/rat-toe"
@@ -756,14 +757,14 @@
       "class": "Priest",
       "level": 22,
       "name": "Sir Montana",
-      "rank": "Peon Plus",
+      "rank": "Side Hustle",
       "spec": "Shadow",
       "specChecked": 1796122548,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/sir-montana"
     },
     {
       "class": "Rogue",
-      "level": 59,
+      "level": 60,
       "name": "Sira Levila",
       "signupRole": "Melee",
       "signupSeen": 1796083200,
@@ -771,6 +772,13 @@
       "spec": "Subtlety",
       "specChecked": 1796122548,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/sira-levila"
+    },
+    {
+      "class": "Priest",
+      "level": 7,
+      "name": "Sira Levilaz",
+      "rank": "Fresh Peon",
+      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/sira-levilaz"
     },
     {
       "class": "Priest",
@@ -952,7 +960,7 @@
       "level": 60,
       "name": "Xave Shadowflame",
       "spec": "Affliction",
-      "specChecked": 1796059517,
+      "specChecked": 1796146371,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/xave-shadowflame"
     },
     {
@@ -996,6 +1004,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zombie-git"
     }
   ],
-  "retrievedAt": "2026-12-01T14:32:30Z",
+  "retrievedAt": "2026-12-01T17:32:51Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
