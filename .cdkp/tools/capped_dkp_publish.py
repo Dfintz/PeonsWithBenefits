@@ -1361,10 +1361,12 @@ def positions_section(recruitment):
     updated = (f' Updated <span class="nowrap">{esc(recruitment["updated"])}</span>.'
                if recruitment.get("updated") else "")
     ranked = any(spec.get("priority") for opening in recruitment["openings"] for spec in opening["specs"])
-    note = ("Recruitment need reflects urgency, not DKP loot priority."
-            if ranked else "Roles the raid team is recruiting for.")
-    page = ['<section aria-labelledby="recruiting"><h2 id="recruiting">Open positions</h2>',
-            f'<p class="note">{note}{updated}</p>']
+    # With no openings there are no roles to describe; the empty state below says so and invites applications.
+    note = ("Recruitment need reflects urgency, not DKP loot priority." if ranked
+            else "Roles the raid team is recruiting for." if recruitment["openings"] else "")
+    page = ['<section aria-labelledby="recruiting"><h2 id="recruiting">Open positions</h2>']
+    if note or updated:
+        page.append(f'<p class="note">{(note + updated).strip()}</p>')
     snapshot = recruitment.get("snapshot")
     if snapshot:
         from capped_dkp_recruitment import ERRORS
@@ -1391,12 +1393,16 @@ def positions_section(recruitment):
                         f'<ul class="specs">{"".join(specs)}</ul></li>')
         page.append("</ul>")
     else:
+        # Encourage applying whenever no openings are shown, without claiming there are none when unverified.
         if snapshot and snapshot["status"] == "error":
-            page.append(empty_state("Open positions could not be verified.", "Check the public recruitment source."))
+            page.append(empty_state("Open positions could not be verified.",
+                                    "Check the public recruitment source, or apply anyway."))
         elif snapshot and snapshot["status"] == "stale":
-            page.append(empty_state("No positions in the last verified listing.", "Current openings are unknown."))
+            page.append(empty_state("No positions in the last verified listing.",
+                                    "Current openings are unknown, but you're welcome to apply anyway."))
         else:
-            page.append(empty_state("No open positions right now.", "Good company is always welcome; say hello on Discord."))
+            page.append(empty_state("No open positions right now, but we'd love to hear from you.",
+                                    "Every class and role is welcome to apply."))
     page.append('<div class="expect"><h3>What we expect</h3>')
     if recruitment["expectations"]:
         page.append("<ul>" + "".join(f"<li>{esc(line)}</li>" for line in recruitment["expectations"]) + "</ul>")
@@ -1637,6 +1643,9 @@ def llms_text(title, site_url, pending, recruitment):
                                                        if spec.get("priority") in PRIORITY_LABELS else "")
                               for spec in opening["specs"])
             lines.append(f"- {md_text(opening['class'])}" + (f": {specs}" if specs else ""))
+    elif not recruitment.get("snapshot") or recruitment["snapshot"]["status"] == "ok":
+        lines += ["", "## Open positions", "",
+                  "No open positions right now, but applications from every class and role are welcome."]
     lines += ["", "## Optional", ""]
     lines += [f"- [{md_text(name)}]({md_url(url)})" for _, links in GUILD_LINKS for name, url in links
               if url not in listed]

@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: Apache-2.0
 """Public Guilds of WoW openings only; no API, credentials, applications or script execution.
 
-The listing's HTML contract was inspected on 2026-11-18. Unknown markup fails closed:
-only a completely validated snapshot replaces the last-good cache.
+The listing's HTML contract was inspected on 2026-11-18, and its no-openings form again on 2026-12-01. Unknown
+markup fails closed: only a completely validated snapshot replaces the last-good cache.
 """
 
 import http.client
@@ -23,6 +23,9 @@ FORMAT = "pwb-recruitment"
 LIMIT = 2 * 1024 * 1024
 CACHE_LIMIT = 32 * 1024
 EMPTY = "This guild hasn't listed any open positions for recruitment."
+# With no openings, a guild that wrote its own recruitment text shows that text instead of EMPTY. Shorter text
+# (a placeholder such as "Loading...") doesn't count as the listing saying it has no openings.
+DESCRIBED = 40
 SPECS = {
     "Druid": ("Balance", "Feral", "Guardian", "Restoration"),
     "Hunter": ("Beast Mastery", "Marksmanship", "Survival"),
@@ -161,10 +164,16 @@ def parse(body):
         if not links or any(link.attrs.get("href") != URL + "/recruitment" for link in links):
             raise SourceError("markup")
         rows = section.find(cls="recruitment-class-item")
-        empty = [node for node in section.find(tag="nhea-formatted-text") if node.content() == EMPTY]
+        texts = section.find(tag="nhea-formatted-text")
+        empty = [node for node in texts if node.content() == EMPTY]
         if not rows:
-            if len(empty) != 1 or not empty[0].closed or section.find(cls="spec-item") \
-                    or section.find(cls="recruitment-classes"):
+            # No openings: the listing says so, or shows only the guild's own recruitment text. Anything that could be
+            # openings in a form this parser doesn't know (class or spec items, images) fails closed instead.
+            if section.find(cls="spec-item") or section.find(cls="recruitment-classes") or section.find(tag="img"):
+                raise SourceError("markup")
+            if len(texts) != 1 or not texts[0].closed:
+                raise SourceError("markup")
+            if not empty and len(texts[0].content()) < DESCRIBED:
                 raise SourceError("markup")
             return []
         if empty:
