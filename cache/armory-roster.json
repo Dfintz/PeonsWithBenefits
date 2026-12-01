@@ -68,6 +68,14 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/bamba-forever"
     },
     {
+      "class": "Warrior",
+      "level": 60,
+      "name": "Bexleybeef Themoogeezer",
+      "spec": "Protection",
+      "specChecked": 1796102493,
+      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/bexleybeef-themoogeezer"
+    },
+    {
       "class": "Druid",
       "level": 33,
       "name": "Bird Ironfur",
@@ -226,7 +234,7 @@
     },
     {
       "class": "Warlock",
-      "level": 38,
+      "level": 39,
       "name": "Dorlak Wayforger",
       "spec": "Affliction",
       "specChecked": 1796069708,
@@ -276,7 +284,7 @@
     },
     {
       "class": "Hunter",
-      "level": 52,
+      "level": 53,
       "name": "Fintzgar Trapstampler",
       "rank": "Benefits Admin",
       "spec": "Beast Mastery",
@@ -293,7 +301,7 @@
     },
     {
       "class": "Druid",
-      "level": 55,
+      "level": 56,
       "name": "Ginko Mushimaster",
       "spec": "Feral",
       "specChecked": 1796033791,
@@ -354,7 +362,7 @@
     },
     {
       "class": "Priest",
-      "level": 49,
+      "level": 50,
       "name": "Integral Gramxi",
       "spec": "Shadow",
       "specChecked": 1796086211,
@@ -446,7 +454,7 @@
     },
     {
       "class": "Warlock",
-      "level": 48,
+      "level": 49,
       "name": "Lam Ram",
       "spec": "Affliction",
       "specChecked": 1796053188,
@@ -454,7 +462,7 @@
     },
     {
       "class": "Paladin",
-      "level": 16,
+      "level": 18,
       "name": "Lemons Cakes",
       "spec": "Retribution",
       "specChecked": 1796086211,
@@ -552,7 +560,7 @@
     },
     {
       "class": "Warrior",
-      "level": 38,
+      "level": 39,
       "name": "Morgruul Strife",
       "rank": "Peon Plus",
       "spec": "Arms",
@@ -575,7 +583,7 @@
       "signupSeen": 1796083200,
       "signupSpec": "Restoration",
       "spec": "Feral",
-      "specChecked": 1796015885,
+      "specChecked": 1796102493,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/no-fears"
     },
     {
@@ -627,7 +635,9 @@
       "class": "Druid",
       "level": 12,
       "name": "Paws Jenkins",
-      "rank": "Side Hustle",
+      "rank": "Fresh Peon",
+      "spec": "Balance",
+      "specChecked": 1796102493,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/paws-jenkins"
     },
     {
@@ -966,8 +976,16 @@
       "spec": "Enhancement",
       "specChecked": 1796046860,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zephyr-windscar"
+    },
+    {
+      "class": "Rogue",
+      "level": 58,
+      "name": "Zombie Git",
+      "spec": "Combat",
+      "specChecked": 1796102493,
+      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zombie-git"
     }
   ],
-  "retrievedAt": "2026-12-01T01:58:57Z",
+  "retrievedAt": "2026-12-01T05:21:33Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
