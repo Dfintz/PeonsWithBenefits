@@ -19,7 +19,7 @@
     },
     {
       "class": "Warrior",
-      "level": 48,
+      "level": 49,
       "name": "Ancient Spawn",
       "spec": "Fury",
       "specChecked": 1796162084,
@@ -46,7 +46,7 @@
     },
     {
       "class": "Hunter",
-      "level": 51,
+      "level": 52,
       "name": "Aurenia Syriani",
       "spec": "Beast Mastery",
       "specChecked": 1796165697,
@@ -106,7 +106,7 @@
     },
     {
       "class": "Priest",
-      "level": 34,
+      "level": 35,
       "name": "Blairy Witch",
       "spec": "Shadow",
       "specChecked": 1796138349,
@@ -237,7 +237,7 @@
     },
     {
       "class": "Warlock",
-      "level": 39,
+      "level": 40,
       "name": "Dorlak Wayforger",
       "spec": "Affliction",
       "specChecked": 1796156422,
@@ -270,7 +270,7 @@
     },
     {
       "class": "Paladin",
-      "level": 59,
+      "level": 60,
       "name": "Emeline Thefake",
       "rank": "Peon Plus",
       "spec": "Retribution",
@@ -287,7 +287,7 @@
     },
     {
       "class": "Hunter",
-      "level": 53,
+      "level": 54,
       "name": "Fintzgar Trapstampler",
       "rank": "Benefits Admin",
       "spec": "Beast Mastery",
@@ -312,7 +312,7 @@
     },
     {
       "class": "Druid",
-      "level": 27,
+      "level": 29,
       "name": "Gizu Lepwn",
       "rank": "Fresh Peon",
       "spec": "Feral",
@@ -365,7 +365,7 @@
     },
     {
       "class": "Priest",
-      "level": 51,
+      "level": 52,
       "name": "Integral Gramxi",
       "spec": "Shadow",
       "specChecked": 1796086211,
@@ -415,7 +415,7 @@
     },
     {
       "class": "Hunter",
-      "level": 35,
+      "level": 36,
       "name": "Joseyybear Lovey",
       "spec": "Beast Mastery",
       "specChecked": 1796086211,
@@ -440,7 +440,7 @@
     },
     {
       "class": "Hunter",
-      "level": 5,
+      "level": 6,
       "name": "Kelklet Cettemeille",
       "rank": "Fresh Peon",
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/kelklet-cettemeille"
@@ -456,7 +456,7 @@
     },
     {
       "class": "Shaman",
-      "level": 27,
+      "level": 28,
       "name": "Kraft Angel",
       "spec": "Enhancement",
       "specChecked": 1796086211,
@@ -472,7 +472,7 @@
     },
     {
       "class": "Warlock",
-      "level": 49,
+      "level": 50,
       "name": "Lam Ram",
       "spec": "Affliction",
       "specChecked": 1796139912,
@@ -480,14 +480,14 @@
     },
     {
       "class": "Warlock",
-      "level": 7,
+      "level": 8,
       "name": "Lar Wock",
       "rank": "Fresh Peon",
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/lar-wock"
     },
     {
       "class": "Paladin",
-      "level": 18,
+      "level": 20,
       "name": "Lemons Cakes",
       "spec": "Retribution",
       "specChecked": 1796086211,
@@ -740,7 +740,7 @@
     },
     {
       "class": "Warlock",
-      "level": 31,
+      "level": 32,
       "name": "River Pixies",
       "spec": "Affliction",
       "specChecked": 1796122548,
@@ -798,7 +798,7 @@
     },
     {
       "class": "Priest",
-      "level": 33,
+      "level": 34,
       "name": "Soinier Allied",
       "spec": "Discipline",
       "specChecked": 1796122548,
@@ -806,7 +806,7 @@
     },
     {
       "class": "Warlock",
-      "level": 48,
+      "level": 49,
       "name": "Solarnoctis Lomeelen",
       "rank": "Peon Plus",
       "spec": "Demonology",
@@ -824,7 +824,7 @@
     },
     {
       "class": "Rogue",
-      "level": 44,
+      "level": 45,
       "name": "Sukuba Sinstitched",
       "spec": "Subtlety",
       "specChecked": 1796122548,
@@ -941,7 +941,7 @@
     },
     {
       "class": "Shaman",
-      "level": 53,
+      "level": 54,
       "name": "Velaelyn Khora",
       "spec": "Enhancement",
       "specChecked": 1796145535,
@@ -957,7 +957,7 @@
     },
     {
       "class": "Priest",
-      "level": 42,
+      "level": 43,
       "name": "Vicar Abracadaver",
       "spec": "Shadow",
       "specChecked": 1796123942,
@@ -970,6 +970,15 @@
       "spec": "Arcane",
       "specChecked": 1796123942,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/voldemorph-jenkins"
+    },
+    {
+      "class": "Rogue",
+      "level": 39,
+      "name": "Wheres Thetank",
+      "rank": "Fresh Peon",
+      "spec": "Combat",
+      "specChecked": 1796168488,
+      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/wheres-thetank"
     },
     {
       "class": "Warlock",
@@ -997,7 +1006,7 @@
     },
     {
       "class": "Rogue",
-      "level": 33,
+      "level": 34,
       "name": "Zarkos Vsall",
       "rank": "Peon Plus",
       "specChecked": 1796123942,
@@ -1005,7 +1014,7 @@
     },
     {
       "class": "Shaman",
-      "level": 58,
+      "level": 59,
       "name": "Zephyr Windscar",
       "spec": "Enhancement",
       "specChecked": 1796133381,
@@ -1020,6 +1029,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zombie-git"
     }
   ],
-  "retrievedAt": "2026-12-01T20:35:02Z",
+  "retrievedAt": "2026-12-01T23:41:28Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
