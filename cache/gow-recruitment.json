@@ -1,47 +1,12 @@
 {
   "format": "pwb-recruitment",
   "recruitment": {
-    "checked": 1796147076,
+    "checked": 1796147872,
     "guildId": "8003f5c8-af13-433e-b8d2-33fc1129ec7f",
-    "openings": [
-      {
-        "class": "Mage",
-        "specs": [
-          {
-            "name": "Arcane",
-            "priority": "mid"
-          },
-          {
-            "name": "Fire",
-            "priority": "mid"
-          },
-          {
-            "name": "Frost",
-            "priority": "mid"
-          }
-        ]
-      },
-      {
-        "class": "Warlock",
-        "specs": [
-          {
-            "name": "Affliction",
-            "priority": "mid"
-          },
-          {
-            "name": "Demonology",
-            "priority": "mid"
-          },
-          {
-            "name": "Destruction",
-            "priority": "mid"
-          }
-        ]
-      }
-    ],
+    "openings": [],
     "source": "https://guildsofwow.com/peons-with-benefits",
     "status": "ok",
-    "updated": 1796147076
+    "updated": 1796147872
   },
   "version": 1
 }
