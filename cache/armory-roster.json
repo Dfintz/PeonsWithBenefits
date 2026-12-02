@@ -262,7 +262,7 @@
     },
     {
       "class": "Paladin",
-      "level": 23,
+      "level": 24,
       "name": "Eizala Northborn",
       "spec": "Protection",
       "specChecked": 1796207671,
@@ -595,7 +595,7 @@
     },
     {
       "class": "Warrior",
-      "level": 37,
+      "level": 38,
       "name": "Mystoklin Teknoklin",
       "spec": "Arms",
       "specChecked": 1796208951,
@@ -907,7 +907,7 @@
     },
     {
       "class": "Hunter",
-      "level": 37,
+      "level": 38,
       "name": "Turok Nergash",
       "spec": "Marksmanship",
       "specChecked": 1796173885,
@@ -999,7 +999,7 @@
     },
     {
       "class": "Priest",
-      "level": 49,
+      "level": 50,
       "name": "Zakalwe Priest",
       "spec": "Discipline",
       "specChecked": 1796164315,
@@ -1031,6 +1031,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zombie-git"
     }
   ],
-  "retrievedAt": "2026-12-02T08:57:59Z",
+  "retrievedAt": "2026-12-02T12:27:45Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
