@@ -4,6 +4,7 @@
       "class": "Paladin",
       "level": 10,
       "name": "Aldren Vercceti",
+      "rank": "Fresh Peon",
       "spec": "Retribution",
       "specChecked": 1796211229,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/aldren-vercceti"
@@ -29,6 +30,7 @@
       "class": "Mage",
       "level": 59,
       "name": "Aranith Jr",
+      "rank": "Peon Plus",
       "signupRole": "Ranged",
       "signupSeen": 1796169600,
       "signupSpec": "Frost",
@@ -65,6 +67,7 @@
       "class": "Druid",
       "level": 60,
       "name": "Bamba Forever",
+      "rank": "Peon Plus",
       "spec": "Feral",
       "specChecked": 1796183300,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/bamba-forever"
@@ -109,7 +112,7 @@
       "level": 35,
       "name": "Blairy Witch",
       "spec": "Shadow",
-      "specChecked": 1796138349,
+      "specChecked": 1796225539,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/blairy-witch"
     },
     {
@@ -125,6 +128,7 @@
       "class": "Priest",
       "level": 60,
       "name": "Bruce Martin",
+      "rank": "Peon Plus",
       "signupRole": "Healer",
       "signupSeen": 1796169600,
       "signupSpec": "Discipline",
@@ -392,6 +396,7 @@
       "class": "Shaman",
       "level": 60,
       "name": "Jjs Jjs",
+      "rank": "Peon Plus",
       "spec": "Elemental",
       "specChecked": 1796173885,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/jjs-jjs"
@@ -480,7 +485,7 @@
     },
     {
       "class": "Warlock",
-      "level": 10,
+      "level": 11,
       "name": "Lar Wock",
       "rank": "Fresh Peon",
       "specChecked": 1796201879,
@@ -781,6 +786,7 @@
       "class": "Rogue",
       "level": 60,
       "name": "Sira Levila",
+      "rank": "Peon Plus",
       "signupRole": "Melee",
       "signupSeen": 1796169600,
       "signupSpec": "Subtlety",
@@ -863,6 +869,7 @@
       "class": "Hunter",
       "level": 60,
       "name": "Temu Rexar",
+      "rank": "Peon Plus",
       "spec": "Survival",
       "specChecked": 1796207671,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/temu-rexar"
@@ -944,6 +951,7 @@
       "class": "Shaman",
       "level": 54,
       "name": "Velaelyn Khora",
+      "rank": "Peon Plus",
       "spec": "Enhancement",
       "specChecked": 1796145535,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/velaelyn-khora"
@@ -1001,6 +1009,7 @@
       "class": "Priest",
       "level": 50,
       "name": "Zakalwe Priest",
+      "rank": "Peon Plus",
       "spec": "Discipline",
       "specChecked": 1796164315,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zakalwe-priest"
@@ -1016,8 +1025,9 @@
     },
     {
       "class": "Shaman",
-      "level": 59,
+      "level": 60,
       "name": "Zephyr Windscar",
+      "rank": "Peon Plus",
       "spec": "Enhancement",
       "specChecked": 1796221328,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zephyr-windscar"
@@ -1031,6 +1041,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zombie-git"
     }
   ],
-  "retrievedAt": "2026-12-02T12:27:45Z",
+  "retrievedAt": "2026-12-02T15:32:19Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
