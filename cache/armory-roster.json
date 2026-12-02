@@ -40,7 +40,7 @@
     },
     {
       "class": "Druid",
-      "level": 35,
+      "level": 36,
       "name": "Areni Rue",
       "spec": "Feral",
       "specChecked": 1796207671,
@@ -189,7 +189,7 @@
     },
     {
       "class": "Druid",
-      "level": 48,
+      "level": 49,
       "name": "Deadly Pastrami",
       "rank": "Peon Plus",
       "spec": "Feral",
@@ -198,7 +198,7 @@
     },
     {
       "class": "Priest",
-      "level": 35,
+      "level": 36,
       "name": "Detroit Ishorde",
       "rank": "Peon Plus",
       "spec": "Discipline",
@@ -249,7 +249,7 @@
     },
     {
       "class": "Mage",
-      "level": 44,
+      "level": 45,
       "name": "Eerikki Winterborn",
       "spec": "Frost",
       "specChecked": 1796215940,
@@ -308,7 +308,7 @@
     },
     {
       "class": "Druid",
-      "level": 56,
+      "level": 57,
       "name": "Ginko Mushimaster",
       "spec": "Feral",
       "specChecked": 1796207671,
@@ -469,7 +469,7 @@
     },
     {
       "class": "Shaman",
-      "level": 53,
+      "level": 54,
       "name": "Kwt Segamsa",
       "spec": "Enhancement",
       "specChecked": 1796211229,
@@ -485,7 +485,7 @@
     },
     {
       "class": "Warlock",
-      "level": 11,
+      "level": 12,
       "name": "Lar Wock",
       "rank": "Fresh Peon",
       "specChecked": 1796201879,
@@ -725,7 +725,7 @@
     },
     {
       "class": "Warrior",
-      "level": 55,
+      "level": 56,
       "name": "Retail Enjoyers",
       "rank": "Peon Plus",
       "signupRole": "Tank",
@@ -1041,6 +1041,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zombie-git"
     }
   ],
-  "retrievedAt": "2026-12-02T15:32:19Z",
+  "retrievedAt": "2026-12-02T18:50:44Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
