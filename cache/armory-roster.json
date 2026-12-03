@@ -20,7 +20,7 @@
     },
     {
       "class": "Warrior",
-      "level": 49,
+      "level": 50,
       "name": "Ancient Spawn",
       "spec": "Fury",
       "specChecked": 1796248543,
@@ -421,7 +421,7 @@
     },
     {
       "class": "Hunter",
-      "level": 36,
+      "level": 37,
       "name": "Joseyybear Lovey",
       "spec": "Beast Mastery",
       "specChecked": 1796260437,
@@ -494,7 +494,7 @@
     },
     {
       "class": "Paladin",
-      "level": 22,
+      "level": 24,
       "name": "Lemons Cakes",
       "spec": "Retribution",
       "specChecked": 1796260437,
@@ -717,7 +717,7 @@
     },
     {
       "class": "Warrior",
-      "level": 56,
+      "level": 57,
       "name": "Retail Enjoyers",
       "rank": "Peon Plus",
       "signupRole": "Tank",
@@ -888,7 +888,7 @@
     },
     {
       "class": "Druid",
-      "level": 33,
+      "level": 34,
       "name": "Truespoon Wildmane",
       "rank": "Peon Plus",
       "spec": "Feral",
@@ -1033,6 +1033,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zombie-git"
     }
   ],
-  "retrievedAt": "2026-12-03T01:13:57Z",
+  "retrievedAt": "2026-12-03T04:22:55Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
