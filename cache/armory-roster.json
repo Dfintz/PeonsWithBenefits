@@ -645,6 +645,9 @@
       "level": 60,
       "name": "Ox Milk",
       "rank": "Peon Plus",
+      "signupRole": "Ranged",
+      "signupSeen": 1796256000,
+      "signupSpec": "Marksmanship",
       "spec": "Marksmanship",
       "specChecked": 1796295355,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/ox-milk"
