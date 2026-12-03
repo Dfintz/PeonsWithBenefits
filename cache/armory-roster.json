@@ -2,7 +2,7 @@
   "members": [
     {
       "class": "Paladin",
-      "level": 10,
+      "level": 11,
       "name": "Aldren Vercceti",
       "rank": "Fresh Peon",
       "spec": "Retribution",
@@ -34,8 +34,8 @@
       "signupRole": "Ranged",
       "signupSeen": 1796256000,
       "signupSpec": "Frost",
-      "spec": "Arcane",
-      "specChecked": 1796207671,
+      "spec": "Frost",
+      "specChecked": 1796294115,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/aranith-jr"
     },
     {
@@ -43,7 +43,7 @@
       "level": 37,
       "name": "Areni Rue",
       "spec": "Feral",
-      "specChecked": 1796207671,
+      "specChecked": 1796294115,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/areni-rue"
     },
     {
@@ -60,7 +60,7 @@
       "name": "Balan Stickyhoof",
       "rank": "Peon Plus",
       "spec": "Beast Mastery",
-      "specChecked": 1796207671,
+      "specChecked": 1796294115,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/balan-stickyhoof"
     },
     {
@@ -95,7 +95,7 @@
       "name": "Bird Ironhoof",
       "rank": "Peon Plus",
       "spec": "Protection",
-      "specChecked": 1796207671,
+      "specChecked": 1796294115,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/bird-ironhoof"
     },
     {
@@ -121,7 +121,7 @@
       "name": "Bonkmaster Flex",
       "rank": "Peon Plus",
       "spec": "Enhancement",
-      "specChecked": 1796207671,
+      "specChecked": 1796294115,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/bonkmaster-flex"
     },
     {
@@ -138,7 +138,7 @@
     },
     {
       "class": "Druid",
-      "level": 54,
+      "level": 55,
       "name": "Bully Thorne",
       "spec": "Feral",
       "specChecked": 1796246339,
@@ -150,7 +150,7 @@
       "name": "Cat Pants",
       "rank": "Peon Plus",
       "spec": "Feral",
-      "specChecked": 1796207671,
+      "specChecked": 1796294115,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/cat-pants"
     },
     {
@@ -158,7 +158,7 @@
       "level": 45,
       "name": "Catriel Agartha",
       "spec": "Feral",
-      "specChecked": 1796207671,
+      "specChecked": 1796294115,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/catriel-agartha"
     },
     {
@@ -184,7 +184,7 @@
       "name": "Dark Tuga",
       "rank": "Peon Plus",
       "spec": "Enhancement",
-      "specChecked": 1796207671,
+      "specChecked": 1796294115,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/dark-tuga"
     },
     {
@@ -193,7 +193,7 @@
       "name": "Deadly Pastrami",
       "rank": "Peon Plus",
       "spec": "Feral",
-      "specChecked": 1796207671,
+      "specChecked": 1796294115,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/deadly-pastrami"
     },
     {
@@ -202,7 +202,7 @@
       "name": "Detroit Ishorde",
       "rank": "Peon Plus",
       "spec": "Discipline",
-      "specChecked": 1796207671,
+      "specChecked": 1796294115,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/detroit-ishorde"
     },
     {
@@ -211,7 +211,7 @@
       "name": "Diavolo Noctis",
       "rank": "Peon Plus",
       "spec": "Enhancement",
-      "specChecked": 1796207671,
+      "specChecked": 1796294115,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/diavolo-noctis"
     },
     {
@@ -219,7 +219,7 @@
       "level": 40,
       "name": "Dimitron Anton",
       "spec": "Protection",
-      "specChecked": 1796207671,
+      "specChecked": 1796294115,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/dimitron-anton"
     },
     {
@@ -269,7 +269,7 @@
       "level": 24,
       "name": "Eizala Northborn",
       "spec": "Protection",
-      "specChecked": 1796207671,
+      "specChecked": 1796294115,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/eizala-northborn"
     },
     {
@@ -277,8 +277,8 @@
       "level": 60,
       "name": "Emeline Thefake",
       "rank": "Peon Plus",
-      "spec": "Retribution",
-      "specChecked": 1796207671,
+      "spec": "Holy",
+      "specChecked": 1796294115,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/emeline-thefake"
     },
     {
@@ -296,7 +296,7 @@
       "name": "Fintzgar Trapstampler",
       "rank": "Benefits Admin",
       "spec": "Beast Mastery",
-      "specChecked": 1796207671,
+      "specChecked": 1796294115,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/fintzgar-trapstampler"
     },
     {
@@ -304,7 +304,7 @@
       "level": 42,
       "name": "Gambino Ragehoof",
       "spec": "Feral",
-      "specChecked": 1796207671,
+      "specChecked": 1796294115,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/gambino-ragehoof"
     },
     {
@@ -312,7 +312,7 @@
       "level": 57,
       "name": "Ginko Mushimaster",
       "spec": "Feral",
-      "specChecked": 1796207671,
+      "specChecked": 1796294115,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/ginko-mushimaster"
     },
     {
@@ -330,7 +330,7 @@
       "name": "Goozmo Magickus",
       "rank": "Peon Plus",
       "spec": "Frost",
-      "specChecked": 1796207671,
+      "specChecked": 1796294115,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/goozmo-magickus"
     },
     {
@@ -339,7 +339,7 @@
       "name": "Gork Dreadmaul",
       "rank": "Peon Plus",
       "spec": "Fury",
-      "specChecked": 1796207671,
+      "specChecked": 1796294115,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/gork-dreadmaul"
     },
     {
@@ -348,7 +348,7 @@
       "name": "Gree Malkin",
       "rank": "Peon Plus",
       "spec": "Protection",
-      "specChecked": 1796207671,
+      "specChecked": 1796294115,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/gree-malkin"
     },
     {
@@ -365,7 +365,7 @@
       "level": 29,
       "name": "Hwan Ker",
       "spec": "Assassination",
-      "specChecked": 1796207671,
+      "specChecked": 1796294115,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/hwan-ker"
     },
     {
@@ -390,7 +390,7 @@
       "name": "Ji Mbo",
       "rank": "Peon Plus",
       "spec": "Retribution",
-      "specChecked": 1796207671,
+      "specChecked": 1796294115,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/ji-mbo"
     },
     {
@@ -432,8 +432,8 @@
       "level": 60,
       "name": "Kargan Vercceti",
       "rank": "Head Peon",
-      "spec": "Protection",
-      "specChecked": 1796207671,
+      "spec": "Fury",
+      "specChecked": 1796294115,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/kargan-vercceti"
     },
     {
@@ -446,7 +446,7 @@
     },
     {
       "class": "Hunter",
-      "level": 6,
+      "level": 7,
       "name": "Kelklet Cettemeille",
       "rank": "Fresh Peon",
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/kelklet-cettemeille"
@@ -486,7 +486,7 @@
     },
     {
       "class": "Warlock",
-      "level": 12,
+      "level": 13,
       "name": "Lar Wock",
       "rank": "Fresh Peon",
       "spec": "Affliction",
@@ -530,7 +530,7 @@
       "level": 60,
       "name": "Lorilath Macabre",
       "spec": "Holy",
-      "specChecked": 1796207671,
+      "specChecked": 1796294115,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/lorilath-macabre"
     },
     {
@@ -718,7 +718,7 @@
     },
     {
       "class": "Warrior",
-      "level": 57,
+      "level": 58,
       "name": "Retail Enjoyers",
       "rank": "Peon Plus",
       "signupRole": "Tank",
@@ -864,7 +864,7 @@
       "name": "Temu Rexar",
       "rank": "Peon Plus",
       "spec": "Survival",
-      "specChecked": 1796207671,
+      "specChecked": 1796294115,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/temu-rexar"
     },
     {
@@ -1034,6 +1034,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zombie-git"
     }
   ],
-  "retrievedAt": "2026-12-03T07:25:56Z",
+  "retrievedAt": "2026-12-03T10:35:15Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
