@@ -28,7 +28,7 @@
     },
     {
       "class": "Mage",
-      "level": 59,
+      "level": 60,
       "name": "Aranith Jr",
       "rank": "Peon Plus",
       "signupRole": "Ranged",
@@ -40,7 +40,7 @@
     },
     {
       "class": "Druid",
-      "level": 36,
+      "level": 37,
       "name": "Areni Rue",
       "spec": "Feral",
       "specChecked": 1796207671,
@@ -48,7 +48,7 @@
     },
     {
       "class": "Hunter",
-      "level": 52,
+      "level": 53,
       "name": "Aurenia Syriani",
       "spec": "Beast Mastery",
       "specChecked": 1796252116,
@@ -86,7 +86,7 @@
       "name": "Bird Ironfur",
       "rank": "Fresh Peon",
       "spec": "Feral",
-      "specChecked": 1796173885,
+      "specChecked": 1796260437,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/bird-ironfur"
     },
     {
@@ -216,7 +216,7 @@
     },
     {
       "class": "Warrior",
-      "level": 39,
+      "level": 40,
       "name": "Dimitron Anton",
       "spec": "Protection",
       "specChecked": 1796207671,
@@ -285,13 +285,14 @@
       "class": "Warrior",
       "level": 48,
       "name": "Erna Solburnt",
+      "rank": "Side Hustle",
       "spec": "Arms",
       "specChecked": 1796173885,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/erna-solburnt"
     },
     {
       "class": "Hunter",
-      "level": 54,
+      "level": 55,
       "name": "Fintzgar Trapstampler",
       "rank": "Benefits Admin",
       "spec": "Beast Mastery",
@@ -371,8 +372,8 @@
       "class": "Priest",
       "level": 52,
       "name": "Integral Gramxi",
-      "spec": "Holy",
-      "specChecked": 1796173885,
+      "spec": "Shadow",
+      "specChecked": 1796260437,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/integral-gramxi"
     },
     {
@@ -398,7 +399,7 @@
       "name": "Jjs Jjs",
       "rank": "Peon Plus",
       "spec": "Elemental",
-      "specChecked": 1796173885,
+      "specChecked": 1796260437,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/jjs-jjs"
     },
     {
@@ -423,7 +424,7 @@
       "level": 36,
       "name": "Joseyybear Lovey",
       "spec": "Beast Mastery",
-      "specChecked": 1796173885,
+      "specChecked": 1796260437,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/joseyybear-lovey"
     },
     {
@@ -464,7 +465,7 @@
       "level": 28,
       "name": "Kraft Angel",
       "spec": "Enhancement",
-      "specChecked": 1796173885,
+      "specChecked": 1796260437,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/kraft-angel"
     },
     {
@@ -477,7 +478,7 @@
     },
     {
       "class": "Warlock",
-      "level": 50,
+      "level": 51,
       "name": "Lam Ram",
       "spec": "Demonology",
       "specChecked": 1796226979,
@@ -496,7 +497,7 @@
       "level": 22,
       "name": "Lemons Cakes",
       "spec": "Retribution",
-      "specChecked": 1796173885,
+      "specChecked": 1796260437,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/lemons-cakes"
     },
     {
@@ -504,7 +505,7 @@
       "level": 51,
       "name": "Lex Lightcaster",
       "spec": "Enhancement",
-      "specChecked": 1796173885,
+      "specChecked": 1796260437,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/lex-lightcaster"
     },
     {
@@ -517,7 +518,7 @@
     },
     {
       "class": "Rogue",
-      "level": 47,
+      "level": 48,
       "name": "Lilith Pierce",
       "spec": "Combat",
       "specChecked": 1796235928,
@@ -566,7 +567,7 @@
     },
     {
       "class": "Shaman",
-      "level": 35,
+      "level": 36,
       "name": "Micol Jordan",
       "spec": "Enhancement",
       "specChecked": 1796208951,
@@ -600,7 +601,7 @@
     },
     {
       "class": "Warrior",
-      "level": 38,
+      "level": 39,
       "name": "Mystoklin Teknoklin",
       "spec": "Arms",
       "specChecked": 1796208951,
@@ -686,15 +687,6 @@
       "name": "Pickpocket Jenkins",
       "rank": "Fresh Peon",
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/pickpocket-jenkins"
-    },
-    {
-      "class": "Priest",
-      "level": 34,
-      "name": "Porph Prest",
-      "rank": "Side Hustle",
-      "spec": "Shadow",
-      "specChecked": 1795775148,
-      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/porph-prest"
     },
     {
       "class": "Mage",
@@ -805,7 +797,7 @@
     },
     {
       "class": "Priest",
-      "level": 34,
+      "level": 35,
       "name": "Soinier Allied",
       "spec": "Discipline",
       "specChecked": 1796208951,
@@ -813,7 +805,7 @@
     },
     {
       "class": "Warlock",
-      "level": 50,
+      "level": 51,
       "name": "Solarnoctis Lomeelen",
       "rank": "Peon Plus",
       "spec": "Demonology",
@@ -917,7 +909,7 @@
       "level": 38,
       "name": "Turok Nergash",
       "spec": "Marksmanship",
-      "specChecked": 1796173885,
+      "specChecked": 1796260437,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/turok-nergash"
     },
     {
@@ -982,7 +974,7 @@
     },
     {
       "class": "Rogue",
-      "level": 40,
+      "level": 41,
       "name": "Wheres Thetank",
       "rank": "Fresh Peon",
       "spec": "Combat",
@@ -1007,7 +999,7 @@
     },
     {
       "class": "Priest",
-      "level": 50,
+      "level": 51,
       "name": "Zakalwe Priest",
       "rank": "Peon Plus",
       "spec": "Shadow",
@@ -1034,13 +1026,13 @@
     },
     {
       "class": "Rogue",
-      "level": 58,
+      "level": 59,
       "name": "Zombie Git",
       "spec": "Combat",
       "specChecked": 1796189771,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zombie-git"
     }
   ],
-  "retrievedAt": "2026-12-02T21:55:43Z",
+  "retrievedAt": "2026-12-03T01:13:57Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
