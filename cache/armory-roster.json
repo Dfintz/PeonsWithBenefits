@@ -189,7 +189,7 @@
     },
     {
       "class": "Druid",
-      "level": 49,
+      "level": 50,
       "name": "Deadly Pastrami",
       "rank": "Peon Plus",
       "spec": "Feral",
@@ -249,7 +249,7 @@
     },
     {
       "class": "Mage",
-      "level": 46,
+      "level": 47,
       "name": "Eerikki Winterborn",
       "spec": "Frost",
       "specChecked": 1796302361,
@@ -257,7 +257,7 @@
     },
     {
       "class": "Shaman",
-      "level": 30,
+      "level": 31,
       "name": "Eh Eh",
       "rank": "Fresh Peon",
       "spec": "Enhancement",
@@ -488,7 +488,7 @@
     },
     {
       "class": "Warlock",
-      "level": 16,
+      "level": 20,
       "name": "Lar Wock",
       "rank": "Fresh Peon",
       "spec": "Affliction",
@@ -513,7 +513,7 @@
     },
     {
       "class": "Mage",
-      "level": 47,
+      "level": 48,
       "name": "Lichard Rottingham",
       "spec": "Arcane",
       "specChecked": 1796316363,
@@ -521,7 +521,7 @@
     },
     {
       "class": "Rogue",
-      "level": 48,
+      "level": 49,
       "name": "Lilith Pierce",
       "spec": "Combat",
       "specChecked": 1796323153,
@@ -696,7 +696,7 @@
     },
     {
       "class": "Mage",
-      "level": 30,
+      "level": 31,
       "name": "Prophet Nostradamous",
       "rank": "Peon Plus",
       "spec": "Arcane",
@@ -811,7 +811,7 @@
     },
     {
       "class": "Warlock",
-      "level": 51,
+      "level": 52,
       "name": "Solarnoctis Lomeelen",
       "rank": "Peon Plus",
       "spec": "Demonology",
@@ -829,7 +829,7 @@
     },
     {
       "class": "Rogue",
-      "level": 45,
+      "level": 46,
       "name": "Sukuba Sinstitched",
       "spec": "Subtlety",
       "specChecked": 1796295355,
@@ -1014,7 +1014,7 @@
     },
     {
       "class": "Rogue",
-      "level": 34,
+      "level": 35,
       "name": "Zarkos Vsall",
       "rank": "Peon Plus",
       "spec": "Assassination",
@@ -1039,6 +1039,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zombie-git"
     }
   ],
-  "retrievedAt": "2026-12-03T16:46:03Z",
+  "retrievedAt": "2026-12-03T20:17:59Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
