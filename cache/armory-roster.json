@@ -249,7 +249,7 @@
     },
     {
       "class": "Mage",
-      "level": 45,
+      "level": 46,
       "name": "Eerikki Winterborn",
       "spec": "Frost",
       "specChecked": 1796302361,
@@ -266,7 +266,7 @@
     },
     {
       "class": "Paladin",
-      "level": 24,
+      "level": 25,
       "name": "Eizala Northborn",
       "spec": "Protection",
       "specChecked": 1796294115,
@@ -446,9 +446,11 @@
     },
     {
       "class": "Hunter",
-      "level": 7,
+      "level": 10,
       "name": "Kelklet Cettemeille",
       "rank": "Fresh Peon",
+      "spec": "Beast Mastery",
+      "specChecked": 1796316363,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/kelklet-cettemeille"
     },
     {
@@ -478,7 +480,7 @@
     },
     {
       "class": "Warlock",
-      "level": 51,
+      "level": 52,
       "name": "Lam Ram",
       "spec": "Affliction",
       "specChecked": 1796314937,
@@ -486,7 +488,7 @@
     },
     {
       "class": "Warlock",
-      "level": 13,
+      "level": 16,
       "name": "Lar Wock",
       "rank": "Fresh Peon",
       "spec": "Affliction",
@@ -514,7 +516,7 @@
       "level": 47,
       "name": "Lichard Rottingham",
       "spec": "Arcane",
-      "specChecked": 1796229432,
+      "specChecked": 1796316363,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/lichard-rottingham"
     },
     {
@@ -910,7 +912,7 @@
     },
     {
       "class": "Hunter",
-      "level": 38,
+      "level": 39,
       "name": "Turok Nergash",
       "spec": "Marksmanship",
       "specChecked": 1796260437,
@@ -978,7 +980,7 @@
     },
     {
       "class": "Rogue",
-      "level": 41,
+      "level": 42,
       "name": "Wheres Thetank",
       "rank": "Fresh Peon",
       "spec": "Combat",
@@ -1030,13 +1032,13 @@
     },
     {
       "class": "Rogue",
-      "level": 59,
+      "level": 60,
       "name": "Zombie Git",
       "spec": "Combat",
       "specChecked": 1796276263,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zombie-git"
     }
   ],
-  "retrievedAt": "2026-12-03T13:35:47Z",
+  "retrievedAt": "2026-12-03T16:46:03Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
