@@ -104,7 +104,7 @@
       "name": "Black Cleaver",
       "rank": "Fresh Peon",
       "spec": "Arms",
-      "specChecked": 1796196346,
+      "specChecked": 1796282756,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/black-cleaver"
     },
     {
@@ -708,7 +708,7 @@
     },
     {
       "class": "Paladin",
-      "level": 37,
+      "level": 38,
       "name": "Ravenheart Sorrowlight",
       "rank": "Peon Plus",
       "spec": "Protection",
@@ -746,7 +746,7 @@
     },
     {
       "class": "Mage",
-      "level": 41,
+      "level": 42,
       "name": "Rufus Thornbury",
       "rank": "Peon Plus",
       "spec": "Frost",
@@ -1033,6 +1033,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zombie-git"
     }
   ],
-  "retrievedAt": "2026-12-03T04:22:55Z",
+  "retrievedAt": "2026-12-03T07:25:56Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
