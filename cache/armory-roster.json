@@ -446,7 +446,7 @@
     },
     {
       "class": "Hunter",
-      "level": 15,
+      "level": 17,
       "name": "Kelklet Cettemeille",
       "rank": "Fresh Peon",
       "spec": "Beast Mastery",
@@ -488,7 +488,7 @@
     },
     {
       "class": "Warlock",
-      "level": 23,
+      "level": 24,
       "name": "Lar Wock",
       "rank": "Fresh Peon",
       "spec": "Affliction",
@@ -612,7 +612,7 @@
     },
     {
       "class": "Druid",
-      "level": 55,
+      "level": 56,
       "name": "No Fears",
       "signupRole": "Healer",
       "signupSeen": 1796342400,
@@ -752,7 +752,7 @@
     },
     {
       "class": "Mage",
-      "level": 42,
+      "level": 43,
       "name": "Rufus Thornbury",
       "rank": "Peon Plus",
       "spec": "Frost",
@@ -1039,6 +1039,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zombie-git"
     }
   ],
-  "retrievedAt": "2026-12-04T05:26:58Z",
+  "retrievedAt": "2026-12-04T08:29:44Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
