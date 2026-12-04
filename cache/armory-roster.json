@@ -257,7 +257,7 @@
     },
     {
       "class": "Shaman",
-      "level": 33,
+      "level": 34,
       "name": "Eh Eh",
       "rank": "Fresh Peon",
       "spec": "Enhancement",
@@ -292,7 +292,7 @@
     },
     {
       "class": "Hunter",
-      "level": 55,
+      "level": 56,
       "name": "Fintzgar Trapstampler",
       "rank": "Benefits Admin",
       "spec": "Beast Mastery",
@@ -309,7 +309,7 @@
     },
     {
       "class": "Druid",
-      "level": 58,
+      "level": 59,
       "name": "Ginko Mushimaster",
       "spec": "Feral",
       "specChecked": 1796294115,
@@ -488,7 +488,7 @@
     },
     {
       "class": "Warlock",
-      "level": 22,
+      "level": 23,
       "name": "Lar Wock",
       "rank": "Fresh Peon",
       "spec": "Affliction",
@@ -980,7 +980,7 @@
     },
     {
       "class": "Rogue",
-      "level": 42,
+      "level": 43,
       "name": "Wheres Thetank",
       "rank": "Fresh Peon",
       "spec": "Combat",
@@ -1039,6 +1039,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zombie-git"
     }
   ],
-  "retrievedAt": "2026-12-04T02:22:05Z",
+  "retrievedAt": "2026-12-04T05:26:58Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
