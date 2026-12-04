@@ -91,7 +91,7 @@
     },
     {
       "class": "Warrior",
-      "level": 47,
+      "level": 48,
       "name": "Bird Ironhoof",
       "rank": "Peon Plus",
       "spec": "Protection",
@@ -344,7 +344,7 @@
     },
     {
       "class": "Warrior",
-      "level": 42,
+      "level": 43,
       "name": "Gree Malkin",
       "rank": "Peon Plus",
       "spec": "Protection",
@@ -446,7 +446,7 @@
     },
     {
       "class": "Hunter",
-      "level": 17,
+      "level": 19,
       "name": "Kelklet Cettemeille",
       "rank": "Fresh Peon",
       "spec": "Beast Mastery",
@@ -803,7 +803,7 @@
     },
     {
       "class": "Priest",
-      "level": 35,
+      "level": 36,
       "name": "Soinier Allied",
       "spec": "Discipline",
       "specChecked": 1796382832,
@@ -907,7 +907,7 @@
       "name": "Truespoon Wolfstorm",
       "rank": "Fresh Peon",
       "spec": "Enhancement",
-      "specChecked": 1796297586,
+      "specChecked": 1796384342,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/truespoon-wolfstorm"
     },
     {
@@ -933,7 +933,7 @@
       "name": "Unwell Frank",
       "rank": "Peon Plus",
       "spec": "Affliction",
-      "specChecked": 1796297586,
+      "specChecked": 1796384342,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/unwell-frank"
     },
     {
@@ -942,12 +942,12 @@
       "name": "Vasz Swiftstrike",
       "rank": "Head Peon",
       "spec": "Combat",
-      "specChecked": 1796297586,
+      "specChecked": 1796384342,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/vasz-swiftstrike"
     },
     {
       "class": "Shaman",
-      "level": 54,
+      "level": 55,
       "name": "Velaelyn Khora",
       "rank": "Peon Plus",
       "spec": "Enhancement",
@@ -964,10 +964,10 @@
     },
     {
       "class": "Priest",
-      "level": 43,
+      "level": 44,
       "name": "Vicar Abracadaver",
       "spec": "Shadow",
-      "specChecked": 1796297586,
+      "specChecked": 1796384342,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/vicar-abracadaver"
     },
     {
@@ -975,12 +975,12 @@
       "level": 60,
       "name": "Voldemorph Jenkins",
       "spec": "Arcane",
-      "specChecked": 1796297586,
+      "specChecked": 1796384342,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/voldemorph-jenkins"
     },
     {
       "class": "Rogue",
-      "level": 43,
+      "level": 44,
       "name": "Wheres Thetank",
       "rank": "Fresh Peon",
       "spec": "Combat",
@@ -1018,7 +1018,7 @@
       "name": "Zarkos Vsall",
       "rank": "Peon Plus",
       "spec": "Assassination",
-      "specChecked": 1796297586,
+      "specChecked": 1796384342,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zarkos-vsall"
     },
     {
@@ -1039,6 +1039,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zombie-git"
     }
   ],
-  "retrievedAt": "2026-12-04T08:29:44Z",
+  "retrievedAt": "2026-12-04T11:39:02Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
