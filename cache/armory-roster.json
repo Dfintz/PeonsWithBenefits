@@ -91,7 +91,7 @@
     },
     {
       "class": "Warrior",
-      "level": 48,
+      "level": 49,
       "name": "Bird Ironhoof",
       "rank": "Peon Plus",
       "spec": "Protection",
@@ -109,7 +109,7 @@
     },
     {
       "class": "Priest",
-      "level": 35,
+      "level": 36,
       "name": "Blairy Witch",
       "spec": "Shadow",
       "specChecked": 1796398772,
@@ -138,7 +138,7 @@
     },
     {
       "class": "Druid",
-      "level": 57,
+      "level": 58,
       "name": "Bully Thorne",
       "spec": "Feral",
       "specChecked": 1796333392,
@@ -242,7 +242,7 @@
     },
     {
       "class": "Warlock",
-      "level": 40,
+      "level": 41,
       "name": "Dorlak Wayforger",
       "spec": "Affliction",
       "specChecked": 1796416769,
@@ -310,7 +310,7 @@
     },
     {
       "class": "Druid",
-      "level": 59,
+      "level": 60,
       "name": "Ginko Mushimaster",
       "spec": "Feral",
       "specChecked": 1796380768,
@@ -345,7 +345,7 @@
     },
     {
       "class": "Warrior",
-      "level": 44,
+      "level": 45,
       "name": "Gree Malkin",
       "rank": "Peon Plus",
       "spec": "Protection",
@@ -438,6 +438,14 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/kargan-vercceti"
     },
     {
+      "class": "Paladin",
+      "level": 57,
+      "name": "Kaylie Forever",
+      "spec": "Retribution",
+      "specChecked": 1796417704,
+      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/kaylie-forever"
+    },
+    {
       "class": "Warlock",
       "level": 60,
       "name": "Kelklet Cepeye",
@@ -447,7 +455,7 @@
     },
     {
       "class": "Hunter",
-      "level": 19,
+      "level": 21,
       "name": "Kelklet Cettemeille",
       "rank": "Fresh Peon",
       "spec": "Beast Mastery",
@@ -506,7 +514,7 @@
     },
     {
       "class": "Shaman",
-      "level": 51,
+      "level": 52,
       "name": "Lex Lightcaster",
       "spec": "Enhancement",
       "specChecked": 1796348081,
@@ -522,7 +530,7 @@
     },
     {
       "class": "Rogue",
-      "level": 49,
+      "level": 50,
       "name": "Lilith Pierce",
       "spec": "Combat",
       "specChecked": 1796409633,
@@ -554,7 +562,7 @@
     },
     {
       "class": "Warrior",
-      "level": 42,
+      "level": 43,
       "name": "Mauri Kreth",
       "spec": "Protection",
       "specChecked": 1796382832,
@@ -800,7 +808,7 @@
       "name": "Sira Levilaz",
       "rank": "Fresh Peon",
       "spec": "Discipline",
-      "specChecked": 1796330671,
+      "specChecked": 1796417704,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/sira-levilaz"
     },
     {
@@ -813,7 +821,7 @@
     },
     {
       "class": "Warlock",
-      "level": 52,
+      "level": 53,
       "name": "Solarnoctis Lomeelen",
       "rank": "Peon Plus",
       "spec": "Demonology",
@@ -950,7 +958,7 @@
     },
     {
       "class": "Shaman",
-      "level": 55,
+      "level": 56,
       "name": "Velaelyn Khora",
       "rank": "Peon Plus",
       "spec": "Enhancement",
@@ -1008,7 +1016,7 @@
     },
     {
       "class": "Priest",
-      "level": 51,
+      "level": 52,
       "name": "Zakalwe Priest",
       "rank": "Peon Plus",
       "spec": "Shadow",
@@ -1042,6 +1050,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zombie-git"
     }
   ],
-  "retrievedAt": "2026-12-04T17:54:14Z",
+  "retrievedAt": "2026-12-04T20:55:04Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
