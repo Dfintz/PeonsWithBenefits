@@ -138,7 +138,7 @@
     },
     {
       "class": "Druid",
-      "level": 56,
+      "level": 57,
       "name": "Bully Thorne",
       "spec": "Feral",
       "specChecked": 1796333392,
@@ -157,6 +157,7 @@
       "class": "Druid",
       "level": 45,
       "name": "Catriel Agartha",
+      "rank": "Peon Plus",
       "spec": "Feral",
       "specChecked": 1796380768,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/catriel-agartha"
@@ -189,7 +190,7 @@
     },
     {
       "class": "Druid",
-      "level": 50,
+      "level": 51,
       "name": "Deadly Pastrami",
       "rank": "Peon Plus",
       "spec": "Feral",
@@ -249,7 +250,7 @@
     },
     {
       "class": "Mage",
-      "level": 47,
+      "level": 48,
       "name": "Eerikki Winterborn",
       "spec": "Frost",
       "specChecked": 1796388858,
@@ -344,7 +345,7 @@
     },
     {
       "class": "Warrior",
-      "level": 43,
+      "level": 44,
       "name": "Gree Malkin",
       "rank": "Peon Plus",
       "spec": "Protection",
@@ -480,7 +481,7 @@
     },
     {
       "class": "Warlock",
-      "level": 53,
+      "level": 54,
       "name": "Lam Ram",
       "spec": "Affliction",
       "specChecked": 1796314937,
@@ -513,7 +514,7 @@
     },
     {
       "class": "Mage",
-      "level": 48,
+      "level": 49,
       "name": "Lichard Rottingham",
       "spec": "Arcane",
       "specChecked": 1796316363,
@@ -537,7 +538,7 @@
     },
     {
       "class": "Hunter",
-      "level": 6,
+      "level": 7,
       "name": "Lorilath Moocabre",
       "rank": "Fresh Peon",
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/lorilath-moocabre"
@@ -570,7 +571,7 @@
     },
     {
       "class": "Shaman",
-      "level": 36,
+      "level": 37,
       "name": "Micol Jordan",
       "spec": "Enhancement",
       "specChecked": 1796382832,
@@ -612,7 +613,7 @@
     },
     {
       "class": "Druid",
-      "level": 56,
+      "level": 57,
       "name": "No Fears",
       "signupRole": "Healer",
       "signupSeen": 1796342400,
@@ -746,6 +747,7 @@
       "class": "Warlock",
       "level": 34,
       "name": "River Pixies",
+      "rank": "Peon Plus",
       "spec": "Affliction",
       "specChecked": 1796382832,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/river-pixies"
@@ -831,6 +833,7 @@
       "class": "Rogue",
       "level": 46,
       "name": "Sukuba Sinstitched",
+      "rank": "Peon Plus",
       "spec": "Subtlety",
       "specChecked": 1796382832,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/sukuba-sinstitched"
@@ -1027,7 +1030,7 @@
       "name": "Zephyr Windscar",
       "rank": "Peon Plus",
       "spec": "Enhancement",
-      "specChecked": 1796308644,
+      "specChecked": 1796395174,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zephyr-windscar"
     },
     {
@@ -1039,6 +1042,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zombie-git"
     }
   ],
-  "retrievedAt": "2026-12-04T11:39:02Z",
+  "retrievedAt": "2026-12-04T14:39:34Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
