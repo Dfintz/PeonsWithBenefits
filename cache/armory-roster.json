@@ -100,7 +100,7 @@
     },
     {
       "class": "Priest",
-      "level": 37,
+      "level": 38,
       "name": "Blairy Witch",
       "spec": "Shadow",
       "specChecked": 1796486042,
@@ -275,7 +275,7 @@
     },
     {
       "class": "Warrior",
-      "level": 49,
+      "level": 50,
       "name": "Erna Solburnt",
       "rank": "Side Hustle",
       "spec": "Arms",
@@ -284,7 +284,7 @@
     },
     {
       "class": "Hunter",
-      "level": 56,
+      "level": 57,
       "name": "Fintzgar Trapstampler",
       "rank": "Benefits Admin",
       "spec": "Beast Mastery",
@@ -521,7 +521,7 @@
     },
     {
       "class": "Rogue",
-      "level": 51,
+      "level": 52,
       "name": "Lilith Pierce",
       "spec": "Combat",
       "specChecked": 1796496849,
@@ -631,6 +631,14 @@
       "spec": "Restoration",
       "specChecked": 1796450046,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/no-fears"
+    },
+    {
+      "class": "Mage",
+      "level": 60,
+      "name": "Nomak Kamon",
+      "spec": "Arcane",
+      "specChecked": 1796500475,
+      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/nomak-kamon"
     },
     {
       "class": "Hunter",
@@ -834,7 +842,7 @@
     },
     {
       "class": "Warlock",
-      "level": 53,
+      "level": 54,
       "name": "Solarnoctis Lomeelen",
       "rank": "Peon Plus",
       "spec": "Demonology",
@@ -1012,7 +1020,7 @@
     },
     {
       "class": "Priest",
-      "level": 53,
+      "level": 54,
       "name": "Zakalwe Priest",
       "rank": "Peon Plus",
       "spec": "Shadow",
@@ -1046,6 +1054,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zombie-git"
     }
   ],
-  "retrievedAt": "2026-12-05T16:39:41Z",
+  "retrievedAt": "2026-12-05T19:54:35Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
