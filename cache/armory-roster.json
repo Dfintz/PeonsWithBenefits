@@ -109,7 +109,7 @@
     },
     {
       "class": "Priest",
-      "level": 36,
+      "level": 37,
       "name": "Blairy Witch",
       "spec": "Shadow",
       "specChecked": 1796398772,
@@ -363,7 +363,7 @@
     },
     {
       "class": "Rogue",
-      "level": 29,
+      "level": 30,
       "name": "Hwan Ker",
       "spec": "Assassination",
       "specChecked": 1796380768,
@@ -473,7 +473,7 @@
     },
     {
       "class": "Shaman",
-      "level": 29,
+      "level": 30,
       "name": "Kraft Angel",
       "spec": "Enhancement",
       "specChecked": 1796434912,
@@ -506,7 +506,7 @@
     },
     {
       "class": "Paladin",
-      "level": 25,
+      "level": 26,
       "name": "Lemons Cakes",
       "spec": "Retribution",
       "specChecked": 1796434912,
@@ -530,7 +530,7 @@
     },
     {
       "class": "Rogue",
-      "level": 50,
+      "level": 51,
       "name": "Lilith Pierce",
       "spec": "Combat",
       "specChecked": 1796409633,
@@ -689,7 +689,7 @@
     },
     {
       "class": "Shaman",
-      "level": 32,
+      "level": 33,
       "name": "Pepis Tatis",
       "rank": "Side Hustle",
       "spec": "Enhancement",
@@ -905,7 +905,7 @@
     },
     {
       "class": "Druid",
-      "level": 34,
+      "level": 35,
       "name": "Truespoon Wildmane",
       "rank": "Peon Plus",
       "spec": "Feral",
@@ -1050,6 +1050,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zombie-git"
     }
   ],
-  "retrievedAt": "2026-12-05T00:33:47Z",
+  "retrievedAt": "2026-12-05T03:39:20Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
