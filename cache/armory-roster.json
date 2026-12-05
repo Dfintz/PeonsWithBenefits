@@ -2,7 +2,7 @@
   "members": [
     {
       "class": "Paladin",
-      "level": 11,
+      "level": 12,
       "name": "Aldren Vercceti",
       "rank": "Fresh Peon",
       "spec": "Retribution",
@@ -138,7 +138,7 @@
     },
     {
       "class": "Druid",
-      "level": 59,
+      "level": 60,
       "name": "Bully Thorne",
       "spec": "Feral",
       "specChecked": 1796420374,
@@ -455,7 +455,7 @@
     },
     {
       "class": "Hunter",
-      "level": 21,
+      "level": 22,
       "name": "Kelklet Cettemeille",
       "rank": "Fresh Peon",
       "spec": "Beast Mastery",
@@ -604,7 +604,7 @@
     },
     {
       "class": "Warrior",
-      "level": 42,
+      "level": 43,
       "name": "Morgruul Strife",
       "rank": "Peon Plus",
       "spec": "Arms",
@@ -704,6 +704,17 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/pickpocket-jenkins"
     },
     {
+      "class": "Rogue",
+      "level": 60,
+      "name": "Pille Fjong",
+      "signupRole": "Melee",
+      "signupSeen": 1796428800,
+      "signupSpec": "Combat",
+      "spec": "Combat",
+      "specChecked": 1796477085,
+      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/pille-fjong"
+    },
+    {
       "class": "Mage",
       "level": 31,
       "name": "Prophet Nostradamous",
@@ -723,7 +734,7 @@
     },
     {
       "class": "Paladin",
-      "level": 39,
+      "level": 40,
       "name": "Ravenheart Sorrowlight",
       "rank": "Peon Plus",
       "spec": "Protection",
@@ -762,7 +773,7 @@
     },
     {
       "class": "Mage",
-      "level": 43,
+      "level": 44,
       "name": "Rufus Thornbury",
       "rank": "Peon Plus",
       "spec": "Frost",
@@ -827,15 +838,6 @@
       "spec": "Demonology",
       "specChecked": 1796469873,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/solarnoctis-lomeelen"
-    },
-    {
-      "class": "Warrior",
-      "level": 22,
-      "name": "Son Ack",
-      "rank": "Peon Plus",
-      "spec": "Arms",
-      "specChecked": 1796469873,
-      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/son-ack"
     },
     {
       "class": "Rogue",
@@ -975,7 +977,7 @@
     },
     {
       "class": "Priest",
-      "level": 45,
+      "level": 46,
       "name": "Vicar Abracadaver",
       "spec": "Shadow",
       "specChecked": 1796470764,
@@ -1050,6 +1052,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zombie-git"
     }
   ],
-  "retrievedAt": "2026-12-05T10:13:30Z",
+  "retrievedAt": "2026-12-05T13:24:45Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
