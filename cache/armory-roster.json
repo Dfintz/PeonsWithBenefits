@@ -40,7 +40,7 @@
     },
     {
       "class": "Druid",
-      "level": 38,
+      "level": 39,
       "name": "Areni Rue",
       "spec": "Feral",
       "specChecked": 1796467174,
@@ -48,20 +48,11 @@
     },
     {
       "class": "Hunter",
-      "level": 54,
+      "level": 55,
       "name": "Aurenia Syriani",
       "spec": "Marksmanship",
       "specChecked": 1796425995,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/aurenia-syriani"
-    },
-    {
-      "class": "Hunter",
-      "level": 41,
-      "name": "Balan Stickyhoof",
-      "rank": "Peon Plus",
-      "spec": "Beast Mastery",
-      "specChecked": 1796467174,
-      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/balan-stickyhoof"
     },
     {
       "class": "Druid",
@@ -181,7 +172,7 @@
     },
     {
       "class": "Shaman",
-      "level": 59,
+      "level": 60,
       "name": "Dark Tuga",
       "rank": "Peon Plus",
       "spec": "Restoration",
@@ -217,7 +208,7 @@
     },
     {
       "class": "Warrior",
-      "level": 41,
+      "level": 42,
       "name": "Dimitron Anton",
       "spec": "Protection",
       "specChecked": 1796467174,
@@ -284,7 +275,7 @@
     },
     {
       "class": "Warrior",
-      "level": 48,
+      "level": 49,
       "name": "Erna Solburnt",
       "rank": "Side Hustle",
       "spec": "Arms",
@@ -455,7 +446,7 @@
     },
     {
       "class": "Hunter",
-      "level": 22,
+      "level": 24,
       "name": "Kelklet Cettemeille",
       "rank": "Fresh Peon",
       "spec": "Beast Mastery",
@@ -481,7 +472,7 @@
     },
     {
       "class": "Shaman",
-      "level": 56,
+      "level": 57,
       "name": "Kwt Segamsa",
       "spec": "Enhancement",
       "specChecked": 1796471670,
@@ -492,7 +483,7 @@
       "level": 54,
       "name": "Lam Ram",
       "spec": "Affliction",
-      "specChecked": 1796401621,
+      "specChecked": 1796488781,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/lam-ram"
     },
     {
@@ -561,6 +552,14 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/lymster-orel"
     },
     {
+      "class": "Druid",
+      "level": 60,
+      "name": "Madcow Trask",
+      "spec": "Feral",
+      "specChecked": 1796488781,
+      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/madcow-trask"
+    },
+    {
       "class": "Warrior",
       "level": 43,
       "name": "Mauri Kreth",
@@ -621,7 +620,7 @@
     },
     {
       "class": "Druid",
-      "level": 57,
+      "level": 58,
       "name": "No Fears",
       "signupRole": "Healer",
       "signupSeen": 1796428800,
@@ -680,7 +679,7 @@
     },
     {
       "class": "Druid",
-      "level": 12,
+      "level": 13,
       "name": "Paws Jenkins",
       "rank": "Fresh Peon",
       "spec": "Balance",
@@ -824,7 +823,7 @@
     },
     {
       "class": "Priest",
-      "level": 36,
+      "level": 37,
       "name": "Soinier Allied",
       "spec": "Discipline",
       "specChecked": 1796469873,
@@ -855,14 +854,6 @@
       "spec": "Feral",
       "specChecked": 1796425995,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/sylphina-elysia"
-    },
-    {
-      "class": "Shaman",
-      "level": 41,
-      "name": "Tahuln Stickyhoof",
-      "spec": "Restoration",
-      "specChecked": 1796469873,
-      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/tahuln-stickyhoof"
     },
     {
       "class": "Hunter",
@@ -960,7 +951,7 @@
     },
     {
       "class": "Shaman",
-      "level": 57,
+      "level": 58,
       "name": "Velaelyn Khora",
       "rank": "Peon Plus",
       "spec": "Enhancement",
@@ -1052,6 +1043,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zombie-git"
     }
   ],
-  "retrievedAt": "2026-12-05T13:24:45Z",
+  "retrievedAt": "2026-12-05T16:39:41Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
