@@ -597,6 +597,9 @@
       "class": "Druid",
       "level": 60,
       "name": "Moolaree Moonwhisper",
+      "signupRole": "Healer",
+      "signupSeen": 1796428800,
+      "signupSpec": "Restoration",
       "spec": "Restoration",
       "specChecked": 1796425995,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/moolaree-moonwhisper"
@@ -955,7 +958,7 @@
       "name": "Velaelyn Khora",
       "rank": "Peon Plus",
       "spec": "Enhancement",
-      "specChecked": 1796405962,
+      "specChecked": 1796492383,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/velaelyn-khora"
     },
     {
