@@ -61,16 +61,28 @@ SUMMARY_LIMIT = 200
 RECENT_EVENTS = 250
 CURSOR_BYTES = 4096
 
-# Records that hold private identities, and disciplinary findings. Both are counted in history.json
-# ("omitted") without saying which kind they were, and never shown on the page or in Discord. A penalty's
-# effect on a balance stays visible in the standings; the finding behind it does not.
+# Records that hold private identities, disciplinary findings, and how the guild organises its members:
+# categories, teams, officer role lists, guild-rank and role mappings, rank reads that sync those roles,
+# designated membership characters and manual rank checks. All are counted in history.json ("omitted")
+# without saying which kind they were, and never shown on the page or in Discord. LABELS is also the list of
+# kinds reviewed for publication: a kind without a label (a newer addon's record, or one nobody has reviewed
+# yet) is counted and left out the same way until it is given a label here. A penalty's effect on a
+# balance stays visible in the standings; the finding behind it does not. A player's current Full/Trial
+# status stays in the standings; the administration behind it does not. A run's team is not copied either
+# (it is not in FIELDS).
 IDENTITY_KINDS = frozenset({"battletag", "discord", "discordname"})
-DISCIPLINARY_KINDS = frozenset({"misclaim", "penaltyappeal", "appealfile"})
-PRIVATE_KINDS = IDENTITY_KINDS | DISCIPLINARY_KINDS
+DISCIPLINARY_KINDS = frozenset({"misclaim", "penaltyappeal", "appealfile", "raidpenalty"})
+ORGANISATION_KINDS = frozenset({
+    "category", "team", "teamretire", "teammember",
+    "roles", "rankmap", "rolemap", "guildrefresh", "membership", "verifyrank",
+    "flex", "raidtier", "raidnight", "nightend", "assignment",
+})
+PRIVATE_KINDS = IDENTITY_KINDS | DISCIPLINARY_KINDS | ORGANISATION_KINDS | {"bidreceipt", "confirmbids", "councilanswer"}
 PAGE_ACTIVITY = frozenset({
     "boss", "award", "disenchant", "progression", "tradeaward", "adjust", "repair", "creditrepair", "reverse",
     "improper", "week", "depart", "returned", "policy", "adopt", "cap", "appeal", "plan", "lateplan", "farm",
-    "settlecredit", "reassign", "cutover", "bank", "account", "rosteradd", "alt",
+    "settlecredit", "reassign", "cutover", "bank", "account", "rosteradd", "alt", "lootrules", "decay",
+    "ruleset", "specialaward", "lootmethod", "councilaward",
 })
 DISCORD_ACTIVITY = PAGE_ACTIVITY - {"account", "rosteradd", "alt"}
 
@@ -89,6 +101,8 @@ SUMMARY_SKIPPED = frozenset({"farm", "start", "finish", "killed", "effective"})
 COUNT_FIELDS = ("present", "items", "bosses", "names")
 
 LABELS = {
+    "ruleset": "Ruleset selected", "specialaward": "Special assignment awarded",
+    "lootmethod": "Loot method changed", "councilaward": "Council award recorded",
     "setup": "Guild setup recorded", "roles": "Roles changed", "cap": "DKP cap changed",
     "policy": "Membership policy adopted",
     "rankmap": "Ranks mapped", "membership": "Membership changed", "guildrefresh": "Roster refreshed",
@@ -105,13 +119,30 @@ LABELS = {
     "improper": "Improper award recorded", "reverse": "Award reversed", "tradeaward": "Trade award recorded",
     "repair": "DKP repaired", "adjust": "DKP adjusted", "creditrepair": "Credit repaired",
     "depart": "Player departed", "returned": "Player returned", "appeal": "Appeal recorded",
-    "adopt": "Capped DKP rules adopted", "start": "Roll call started", "rollrepair": "Roll corrected",
+    "adopt": "Guild rules adopted", "start": "Roll call started", "rollrepair": "Roll corrected",
     "close": "Roll call closed", "verifyrank": "Guild rank verified", "matrix": "Loot matrix row published",
     "amend": "Loot matrix amended", "settlecredit": "Pending earnings released",
     "reassign": "Earning group reassigned", "shadow": "Shadow pilot started", "cutover": "Cutover declared",
     "bank": "Item banked or sold", "misclaim": "Misclaim finding recorded",
     "penaltyappeal": "Penalty appeal decided", "appealfile": "Penalty appeal filed",
+    "category": "Member category set", "team": "Team created or edited", "teamretire": "Team retired",
+    "teammember": "Team membership changed", "lootrules": "Loot rules changed", "bidopen": "Bidding opened",
+    "bids": "Bids recorded", "decay": "Weekly decay recorded", "handover": "Ledger handover recorded",
 }
+# Blind-auction bids stay off the page and out of history.json: a "bids" event keeps only its label, and an
+# auction award shows the price paid, never the bid behind it.
+# Equal bids are settled by /roll, and that tie belongs to the bids: from the first bid record of an item
+# (blind auction or PwB Loot: Silent bids (original)) until the next item is opened, its rolls, roll corrections, closes and
+# passes are counted in "omitted" and never named. The winner, the item and the price paid stay public in the
+# award. Items nobody bids on (capped Need/Greed rolls, a free non-gear /roll) keep their rolls public.
+BID_KINDS = frozenset({"bidopen", "bidreceipt", "confirmbids", "bids"})
+TIE_KINDS = frozenset({"roll", "rollrepair", "close", "pass"})
+OPEN_KINDS = frozenset({"open", "opendrop"})
+RULE_METHODS = {"capped": "PwB Loot: Fixed prices", "auction": "Blind auction"}
+RULE_PRICES = {"full": "the full bid", "second": "the second-highest bid + 1"}
+# PWB DKP Rules (ruleset version 2): the Guild Master switches between these between items.
+LOOT_METHODS = {"council": "Council", "bids": "Silent bids"}
+PROGRESSION_PRICE = 10
 STATUS_TEXT = {"full": "Full member", "trial": "Trial member"}
 
 GUILD_NAME = "Peons with Benefits"
@@ -131,8 +162,10 @@ KILL_LIMIT = 12
 PUBLIC_JSON_BYTES = 64 * 1024 * 1024
 RAID_DAYS = 14
 MODE_LABELS = {"need": "Need", "greed": "Greed", "progression-need": "Progression", "allocation": "Allocation",
-               "disenchant": "Disenchant"}
-AWARD_KINDS = ("award", "progression", "disenchant", "tradeaward")
+               "disenchant": "Disenchant", "auction": "Auction", "council": "Council", "progression": "Progression",
+               "resistance": "Resistance", "legendary": "Legendary"}
+# Every record whose result is an award the addon keeps in its award table, including PWB special assignments.
+AWARD_KINDS = ("award", "progression", "disenchant", "tradeaward", "specialaward", "councilaward")
 CHANGE_KINDS = ("reverse", "improper", "repair")
 SPEC_KINDS = ("account", "rosteradd", "alt", "spec")
 CLASSES = ("Druid", "Hunter", "Mage", "Paladin", "Priest", "Rogue", "Shaman", "Warlock", "Warrior")
@@ -185,8 +218,8 @@ GUILD_FACTS = {
     "source": "https://guildsforever.com/guilds/peons-with-benefits", "updated": "2026-11-16",
 }
 
-# The only script the page runs inline: tabs, Wowhead options, local times, the carousel and the photo viewer.
-# It carries no data, so its hash is fixed and the Content-Security-Policy can allow exactly this script.
+# The only script the page runs inline: tabs, player search, Wowhead options, local times, the carousel and the
+# photo viewer. It carries no data, so its hash is fixed and the Content-Security-Policy can allow exactly this script.
 INLINE_SCRIPT = (
     'window.whTooltips={colorLinks:false,iconizeLinks:false,renameLinks:true};'
     '(function(){var d=document;'
@@ -228,6 +261,21 @@ INLINE_SCRIPT = (
     'function headerSize(){d.documentElement.style.setProperty("--nav-height",nav.parentElement.offsetHeight+"px");}'
     'headerSize();if(window.ResizeObserver)new ResizeObserver(headerSize).observe(nav.parentElement);'
     'select(location.hash,false,false);if(location.hash)requestAnimationFrame(restore);}'
+    'var ps=d.querySelector("[data-player-search]");'
+    'if(ps){var pi=ps.querySelector("input"),pt=ps.querySelector("[role=status]"),'
+    'pr=Array.from(d.querySelectorAll("tr[data-player]"));'
+    'function fold(s){return s.normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase();}'
+    'var pk=pr.map(function(r){return fold(r.getAttribute("data-player"));});'
+    'function find(){var raw=pi.value.trim(),v=fold(raw),n=0;'
+    'pr.forEach(function(r,i){var on=!v||pk[i].indexOf(v)>=0;r.hidden=!on;if(on)n++;});'
+    'pt.textContent=!v?"":n?n+" of "+pr.length+(pr.length===1?" player":" players")+" shown"'
+    ':"No player or character matches \\u201c"+raw+"\\u201d.";}'
+    'pi.addEventListener("input",find);'
+    'pi.addEventListener("keydown",function(e){if(e.key==="Escape"&&pi.value){e.preventDefault();pi.value="";find();}});'
+    'd.addEventListener("guild-tab-change",function(){var t=null;'
+    'try{t=d.getElementById(decodeURIComponent(location.hash.slice(1)));}catch(e){}'
+    'var r=t&&t.closest?t.closest("tr[data-player]"):null;if(r&&r.hidden){pi.value="";find();}});'
+    'find();ps.hidden=false;}'
     'try{var f=new Intl.DateTimeFormat(undefined,{weekday:"short",day:"numeric",month:"short",hour:"2-digit",'
     'minute:"2-digit"});d.querySelectorAll("time[data-local]").forEach(function(t){'
     'var w=new Date(t.getAttribute("datetime"));if(!isNaN(w))t.textContent=f.format(w);});}catch(e){}'
@@ -333,6 +381,17 @@ tr:target>*{background:var(--head)}
 tr:target>th{color:var(--accent)}
 .share{margin-left:.4rem;color:var(--muted);text-decoration:none;font-weight:400}
 .share:hover,.share:focus-visible{color:var(--accent);text-decoration:underline}
+.player-search{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;margin:0 0 1.2rem}
+.player-search label{font-weight:600}
+.player-search input{flex:0 1 20rem;min-width:0;min-height:44px;padding:.55rem .8rem;border:1px solid var(--line);border-radius:0;background:var(--head);color:var(--fg);font:inherit}
+.player-search input::placeholder{color:var(--muted);opacity:1}
+.player-search input:hover{border-color:var(--muted)}
+.player-search input:focus-visible{outline-offset:2px;border-color:var(--accent)}
+.search-status{margin:0;color:var(--muted);font-size:.9rem;font-variant-numeric:tabular-nums}
+@media (max-width:40rem){.player-search input{flex:1 1 100%}}
+.officer-tools section{margin-top:.5rem;max-width:72ch}
+.officer-tools h2{font-size:1.35rem;margin-bottom:.8rem}
+.officer-tools h3{font-size:1.1rem;margin:1.6rem 0 .5rem}
 ul.chars{list-style:none;padding:0;margin:0}
 ul.chars li{margin:0 0 .35rem}
 .char{font-weight:600}
@@ -764,7 +823,9 @@ def guild_links():
 
 
 def uploader_section():
+    """Officer-only content, collapsed at the foot of the Guild tab; #uploader still opens it."""
     return [
+        '<footer class="foot officer-tools"><details><summary>Officer tools</summary>',
         '<section aria-labelledby="uploader"><h2 id="uploader">Officer uploader</h2>',
         '<p><strong>For officers and Loot Masters.</strong> The PWB DKP Uploader reads the CappedDKP addon\'s '
         'saved raid, DKP and loot records and submits them to the guild\'s private ledger for review. '
@@ -776,7 +837,7 @@ def uploader_section():
         '<p class="note">Windows 10 or 11 (64-bit). Opens the latest GitHub release; choose the '
         '<code>CappedDKP-Uploader-...-win64.zip</code> asset, not the source-code archives. '
         'No Git or Python installation is required.</p>',
-        '<details><summary>Setup &amp; updates</summary>',
+        '<h3>Setup &amp; updates</h3>',
         '<p>Extract the whole ZIP and open <code>CappedDKP Uploader.exe</code>. '
         'It looks for your addon\'s SavedVariables file automatically; confirm the correct account in Settings. '
         'Ask guild leadership for the ledger settings and a guild-provided access token. '
@@ -785,7 +846,7 @@ def uploader_section():
         'Upgrading from 0.1.43.1 or earlier needs one manual update: close the app, back up its folder, replace '
         'the program files in the same location and keep your existing <code>data</code> folder unchanged. '
         'The Windows executable is not code-signed; only download releases you trust.</p>',
-        '</details></section>',
+        '</section></details></footer>',
     ]
 
 
@@ -890,15 +951,42 @@ def projected_specs(ledger):
     return specs
 
 
+def remember_plan(event, assigned, plans):
+    """Note the character a special assignment or progression plan names; its award does not repeat it."""
+    kind, data = event["kind"], event["data"]
+    if not isinstance(data, dict) or not isinstance(data.get("character"), str):
+        return
+    if kind == "assignment":
+        assigned[event["id"]] = data["character"]
+    elif kind in ("plan", "lateplan") and isinstance(data.get("id"), str):
+        plans[data["id"]] = data["character"]
+
+
+def award_character(event, account, owners, assigned, plans):
+    """The receiving character, published only when the roster lists it under the receiving account."""
+    data = event["data"]
+    character = data.get("character")
+    if not isinstance(character, str):
+        if event["kind"] == "specialaward" and is_whole(data.get("assignment"), 1):
+            character = assigned.get(data["assignment"])
+        elif event["kind"] == "progression" and isinstance(data.get("plan"), str):
+            character = plans.get(data["plan"])
+    if (isinstance(character, str) and isinstance(account, str) and owners.get(character) == account
+            and clean(character, NAME_LIMIT)):
+        return clean(character, NAME_LIMIT)
+    return None
+
+
 def loot_records(ledger):
     """Awarded items per account, newest first, with later reversals and corrections applied.
 
     Each award event's result is the award as the addon recorded it; a reversal, improper-Greed report or
     repair carries the corrected award, and a trade award reverses the award it replaces."""
     owners = {row["character"]: row["account"] for row in ledger.rows}
-    records = {}
+    records, assigned, plans = {}, {}, {}
     for event in ledger.events:
         kind, data, result = event["kind"], event["data"], event.get("result")
+        remember_plan(event, assigned, plans)
         if not isinstance(result, dict) or not isinstance(data, dict):
             continue
         target = data.get("award")
@@ -915,9 +1003,9 @@ def loot_records(ledger):
             cost = scalar(result.get("cost"))
             if is_number(cost):
                 record["cost"] = cost
-            character = data.get("character")
-            if isinstance(character, str) and owners.get(character) == account and clean(character, NAME_LIMIT):
-                record["character"] = clean(character, NAME_LIMIT)
+            character = award_character(event, account, owners, assigned, plans)
+            if character:
+                record["character"] = character
             for flag in ("reversed", "corrected"):
                 if result.get(flag) is True:
                     record[flag] = True
@@ -984,7 +1072,7 @@ def linked_summary(event, items):
     return text[:at] + item_link(item, items) + text[end:]
 
 
-def event_fields(event, runs):
+def event_fields(event, runs, character=None):
     kind, data = event["kind"], event["data"]
     result = event.get("result")
     merged = {}
@@ -993,6 +1081,8 @@ def event_fields(event, runs):
             for key, value in source.items():
                 if key in allowed and key not in merged:
                     merged[key] = value
+    if character is not None and "character" not in merged:
+        merged["character"] = character
     identifier = data.get("id")
     if kind in ("account", "alt") and "account" not in merged and identifier is not None:
         merged["account"] = identifier
@@ -1009,6 +1099,14 @@ def event_fields(event, runs):
     run = data.get("run")
     if kind == "boss" and "raid" not in fields and isinstance(run, str) and run in runs:
         fields["raid"] = clean(runs[run])
+    if kind == "ruleset" and data.get("profile") in ("capped", "auction", "pwb"):
+        fields["profile"] = data["profile"]
+        fields["method"] = "capped" if data["profile"] == "capped" else "auction"
+        if data["profile"] == "pwb" and data.get("method") in LOOT_METHODS:
+            fields["version"] = 2
+            fields["lootMethod"] = data["method"]
+        if is_whole(data.get("allowance"), 0, 1000):
+            fields["allowance"] = data["allowance"]
     return fields
 
 
@@ -1019,15 +1117,48 @@ def item_text(fields):
     return f"item {item}" if is_number(item) else str(item)
 
 
-def summarize(kind, label, fields):
+def rules_summary(data):
+    """The public sentence for a loot-rules change, built only from its checked settings."""
+    profile = data.get("profile")
+    method = ("capped" if profile == "capped" else "auction") if profile in ("capped", "auction", "pwb") else data.get("method")
+    if method not in RULE_METHODS:
+        return None
+    loot_method = data.get("method") if profile == "pwb" and data.get("method") in LOOT_METHODS else None
+    if loot_method:
+        parts = ["PwB Loot: " + LOOT_METHODS[loot_method]]
+    else:
+        parts = ["PwB Loot: Silent bids (original)" if profile == "pwb" else RULE_METHODS[method]]
+    if loot_method == "council":
+        parts.append("officers set each item's cost")
+    elif method == "auction":
+        if data.get("price") in RULE_PRICES:
+            parts.append("winner pays " + RULE_PRICES[data["price"]])
+        if is_whole(data.get("minimum"), 1, 1000):
+            parts.append(f"minimum bid {data['minimum']} DKP")
+    if is_whole(data.get("decay"), 0, 100):
+        parts.append(f"weekly decay {data['decay']}%" if data["decay"] else "no weekly decay")
+    if is_whole(data.get("allowance"), 0, 1000) and data["allowance"]:
+        parts.append(f"first-raid allowance {data['allowance']} DKP")
+    return "Loot rules: " + ", ".join(parts)
+
+
+def summarize(kind, label, fields, data=None, result=None):
     """One self-contained sentence per record; kinds without a dedicated sentence start with their label."""
     who = fields.get("character") or fields.get("account")
     raid, run = fields.get("raid"), fields.get("run")
+    if kind in ("lootrules", "ruleset") and isinstance(data, dict) and rules_summary(data):
+        return rules_summary(data)
+    if kind == "lootmethod" and fields.get("method") in LOOT_METHODS:
+        return "Loot method: " + LOOT_METHODS[fields["method"]]
+    if kind == "decay" and isinstance(result, dict):
+        percent, resets = result.get("decayPercent"), result.get("resets")
+        if is_whole(percent, 1, 50) and is_whole(resets, 1):
+            return f"Weekly decay: {percent}% of positive DKP at each of {resets} server reset(s)"
     if kind == "boss":
         name = fields.get("encounterName") or (f"Boss {fields['boss']}" if "boss" in fields else "A boss")
         text = f"{name} defeated" + (f" in {raid}" if raid else "")
         return text + (f", {fields['presentCount']} present" if "presentCount" in fields else "")
-    if kind in ("award", "tradeaward", "progression"):
+    if kind in ("award", "tradeaward", "progression", "specialaward", "councilaward"):
         cost = fields.get("cost")
         parts = [fields.get("mode"), f"{number_text(cost)} DKP" if is_number(cost) else None]
         detail = ", ".join(str(part) for part in parts if part)
@@ -1043,7 +1174,9 @@ def summarize(kind, label, fields):
     if kind == "alt" and who and fields.get("account"):
         return f"{who} linked to {fields['account']}"
     if kind == "week" and is_number(fields.get("start")):
-        return "Raid week starting " + utc_text(fields["start"], "%Y-%m-%d")
+        decay = result.get("decayPercent") if isinstance(result, dict) else None
+        return ("Raid week starting " + utc_text(fields["start"], "%Y-%m-%d")
+                + (f", {decay}% weekly decay taken from positive DKP" if is_whole(decay, 1, 100) else ""))
     if kind == "run" and run:
         return f"Run {run} started" + (f" in {raid}" if raid else "")
     if kind == "farm" and raid and isinstance(fields.get("farm"), bool):
@@ -1055,30 +1188,56 @@ def summarize(kind, label, fields):
 
 
 def project_events(ledger):
-    """Allowlisted public view of every non-private event, in journal order, plus the omitted count.
+    """Allowlisted public view of every reviewed, non-private event, in journal order, plus the omitted count.
 
-    Free-text notes and the characters that recorded, checked or approved an event are never copied."""
-    runs, events, omitted = {}, [], 0
+    Private kinds and kinds without a reviewed label are counted in the omitted total, never named, and so are
+    the tie rolls, corrections, closes and passes of an item sold by bids. Free-text notes and the characters that
+    recorded, checked or approved an event are never copied. A special assignment stays private, but once awarded
+    its recipient character is shown like any other award's."""
+    owners = {row["character"]: row["account"] for row in ledger.rows}
+    runs, assigned, plans, events, omitted = {}, {}, {}, [], 0
+    bidding = False
     for event in ledger.events:
         kind, data = event["kind"], event["data"]
         if kind == "run" and isinstance(data.get("id"), str) and isinstance(data.get("raid"), str):
             runs[data["id"]] = data["raid"]
-        if kind in PRIVATE_KINDS:
+        remember_plan(event, assigned, plans)
+        # Bid receipts and confirmations are private themselves, so the item's bid state is noted before the skip.
+        if kind in OPEN_KINDS:
+            bidding = False
+        elif kind in BID_KINDS:
+            bidding = True
+        if kind in PRIVATE_KINDS or kind not in LABELS or bidding and kind in TIE_KINDS:
             omitted += 1
             continue
-        label = LABELS.get(kind) or "Recorded " + clean(kind, 40)
-        fields = event_fields(event, runs)
+        label = LABELS[kind]
+        planned = None
+        if kind in ("specialaward", "progression") and isinstance(event.get("result"), dict):
+            planned = award_character(event, event["result"].get("account"), owners, assigned, plans)
+        fields = event_fields(event, runs, planned)
         events.append({
             "id": event["id"], "time": event["time"], "kind": clean(kind, 40), "label": label,
-            "summary": clean(summarize(kind, label, fields), SUMMARY_LIMIT), "fields": fields,
+            "summary": clean(summarize(kind, label, fields, data, event.get("result")), SUMMARY_LIMIT),
+            "fields": fields,
         })
     return events, omitted
+
+
+def unreviewed_kinds(ledger):
+    """Kinds the page leaves out only because nobody has reviewed them yet, for the officer running the tool."""
+    found = {}
+    for event in ledger.events:
+        kind = event["kind"]
+        if kind not in LABELS and kind not in PRIVATE_KINDS:
+            name = clean(kind, 40)
+            found[name] = found.get(name, 0) + 1
+    return found
 
 
 def status_text(row):
     if row["membershipStatus"] == "legacy":
         return "Not set"
-    if row["activeCap"] is None:
+    if row["membershipStatus"] == "unverified":
         return "Unverified"
     return STATUS_TEXT.get(row["membershipStatus"], "Not set")
 
@@ -1417,9 +1576,9 @@ def positions_section(recruitment):
     return page
 
 
-def guild_overview(guild):
+def guild_overview(guild, system="PwB Loot: Fixed prices"):
     facts = GUILD_FACTS | guild
-    fields = [("Loot system", '<a href="#rules">Capped DKP</a>'),
+    fields = [("Loot system", f'<a href="#rules">{esc(system)}</a>'),
               *[(label, esc(facts[key])) for key, label in (
                   ("raidSize", "Raid focus"), ("language", "Language"), ("voice", "Voice chat"),
                   ("attendance", "Attendance expectation"), ("atmosphere", "Atmosphere"))]]
@@ -1512,30 +1671,178 @@ def attendance_section(players):
     return page + ["</section>"]
 
 
-def loot_rules_section():
-    """Member-facing summary of the authoritative Capped DKP Loot Rules, checked 2026-11-16."""
-    return [
+def current_rules(events):
+    """The newest public loot-rules record, or None while the guild still runs the default Capped DKP."""
+    for event in reversed(events or []):
+        if event.get("kind") in ("lootrules", "ruleset") and isinstance(event.get("fields"), dict):
+            return event
+    return None
+
+
+def current_loot_method(events, change):
+    """The PWB DKP Rules loot method in force: the newest loot-method change after the ruleset, else its own."""
+    method = change["fields"].get("lootMethod")
+    for event in events or []:
+        fields = event.get("fields")
+        if (event.get("kind") == "lootmethod" and event.get("id", 0) > change["id"] and isinstance(fields, dict)
+                and fields.get("method") in LOOT_METHODS):
+            method = fields["method"]
+    return method if method in LOOT_METHODS else None
+
+
+def loot_system_label(events):
+    change = current_rules(events)
+    fields = change["fields"] if change else {}
+    if fields.get("profile") == "pwb":
+        method = current_loot_method(events, change)
+        return f"PwB Loot: {LOOT_METHODS[method]}" if method else "PwB Loot: Silent bids (original)"
+    return "Blind auction" if fields.get("method") == "auction" else "PwB Loot: Fixed prices"
+
+
+def dkp_rules_section(method, allowance):
+    """The PWB DKP Rules (ruleset version 2) as members need them; council reasoning and bids stay private."""
+    page = [
         '<section aria-labelledby="rules"><h2 id="rules">How our loot works</h2>',
+        f'<p class="rules-intro"><strong>Current rules:</strong> PwB Loot: {esc(LOOT_METHODS[method])}.</p>',
+        '<p>One person, one DKP balance shared across linked characters. Bids and council answers are never '
+        'published; officer notes and council reasoning stay private.</p>',
+        '<p>Earn 2 DKP for each boss you are present for, and 2 more for each raid you personally fully clear in the '
+        'weekly lockout (Hyjal, Barrow Deeps, Onyxia). Late joiners earn only for the bosses they attend. Bench time '
+        'earns nothing and does not count toward a full clear. No balance cap; balances never go below 0.</p>',
+    ]
+    if method == "council":
+        page.append(
+            '<p><strong>Officer council (current):</strong> for each item, answer main spec, off spec or pass in the '
+            'loot popup, in raid chat or by whispering the Loot Master. Anyone who answers main or off spec can '
+            'receive it, whatever their balance. Main spec comes first: off spec can win only when nobody answered '
+            'main spec. Officers decide who receives it and set its cost in whole DKP, never more than that player '
+            'has; a second officer checks the decision. If nobody wants the item, it goes to the guild bank.</p>')
+    else:
+        page.append(
+            '<p><strong>Silent bids (current):</strong> send your bid privately within 30 seconds of the Loot '
+            'Master\'s announcement. Bids are whole numbers, at least 10 DKP and never above your balance; with fewer '
+            'than 10 DKP you cannot bid. Bids lock at the deadline. Main-spec bids beat off-spec bids: off-spec bids '
+            'count only when nobody bid main spec. The highest bid wins and pays its own bid. Tied top bids /roll and '
+            'the winner pays the tied bid; like the bids, those rolls are not published. With no bids, the item goes '
+            'to the guild bank free.</p>')
+    page += [
+        '<p>The Guild Master switches between the officer council and silent bids between items; each switch is '
+        'listed in the history below.</p>',
+        '<p>After each weekly server reset, everyone loses a fifth of their DKP, rounded down (87 becomes 70). '
+        'Missed resets catch up separately before new credits.</p>',
+        f'<p>Legendaries are decided by the officer council. Officers may assign key progression items for '
+        f'{PROGRESSION_PRICE} DKP and required resistance gear for free. Assignments need a second officer\'s approval '
+        'and a recorded handover.</p>',
+        '<p>Reviewed penalties: 15+ minutes late without notice costs 5 DKP, missing consumables costs 5 per raid '
+        'night, and a no-show without notice costs 15. Late and no-show do not stack. Telling officers in Discord at '
+        'least 60 minutes before the start excuses lateness or absence; officers record the excuse. Missing '
+        'consumables is waived only when an officer marks it excused. Private incidents '
+        'are not published.</p>',
+        '<p>DKP cannot be traded or gifted. Officers keep the records; balances are public.</p>',
+    ]
+    if is_whole(allowance, 1, 1000):
+        page.append(f'<p>Everyone starts with {allowance} DKP, once per shared main/alt account at its first '
+                    'confirmed boss participation. Linked alts never receive it again.</p>')
+    else:
+        page.append('<p>First-raid allowance: off.</p>')
+    return page + ['<p class="note">Officers verify eligibility and handovers. This page does not enforce in-game loot.</p></section>']
+
+
+def loot_rules_section(events=None, *, pending=False):
+    """Member-facing summary of the Capped DKP Loot Rules as the guild runs them, checked 2026-11-21.
+
+    A recorded loot-rules change (for example a switch to Blind auction or weekly decay) is shown first."""
+    change = current_rules(events)
+    if change and change["fields"].get("profile") == "pwb" and change["fields"].get("version") == 2:
+        method = current_loot_method(events, change)
+        if method:
+            return dkp_rules_section(method, change["fields"].get("allowance", 0))
+    if change and change["fields"].get("method") == "auction":
+        pwb = change["fields"].get("profile") == "pwb"
+        page = [
+            '<section aria-labelledby="rules"><h2 id="rules">How our loot works</h2>',
+            f'<p class="rules-intro"><strong>Current rules:</strong> {esc(change["summary"])}.</p>',
+            '<p>One person, one DKP balance shared across linked characters. Blind bids and the /rolls that break tied '
+            'bids are never published; officer notes stay private.</p>',
+        ]
+        if pwb:
+            page += [
+                '<p>Earn 2 DKP per participating boss and 2 for personally completing all bosses in the same weekly lockout. '
+                'Hyjal: 28, Deeps: 18, Onyxia: 4; 50 DKP for all three full clears. Bench time earns nothing. '
+                'No balance cap, no negative balances, no routine attendance or on-time bonus.</p>',
+                '<p>Silent bids start at 10 whole DKP and cannot exceed your balance. Bidding closes exactly 30 seconds after '
+                'the recorded announcement, including manual entries. The highest eligible bid wins and pays their full bid. '
+                'Tied top bids /roll. Multiple affordable wins are allowed.</p>',
+                '<p>Reviewed main-spec upgrades come first. Only approved designated flex players can bid off spec, after '
+                'every eligible main-spec player explicitly passes. Unclaimed standard loot goes to the guild bank.</p>',
+                '<p>20% of positive DKP decays at each fixed weekly server reset, with each deduction rounded down. '
+                'Missed resets catch up separately before new credits.</p>',
+                '<p>During the first 14 days of a tier, explicitly designated progression-critical items may be assigned for '
+                '10 DKP. Afterward only preannounced ongoing progression requirements retain this exception. Required resistance '
+                'gear costs 0; legendary council charges must be announced beforehand, otherwise 0. '
+                'Assignments need independent approval, conflict recusal and a recorded handover before bidding starts.</p>',
+                '<p>Reviewed penalties: unannounced lateness of 15+ minutes costs 5 DKP, missing consumables costs 5 per night, '
+                'and a no-show costs 15. Late/no-show do not stack; balances stop at zero. Notice in Discord at least '
+                '30 minutes before the scheduled start excuses absence; emergencies are reviewed. Private incidents are not published.</p>',
+            ]
+        else:
+            page += [
+                '<p>The auction changes loot allocation, not the capped earning policy: 5 DKP per boss, 10 instead for the final '
+                'boss, plus 5 for a personal non-farm full clear with one group. Farm reductions and membership caps remain: '
+                'Full 280, Trial 100, subject to the adopted guild cap.</p>',
+                '<p>Main-spec bids resolve before off spec; Trial bids count as off spec. Bids must be affordable. '
+                'The recorded settings select full winning bid or second-highest eligible bid + 1, never above the winning bid. '
+                'Tied top bids /roll. Non-gear free rolls retain the capped-policy exception.</p>',
+            ]
+        allowance = change["fields"].get("allowance", 0)
+        if is_whole(allowance, 1, 1000):
+            page.append(f'<p>Guild amendment: {allowance} DKP once per shared main/alt account at its first confirmed boss '
+                        'participation. Starting a run alone earns nothing; linked alts never earn another allowance.</p>')
+        else:
+            page.append('<p>First-raid allowance: off.</p>')
+        return page + ['<p class="note">Officers verify eligibility and handovers. This page does not enforce in-game loot.</p></section>']
+    if pending:
+        current = ('<p class="rules-intro"><strong>Fixed-price reference:</strong> The active method will appear '
+                   'after the first publication. Ask the Loot Master which rules apply tonight.</p>')
+    elif change is None:
+        current = ('<p class="rules-intro"><strong>Current rules:</strong> PwB Loot: Fixed prices and no '
+                   'weekly decay.</p>')
+    else:
+        auction = change["fields"].get("method") == "auction"
+        current = (f'<p class="rules-intro"><strong>Current rules:</strong> {esc(change["summary"])} '
+                   f'(record {change["id"]}, {esc(utc_text(change["time"], "%Y-%m-%d"))}).'
+                   + (' In a blind auction, players bid in secret and bids are never published; the guide below '
+                      'describes Capped DKP, which applies again only if the guild switches back.' if auction
+                      else '') + '</p>')
+    allowance = change["fields"].get("allowance", 0) if change else 0
+    if is_whole(allowance, 1, 1000):
+        current += (f'<p>Guild amendment: {allowance} DKP once per shared main/alt account at its first confirmed boss '
+                    'participation, subject to the membership cap. Starting a run alone earns nothing; linked alts '
+                    'never earn another allowance.</p>')
+    return [
+        '<section aria-labelledby="rules"><h2 id="rules">How our loot works</h2>', current,
         '<p class="rules-intro">One person, one DKP balance across linked characters and raids. '
-        'Fixed prices, not bidding. This is a member guide: the guild\'s formal Capped DKP Loot Rules and '
-        'published tier class/spec matrix control eligibility and exceptions.</p>',
+        'In the fixed-price method there is no bidding. This is a member guide: the guild\'s formal Capped DKP Loot Rules '
+        'cover the details and exceptions.</p>',
         '<details class="rules-detail" open><summary>Earn DKP &amp; spend at fixed prices</summary>',
         '<p>Earn 5 DKP per boss, 10 for the final boss instead, and a 5-DKP non-farm full-clear bonus once per '
         'raid per reset. Full-clear credit requires every boss with one group. Late arrivals earn from their '
         'next kill; bench time does not earn boss credit. Credit the kill before its loot.</p>',
         '<p>Full members have a 280-DKP cap; Trials have a 100-DKP cap. Excess earnings are permanently '
-        'forfeited, not saved for later. New accounts start at 0; there is no DKP decay.</p>',
+        'forfeited, not saved for later. New accounts start at 0; there is no DKP decay unless the current rules '
+        'above turn it on.</p>',
         table("Fixed item prices in DKP", [("Item", ""), ("Need", "num"), ("Greed", "num")], [
             f'<tr><th scope="row">{name}</th><td class="num">{need}</td><td class="num">{greed}</td></tr>'
-            for name, need, greed in (("Normal gear", 50, 10), ("Trinket or tier token", 75, 15),
-                                     ("Weapon or major BiS item (including top BiS trinkets)", 100, 20))]),
-        '<p>Unlisted gear uses 50 / 10 unless publicly preclassified. Losing a claim costs nothing. '
-        'Resolve items in the announced loot-window order (ascending item ID if unavailable), updating balances '
-        'and Need status before the next item.</p></details>',
+            for name, need, greed in (("Weapon", 100, 20), ("Trinket or tier token", 75, 15),
+                                     ("All other gear", 50, 10))]),
+        '<p>The Loot Master records the price from the item type when the item is opened. Losing a claim costs '
+        'nothing. Resolve items in the announced loot-window order (ascending item ID if unavailable), updating '
+        'balances and Need status before the next item.</p></details>',
         '<details class="rules-detail"><summary>Need: five priority groups, then highest DKP</summary>',
-        '<p>Only Full members may Need, using an eligible linked character/spec in the published matrix. '
-        'A missing or unconfirmed matrix entry cannot qualify. Duplicate tier items are not legitimate Need. '
-        'Use the first eligible group in this order:</p><ol>',
+        '<p>Only Full members may Need, and only for the main spec of the character they are playing in the '
+        'raid: items are bind on pickup, so nothing goes to an alt outside the raid. An off-spec item is Greed. '
+        'Duplicate tier items are not legitimate Need. The Loot Master checks each claim and an uninvolved officer '
+        'verifies the award. Use the first eligible group in this order:</p><ol>',
         '<li>Nonnegative DKP, no Need win this week, can afford the full price.</li>',
         '<li>Nonnegative DKP, no Need win this week, cannot afford the full price.</li>',
         '<li>Nonnegative DKP, already won Need this week, can afford the full price.</li>',
@@ -1543,10 +1850,10 @@ def loot_rules_section():
         '<li>Negative DKP, regardless of earlier Need wins.</li></ol>',
         '<p>Within that group, the highest current balance wins; in debt, that means the least negative. '
         'Only exact balance ties roll. Zero is nonnegative. Priority group always comes before balance.</p>',
-        '<p>Ordinary Need may reach &minus;100 DKP. A confirmed matrix major-upgrade/catch-up exception may reach '
-        '&minus;200, never below, and retains priority over Greed. Skip withdrawn or floor-blocked claims. '
-        'A Need win lowers priority account-wide until the official weekly reset; it does not forbid another '
-        'Need win. Trials cannot Need.</p></details>',
+        '<p>Ordinary Need may reach &minus;100 DKP. An item the Loot Master marks as a major upgrade when opening '
+        'it may take Need down to &minus;200, never below, and keeps priority over Greed. Skip withdrawn or '
+        'floor-blocked claims. A Need win lowers priority account-wide until the official weekly reset; it does '
+        'not forbid another Need win. Trials cannot Need.</p></details>',
         '<details class="rules-detail"><summary>Greed, rolls &amp; unclaimed items</summary>',
         '<p>After awardable Need, resolve eligible off-spec Greed. Need-eligible items cannot be claimed as Greed. '
         'Full members resolve before Trials: affordable Full claims roll. If none can afford it, the '
@@ -1557,8 +1864,9 @@ def loot_rules_section():
         'Missed claimants get one extra shared 30-second call; existing valid rolls stand. A second miss or '
         'an explicit pass withdraws the claim. Reapply priority after withdrawals.</p>',
         '<p>Never force an award. Unclaimed gear is disenchanted or vendored for the guild bank; '
-        'disenchanting costs 0 and does not change Need status. Unlisted non-gear is free and rolled among '
-        'eligible claimants unless a bank rule was announced before claims.</p></details>',
+        'disenchanting costs 0 and does not change Need status. Items that are not gear (tier tokens count as '
+        'gear) are free and rolled among eligible claimants unless a bank rule was announced before claims.'
+        '</p></details>',
         '<details class="rules-detail"><summary>Farm raids, progression exceptions &amp; safeguards</summary>',
         '<p>Farm status needs one week\'s notice. Farm raids give no full-clear bonus: halve each account\'s '
         'weekly boss-credit total for that raid and round up, crediting the increase before each loot award. '
@@ -1577,9 +1885,9 @@ def loot_rules_section():
         'remains authoritative until formal addon cutover. If the addon is unavailable, the same rules and '
         'independent checks apply; if Master Loot or its equivalent is unavailable, pause for an approved process.</p>',
         '</details>',
-        f'<p class="note">Summary checked 2026-11-16. Ask in <a href="{DISCORD_INVITE}" '
-        'rel="noopener noreferrer">Discord</a> for the full policy, tier matrix and appeal process. '
-        f'The guild\'s <a href="{ADDON_URL}" rel="noopener noreferrer">PWB DKP addon</a> is on CurseForge. '
+        f'<p class="note">Summary checked 2026-11-21. Ask in <a href="{DISCORD_INVITE}" '
+        'rel="noopener noreferrer">Discord</a> for the full policy and appeal process. '
+        f'The guild\'s <a href="{ADDON_URL}" rel="noopener noreferrer">PwB Loot addon</a> is on CurseForge. '
         'This page does not itself enforce in-game loot.</p></section>',
     ]
 
@@ -1611,17 +1919,17 @@ def llms_text(title, site_url, pending, recruitment):
     lines = [f"# {md_text(title)}", "", f"> {md_text(GUILD_SUMMARY)}", "",
              f"{GUILD_NAME} is a Horde guild in World of Warcraft: Forever (EU). The guild page shows the open "
              "positions, the raid calendar, the roster with class and raid-role counts, a screenshot gallery and the "
-             "guild's Capped DKP loot standings and history.", "", "## Guild page", "",
+             "guild's DKP standings and loot history.", "", "## Guild page", "",
              f"- [{md_text(title)}]({md_url(site_url)}): the guild's home page",
              f"- [Guild at a glance]({md_url(site_url)}#guild): language, voice, raid focus and expectations",
-             f"- [Loot rules]({md_url(site_url)}#rules): the Capped DKP member guide, not in-game enforcement",
+             f"- [Loot rules]({md_url(site_url)}#rules): the PwB Loot member guide, not in-game enforcement",
              f"- [Recorded progression]({md_url(site_url)}#progress): unique bosses in the published ledger",
              f"- [Recorded attendance]({md_url(site_url)}#attendance): account participation by raid and weekly reset"]
     if not pending:
-        lines += [f"- [Capped DKP standings]({md_url(site_url)}standings.json): public DKP balances and loot, as JSON",
+        lines += [f"- [DKP standings]({md_url(site_url)}standings.json): public DKP balances and loot, as JSON",
                   f"- [Loot and DKP history]({md_url(site_url)}history.json): the public ledger records, as JSON"]
     lines += ["", "## Join", "", f"- [Discord]({DISCORD_INVITE}): questions and raid sign-ups",
-              f"- [PWB DKP addon]({ADDON_URL}): the guild's DKP addon on CurseForge",
+              f"- [PwB Loot addon]({ADDON_URL}): the guild's DKP addon on CurseForge",
               f"- [Officer uploader]({UPLOADER_URL}): Windows desktop tool for officers and Loot Masters to "
               "submit saved addon records for review; not required for regular raiders"]
     listed = {DISCORD_INVITE}
@@ -1670,7 +1978,7 @@ def discovery_files(title, site_url, pending, recruitment):
 
 def render_page(title, standings, recent, omitted, source_url=None, *, pending=False, site_url=None, extras=None,
                 verification=None, history_events=None):
-    """Six progressively enhanced tabs; all content remains in the HTML for crawlers and no-script readers.
+    """Four progressively enhanced tabs; all content remains in the HTML for crawlers and no-script readers.
 
     With site_url the page asks to be indexed and carries its canonical address; verification is a Google
     Search Console HTML-tag token. Existing section, player and event fragments remain intact."""
@@ -1681,8 +1989,9 @@ def render_page(title, standings, recent, omitted, source_url=None, *, pending=F
                      f'recorded {utc_text(standings["lastEventTime"])}.')
     else:
         lede_text = "No events are recorded yet."
-    nav = [("overview", "Overview"), ("raids", "Raids"), ("roster", "Roster"),
-           ("standings", "DKP & loot"), ("rules", "Loot rules"), ("gallery", "Gallery")]
+    nav = [("overview", "Guild"), ("raids", "Raids"),
+           ("standings", "DKP & loot"), ("rules", "Loot rules")]
+    all_events = history_events if history_events is not None else sorted(recent, key=lambda event: event["id"])
     overview = [
         '<div class="hero" id="overview"><div class="hero-copy">',
         f"<h1>{esc(title)}</h1>", '<p class="realm">WoW: Forever &nbsp;/&nbsp; Horde &nbsp;/&nbsp; EU PvP</p>',
@@ -1691,11 +2000,18 @@ def render_page(title, standings, recent, omitted, source_url=None, *, pending=F
         f'<a class="button secondary" href="{DISCORD_INVITE}" rel="noopener noreferrer">Join Discord &nearr;</a></div></div>',
         f'<div class="hero-art"><img class="guild-logo" src="{LOGO_FILE}" width="{LOGO_SIZE[0]}" height="{LOGO_SIZE[1]}" '
         f'alt="{esc(LOGO_ALT)}"></div></div>',
-        *guild_overview(extras.get("guild", {}) if extras else {}),
+        *guild_overview(extras.get("guild", {}) if extras else {},
+                       "Awaiting first publication" if pending else loot_system_label(all_events)),
     ]
     if extras:
         overview += positions_section(extras["recruitment"])
     overview += guild_links()
+    overview += guild_sections(roster_specs(standings), extras.get("roster") if extras else None,
+                               extras.get("profiles") if extras else None)
+    overview += gallery_section(extras["gallery"] if extras else [],
+                                extras["kills"] if extras else boss_kills(all_events),
+                                {event["id"] for event in recent})
+    overview += uploader_section()
     loot = [
         '<div class="ledger-status">',
         '<strong>Awaiting first publication</strong>' if pending else '<strong>Public ledger</strong>',
@@ -1703,11 +2019,18 @@ def render_page(title, standings, recent, omitted, source_url=None, *, pending=F
         '<section aria-labelledby="standings"><h2 id="standings">Standings</h2>',
     ]
     if players:
+        # Shown only by the hashed script; without it the complete table and the browser's own find remain.
+        loot.append('<div class="player-search" data-player-search hidden>'
+                    '<label for="player-search">Find a player</label>'
+                    '<input id="player-search" type="search" autocomplete="off" spellcheck="false" '
+                    'placeholder="Player or character" aria-describedby="player-search-status">'
+                    '<p id="player-search-status" class="search-status" role="status"></p></div>')
         rows = []
         for player in players:
             cap = "&mdash;" if player["cap"] is None else number_text(player["cap"])
+            names = " ".join([player["account"], *player["characters"]])
             rows.append(
-                f'<tr id="{esc(player["anchor"])}"><th scope="row">{esc(player["account"])}'
+                f'<tr id="{esc(player["anchor"])}" data-player="{esc(names)}"><th scope="row">{esc(player["account"])}'
                 f'<a class="share" href="#{esc(player["anchor"])}" aria-label="Link to {esc(player["account"])}">#</a></th>'
                 f'<td class="num" data-label="DKP">{dkp_html(player["balance"])}</td>'
                 f'<td class="num" data-label="Cap">{cap}</td>'
@@ -1736,30 +2059,23 @@ def render_page(title, standings, recent, omitted, source_url=None, *, pending=F
         loot.append(empty_state("Every drop has a story.", "No public records yet.",
                                 "Published loot and DKP changes will appear here, newest first."))
     loot.append("</section>")
-    loot += uploader_section()
     if not pending:
-        loot += ['<footer class="foot ledger-footer">',
+        loot += ['<footer class="foot ledger-footer"><details><summary>Data details</summary>',
                  f'<p id="fingerprint">Ledger fingerprint: <code>{esc(standings["chainHead"])}</code>.</p>',
-                 '<p>Raw data: <a href="standings.json">standings.json</a>, <a href="history.json">history.json</a>.</p>',
-                 '</footer>']
-    all_events = history_events if history_events is not None else recent
+                 '<p>Raw data: <a href="standings.json">standings.json</a>, '
+                 '<a href="history.json">history.json</a>.</p>', '</details></footer>']
     raids = raids_section(extras or {"community": None, "raid": None, "raid_days": RAID_DAYS})
     raids += progression_section(all_events, extras.get("reports", []) if extras else [])
     raids += attendance_section(players)
     panels = {
         "overview": overview, "raids": raids,
-        "roster": guild_sections(roster_specs(standings), extras.get("roster") if extras else None,
-                                 extras.get("profiles") if extras else None),
-        "standings": loot, "rules": loot_rules_section(),
-        "gallery": gallery_section(extras["gallery"] if extras else [],
-                                   extras["kills"] if extras else boss_kills(all_events),
-                                   {event["id"] for event in recent}),
+        "standings": loot, "rules": loot_rules_section(all_events, pending=pending),
     }
     body = [
         '<!-- THESIS: one guild destination at a time, not an endless feed. '
         'OWN-WORLD: Horde red, iron charcoal, parchment type and the supplied guild crest. '
-        'STORY: choose the guild overview, raid plans, roster, DKP, rules or memories. '
-        'FIRST VIEWPORT: compact tab navigation above the Overview hero; other tabs begin with their content. '
+        'STORY: choose the guild, raids, DKP and loot, or loot rules. '
+        'FIRST VIEWPORT: compact tab navigation above the Guild hero; other tabs begin with their content. '
         'FORM: existing Horde identity, accessible hash-linked tabs, native disclosures and one hashed script. -->',
         '<a class="skip" href="#standings">Skip to standings</a>', '<div class="wrap">',
         f'<header class="topbar"><a class="wordmark" href="#" aria-label="{GUILD_NAME}">'
@@ -1812,13 +2128,20 @@ def render_page(title, standings, recent, omitted, source_url=None, *, pending=F
     return "\n".join(head + body + ["</body>", "</html>"]) + "\n"
 
 
-def build_site(ledger, title, source_url=None, site_url=None):
+def public_documents(ledger):
+    """The same allowlisted data for workflow and desktop publication."""
     events, omitted = project_events(ledger)
     standings, changed = standings_document(ledger)
     history = {
         "format": HISTORY_FORMAT, "version": SITE_VERSION, "lastEventId": ledger.count,
         "chainHead": ledger.heads[-1], "omitted": omitted, "events": events,
     }
+    return standings, history, changed
+
+
+def build_site(ledger, title, source_url=None, site_url=None):
+    standings, history, changed = public_documents(ledger)
+    events, omitted = history["events"], history["omitted"]
     recent = [event for event in reversed(events) if event["kind"] in PAGE_ACTIVITY][:RECENT_EVENTS]
     files = {
         "index.html": render_page(title, standings, recent, omitted, source_url, site_url=site_url,
@@ -2093,8 +2416,15 @@ def run_site(args, opener, environ, sleep):
     if changed:
         say(f"Warning: {plural(changed, 'name was', 'names were')} shortened, cleaned or redacted for the public page "
             "(IDs and BattleTag-like text are never published).")
-    if history["omitted"]:
-        say(f"{plural(history['omitted'], 'private record was', 'private records were')} left out of the history.")
+    unreviewed = unreviewed_kinds(ledger)
+    hidden = sum(unreviewed.values())
+    if history["omitted"] > hidden:
+        say(f"{plural(history['omitted'] - hidden, 'private record was', 'private records were')} "
+            "left out of the history.")
+    if hidden:
+        say(f"Warning: {plural(hidden, 'record', 'records')} of a kind not yet reviewed for the public page "
+            f"{'was' if hidden == 1 else 'were'} left out of the history: {', '.join(sorted(unreviewed))}. "
+            "Review the kind before it can be published.")
 
 
 def run_render(args, opener, environ, sleep):

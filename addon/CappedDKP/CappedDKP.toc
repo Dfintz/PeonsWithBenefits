@@ -1,0 +1,73 @@
+## Interface: 16001
+## Game: forever
+## AllowLoadGameType: camelot
+## Title: PwB Loot - CLM-derived
+## Notes: PwB Loot ledger and opt-in player loot popups. Forever native compatibility UNVERIFIED.
+## Author: PwB Loot contributors; CLM model base by Lantis and contributors
+## Version: 0.1.53
+## SavedVariables: CappedDKP_DB, CappedDKP_UI, CappedDKP_Sync, CappedDKP_Export, CappedDKP_Guilds
+## X-License: Apache-2.0
+## IconTexture: Interface\AddOns\CappedDKP\Media\Icon
+## AddonCompartmentFunc: CappedDKP_OnAddonCompartmentClick
+
+Bootstrap.lua
+Models\PointInfo.lua
+Models\Loot.lua
+Dispatcher.lua
+Rules.lua
+Rolls.lua
+Teams.lua
+Policy.lua
+Auction.lua
+Rulesets.lua
+Ledger.lua
+Outbox.lua
+SHA256.lua
+Chain.lua
+Wire.lua
+Storage.lua
+Sync.lua
+SyncApprovals.lua
+SyncHandover.lua
+SyncMerge.lua
+Snapshot.lua
+Practice.lua
+GroupTest.lua
+RaidCheck.lua
+Console.lua
+Client.lua
+Guilds.lua
+OfficerNotes.lua
+RollCapture.lua
+ChatClaims.lua
+AuctionBids.lua
+CouncilAnswers.lua
+Participation.lua
+ParticipationUI.lua
+SyncUI.lua
+GroupTestUI.lua
+RaidCheckUI.lua
+Overview.lua
+History.lua
+Preferences.lua
+MemberMenu.lua
+EncounterReview.lua
+RaidHelperData.lua
+RaidHelper.lua
+WipeLog.lua
+Timeline.lua
+LootCapture.lua
+CaptureReviewUI.lua
+OverviewUI.lua
+StandingsUI.lua
+HistoryUI.lua
+FollowUpUI.lua
+RaidHelperUI.lua
+TimelineUI.lua
+RecordsUI.lua
+DistributionUI.lua
+RaidStart.lua
+Settings.lua
+RosterUI.lua
+WeekUI.lua
+UI.lua
