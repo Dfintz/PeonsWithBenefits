@@ -207,7 +207,7 @@
       "class": "Shaman",
       "level": 30,
       "name": "Diavolo Noctis",
-      "rank": "Peon Plus",
+      "rank": "Side Hustle",
       "spec": "Enhancement",
       "specChecked": 1796553769,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/diavolo-noctis"
@@ -295,7 +295,7 @@
     },
     {
       "class": "Hunter",
-      "level": 57,
+      "level": 58,
       "name": "Fintzgar Trapstampler",
       "rank": "Benefits Admin",
       "spec": "Beast Mastery",
@@ -448,7 +448,7 @@
     },
     {
       "class": "Paladin",
-      "level": 59,
+      "level": 60,
       "name": "Kaylie Forever",
       "rank": "Break Room",
       "spec": "Retribution",
@@ -501,6 +501,15 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/kwt-segamsa"
     },
     {
+      "class": "Paladin",
+      "level": 56,
+      "name": "Kyros Hamoil",
+      "rank": "Break Room",
+      "spec": "Protection",
+      "specChecked": 1796575167,
+      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/kyros-hamoil"
+    },
+    {
       "class": "Warlock",
       "level": 55,
       "name": "Lam Ram",
@@ -547,7 +556,7 @@
     },
     {
       "class": "Rogue",
-      "level": 52,
+      "level": 53,
       "name": "Lilith Pierce",
       "rank": "Break Room",
       "spec": "Combat",
@@ -608,7 +617,7 @@
     },
     {
       "class": "Shaman",
-      "level": 37,
+      "level": 38,
       "name": "Micol Jordan",
       "rank": "Break Room",
       "spec": "Elemental",
@@ -948,7 +957,7 @@
     },
     {
       "class": "Druid",
-      "level": 35,
+      "level": 36,
       "name": "Truespoon Wildmane",
       "rank": "Peon Plus",
       "spec": "Feral",
@@ -984,7 +993,7 @@
     },
     {
       "class": "Warlock",
-      "level": 32,
+      "level": 33,
       "name": "Unwell Frank",
       "rank": "Peon Plus",
       "spec": "Affliction",
@@ -1019,7 +1028,7 @@
     },
     {
       "class": "Priest",
-      "level": 47,
+      "level": 48,
       "name": "Vicar Abracadaver",
       "rank": "Break Room",
       "spec": "Shadow",
@@ -1064,7 +1073,7 @@
     },
     {
       "class": "Priest",
-      "level": 54,
+      "level": 55,
       "name": "Zakalwe Priest",
       "rank": "Peon Plus",
       "spec": "Shadow",
@@ -1099,6 +1108,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zombie-git"
     }
   ],
-  "retrievedAt": "2026-12-06T13:39:15Z",
+  "retrievedAt": "2026-12-06T16:39:27Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
