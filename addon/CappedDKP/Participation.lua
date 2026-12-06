@@ -9,7 +9,7 @@ local stages = {collect=true, rolling=true, ready=true, disenchant=true, awarded
     bidding=true}
 -- Blind-auction bid replies. ok, trial and pass are counted; the others are not.
 local BID_RESULTS = {ok=true, trial=true, pass=true, low=true, high=true, closed=true, unknown=true,
-    ineligible=true, stale=true}
+    ineligible=true, stale=true, removed=true}
 local BID_RETRY_HISTORY = 16
 -- Bid sequences start from the server clock (seconds x 1000) so a /reload never reuses an old number.
 -- Below 1e14 so tostring prints every value exactly.
@@ -17,7 +17,7 @@ local MAX_BID_SEQUENCE = 99999999999999
 -- Group DKP lists ("D") are never split into transport chunks: each part fits one addon message.
 local BALANCE_PACKET_LIMIT, BALANCE_PART_LIMIT, BALANCE_LIMIT = 240, 64, 999999
 -- These bid replies carry the bidder's current DKP; the others may not.
-local BALANCE_RESULTS = {ok=true, trial=true, pass=true, low=true, high=true, ineligible=true}
+local BALANCE_RESULTS = {ok=true, trial=true, pass=true, low=true, high=true, ineligible=true, removed=true}
 -- Officer-council answer replies. Only ok means the Loot Master's ledger has the answer.
 local COUNCIL_RESULTS = {ok=true, closed=true, stale=true, refused=true}
 local COUNCIL_ANSWERS = {ms="Main spec", os="Off spec", pass="Pass"}
@@ -259,7 +259,31 @@ function Participation:PublishAuction()
         a.rule,math.max(now,a.deadline)+60,a.state}
     if a.profile=="pwb" then fields[13],fields[14]="pwb",a.phase end
     self:Broadcast(fields)
-    if a.state == "open" then self:PublishBalances(a) else self.balancesSent = nil end
+    if a.state == "open" then
+        self:PublishBalances(a)
+        self:PublishBidRemovals(a)
+    else self.balancesSent = nil end
+end
+
+function Participation:PublishBidRemovals(a)
+    local ledger = self.ledger
+    if not ledger.auctionBids then return end
+    local book = ledger.auctionBids:Book()
+    for key, seen in pairs(self.bidSeen) do
+        local sequence = self.bidLatest[key]
+        local receipt = sequence and seen[sequence]
+        if receipt and receipt.open == a.open
+            and (receipt.result == "ok" or receipt.result == "trial" or receipt.result == "removed") then
+            local id = ledger.state.characters[receipt.character]
+            local account = id and ledger.state.accounts[id]
+            if account and not book[id] then
+                -- Keep retries invalidated too; an old acknowledgement must not resurrect a removed bid.
+                receipt.result, receipt.detail = "removed", nil
+                self:Send(receipt.sender, {"4","K",self.session,a.open,sequence,"removed",receipt.amount,
+                    receipt.spec,addon.Rules.Balance(account)})
+            end
+        end
+    end
 end
 
 -- While bidding is open, tells the group each present character's DKP so a popup can refuse a bid the
@@ -407,7 +431,7 @@ function Participation:Receive(sender, message)
             end
             -- Only a bid the book actually handled becomes the latest; if Take raised, a retry runs it again.
             self.bidLatest[orderKey] = sequence
-            seen[sequence] = {character=character, amount=amount,
+            seen[sequence] = {character=character, sender=sender, open=open, amount=amount,
                 spec=spec, result=result, detail=detail}
             local kept = {}
             for oldSequence in pairs(seen) do kept[#kept + 1] = oldSequence end
@@ -539,6 +563,7 @@ function Participation:Receive(sender, message)
         local d = self.bid
         if not d or d.session ~= f[3] or d.open ~= open or d.sequence ~= sequence then return end
         Check(amount == d.amount and f[8] == d.spec, "Acknowledgement differs from your bid")
+        if d.result == "removed" and result ~= "removed" then return end
         d.status = (result == "ok" or result == "trial" or result == "pass") and "confirmed" or "refused"
         d.result, d.balance = result, balance
         if BALANCE_RESULTS[result] then
@@ -816,6 +841,9 @@ function Participation:BidText()
         return "The Loot Master has your bid: " .. what
             .. (d.result == "trial" and " (trial: counted as off spec)." or ".")
     elseif d.status == "refused" then
+        if d.result == "removed" then
+            return "The Loot Master removed your bid. You have no bid recorded; bid again before the deadline or contact them."
+        end
         if d.result == "low" then return "Not counted: the minimum bid is " .. b.minimum .. " DKP." end
         if d.result == "high" then return "Not counted: you have only " .. d.balance .. " DKP." end
         if d.result == "closed" then return "Not counted: bidding was already closed." end

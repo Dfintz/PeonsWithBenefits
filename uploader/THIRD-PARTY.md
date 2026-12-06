@@ -33,6 +33,12 @@ Apache-2.0 code. PWB behavior implements the guild-provided rules and approved
 first-raid amendment, not another addon's implementation. No third-party library,
 code or asset was added; CLM LICENSE, NOTICE and modified-model notices remain.
 
+The 0.1.54 prepared-approval binding, standing tie rolls, backdated boss-credit
+decay, private bid-removal notices and Home correction summaries are original
+Apache-2.0 changes to this addon's existing modules. No external implementation,
+library, protocol or asset was copied or added. CLM LICENSE, NOTICE and the
+modified-model notices remain unchanged.
+
 The 0.1.53 DKP Rules council intake (`CouncilAnswers.lua`, and the council
 popup changes in `Participation.lua`, `ParticipationUI.lua` and
 `DistributionUI.lua`) is original Apache-2.0 code. The MS/OS/Pass idea is common

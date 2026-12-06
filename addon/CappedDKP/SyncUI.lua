@@ -189,7 +189,7 @@ function Network.New(ledger, client, report)
         body:SetText(table.concat(lines, "\n"))
     end
 
-    local prompt, promptBody, promptNote, promptApprove
+    local prompt, promptBody, promptChild, promptScroll, promptNote, promptApprove
     local prompted = {}
 
     local function nextPending()
@@ -210,18 +210,23 @@ function Network.New(ledger, client, report)
             prompt:Hide()
             return
         end
-        if prompt.requestId ~= request.id then promptNote:SetText("") end
+        if prompt.requestId ~= request.id then
+            promptNote:SetText("")
+            promptScroll:SetVerticalScroll(0)
+        end
         prompt.requestId = request.id
         local minutes = math.max(1, math.ceil((request.e - self.sync.clock()) / 60))
         local waiting = self.sync:ApprovalWait(request)
         promptApprove:SetEnabled(not waiting)
         -- Once this replica is at the writer's position its open item is the one being awarded.
         local loot = not waiting and request.k == "award" and ledger.state.loot
-        promptBody:SetText(request.from .. " asks you to approve:\n" .. request.summary
+        local value = request.from .. " asks you to approve:\n" .. request.summary
             .. (loot and loot.major and "\nMarked a major upgrade when opened: Need may go down to -200." or "")
             .. "\nExpires in about " .. minutes .. " min."
             .. (waiting and ("\n" .. waiting .. "... Approve unlocks when this is done.") or "")
-            .. (count > 1 and ("\n" .. (count - 1) .. " more waiting.") or ""))
+            .. (count > 1 and ("\n" .. (count - 1) .. " more waiting.") or "")
+        promptBody:SetText(value)
+        promptChild:SetHeight(addon.Overview.TextHeight(value, 48, 19, 260))
     end
 
     local function answer(approve)
@@ -250,8 +255,7 @@ function Network.New(ledger, client, report)
     local function showPrompt()
         if not prompt then
             prompt = CreateFrame("Frame", "CappedDKPApprovalPrompt", UIParent, "BackdropTemplate")
-            -- Tall enough for a wrapped summary plus the two-line "Catching up" notice above the buttons.
-            prompt:SetSize(460, 245)
+            prompt:SetSize(460, 410)
             prompt:SetPoint("CENTER", 0, 120)
             prompt:SetFrameStrata("FULLSCREEN_DIALOG")
             prompt:SetClampedToScreen(true)
@@ -264,9 +268,15 @@ function Network.New(ledger, client, report)
             local title = prompt:CreateFontString(nil, "OVERLAY", addon.Font("NormalLarge"))
             title:SetPoint("TOPLEFT", 24, -22)
             title:SetText("Approval needed")
-            promptBody = prompt:CreateFontString(nil, "OVERLAY", addon.Font("Highlight"))
-            promptBody:SetPoint("TOPLEFT", 26, -54)
-            promptBody:SetWidth(410)
+            promptScroll = CreateFrame("ScrollFrame", nil, prompt, "UIPanelScrollFrameTemplate")
+            promptScroll:SetPoint("TOPLEFT", 26, -54)
+            promptScroll:SetSize(410, 260)
+            promptChild = CreateFrame("Frame", nil, promptScroll)
+            promptChild:SetSize(390, 260)
+            promptScroll:SetScrollChild(promptChild)
+            promptBody = promptChild:CreateFontString(nil, "OVERLAY", addon.Font("Highlight"))
+            promptBody:SetPoint("TOPLEFT", 0, 0)
+            promptBody:SetWidth(390)
             promptBody:SetJustifyH("LEFT")
             promptBody:SetJustifyV("TOP")
             promptBody:SetWordWrap(true)
@@ -275,6 +285,7 @@ function Network.New(ledger, client, report)
             promptNote:SetWidth(410)
             promptNote:SetJustifyH("LEFT")
             promptNote:SetWordWrap(true)
+            prompt.reviewBody, prompt.reviewScroll, prompt.reviewNote = promptBody, promptScroll, promptNote
             local function control(label, x, width, callback)
                 local widget = CreateFrame("Button", nil, prompt, "UIPanelButtonTemplate")
                 widget:SetSize(width, 28)

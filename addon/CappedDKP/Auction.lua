@@ -9,6 +9,7 @@ A.DECAY_POLICY = "server-reset-v1"
 -- Decay entries carrying a held-decay marker also decay held (pending) earnings; unmarked entries replay unchanged.
 -- held-v1 entries decay them as if paid in; held-v2 entries (written now) also take what would go over the cap.
 A.HELD_DECAY, A.HELD_DECAY_V1 = "held-v2", "held-v1"
+A.LATE_CREDIT_DECAY = "reset-v1"
 
 A.DEFAULTS = {method = "capped", price = "second", minimum = 10, window = 30, decay = 0}
 A.LIMITS = {minimum = {1, 1000}, window = {10, 120}, decay = {0, 50}}
@@ -299,6 +300,47 @@ local function decayBalances(s, percent, resets)
     return rows
 end
 
+-- Keep the effective balance at each reset so backdated PwB earnings share that reset's rounding.
+local function rememberResets(s, d, percent)
+    if not (addon.Rulesets and addon.Rulesets.PWB(s)) then return end
+    local balances = {}
+    for id, a in pairs(s.accounts) do
+        balances[id] = not a.departed and R.Balance(a) or false
+    end
+    if d.heldDecay then
+        for _, record in pairs(s.pendingCredits or {}) do
+            local a = s.accounts[record.account]
+            if a and not a.departed and not record.settled
+                and not (a.lastDeparture and record.entry < a.lastDeparture) then
+                balances[record.account] = balances[record.account] + record.amount
+            end
+        end
+    end
+    s.resetCreditHistory = s.resetCreditHistory or {}
+    for index = 1, d.resets do
+        local history = s.resetCreditHistory
+        history[#history + 1] = {time = d.firstReset + (index - 1) * WEEK, percent = percent,
+            balances = addon.Copy(balances), late = {}}
+        for id, balance in pairs(balances) do
+            if balance then balances[id] = balance - compounded(balance, percent, 1) end
+        end
+    end
+end
+
+function A.LateCredit(s, id, amount, killed)
+    local remaining = amount
+    for _, reset in ipairs(s.resetCreditHistory or {}) do
+        if reset.time > killed and reset.balances[id] ~= false then
+            local earlier = reset.late[id] or 0
+            local balance = (reset.balances[id] or 0) + earlier
+            local loss = compounded(balance + remaining, reset.percent, 1) - compounded(balance, reset.percent, 1)
+            reset.late[id] = earlier + remaining
+            remaining = remaining - loss
+        end
+    end
+    return remaining, amount - remaining
+end
+
 local function killOrder(left, right)
     local a, b = left.record, right.record
     if (a.killed or 0) ~= (b.killed or 0) then return (a.killed or 0) < (b.killed or 0) end
@@ -445,6 +487,7 @@ function A.handlers.decay(s, e, d)
     Check(d.firstReset == due.firstReset and d.lastReset == due.lastReset and d.resets == due.resets,
         "Decay must cover exactly the due fixed server resets")
     local c = s.config.lootRules
+    rememberResets(s, d, c.decay)
     -- Held earnings are measured against the balance before this charge.
     local held = d.heldDecay and decayHeld(s, c.decay, due.resets, d.heldDecay, e.id)
     e.result = {decayPercent = c.decay, decay = decayBalances(s, c.decay, due.resets),

@@ -249,6 +249,7 @@ end
 
 function Rolls.handlers.close(s, e)
     local loot = context(s, e)
+    Check(e.data.tieRollPolicy == nil or e.data.tieRollPolicy == "standing-v1", "Unsupported tie-roll policy")
     Check(loot.stage == "rolling" and e.time >= loot.deadline, "Wait until the shared 30-second deadline")
     local missing = {}
     for id in pairs(loot.pending) do
@@ -265,6 +266,10 @@ function Rolls.handlers.close(s, e)
         return
     end
     if #missing > 0 and loot.auction and loot.auction.profile == "pwb" and loot.tie then
+        if e.data.tieRollPolicy == "standing-v1" then
+            loot.deadline = e.time + 30
+            return
+        end
         local tied = {}
         for id in pairs(loot.pending) do
             if loot.claims[id] and loot.claims[id].active then tied[#tied + 1] = id end

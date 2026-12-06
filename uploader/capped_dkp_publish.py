@@ -143,6 +143,7 @@ RULE_PRICES = {"full": "the full bid", "second": "the second-highest bid + 1"}
 # PWB DKP Rules (ruleset version 2): the Guild Master switches between these between items.
 LOOT_METHODS = {"council": "Council", "bids": "Silent bids"}
 PROGRESSION_PRICE = 10
+DKP_RULES_START_ALLOWANCE = 30
 STATUS_TEXT = {"full": "Full member", "trial": "Trial member"}
 
 GUILD_NAME = "Peons with Benefits"
@@ -202,8 +203,10 @@ INDEX_ROBOTS = "index, follow, max-image-preview:large"
 PRIVATE_ROBOTS = "noindex, nofollow"
 VERIFICATION_TOKEN = re.compile(r"[A-Za-z0-9_-]{10,100}")
 PRIORITY_LABELS = {"high": "High need", "mid": "Medium need", "low": "Low need"}
-# Guild ranks the public roster leaves out; matched exactly against the snapshot's rank names.
-HIDDEN_RANKS = frozenset({"Side Hustle"})
+# The guild's confirmed main-character ranks, independent of DKP membership.
+MAIN_RANKS = ("Benefits Admin", "Head Peon", "Peon Lead", "Peon Plus", "Fresh Peon", "Break Room")
+SPEC_ALIASES = {"feral combat": "Feral", "elemental combat": "Elemental", "shadow magic": "Shadow",
+                "beastmastery": "Beast Mastery"}
 LEVEL_MAX = 100
 # Raid identities and boss counts match CappedDKP/Rules.lua; these are not inferred from loot drops.
 RAID_INFO = {"Deeps": ("Barrow Deeps", 8), "Hyjal": ("Hyjal Summit", 13), "Onyxia": ("Onyxia's Lair", 1)}
@@ -518,6 +521,7 @@ html:has(.lightbox[open]){overflow:hidden}
 .rules-detail summary{font-weight:600}
 .rules-detail p{margin:.4rem 0 1rem}
 .rules-detail ol{padding-left:1.4rem}
+#rules h3{font-size:1.1rem;margin:1.5rem 0 .4rem}
 @media (max-width:40rem){.guild-facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1rem}}
 .roster-stats{padding:1.4rem;background:var(--head);border:1px solid var(--line);margin:1.5rem 0}
 .roster-stats h3{font:600 .95rem/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;margin:1.7rem 0 .25rem}
@@ -588,11 +592,15 @@ def brand_asset(name):
         raise ToolError(f"Cannot read branding asset {name}: {error}") from None
 
 
+def is_main_character(member):
+    return member.get("rank") in MAIN_RANKS
+
+
 def armory_roster(snapshot=None):
     """A dated, public Armory snapshot, separate from DKP membership and authority.
 
     Uses the given snapshot (such as the one capped_dkp_community.py fetch refreshes) or the bundled one.
-    Returns the members to show, the snapshot time and how many members a hidden rank left out."""
+    Returns the confirmed main characters, the snapshot time and how many other characters were left out."""
     try:
         if snapshot is None:
             snapshot = json.loads(brand_asset(ROSTER_FILE))
@@ -623,10 +631,8 @@ def armory_roster(snapshot=None):
                 if not isinstance(value, str) or not value.strip() or len(value) > 40 or clean(value, 40) != value:
                     raise ValueError(f"{field} for {name}")
             seen.add(url)
-            if member.get("rank") not in HIDDEN_RANKS:
+            if is_main_character(member):
                 shown.append(member)
-        if not shown:
-            raise ValueError("every member is hidden")
     except (ValueError, KeyError, TypeError, AttributeError) as error:
         raise ToolError(f"Invalid public Armory snapshot: {error}") from None
     return shown, stamp.astimezone(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), len(members) - len(shown)
@@ -648,11 +654,13 @@ def compatible_spec(text, klass):
     if not text:
         return None
     named = {name for name in CLASSES if name.lower() in spec_words(text)}
-    if klass:
-        if named and named != {klass}:
-            return None
-        text = text if named else f"{text} {klass}"
-    return text if spec_words(text) - CLASS_WORDS else None
+    if len(named) > 1 or klass and named and named != {klass}:
+        return None
+    klass = klass or spec_class(text)
+    label = re.sub(r"\b" + klass + r"\b", "", text, flags=re.IGNORECASE) if klass else text
+    label = " ".join(label.split())
+    label = SPEC_ALIASES.get(label.casefold(), label)
+    return (f"{label} {klass}" if klass else label) if label else None
 
 
 def named_role(spec):
@@ -673,17 +681,22 @@ def roster_choice(member, specs):
     The first source with anything to say decides the role: the officers' ledger, then the spec or role the player
     declared in a raid sign-up, then the talent tree read from the Armory profile. Mage and Warlock are always
     Ranged, Rogue is always Melee, and Survival Hunter is Melee. The spec shown is the first source's own spec.
-    A source that names another class is skipped."""
+    A source that names another class is skipped. An explicit sign-up role can resolve an ambiguous ledger spec
+    when the sign-up does not name a different spec."""
     klass = member.get("class")
     sources = ((specs.get(member["name"].casefold()), None),
                (member.get("signupSpec"), member.get("signupRole")),
                (member.get("spec"), None))
     spec, role, decided = None, None, False
     for text, declared in sources:
+        if text and klass and spec_words(text) & (CLASS_WORDS - {klass.lower()}):
+            continue
         text = compatible_spec(text, klass)
         spec = spec or text
         if not decided and (text or declared):
             decided, role = True, declared or (named_role(text) if text else None)
+        elif role is None and declared and (text is None or text.casefold() == spec.casefold()):
+            role = declared
     if klass in CLASS_ROLES:
         role = CLASS_ROLES[klass]
     return spec, role
@@ -768,7 +781,8 @@ def roster_statistics(members, specs):
              f'<p class="note">{known} of {total} characters have a known role &middot; {dps} DPS total. '
              f'Roles come from {sources}. Mage and Warlock are always Ranged, Rogue is always Melee, '
              'and Survival Hunters are Melee; other missing or ambiguous specs stay Unknown. '
-             'Feral Druids do too, because Bear and Cat share a talent tree.</p>',
+             'Feral Druids need a confirmed tank or cat role because Bear and Cat share a talent tree. '
+             'An unreadable Armory profile or a character with no talents can also leave a spec unknown.</p>',
              '<details><summary>View spec counts</summary><ul class="spec-counts">']
     for label, count in [*stats["specs"], ("Unknown / not recorded", stats["unknown_specs"])]:
         page.append(f'<li><span>{esc(label)}</span><strong>{count}</strong></li>')
@@ -779,12 +793,14 @@ def roster_statistics(members, specs):
 def guild_sections(specs=None, roster=None, profiles=None):
     members, stamp, hidden = armory_roster(roster)
     specs = specs or {}
-    ranks = " or ".join(sorted(HIDDEN_RANKS))
-    left_out = f" Characters at the {esc(ranks)} rank are not listed." if hidden else ""
-    page = ['<section aria-labelledby="roster"><h2 id="roster">The guild roster</h2>',
-            f'<p class="note">{len(members)} characters from the public Blizzard Armory, coloured by class, with '
+    ranks = ", ".join(MAIN_RANKS)
+    page = ['<section aria-labelledby="roster"><h2 id="roster">The main-character roster</h2>',
+            f'<p class="note">{len(members)} main characters from the public Blizzard Armory, coloured by class, with '
             f'their spec where one is known. Snapshot: {esc(stamp)}. Not a live feed or a DKP eligibility list.'
-            f'{left_out} Select a name to open its Armory profile.</p>']
+            f' Included WoW guild ranks: {esc(ranks)}. Side Hustle and unrecognized ranks are excluded from the '
+            f'list and all counts ({hidden} excluded). Select a name to open its Armory profile.</p>']
+    if not members:
+        return page + ['<p class="empty">No main characters could be confirmed from these guild ranks.</p></section>']
     page += roster_statistics(members, specs)
     page.append('<p class="note">Raider.IO profiles may not be indexed yet. Warcraft Logs opens a verified '
                 'character link where supplied; otherwise it opens the guild logs, not a character profile.</p>')
@@ -1700,26 +1716,37 @@ def loot_system_label(events):
 
 
 def dkp_rules_section(method, allowance):
-    """The PWB DKP Rules (ruleset version 2) as members need them; council reasoning and bids stay private."""
+    """The PWB DKP Rules (ruleset version 2) as members need them; council reasoning and bids stay private.
+
+    With method None (no ledger published yet) both methods are described and neither is marked current."""
+    council_tag = " (current)" if method == "council" else ""
+    bids_tag = " (current)" if method == "bids" else ""
     page = [
         '<section aria-labelledby="rules"><h2 id="rules">How our loot works</h2>',
-        f'<p class="rules-intro"><strong>Current rules:</strong> PwB Loot: {esc(LOOT_METHODS[method])}.</p>',
+        (f'<p class="rules-intro"><strong>Current rules:</strong> PwB Loot: {esc(LOOT_METHODS[method])}.</p>'
+         if method else
+         '<p class="rules-intro"><strong>Guild loot system:</strong> PwB Loot. The active method appears here after '
+         'the first publication; ask the Loot Master which one applies tonight.</p>'),
+        '<p><strong>First 2 weeks: Loot Council.</strong> For the first 2 weeks of raids, the Officer Council decides '
+        'who gets all loot. After that, silent bids start. DKP is earned normally during the council period.</p>',
         '<p>One person, one DKP balance shared across linked characters. Bids and council answers are never '
         'published; officer notes and council reasoning stay private.</p>',
+        '<h3>Earning DKP</h3>',
         '<p>Earn 2 DKP for each boss you are present for, and 2 more for each raid you personally fully clear in the '
         'weekly lockout (Hyjal, Barrow Deeps, Onyxia). Late joiners earn only for the bosses they attend. Bench time '
         'earns nothing and does not count toward a full clear. No balance cap; balances never go below 0.</p>',
+        '<h3>Loot</h3>',
     ]
-    if method == "council":
+    if method in (None, "council"):
         page.append(
-            '<p><strong>Officer council (current):</strong> for each item, answer main spec, off spec or pass in the '
+            f'<p><strong>Officer council{council_tag}:</strong> for each item, answer main spec, off spec or pass in the '
             'loot popup, in raid chat or by whispering the Loot Master. Anyone who answers main or off spec can '
             'receive it, whatever their balance. Main spec comes first: off spec can win only when nobody answered '
             'main spec. Officers decide who receives it and set its cost in whole DKP, never more than that player '
             'has; a second officer checks the decision. If nobody wants the item, it goes to the guild bank.</p>')
-    else:
+    if method in (None, "bids"):
         page.append(
-            '<p><strong>Silent bids (current):</strong> send your bid privately within 30 seconds of the Loot '
+            f'<p><strong>Silent bids{bids_tag}{" (after the first 2 weeks)" if method is None else ""}:</strong> send your bid privately within 30 seconds of the Loot '
             'Master\'s announcement. Bids are whole numbers, at least 10 DKP and never above your balance; with fewer '
             'than 10 DKP you cannot bid. Bids lock at the deadline. Main-spec bids beat off-spec bids: off-spec bids '
             'count only when nobody bid main spec. The highest bid wins and pays its own bid. Tied top bids /roll and '
@@ -1728,17 +1755,21 @@ def dkp_rules_section(method, allowance):
     page += [
         '<p>The Guild Master switches between the officer council and silent bids between items; each switch is '
         'listed in the history below.</p>',
-        '<p>After each weekly server reset, everyone loses a fifth of their DKP, rounded down (87 becomes 70). '
-        'Missed resets catch up separately before new credits.</p>',
+        '<h3>Weekly decay</h3>',
+        '<p>After each weekly server reset, before the raids, everyone loses a fifth of their DKP (balance &divide; 5, '
+        'rounded down): 87 &minus; 17 = 70. Missed resets catch up separately before new credits.</p>',
+        '<h3>Special loot</h3>',
         f'<p>Legendaries are decided by the officer council. Officers may assign key progression items for '
         f'{PROGRESSION_PRICE} DKP and required resistance gear for free. Assignments need a second officer\'s approval '
         'and a recorded handover.</p>',
+        '<h3>Penalties</h3>',
         '<p>Reviewed penalties: 15+ minutes late without notice costs 5 DKP, missing consumables costs 5 per raid '
         'night, and a no-show without notice costs 15. Late and no-show do not stack. Telling officers in Discord at '
         'least 60 minutes before the start excuses lateness or absence; officers record the excuse. Missing '
         'consumables is waived only when an officer marks it excused. Private incidents '
         'are not published.</p>',
-        '<p>DKP cannot be traded or gifted. Officers keep the records; balances are public.</p>',
+        '<h3>Fair play</h3>',
+        '<p>DKP cannot be traded or gifted. No deals to rig bids. Officers keep the records; balances are public.</p>',
     ]
     if is_whole(allowance, 1, 1000):
         page.append(f'<p>Everyone starts with {allowance} DKP, once per shared main/alt account at its first '
@@ -1753,6 +1784,8 @@ def loot_rules_section(events=None, *, pending=False):
 
     A recorded loot-rules change (for example a switch to Blind auction or weekly decay) is shown first."""
     change = current_rules(events)
+    if pending and change is None:
+        return dkp_rules_section(None, DKP_RULES_START_ALLOWANCE)
     if change and change["fields"].get("profile") == "pwb" and change["fields"].get("version") == 2:
         method = current_loot_method(events, change)
         if method:

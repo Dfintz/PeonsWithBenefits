@@ -217,19 +217,32 @@ function P.handlers.amend(s, e, d)
 end
 
 local function credit(s, e, a, id, amount, run, boss)
+    local retained, decayed = amount, 0
+    if e.data.lateCreditDecay then retained, decayed = addon.Auction.LateCredit(s, id, amount, e.data.killed) end
     if P.Known(a) and not (s.pendingOrder and P.Pending(s, id)) then
         local credited = points(a):Credit(amount, R.Cap(s, a))
-        return {credited = credited, forfeited = amount - credited, pending = 0}
+        if decayed > 0 then
+            points(a):AddSpent(decayed)
+            a.points.decayed = (a.points.decayed or 0) + decayed
+        end
+        return {credited = credited - decayed, forfeited = amount - credited, pending = 0,
+            earned = decayed > 0 and amount or nil, decayed = decayed > 0 and decayed or nil}
     end
     local token = e.id .. ":" .. id
     local record = s.pendingCredits[token]
-    if record then record.amount = record.amount + amount
+    local previous = record and record.amount or 0
+    if record then record.amount = record.amount + retained
     else
-        record = {account = id, amount = amount, run = run, boss = boss, killed = e.data.killed,
+        record = {account = id, amount = retained, run = run, boss = boss, killed = e.data.killed,
             entry = e.id, settled = false}
         s.pendingCredits[token] = record
     end
-    return {credited = 0, forfeited = 0, pending = amount, token = token}
+    if decayed > 0 or record.earned then
+        record.earned = (record.earned or previous) + amount
+        record.decayed = (record.decayed or 0) + decayed
+    end
+    return {credited = 0, forfeited = 0, pending = retained, token = token,
+        earned = decayed > 0 and amount or nil, decayed = decayed > 0 and decayed or nil}
 end
 
 function P.handlers.boss(s, e, d)
@@ -240,6 +253,8 @@ function P.handlers.boss(s, e, d)
     Integer(d.killed, "Actual boss-death server timestamp", 0)
     Check(d.killed <= e.time, "Boss-death time cannot be in the future")
     local run = s.runs[d.run]
+    Check(d.lateCreditDecay == nil or d.lateCreditDecay == addon.Auction.LATE_CREDIT_DECAY
+        and run and run.profile == "pwb", "Unsupported late-credit decay policy")
     local week = run and s.weeks[run.week]
     Check(week and d.killed >= week.start and d.killed < week.finish,
         "Boss-death time must belong to this run's official regional reset week")

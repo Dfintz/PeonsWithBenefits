@@ -198,6 +198,39 @@ local function compactMembership(state, rows)
     return kept
 end
 
+local function applyPrepared(state, entry)
+    local snapshot = entry.data.membershipSnapshot
+    local reference = type(snapshot) == "table" and snapshot.same and addon.Copy(snapshot) or nil
+    local candidate = addon.Copy(state)
+    addon.Rules.Apply(candidate, entry)
+    if candidate.awards[entry.id] then
+        entry.result = addon.Copy(candidate.awards[entry.id])
+    elseif entry.data.award and candidate.awards[entry.data.award] then
+        entry.result = addon.Copy(candidate.awards[entry.data.award])
+    elseif entry.kind == "depart" then
+        entry.result = addon.Copy(entry.departure)
+    elseif entry.kind == "boss" and not (addon.Policy and addon.Policy.Active(candidate)) then
+        entry.result = {}
+        for id, a in pairs(candidate.accounts) do
+            local old = state.accounts[id]
+            local credit = a.credits[candidate.runs[entry.data.run].raid]
+            local received, blocked = a.points.received - old.points.received, a.points.blocked - old.points.blocked
+            if credit then
+                entry.result[id] = {
+                    credited = received, forfeited = blocked, raw = credit.raw,
+                    group = credit.group, fullClearBonus = credit.bonus == true
+                }
+            end
+        end
+    end
+    local stored = addon.Copy(entry)
+    if reference then stored.data.membershipSnapshot = reference end
+    if stored.membership and entry.data.storage == "compact-v1" then
+        stored.membership = compactMembership(state, stored.membership)
+    end
+    return entry, candidate, stored
+end
+
 function Ledger.New(database, actor, clock, dispatcher)
     addon.Check(type(database) == "table" and type(database.events) == "table"
         and database.version == 1, "Unsupported database; restore a backup, do not erase history")
@@ -260,7 +293,6 @@ function Ledger:Build(kind, data, actor)
         actor = actor or self.actor, time = self.clock(), data = addon.Copy(data)
     }
     entry.data.storage = nil
-    local reference
     if kind=="open" or kind=="opendrop" then entry.data.needResolution="balance-v1" end
     if kind == "nightend" then entry.data.attendance = "reviewed-v1" end
     if kind == "creditrepair" then entry.data.firstRaidPolicy = "repair-v1" end
@@ -270,6 +302,11 @@ function Ledger:Build(kind, data, actor)
     if kind == "category" then entry.data.categoryPolicy = "commitment-v1" end
     if kind == "lootrules" then entry.data.decayPolicy = addon.Auction.DECAY_POLICY end
     if kind == "decay" then entry.data.heldDecay = addon.Auction.HELD_DECAY end
+    if kind == "boss" and addon.Rulesets.PWB(self.state) then
+        entry.data.lateCreditDecay = addon.Auction.LATE_CREDIT_DECAY
+    end
+    if kind == "close" and self.state.loot and self.state.loot.auction
+        and self.state.loot.auction.profile == "pwb" then entry.data.tieRollPolicy = "standing-v1" end
     if addon.Policy.Active(self.state) and resetDependent[kind] or kind == "decay" then
         local expected = kind == "week" and {start = data.start, finish = data.finish} or self.state.week
         if kind == "decay" then
@@ -298,42 +335,15 @@ function Ledger:Build(kind, data, actor)
             entry.data.storage = "compact-v1"
             local last = self.state.lastSnapshot
             if last and addon.Rules.SameRankRead(last.snapshot, snapshot) then
-                reference = {same = last.entry, readAt = type(snapshot.readAt) == "number" and snapshot.readAt or nil}
-                entry.data.membershipSnapshot = addon.Copy(reference)
+                entry.data.membershipSnapshot = {
+                    same = last.entry, readAt = type(snapshot.readAt) == "number" and snapshot.readAt or nil}
             else
                 entry.data.membershipSnapshot = addon.Copy(snapshot)
             end
         end
     end
     addon.Integer(entry.time, "Server time", 0)
-    local candidate = addon.Copy(self.state)
-    addon.Rules.Apply(candidate, entry)
-    if candidate.awards[entry.id] then
-        entry.result = addon.Copy(candidate.awards[entry.id])
-    elseif entry.data.award and candidate.awards[entry.data.award] then
-        entry.result = addon.Copy(candidate.awards[entry.data.award])
-    elseif kind == "depart" then
-        entry.result = addon.Copy(entry.departure)
-    elseif kind == "boss" and not (addon.Policy and addon.Policy.Active(candidate)) then
-        entry.result = {}
-        for id, a in pairs(candidate.accounts) do
-            local old = self.state.accounts[id]
-            local credit = a.credits[candidate.runs[data.run].raid]
-            local received, blocked = a.points.received - old.points.received, a.points.blocked - old.points.blocked
-            if credit then
-                entry.result[id] = {
-                    credited = received, forfeited = blocked, raw = credit.raw,
-                    group = credit.group, fullClearBonus = credit.bonus == true
-                }
-            end
-        end
-    end
-    local stored = addon.Copy(entry)
-    if reference then stored.data.membershipSnapshot = reference end
-    if stored.membership and entry.data.storage == "compact-v1" then
-        stored.membership = compactMembership(self.state, stored.membership)
-    end
-    return entry, candidate, stored
+    return applyPrepared(self.state, entry)
 end
 
 function Ledger:Commit(entry, candidate, stored)
@@ -350,8 +360,8 @@ end
 
 -- Optional hooks, both nil by default so a stand-alone ledger behaves exactly as before:
 --   writeGuard(kind, data)            raises to refuse a local write (read-only replica, handover freeze);
---   approvalGate(kind, data, entry)   raises until a remote officer approved this exact request, then
---                                     returns the receipt to stamp and a function to call once recorded.
+--   approvalGate(kind, data, entry, stored) raises until approved, then returns a receipt, a completion
+--                                     callback and (when remote) the exact prepared event to commit.
 function Ledger:ApplyResetDecay()
     local due = addon.Auction and addon.Auction.ResetDue(self.state, self.clock())
     if due then return self:Execute("decay", due) end
@@ -376,8 +386,13 @@ function Ledger:Execute(kind, data)
     end
     if self.chatClaims then self.chatClaims:BeforeWrite(kind) end
     local entry, candidate, stored = self:Build(kind, data)
-    local approval, spent
-    if self.approvalGate then approval, spent = self.approvalGate(kind, data, entry) end
+    local approval, spent, prepared
+    if self.approvalGate then approval, spent, prepared = self.approvalGate(kind, data, entry, stored) end
+    if prepared then
+        addon.Check(prepared.kind == kind and prepared.actor == self.actor, "Approved record does not match this writer's action")
+        entry, candidate = self:PreviewPrepared(prepared)
+        stored = addon.Copy(prepared)
+    end
     if approval then
         entry.data.remoteApproval = approval
         stored.data.remoteApproval = addon.Copy(approval)
@@ -391,6 +406,22 @@ end
 function Ledger:Preview(kind, data, actor)
     local entry = self:Build(kind, data, actor)
     return entry
+end
+
+-- Approval previews apply the writer's recorded inputs, never the reviewer's live API readings.
+function Ledger:PreviewPrepared(prepared)
+    addon.Check(type(prepared) == "table" and prepared.version == 1
+        and prepared.id == #self.database.events + 1 and type(prepared.data) == "table",
+        "Approved record is not at the current journal position; request approval again")
+    self:RequireCurrentPolicy(prepared.kind)
+    addon.Integer(prepared.time, "Prepared server time", 0)
+    local entry, candidate, stored = applyPrepared(self.state, {
+        version = prepared.version, id = prepared.id, kind = prepared.kind, actor = prepared.actor,
+        time = prepared.time, data = addon.Copy(prepared.data)
+    })
+    addon.Check(Ledger.EncodeJSON(stored, true) == Ledger.EncodeJSON(prepared, true),
+        "Prepared effects differ from the ledger rules; request approval again")
+    return entry, candidate
 end
 
 -- Replica append for an event the writer's client already recorded. It runs through the same rules and

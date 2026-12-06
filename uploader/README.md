@@ -1,9 +1,13 @@
-# PwB Loot officer uploader 0.1.53
+# PwB Loot officer uploader 0.1.54
 
-Use the ZIP and matching SHA-256 manifest from the **uploader-v0.1.53**
+Use the ZIP and matching SHA-256 manifest from the **uploader-v0.1.54**
 GitHub release. The Windows uploader replays the addon's rules locally. It
 does not change game files. Keep a separate uploader data folder for each
 guild. Update recording officers before the next weekly reset.
+
+This build includes the addon's standing tie-roll and late boss-credit decay
+rules, plus the main-character-only public roster/spec corrections. Use it with
+addon 0.1.54; historical unmarked records retain their original results.
 
 ## Build from this public source
 

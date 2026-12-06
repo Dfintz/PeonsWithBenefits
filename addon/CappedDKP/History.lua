@@ -65,6 +65,7 @@ local function bossCredit(event, credit)
     return "Boss " .. event.data.boss .. ": +" .. credit.credited .. " DKP"
         .. ((credit.allowance or 0)>0 and (" ("..credit.allowance.." first-raid allowance included in earnings)") or "")
         .. ((credit.pending or 0)>0 and (" | "..credit.pending.." DKP awaiting rank verification") or "")
+        .. ((credit.decayed or 0)>0 and (" | "..credit.decayed.." DKP lost to earlier weekly decay") or "")
         .. ((credit.forfeited or 0)>0 and (" | "..credit.forfeited.." DKP over cap") or "")
 end
 
@@ -77,6 +78,16 @@ function History.RecentDKP(ledger, accountID)
         if result then
             if event.kind == "boss" and result[accountID] then
                 return bossCredit(event, result[accountID])
+            elseif event.refund and event.refund.account == accountID then
+                local refund = event.refund
+                local reversed = result.reversed or event.kind == "tradeaward"
+                return "Item #" .. result.item .. ": " .. (reversed and "award reversed" or "charge corrected")
+                    .. "; " .. refund.credited .. " DKP returned"
+                    .. (refund.forfeited > 0 and ("; " .. refund.forfeited .. " DKP over cap") or "")
+            elseif event.data.award and not ledger.state.awards[event.id]
+                and result.account == accountID and result.cost then
+                return "Item #" .. result.item .. ": " .. (result.reversed and "award reversed"
+                    or ("charge corrected to " .. result.cost .. " DKP"))
             elseif ledger.state.awards[event.id] and result.account == accountID then
                 return "Item #" .. result.item .. ": " .. result.cost .. " DKP paid"
             elseif event.kind == "decay" and result.decay and result.decay[accountID] then

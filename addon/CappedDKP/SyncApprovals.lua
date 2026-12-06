@@ -58,18 +58,21 @@ end
 
 -- Names the exact request: what is recorded, where in the journal, by whom and approved by whom.
 local function requestKey(kind, data, count, head, writer, officer)
-    return addon.SHA256(table.concat({"approval-v1", kind, canonical(data), tostring(count), head, writer, officer}, "\n"))
+    return addon.SHA256(table.concat({"approval-v2", kind, canonical(data), tostring(count), head, writer, officer}, "\n"))
 end
 
 local function requestDigest(key, expires)
     return addon.SHA256(key .. "\n" .. tostring(expires))
 end
 
--- What the officer reads before approving: every scalar field, and only the size of nested ones.
-local function describe(kind, data)
+local PREPARED_FIELDS = {membershipSnapshot=true, weeklyResetCheck=true, pendingOrder=true, storage=true,
+    greedPriority=true, firstRaidPolicy=true, tieRollPolicy=true, lateCreditDecay=true, heldDecay=true}
+
+-- Implementation markers stay bound in the digest; show rank/reset evidence and their effects below.
+local function describe(kind, data, state, entry)
     local keys = {}
     for key in pairs(data) do
-        if type(key) == "string" then keys[#keys + 1] = key end
+        if type(key) == "string" and not PREPARED_FIELDS[key] then keys[#keys + 1] = key end
     end
     table.sort(keys)
     local parts = {kind}
@@ -84,12 +87,34 @@ local function describe(kind, data)
         end
         parts[#parts + 1] = clip(key, 24) .. "=" .. shown
     end
-    return clip(table.concat(parts, " "), 300)
+    local text = clip(table.concat(parts, " "), 300)
+    if data.lateCreditDecay then text = text .. "\nLate boss earnings include any weekly decay since the kill." end
+    if data.tieRollPolicy then text = text .. "\nValid tie rolls stay recorded across missed roll calls." end
+    local snapshot = data.membershipSnapshot
+    if snapshot then
+        if snapshot.same and state.lastSnapshot and state.lastSnapshot.entry == snapshot.same then
+            snapshot = addon.Copy(state.lastSnapshot.snapshot)
+            snapshot.readAt = data.membershipSnapshot.readAt
+        end
+        text = text .. "\nGuild rank snapshot: " .. canonical(snapshot)
+    end
+    if data.weeklyResetCheck then text = text .. "\nWeekly reset check: " .. canonical(data.weeklyResetCheck) end
+    if entry.membership then text = text .. "\nMembership changes: " .. canonical(entry.membership) end
+    return text
 end
 
-local function requestFields(self, request, kind, data)
-    return {id = request.id, k = kind, d = data, n = request.n, h = request.h, w = self.me, o = request.officer,
-        e = request.expires, x = request.digest}
+local function preparedRequest(request)
+    local entry = addon.Wire.Decode(request.prepared)
+    Check(type(entry) == "table" and type(entry.data) == "table", "Prepared approval is unreadable; request approval again")
+    return entry
+end
+
+local function requestFields(self, request)
+    local entry = preparedRequest(request)
+    local data = entry.data
+    entry.data = nil
+    return {a = 2, id = request.id, k = request.kind, d = data, p = entry, n = request.n, h = request.h,
+        w = self.me, o = request.officer, e = request.expires, x = request.digest}
 end
 
 local function rejection(request)
@@ -100,7 +125,7 @@ end
 -- Called by Ledger:Execute after the record validated and before it is stored. It returns nothing unless
 -- this client hosts and the record names a second officer; it returns the receipt to stamp once an approval
 -- is on file, and raises otherwise, so nothing is written until that officer approved this exact request.
-function Sync:ApprovalGate(kind, data)
+function Sync:ApprovalGate(kind, data, entry, stored)
     local store = self.store
     local approvals = store.approvals
     local checker = approverOf(kind, data)
@@ -115,11 +140,11 @@ function Sync:ApprovalGate(kind, data)
     Check(mine ~= theirs, "The " .. role .. " must be on a different account than the recorder")
     local count, head, ready = self:Position()
     Check(ready and head, "Wait until the local chain has been computed before asking for approval")
-    local key = requestKey(kind, data, count, head, self.me, checker)
+    local intent = requestKey(kind, data, count, head, self.me, checker)
     local requests = approvals.requests
     local request
     for _, item in ipairs(requests) do
-        if item.key == key then
+        if item.version == 2 and item.intent == intent then
             request = item
             break
         end
@@ -130,8 +155,15 @@ function Sync:ApprovalGate(kind, data)
     end
     self.nudged = self.nudged or {}
     if request then
+        local prepared = preparedRequest(request)
+        local key = requestKey(kind, prepared, count, head, self.me, checker)
+        if request.n ~= count or request.h ~= head or key ~= request.key
+            or requestDigest(key, request.expires) ~= request.digest then
+            remove(requests, request)
+            error("The prepared approval changed; request approval again", 0)
+        end
         if request.status == "approved" then
-            local receipt = {id = request.id, officer = request.officer, digest = request.digest,
+            local receipt = {version = 2, id = request.id, officer = request.officer, digest = request.digest,
                 base = request.n, head = request.h, expires = request.expires}
             return receipt, function(recorded)
                 remove(approvals.requests, request)
@@ -139,7 +171,7 @@ function Sync:ApprovalGate(kind, data)
                 self:Log("Recorded event " .. tostring(recorded) .. " (" .. kind .. ") with "
                     .. request.officer .. "'s approval")
                 self:Changed()
-            end
+            end, prepared
         end
         if request.status == "rejected" then
             remove(requests, request)
@@ -149,23 +181,28 @@ function Sync:ApprovalGate(kind, data)
         end
         if now - (self.nudged[request.id] or request.at) >= Sync.APPROVAL_NUDGE then
             self.nudged[request.id] = now
-            self:Transmit(checker, "areq", requestFields(self, request, kind, data))
+            self:Transmit(checker, "areq", requestFields(self, request))
         end
         error("Waiting for " .. checker .. " to approve this record. Record it again after they approve it.", 0)
     end
     local expires = now + Sync.APPROVAL_TTL
+    local prepared = addon.Copy(stored or entry)
+    Check(type(prepared) == "table" and type(prepared.data) == "table", "Remote approval needs a prepared event")
+    prepared.data.remoteApproval = nil
+    local key = requestKey(kind, prepared, count, head, self.me, checker)
     request = {id = self.token(), key = key, digest = requestDigest(key, expires), officer = checker, kind = kind,
-        n = count, h = head, expires = expires, at = now, status = "waiting"}
+        n = count, h = head, expires = expires, at = now, status = "waiting",
+        version = 2, intent = intent, prepared = canonical(prepared)}
     while #requests >= Sync.MAX_REQUESTS do table.remove(requests, 1) end
     -- Filed first, so a reply that arrives while the send is still running finds its request.
     requests[#requests + 1] = request
-    local sent, why = self:Transmit(checker, "areq", requestFields(self, request, kind, data))
+    local sent, why = self:Transmit(checker, "areq", requestFields(self, request))
     if not sent then
         remove(requests, request)
         error("Could not reach " .. checker .. " for approval: " .. tostring(why), 0)
     end
     self.nudged[request.id] = now
-    self:Log("Asked " .. checker .. " to approve " .. describe(kind, data))
+    self:Log("Asked " .. checker .. " to approve " .. describe(kind, prepared.data, s, prepared))
     self:Changed()
     if request.status == "rejected" then
         remove(requests, request)
@@ -203,6 +240,17 @@ function Sync.handlers.areq(self, sender, m)
     if not shaped then return self:Drop("malformed") end
     if sender ~= m.w or not self:IsWriter(sender) then return self:Drop("not-writer") end
     if m.o ~= self.me then return self:Drop("misaddressed") end
+    if m.a ~= 2 then return deny(self, sender, m, "Update both addons: approval must bind the complete prepared event") end
+    if type(m.p) ~= "table" or m.p.data ~= nil or m.p.kind ~= m.k or m.p.actor ~= sender
+        or m.p.version ~= 1 or m.p.id ~= m.n + 1 or not whole(m.p.time, 0, m.e) or m.d.remoteApproval ~= nil then
+        return self:Drop("malformed")
+    end
+    local entry = addon.Copy(m.p)
+    entry.data = addon.Copy(m.d)
+    local ok, key = pcall(requestKey, m.k, entry, m.n, m.h, m.w, m.o)
+    if not ok or requestDigest(key, m.e) ~= m.x then
+        return deny(self, sender, m, "The request digest does not match its contents")
+    end
     local previous = self.incoming[m.id]
     if previous then
         if previous.from ~= sender or previous.x ~= m.x then return self:Drop("duplicate") end
@@ -227,10 +275,6 @@ function Sync.handlers.areq(self, sender, m)
     if m.e > now + Sync.APPROVAL_MAX_TTL then
         return deny(self, sender, m, "The request lasts longer than " .. Sync.APPROVAL_MAX_TTL .. " seconds")
     end
-    local ok, key = pcall(requestKey, m.k, m.d, m.n, m.h, m.w, m.o)
-    if not ok or requestDigest(key, m.e) ~= m.x then
-        return deny(self, sender, m, "The request digest does not match its contents")
-    end
     local count = #self.ledger.database.events
     if self.chain:Ready() and count >= m.n then
         if self.chain:HeadAt(m.n) ~= m.h then
@@ -239,8 +283,9 @@ function Sync.handlers.areq(self, sender, m)
         if count > m.n then return deny(self, sender, m, "The ledger moved on since this request; record it again") end
     end
     if not makeRoom(self) then return deny(self, sender, m, "The officer's approval queue is full") end
-    local summary = describe(m.k, m.d)
-    self.incoming[m.id] = {id = m.id, from = sender, k = m.k, d = m.d, n = m.n, h = m.h, e = m.e, x = m.x, at = now,
+    local summary = describe(m.k, entry.data, s, entry)
+    self.incoming[m.id] = {id = m.id, from = sender, k = m.k, d = entry.data, entry = entry,
+        n = m.n, h = m.h, e = m.e, x = m.x, at = now,
         status = "pending", summary = summary}
     self:Alert("info", sender .. " asks you to approve: " .. summary .. " (request " .. m.id
         .. "). Review it with /cdkp sync approvals.")
@@ -258,12 +303,13 @@ function Sync:ApprovalWait(request)
     if count < request.n then
         return "Catching up with " .. request.from .. " (" .. count .. " of " .. request.n .. " events)"
     end
+    request.summary = describe(request.k, request.entry.data, self.ledger.state, request.entry)
 end
 
 local function record(self, request, ok)
     local given = self.store.approvals.given
     given[#given + 1] = {id = request.id, writer = request.from, kind = request.k, digest = request.x,
-        time = self.clock(), ok = ok, n = request.n}
+        time = self.clock(), ok = ok, n = request.n, version = 2}
     while #given > Sync.MAX_GIVEN do table.remove(given, 1) end
 end
 
@@ -295,7 +341,9 @@ function Sync:Approve(id)
     Check(self.chain:HeadAt(request.n) == request.h, "This replica's journal differs from the writer's at event "
         .. request.n .. ". Do not approve; ask the leader to review")
     Check(count == request.n, "The writer recorded more events since this request; ask them to record it again")
-    local ok, err = pcall(self.ledger.Preview, self.ledger, request.k, request.d, request.from)
+    local key = requestKey(request.k, request.entry, request.n, request.h, request.from, self.me)
+    Check(requestDigest(key, request.e) == request.x, "The prepared approval changed; ask the writer to request approval again")
+    local ok, err = pcall(self.ledger.PreviewPrepared, self.ledger, request.entry)
     Check(ok, "The ledger rules refuse this record on your replica: " .. clip(err, 160))
     local sent, why = self:Transmit(request.from, "ares", {id = request.id, ok = true, x = request.x, n = request.n,
         h = request.h})
@@ -390,7 +438,15 @@ function Sync:Audit(entry)
         if account == nil or account ~= s.characters[self.me] then return end
         for _, given in ipairs(approvals.given) do
             if given.ok and given.id == receipt.id and given.digest == receipt.digest and given.n == receipt.base
-                and entry.id == given.n + 1 then return end
+                and entry.id == given.n + 1 then
+                if given.version ~= 2 then return end
+                local prepared = addon.Copy(self.ledger.database.events[entry.id] or entry)
+                prepared.data.remoteApproval = nil
+                local key = requestKey(prepared.kind, prepared, given.n, receipt.head, prepared.actor, checker)
+                if receipt.version == 2 and receipt.officer == checker and given.writer == prepared.actor
+                    and receipt.head == self.chain:HeadAt(given.n)
+                    and requestDigest(key, receipt.expires) == given.digest then return end
+            end
         end
         self:Alert("error", label .. " says " .. clip(checker, 64)
             .. " approved it remotely, but this client has no matching approval receipt")

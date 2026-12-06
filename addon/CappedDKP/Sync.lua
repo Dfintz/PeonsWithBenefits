@@ -42,7 +42,7 @@ Sync.RETIP_COOLDOWN = 15
 Sync.SURVEY_COOLDOWN = 120
 -- Revision of the journal replay rules. Raise it whenever the same journal would replay to different balances, so
 -- role holders on an older build are named before the next weekly reset.
-Sync.RULES = 1
+Sync.RULES = 2
 
 local ROLES = {"leader", "officers", "lootmasters", "raidleaders"}
 
@@ -122,9 +122,14 @@ local function cleanRequest(item)
     if type(item) ~= "table" or not (isId(item.id) and isHead(item.key) and isHead(item.digest)
         and isName(item.officer) and isKind(item.kind) and whole(item.n, 0, Sync.MAX_EVENTS)
         and isHead(item.h) and whole(item.expires, 0, 4e9) and whole(item.at, 0, 4e9)) then return nil end
+    if item.version ~= 2 or not isHead(item.intent) or type(item.prepared) ~= "string" then return nil end
+    local prepared = Wire.Decode(item.prepared)
+    if type(prepared) ~= "table" or type(prepared.data) ~= "table" or prepared.version ~= 1
+        or prepared.id ~= item.n + 1 or prepared.kind ~= item.kind then return nil end
     local status = (item.status == "approved" or item.status == "rejected") and item.status or "waiting"
     return {id = item.id, key = item.key, digest = item.digest, officer = item.officer, kind = item.kind,
         n = item.n, h = item.h, expires = item.expires, at = item.at, status = status,
+        version = 2, intent = item.intent, prepared = item.prepared,
         why = type(item.why) == "string" and clip(item.why, 120) or nil}
 end
 
@@ -132,7 +137,8 @@ local function cleanGiven(item)
     if type(item) ~= "table" or not (isId(item.id) and isName(item.writer) and isHead(item.digest)
         and isKind(item.kind) and whole(item.time, 0, 4e9)) then return nil end
     return {id = item.id, writer = item.writer, kind = item.kind, digest = item.digest, time = item.time,
-        ok = item.ok == true, n = whole(item.n, 0, Sync.MAX_EVENTS) and item.n or 0}
+        ok = item.ok == true, n = whole(item.n, 0, Sync.MAX_EVENTS) and item.n or 0,
+        version = item.version == 2 and 2 or nil}
 end
 
 local function cleanAccepted(item)
@@ -204,7 +210,7 @@ function Sync.New(options)
         ledger.dispatcher = addon.Dispatcher.New(function(message) self:Alert("error", message) end)
     end
     self.guard = function(kind, data) return self:WriteGuard(kind, data) end
-    self.gate = function(kind, data, entry) return self:ApprovalGate(kind, data, entry) end
+    self.gate = function(kind, data, entry, stored) return self:ApprovalGate(kind, data, entry, stored) end
     ledger.writeGuard, ledger.approvalGate = self.guard, self.gate
     self.unsubscribe = ledger.dispatcher:Subscribe(function(entry) self:OnEvent(entry) end)
     self:OnWriterChange(nil)
