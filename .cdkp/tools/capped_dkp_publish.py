@@ -521,7 +521,21 @@ html:has(.lightbox[open]){overflow:hidden}
 .rules-detail summary{font-weight:600}
 .rules-detail p{margin:.4rem 0 1rem}
 .rules-detail ol{padding-left:1.4rem}
-#rules h3{font-size:1.1rem;margin:1.5rem 0 .4rem}
+.rules-overview{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3rem;margin:2rem 0}
+.rules-overview>div{min-width:0}
+.rules-steps{padding-left:1.5rem;margin:0}
+.rules-steps li{padding-left:.35rem;margin:0 0 1rem}
+.rules-steps li::marker{color:var(--accent);font-weight:700}
+.rules-facts{margin:0}
+.rules-facts>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:1rem;padding:.65rem 0;border-bottom:1px solid var(--line)}
+.rules-facts dt{color:var(--muted)}
+.rules-facts dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.loot-guide p,.loot-guide .rules-facts{max-width:72ch}
+.loot-guide .rules-detail{max-width:none}
+.loot-guide .rules-detail .rules-facts{margin-bottom:1rem}
+.loot-guide h3{margin:1.7rem 0 .7rem}
+.loot-guide .rules-overview h3{margin-top:0}
+@media (max-width:50rem){.rules-overview{grid-template-columns:1fr;gap:1.5rem;margin:1.5rem 0}}
 @media (max-width:40rem){.guild-facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1rem}}
 .roster-stats{padding:1.4rem;background:var(--head);border:1px solid var(--line);margin:1.5rem 0}
 .roster-stats h3{font:600 .95rem/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;margin:1.7rem 0 .25rem}
@@ -1719,64 +1733,114 @@ def dkp_rules_section(method, allowance):
     """The PWB DKP Rules (ruleset version 2) as members need them; council reasoning and bids stay private.
 
     With method None (no ledger published yet) both methods are described and neither is marked current."""
-    council_tag = " (current)" if method == "council" else ""
-    bids_tag = " (current)" if method == "bids" else ""
+    has_allowance = is_whole(allowance, 1, 1000)
+    if method == "council":
+        steps = [
+            '<strong>Answer main spec, off spec or pass</strong> in the loot popup, in raid chat or by whispering '
+            'the Loot Master.',
+            '<strong>Main spec comes first:</strong> off spec can win only when nobody answered main spec.',
+            '<strong>Officers choose the winner and cost.</strong> A second officer checks the decision. '
+            'You never pay more DKP than you have.',
+            '<strong>Nobody wants it?</strong> The item goes to the guild bank.',
+        ]
+    elif method == "bids":
+        steps = [
+            '<strong>Send your bid privately</strong> within 30 seconds of the Loot Master\'s announcement. '
+            'Use whole numbers, at least 10 DKP and never above your balance.',
+            '<strong>Main-spec bids come first.</strong> Off-spec bids count only when nobody bid main spec.',
+            '<strong>Highest bid wins and pays that bid.</strong> Bids lock at the deadline.',
+            '<strong>No bids?</strong> The item goes to the guild bank free.',
+        ]
+    else:
+        steps = [
+            '<strong>Earn DKP at raids.</strong> Boss kills and personal full clears add to your balance.',
+            '<strong>First 2 weeks: Council.</strong> Answer main spec, off spec or pass. Officers choose who gets '
+            'each item and set its cost, never above the winner\'s balance.',
+            '<strong>After that: Silent bids.</strong> Bid privately within 30 seconds. The highest eligible bid '
+            'wins and pays its own bid.',
+            '<strong>Main spec comes first.</strong> Off spec can win only if nobody answers or bids main spec '
+            'in that method. Unclaimed loot goes to the guild bank.',
+        ]
+    facts = [
+        ("Each boss you attend", "2 DKP"),
+        ("Personal full clear", "+2 DKP per raid, per week"),
+        ("First raid", f"{allowance} DKP once" if has_allowance else "Allowance off"),
+        ("Balance", "No balance cap; never below 0"),
+        ("Weekly decay", "20%; deduction rounded down"),
+    ]
+    if method in (None, "bids"):
+        facts += [("Minimum bid", "10 DKP; within your balance"), ("Bid deadline", "30 seconds")]
+    if method == "council":
+        facts.append(("Loot cost", "Officers set it; within your balance"))
+    elif method == "bids":
+        facts.append(("Loot cost", "Your winning bid"))
     page = [
-        '<section aria-labelledby="rules"><h2 id="rules">How our loot works</h2>',
+        '<section class="loot-guide" aria-labelledby="rules"><h2 id="rules">How our loot works</h2>',
         (f'<p class="rules-intro"><strong>Current rules:</strong> PwB Loot: {esc(LOOT_METHODS[method])}.</p>'
          if method else
-         '<p class="rules-intro"><strong>Guild loot system:</strong> PwB Loot. The active method appears here after '
-         'the first publication; ask the Loot Master which one applies tonight.</p>'),
-        '<p><strong>First 2 weeks: Loot Council.</strong> For the first 2 weeks of raids, the Officer Council decides '
-        'who gets all loot. After that, silent bids start. DKP is earned normally during the council period.</p>',
-        '<p>One person, one DKP balance shared across linked characters. Bids and council answers are never '
-        'published; officer notes and council reasoning stay private.</p>',
-        '<h3>Earning DKP</h3>',
-        '<p>Earn 2 DKP for each boss you are present for, and 2 more for each raid you personally fully clear in the '
-        'weekly lockout (Hyjal, Barrow Deeps, Onyxia). Late joiners earn only for the bosses they attend. Bench time '
-        'earns nothing and does not count toward a full clear. No balance cap; balances never go below 0.</p>',
-        '<h3>Loot</h3>',
+         '<p class="rules-intro"><strong>Awaiting first publication.</strong> This is the PwB Loot guide, not a '
+         'confirmed method for tonight. Ask the Loot Master which method applies.</p>'),
+        '<div class="rules-overview"><div><h3>How loot is decided</h3>',
+        '<ol class="rules-steps">' + "".join(f"<li>{step}</li>" for step in steps) + '</ol>',
+        '<p class="note">DKP is earned normally during the council period. One person shares one balance across '
+        'linked characters.</p></div>',
+        '<div><h3>DKP at a glance</h3><dl class="rules-facts">',
+        *[f'<div><dt>{label}</dt><dd>{value}</dd></div>' for label, value in facts],
+        '</dl></div></div>',
+        '<h3>Details</h3>',
+        '<details class="rules-detail"><summary>Earning, linked characters &amp; weekly decay</summary>',
+        '<p>A personal full clear means attending every boss in the weekly lockout: Hyjal, Barrow Deeps or Onyxia. '
+        'Late joiners earn only for the bosses they attend. Bench time earns nothing and does not count toward '
+        'a full clear.</p>',
+        (f'<p>Everyone starts with {allowance} DKP, once per shared main/alt account at its first '
+         'confirmed boss participation. Linked alts never receive it again.</p>' if has_allowance else
+         '<p>First-raid allowance: off.</p>'),
+        '<p>After each weekly server reset, before the raids, everyone loses a fifth of their DKP '
+        '(balance &divide; 5, rounded down): 87 &minus; 17 = 70. Missed resets catch up separately before new '
+        'credits.</p></details>',
+        '<details class="rules-detail"><summary>'
+        + ("Council decisions &amp; method changes" if method == "council" else
+           "Bids, deadlines &amp; ties" if method == "bids" else "Council, bids &amp; ties")
+        + '</summary>',
+        '<p><strong>First 2 weeks: Loot Council.</strong> For the first 2 weeks of raids, the Officer Council '
+        'decides who gets all loot. After that, silent bids start.</p>',
     ]
     if method in (None, "council"):
         page.append(
-            f'<p><strong>Officer council{council_tag}:</strong> for each item, answer main spec, off spec or pass in the '
-            'loot popup, in raid chat or by whispering the Loot Master. Anyone who answers main or off spec can '
-            'receive it, whatever their balance. Main spec comes first: off spec can win only when nobody answered '
-            'main spec. Officers decide who receives it and set its cost in whole DKP, never more than that player '
-            'has; a second officer checks the decision. If nobody wants the item, it goes to the guild bank.</p>')
+            '<p><strong>Officer council:</strong> answer in the loot popup, in raid chat or by whispering the Loot '
+            'Master. Anyone who answers main or off spec can receive it, whatever their balance. '
+            'Officers decide who receives it and set its cost in whole DKP, never more than that player has; '
+            'a second officer checks the decision. Main spec comes first: off spec can win only when nobody '
+            'answered main spec. If nobody wants the item, it goes to the guild bank.</p>')
     if method in (None, "bids"):
         page.append(
-            f'<p><strong>Silent bids{bids_tag}{" (after the first 2 weeks)" if method is None else ""}:</strong> send your bid privately within 30 seconds of the Loot '
-            'Master\'s announcement. Bids are whole numbers, at least 10 DKP and never above your balance; with fewer '
-            'than 10 DKP you cannot bid. Bids lock at the deadline. Main-spec bids beat off-spec bids: off-spec bids '
-            'count only when nobody bid main spec. The highest bid wins and pays its own bid. Tied top bids /roll and '
-            'the winner pays the tied bid; like the bids, those rolls are not published. With no bids, the item goes '
-            'to the guild bank free.</p>')
+            '<p><strong>Silent bids:</strong> the 30 seconds start at the Loot Master\'s announcement. Bids are whole '
+            'numbers and lock at the deadline. With fewer than 10 DKP you cannot bid. Off-spec bids count only when '
+            'nobody bid main spec. Tied top bids /roll and the winner pays the tied bid; like the bids, those rolls '
+            'are not published. With no bids, the item goes to the guild bank free.</p>')
     page += [
         '<p>The Guild Master switches between the officer council and silent bids between items; each switch is '
-        'listed in the history below.</p>',
-        '<h3>Weekly decay</h3>',
-        '<p>After each weekly server reset, before the raids, everyone loses a fifth of their DKP (balance &divide; 5, '
-        'rounded down): 87 &minus; 17 = 70. Missed resets catch up separately before new credits.</p>',
-        '<h3>Special loot</h3>',
-        f'<p>Legendaries are decided by the officer council. Officers may assign key progression items for '
-        f'{PROGRESSION_PRICE} DKP and required resistance gear for free. Assignments need a second officer\'s approval '
-        'and a recorded handover.</p>',
-        '<h3>Penalties</h3>',
-        '<p>Reviewed penalties: 15+ minutes late without notice costs 5 DKP, missing consumables costs 5 per raid '
-        'night, and a no-show without notice costs 15. Late and no-show do not stack. Telling officers in Discord at '
-        'least 60 minutes before the start excuses lateness or absence; officers record the excuse. Missing '
-        'consumables is waived only when an officer marks it excused. Private incidents '
-        'are not published.</p>',
+        'listed in <a href="#standings">DKP &amp; loot history</a>.</p></details>',
+        '<details class="rules-detail"><summary>Special loot &amp; costs</summary>',
+        '<dl class="rules-facts"><div><dt>Legendaries</dt><dd>Officer council decides</dd></div>',
+        f'<div><dt>Key progression items</dt><dd>{PROGRESSION_PRICE} DKP</dd></div>',
+        '<div><dt>Required resistance gear</dt><dd>Free</dd></div></dl>',
+        '<p>Officers may assign key progression items and required resistance gear. Assignments need a second '
+        'officer\'s approval and a recorded handover.</p></details>',
+        '<details class="rules-detail"><summary>Penalties &amp; notice</summary>',
+        '<p>These penalties are reviewed by officers:</p>',
+        '<dl class="rules-facts"><div><dt>15+ minutes late without notice</dt><dd>&minus;5 DKP</dd></div>',
+        '<div><dt>Missing consumables</dt><dd>&minus;5 DKP per raid night</dd></div>',
+        '<div><dt>No-show without notice</dt><dd>&minus;15 DKP</dd></div></dl>',
+        '<p>Late and no-show do not stack. Tell officers in Discord at least 60 minutes before the start to excuse '
+        'lateness or absence; officers record the excuse. Missing consumables is waived only when an officer marks '
+        'it excused. Private incidents are not published.</p></details>',
         '<h3>Fair play</h3>',
         '<p>DKP cannot be traded or gifted. No deals to rig bids. Officers keep the records; balances are public.</p>',
+        '<p class="note">Bids and council answers are never published. Officer notes and council reasoning stay '
+        'private. Officers verify eligibility and handovers. This page does not enforce in-game loot.</p></section>',
     ]
-    if is_whole(allowance, 1, 1000):
-        page.append(f'<p>Everyone starts with {allowance} DKP, once per shared main/alt account at its first '
-                    'confirmed boss participation. Linked alts never receive it again.</p>')
-    else:
-        page.append('<p>First-raid allowance: off.</p>')
-    return page + ['<p class="note">Officers verify eligibility and handovers. This page does not enforce in-game loot.</p></section>']
+    return page
 
 
 def loot_rules_section(events=None, *, pending=False):

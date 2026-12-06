@@ -179,10 +179,12 @@ The public page keeps this guidance here instead of displaying an "About this pa
   accounts with no recorded opportunities have no percentage. Older publications without this field still load;
   update the **private ledger toolkit too**, then publish through its normal approved workflow to populate it.
   Presence lists, actors, evidence and disciplinary details remain private.
-- **Loot rules** are a member-facing summary of the formal Capped DKP Loot Rules checked 2026-11-16, with the
-  280/100 caps, five Need groups, fixed prices, negative balances, Greed fallback and exceptional paths.
-  Update `loot_rules_section` in the source toolkit when policy changes; the formal rules and published tier
-  matrix remain authoritative. This page neither declares addon cutover nor enforces awards in game.
+- **Loot rules** follow the published profile and latest recorded method. PwB Loot shows short Council or
+  Silent bids steps, earning/cost numbers, and collapsed details for eligibility, decay, special loot and
+  penalties. Before the first publication it explains both methods without claiming either is active.
+  The fixed-price and original silent-bid guides retain their own rules; they are not replaced by the newer
+  guide. Update `loot_rules_section` / `dkp_rules_section` in the source toolkit when policy changes;
+  the formal rules remain authoritative. This page neither declares addon cutover nor enforces awards in game.
 
 ## When something fails
 
