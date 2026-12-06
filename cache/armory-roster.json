@@ -20,11 +20,11 @@
     },
     {
       "class": "Warrior",
-      "level": 53,
+      "level": 54,
       "name": "Ancient Spawn",
       "rank": "Break Room",
       "spec": "Fury",
-      "specChecked": 1796510349,
+      "specChecked": 1796597677,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/ancient-spawn"
     },
     {
@@ -41,7 +41,7 @@
     },
     {
       "class": "Druid",
-      "level": 39,
+      "level": 40,
       "name": "Areni Rue",
       "rank": "Break Room",
       "spec": "Feral",
@@ -127,7 +127,7 @@
       "rank": "Peon Plus",
       "signupRole": "Healer",
       "signupSeen": 1796515200,
-      "signupSpec": "Discipline",
+      "signupSpec": "Holy",
       "spec": "Holy",
       "specChecked": 1796531207,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/bruce-martin"
@@ -187,7 +187,7 @@
     },
     {
       "class": "Druid",
-      "level": 52,
+      "level": 53,
       "name": "Deadly Pastrami",
       "rank": "Peon Plus",
       "spec": "Feral",
@@ -241,7 +241,7 @@
     },
     {
       "class": "Warlock",
-      "level": 41,
+      "level": 42,
       "name": "Dorlak Wayforger",
       "rank": "Break Room",
       "spec": "Affliction",
@@ -259,7 +259,7 @@
     },
     {
       "class": "Shaman",
-      "level": 37,
+      "level": 38,
       "name": "Eh Eh",
       "rank": "Fresh Peon",
       "spec": "Enhancement",
@@ -286,7 +286,7 @@
     },
     {
       "class": "Warrior",
-      "level": 50,
+      "level": 51,
       "name": "Erna Solburnt",
       "rank": "Side Hustle",
       "spec": "Arms",
@@ -376,7 +376,7 @@
     },
     {
       "class": "Priest",
-      "level": 52,
+      "level": 53,
       "name": "Integral Gramxi",
       "rank": "Break Room",
       "spec": "Shadow",
@@ -416,7 +416,7 @@
       "name": "Jjs Xd",
       "rank": "Fresh Peon",
       "spec": "Protection",
-      "specChecked": 1796510349,
+      "specChecked": 1796597677,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/jjs-xd"
     },
     {
@@ -493,7 +493,7 @@
     },
     {
       "class": "Shaman",
-      "level": 57,
+      "level": 58,
       "name": "Kwt Segamsa",
       "rank": "Break Room",
       "spec": "Enhancement",
@@ -529,7 +529,7 @@
     },
     {
       "class": "Paladin",
-      "level": 28,
+      "level": 29,
       "name": "Lemons Cakes",
       "rank": "Break Room",
       "spec": "Retribution",
@@ -538,7 +538,7 @@
     },
     {
       "class": "Shaman",
-      "level": 53,
+      "level": 54,
       "name": "Lex Lightcaster",
       "rank": "Break Room",
       "spec": "Restoration",
@@ -547,7 +547,7 @@
     },
     {
       "class": "Mage",
-      "level": 50,
+      "level": 51,
       "name": "Lichard Rottingham",
       "rank": "Break Room",
       "spec": "Arcane",
@@ -665,7 +665,7 @@
     },
     {
       "class": "Druid",
-      "level": 58,
+      "level": 59,
       "name": "No Fears",
       "rank": "Break Room",
       "signupRole": "Healer",
@@ -820,7 +820,7 @@
     },
     {
       "class": "Warlock",
-      "level": 34,
+      "level": 35,
       "name": "River Pixies",
       "rank": "Peon Plus",
       "spec": "Affliction",
@@ -1108,6 +1108,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zombie-git"
     }
   ],
-  "retrievedAt": "2026-12-06T19:39:28Z",
+  "retrievedAt": "2026-12-06T22:54:37Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
