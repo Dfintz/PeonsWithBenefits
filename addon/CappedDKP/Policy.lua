@@ -383,6 +383,7 @@ function P.Report(ledger)
     if addon.Rulesets and addon.Rulesets.PWB(s) then
         lines[#lines+1]=addon.Rulesets.Describe(s)
         lines[#lines+1]="Verified guild membership and a declared raiding spec are required. Full and Trial can participate when eligible."
+        if not addon.Rulesets.TracksDKP(s) then return table.concat(lines,"\n") end
         lines[#lines+1]="Unverified rank: earnings wait until independently verified and released. No automatic penalty for unreadable data."
         lines[#lines+1]="The first-raid allowance is a guild amendment, not an attendance bonus. Only confirmed boss participation qualifies."
         lines[#lines+1]="Special assignments require preannounced recipients/costs and independent, recused officers. Routine loot never changes method after bidding."

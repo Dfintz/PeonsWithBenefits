@@ -5,6 +5,7 @@ local _, addon = ...
 local M, Engine, Wire = {}, {}, addon.Wire
 Engine.__index = Engine
 local PAGE, PAGES, ROWS, AWARDS, RETRY = 800, 120, 512, 40, 20
+local REFRESH = 300
 local EMPTY = "Read-only guild view. Choose a recorder you trust; verify their name with your guild."
 local function key(v) return type(v)=="string" and #v<=25 and v:match("^club:[1-9]%d*$") end
 local function name(v)
@@ -182,7 +183,7 @@ function Engine:Refresh()
     if not k or self.store.guildKey~=k or not name(self.store.recorder) then return nil,"Join a trusted recorder first." end
     if self.o.member(self.store.recorder)~=true then return nil,"Waiting for a verified guild roster; refresh again." end
     self.serial=self.serial+1
-    self.nextRefresh=self.o.clock()+300
+    self.nextRefresh=self.o.clock()+REFRESH
     self.pending={id=Wire.Token("M",self.serial,self.o.clock()),i=1,parts={},tries=0}
     self.text="Requesting a fresh view from "..self.store.recorder.."; any cached view stays readable."
     local ok,why=request(self)
@@ -198,7 +199,8 @@ local function serve(self,from,m)
     local now=self.o.clock()
     local job=self.serving[from]
     if not job or m.id~=job.id then
-        if m.i~=1 then return end
+        -- A recorder reload drops its page cursor. Let the member retry from page one.
+        if m.i~=1 then return self:Send(from,"refused",{id=m.id,why="busy"}) end
         local total=0
         for person,j in pairs(self.serving) do
             if now-j.at>90 then self.serving[person]=nil else total=total+1 end
@@ -286,10 +288,11 @@ function Engine:Receive(from,channel,m)
         local a,b=v.approved,old.approved
         v.approved=b
         local same=Wire.Encode(old)==Wire.Encode(v)
-        v.approved=a or b
+        v.approved=a or (self.store.from==from and b or nil)
         if not same or a and b and a~=b then self.text=reasons.conflict; return end
     end
     self.store.view,self.store.from,self.store.received=v,from,self.o.clock()
+    self.nextRefresh=self.store.received+REFRESH
     self.text="Received revision "..v.revision.." from "..from.."."
     self.acked={id=m.id,n=m.n,d=m.d,at=self.o.clock()}
     self:Send(from,"ack",{id=m.id,d=m.d})
@@ -317,7 +320,7 @@ function Engine:Tick()
     end
 end
 function M:HasJoined(guild)
-    if self.engine and self.engine:HasJoined(guild) then return true end
+    if self.engine then return self.engine:HasJoined(guild) end
     local saved=type(CappedDKP_Sync)=="table" and CappedDKP_Sync.memberView
     return not not (key(guild) and type(saved)=="table" and saved.guildKey==guild and name(saved.recorder))
 end

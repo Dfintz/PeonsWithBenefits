@@ -1,4 +1,11 @@
-# PwB Loot 0.1.57
+# PwB Loot 0.1.58
+
+0.1.58 fixes 0.1.57 and keeps its formats and officer sync rules. A restored
+member copy keeps its chosen recorder, so the Guild Master cannot create a
+second ledger. Another guild's old journal no longer blocks a guild's saved
+records. Setup can map vacant ranks. Late replies and recorder reloads no longer
+stall officer pulls or member refreshes. Counts-only Council no longer shows DKP
+prices, and a corrected free award reads “Award corrected”.
 
 PwB Loot records raid loot for WoW: Forever (interface 16001). On a fresh
 ledger, the Guild Master opens `/cdkp`, reviews guild ranks, method, values and
@@ -28,7 +35,8 @@ settled after rank verification. A late kill uses its original raid-night week.
 The public page displays the guild's last published settings.
 
 **Breaking change:** old ledgers and 0.1.53–0.1.56 officer clients are refused.
-Update officers, player popups and the uploader together to **0.1.57**. Old
+Update officers, player popups and the uploader together to **0.1.58**
+(0.1.57 can still exchange data with it). Old
 ledgers are not migrated: keep backups; do not create a replacement simply
 because you see an update warning.
 Guild records remain separate; after a guild change, use `/reload`.

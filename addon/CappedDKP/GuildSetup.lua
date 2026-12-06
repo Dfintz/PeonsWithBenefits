@@ -53,7 +53,9 @@ local function roster(ledger)
     local r=C.GuildRanks()
     addon.Check(r and r.fresh and not r.issue and r.ranks[ledger.actor],
         "Waiting for a fresh readable guild roster. Open the guild roster, then press Refresh ranks.")
-    return r.ranks
+    local ranks=C.GuildRankIndices()
+    for _,rank in pairs(r.ranks) do ranks[rank]=true end
+    return r.ranks,ranks
 end
 
 local function names(text,members)
@@ -104,17 +106,15 @@ function W.New(ledger,status,onPublished)
         end
     end
     local function readRanks()
-        local members=roster(ledger)
+        local _,ranks=roster(ledger)
         local map={}
-        for _,rank in pairs(members) do map[rank]=d.rankMappings[rank] or "trial" end
+        for rank in pairs(ranks) do map[rank]=d.rankMappings[rank] or "trial" end
         d.rankMappings=map
     end
     local function checkRanks()
-        local members=roster(ledger)
-        local ranks={}
-        for _,rank in pairs(members) do
+        local members,ranks=roster(ledger)
+        for rank in pairs(ranks) do
             addon.Check(d.rankMappings[rank],"Guild ranks changed. Go back to Guild & ranks and refresh.")
-            ranks[rank]=true
         end
         for rank in pairs(d.rankMappings) do
             addon.Check(ranks[rank],"Guild ranks changed. Go back to Guild & ranks and refresh.")

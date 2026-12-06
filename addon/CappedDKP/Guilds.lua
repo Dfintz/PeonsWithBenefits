@@ -165,7 +165,22 @@ function Guilds.Login(actor)
     if not ensureRegistry() then return false end
     local key, why = addon.Client.GuildKey()
     local target = key or (validText(actor, 160) and registry.characters[actor] or nil)
-    if olderGuildRecords(target) then return false end
+    if registry.unclaimed or registry.aside or registry.claimAside then return false end
+    -- A member may restore their empty journal and saved recorder without the
+    -- registry. Recover its own guild first, even when logging into another.
+    if not registry.active and not next(registry.parked) and liveEmpty(CappedDKP_DB) then
+        local sync=CappedDKP_Sync
+        local member=type(sync)=="table" and sync.memberView
+        if type(member)=="table" and validKey(member.guildKey) and addon.MemberView:HasJoined(member.guildKey) then
+            registry.active=member.guildKey
+        end
+    end
+    local parked = target and registry.parked[target]
+    -- A retired active copy cannot start a new journal. A known other guild's
+    -- saved copy can still be restored and checked under its own format.
+    if oldJournal(CappedDKP_DB) and not (registry.active and target ~= registry.active and parked and parked.db) then
+        return false
+    end
     if target and target ~= registry.active then
         if registry.active then
             registry.parked[registry.active] = takeLive()
@@ -180,7 +195,7 @@ function Guilds.Login(actor)
     end
     if key then remember(key, actor) end
     currentKey, currentWhy = key, why
-    return true
+    return not olderGuildRecords(target)
 end
 
 function Guilds.Attach(ledger)

@@ -1971,6 +1971,7 @@ local function showActionFinder()
 end
 
 local function show()
+    if guildSetup and guildSetup.panel and guildSetup.panel:IsShown() then guildSetup:Cancel() end
     if panel then panel:Show(); refreshHome(); return end
     panel = CreateFrame("Frame", "CappedDKPConsole", UIParent, "BackdropTemplate")
     panel:SetSize(740, 560)
@@ -2490,6 +2491,9 @@ local function initialize()
     SLASH_CAPPEDDKP1 = "/cdkp"
     SlashCmdList.CAPPEDDKP = function(command)
         if command == "minimap" then toggleMinimapButton(); return end
+        if command == "setup" and guildSetup and guildSetup.panel and guildSetup.panel:IsShown() then
+            return run(command)
+        end
         -- Officers land on Raid night; everyone else (and /cdkp home) gets the console.
         if not (command and command:match("%S")) and canOverview() and run("distribution") then return end
         show()

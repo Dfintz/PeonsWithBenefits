@@ -429,6 +429,20 @@ function Client.ItemIsConsumable(itemID)
     return nil
 end
 
+-- Rank definitions can include ranks that do not currently have a member.
+function Client.GuildRankIndices()
+    local ranks = {}
+    local numRanks = read("GuildControlGetNumRanks", GuildControlGetNumRanks)
+    if numRanks and type(numRanks[1]) == "number" and numRanks[1] >= 1 and numRanks[1] <= 20 then
+        for index = 1, numRanks[1] do
+            local rank = read("GuildControlGetRankName", GuildControlGetRankName, index)
+            local name = rank and rank[1]
+            if type(name) == "string" and name:match("%S") then ranks[name] = index - 1 end
+        end
+    end
+    return ranks
+end
+
 -- Display-only roster for the Roster window. Notes are never kept; nothing here is journaled.
 function Client.GuildRoster()
     local result = {members = {}, ranks = {}}
@@ -473,16 +487,8 @@ function Client.GuildRoster()
             end
         end
     end
-    local numRanks = read("GuildControlGetNumRanks", GuildControlGetNumRanks)
-    if numRanks and type(numRanks[1]) == "number" and numRanks[1] >= 1 and numRanks[1] <= 20 then
-        for index = 1, numRanks[1] do
-            local rank = read("GuildControlGetRankName", GuildControlGetRankName, index)
-            local name = rank and rank[1]
-            if type(name) == "string" and name:match("%S") and not seenRank[name] then
-                seenRank[name] = true
-                result.ranks[#result.ranks + 1] = {name = name, index = index - 1}
-            end
-        end
+    for name, index in pairs(Client.GuildRankIndices()) do
+        if not seenRank[name] then result.ranks[#result.ranks + 1] = {name = name, index = index} end
     end
     table.sort(result.ranks, function(a, b)
         if a.index ~= b.index then return a.index < b.index end
@@ -662,7 +668,7 @@ function Client.GuildRanks()
     snapshot.readAt = now
     snapshot.fresh = lastRosterUpdate ~= nil and now >= lastRosterUpdate and now - lastRosterUpdate <= FRESH_SECONDS
     snapshot.issue = requestRoster(now)
-    local count, reason = read("GetNumGuildMembers", GetNumGuildMembers)
+    local count, reason = readColumns("GetNumGuildMembers", GetNumGuildMembers, {1})
     if not count or type(count[1]) ~= "number" or count[1] < 0
         or count[1] ~= math.floor(count[1]) or count[1] > 10000 then
         snapshot.issue = snapshot.issue or reason or "Guild roster count unavailable"
@@ -679,7 +685,7 @@ function Client.GuildRanks()
     for index = 1, count[1] do
         local rosterInfo = GetGuildRosterInfo
         if type(rosterInfo) ~= "function" and C_GuildInfo then rosterInfo = C_GuildInfo.GetGuildRosterInfo end
-        local row, rowReason = read("GetGuildRosterInfo (1-based index)", rosterInfo, index)
+        local row, rowReason = readColumns("GetGuildRosterInfo (1-based index)", rosterInfo, {1, 2}, index)
         local character = row and type(row[2]) == "string" and row[2]:match("%S") and rosterName(row[1], realm)
         if not character then
             return {ranks = {}, issue = rowReason or "Incomplete readable guild ranks"}

@@ -1236,7 +1236,8 @@ def project_events(ledger):
             fields["responseCount"] = len(responders)
         events.append({
             "id": event["id"], "time": event["time"], "kind": clean(kind, 40), "label": label,
-            "summary": clean(summarize(kind, label, fields, data, event.get("result")), SUMMARY_LIMIT),
+            "summary": clean(summarize(kind, "Award corrected" if not track and kind == "repair" else label,
+                                       fields, data, event.get("result")), SUMMARY_LIMIT),
             "fields": fields,
         })
     return events, omitted
@@ -1936,6 +1937,11 @@ def render_page(title, standings, recent, omitted, source_url=None, *, pending=F
     Search Console HTML-tag token. Existing section, player and event fragments remain intact."""
     players = standings["players"]
     track = standings.get("trackDKP", False)
+    if not track:
+        # Public v2 pins the wire label "DKP repaired". Also render already-published v2 receipts accurately.
+        recent = [dict(e, label="Award corrected", summary=clean(summarize("repair", "Award corrected", e["fields"]),
+                                                                 SUMMARY_LIMIT)) if e["kind"] == "repair" else e
+                  for e in recent]
     items = extras["items"] if extras else {}
     if standings["lastEventId"]:
         lede_text = (f'Standings after event {standings["lastEventId"]}, '

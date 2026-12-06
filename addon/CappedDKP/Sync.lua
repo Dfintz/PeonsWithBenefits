@@ -396,7 +396,7 @@ function Sync:SetMode(mode, source)
     Check(Sync.MODES[mode], "Unknown sync mode")
     local store = self.store
     store.mode, store.source = mode, mode == "follow" and source or nil
-    self.outstanding, self.lastCurrent, self.tipped, self.pullTarget = nil, nil, nil, nil
+    self.outstanding, self.lastCurrent, self.lastTip, self.tipped, self.pullTarget = nil, nil, nil, nil, nil
     if mode ~= "host" then self.offer, self.proposals = nil, nil end
     if mode ~= "follow" then self.incomingOffer, self.proposalOut = nil, nil end
     if mode == "host" then self:StartAudit(#self.ledger.database.events) end
@@ -1108,9 +1108,12 @@ end
 
 function Sync.handlers.current(self, sender, m)
     if not (whole(m.n, 0, Sync.MAX_EVENTS) and isHead(m.h)) then return end
+    local relation = self:Compare(sender, m.n, m.h)
+    local tip = self.lastTip
+    if relation == "same" and tip and tip.from == sender and tip.n > m.n then return end
     local out = self.outstanding
-    if out and out.target == sender then self.outstanding = nil end
-    if self:Compare(sender, m.n, m.h) == "same" and self:IsSource(sender) then self:Confirm(sender, m.n, m.h) end
+    if out and out.target == sender and out.n == m.n then self.outstanding = nil end
+    if relation == "same" and self:IsSource(sender) then self:Confirm(sender, m.n, m.h) end
     self:Changed()
 end
 
@@ -1232,10 +1235,10 @@ function Sync.handlers.batch(self, sender, m)
     local events = self.ledger.database.events
     local count = #events
     if not self.chain:Ready() then return end
-    local out = self.outstanding
-    if out and out.target == sender then self.outstanding = nil end
     if m.from <= count then return end
     if m.from ~= count + 1 then return self:Alert("warn", sender .. " sent events " .. m.from .. "+ but this replica has " .. count) end
+    local out = self.outstanding
+    if out and out.target == sender and out.n == count then self.outstanding = nil end
     if m.prev ~= self.chain:HeadAt(count) then
         if switching then self.migrating, self.noMigrate = nil, {to = sender, n = count} end
         return self:Fork(sender, count)

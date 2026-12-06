@@ -201,6 +201,18 @@ local function changes(before, after)
     return parts
 end
 
+local function setupHint(ledger)
+    if not ledger then return "Journal unavailable. Check Diagnostics; do not start a replacement." end
+    if ledger.guildLock then return ledger.guildLock end
+    if addon.MemberView:HasJoined(addon.Client.GuildKey()) then
+        return "You already joined a recorder. Open Member view with /cdkp sync members."
+    end
+    if addon.Client.IsGuildMaster() ~= true then
+        return "Only the in-game Guild Master sets up the guild. Open Member view with /cdkp sync members."
+    end
+    return "Set up guild: review ranks, choose a loot method, assign roles by character name, then publish.", true
+end
+
 function RosterUI.Report(ledger, roster)
     local lines = {}
     if ledger and ledger.practice then lines[#lines + 1] = "TEST MODE - fictional roster. Your real guild is not read." end
@@ -238,13 +250,7 @@ function RosterUI.Report(ledger, roster)
     end
     lines[#lines + 1] = ""
     if not config then
-        if addon.Client.IsGuildMaster() ~= true then
-            lines[#lines + 1] = "No guild records on this PC. Only the in-game Guild Master sets up the guild; raiders need"
-            lines[#lines + 1] = "none. Officers copy the guild's records with /cdkp sync follow| and the recorder's full name."
-            return table.concat(lines, "\n")
-        end
-        lines[#lines + 1] = "Guild setup is not recorded yet. Press Set up guild; its From ranks buttons fill"
-        lines[#lines + 1] = "Officers, Loot Masters and Raid leaders with the members of the ranks you tick."
+        lines[#lines + 1] = setupHint(ledger)
         return table.concat(lines, "\n")
     end
     if not config.membershipPolicy then
@@ -464,14 +470,16 @@ function RosterUI.New(ledger, status, report, openForm, openHistory)
     -- Rank roles is one view of this window; People > Roles & teams opens it directly.
     local function openRoles()
         addon.Check(ledger and ledger.state.config,
-            "The Guild Master sets up the guild first. Its From ranks buttons fill each role from guild ranks.")
+            "The Guild Master must publish the guild setup before mapping ranks to roles.")
         addon.Check(ledger.state.config.membershipPolicy, "Adopt the membership policy before mapping ranks")
         setRoleDraft(); view = "roles"
     end
     local function updateBottom()
         local config = ledger and ledger.state.config
         local reviewing = view == "proposal"
-        setShown(setUpButton, not config and not reviewing and addon.Client.IsGuildMaster() == true)
+        local _, canSetUp
+        if not config and not reviewing and status.canWrite then _, canSetUp = setupHint(ledger) end
+        setShown(setUpButton, canSetUp)
         local mapped = config and config.roleRanks and next(config.roleRanks) ~= nil
         setShown(syncButton, mapped and hasRole(ledger, "lootmasters") and not reviewing)
         -- Someone who isn't in the guild list (or not yet visible in it) is added by typing the name.
@@ -656,9 +664,7 @@ function RosterUI.New(ledger, status, report, openForm, openHistory)
             updateBottom()
             if not usable then reviewButton:Hide() end
             hint:SetText((not ledger or not ledger.state.config)
-                and (addon.Client.IsGuildMaster() == true
-                    and "First step: Set up guild. Use From ranks there to fill each role from these guild ranks."
-                    or "Only the in-game Guild Master sets up the guild. Raiders need no setup.")
+                and setupHint(ledger)
                 or editReason("lootmasters") and ("Read-only. "..editReason("lootmasters"))
                 or "Search or filter the guild list. Press Add as player or Link as alt; members you don't touch are not added.")
         elseif view == "roles" then

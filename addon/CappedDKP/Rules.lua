@@ -293,6 +293,7 @@ function Rules.ItemCostLabel(s, itemID, class)
     if not s or type(itemID) ~= "number" or itemID < 1 or itemID ~= math.floor(itemID) then
         return "PwB Loot price unavailable"
     end
+    if s.config and not addon.Rulesets.TracksDKP(s) then return "DKP: Not used" end
     if autoPrices[class] then
         local need, greed, name = Rules.AutoPrice(class,s)
         return "PwB Loot price (" .. name .. "): Need " .. need .. " DKP; Greed " .. greed .. " DKP"
