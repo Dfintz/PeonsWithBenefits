@@ -181,7 +181,7 @@
     },
     {
       "class": "Druid",
-      "level": 51,
+      "level": 52,
       "name": "Deadly Pastrami",
       "rank": "Peon Plus",
       "spec": "Feral",
@@ -1054,6 +1054,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zombie-git"
     }
   ],
-  "retrievedAt": "2026-12-06T05:24:59Z",
+  "retrievedAt": "2026-12-06T08:26:43Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
