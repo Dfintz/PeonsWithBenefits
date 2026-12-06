@@ -42,7 +42,7 @@ Sync.RETIP_COOLDOWN = 15
 Sync.SURVEY_COOLDOWN = 120
 -- Revision of the journal replay rules. Raise it whenever the same journal would replay to different balances, so
 -- role holders on an older build are named before the next weekly reset.
-Sync.RULES = 2
+Sync.RULES = 3
 
 local ROLES = {"leader", "officers", "lootmasters", "raidleaders"}
 

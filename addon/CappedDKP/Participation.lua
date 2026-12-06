@@ -218,7 +218,8 @@ function Participation:PublishCouncil()
     local loot = ledger.state.loot
     local c = self.lastCouncil
     if loot and loot.council and loot.stage == "collect" then
-        c = {open=openIndex(ledger), item=loot.item, state="open"}
+        c = {open=openIndex(ledger), item=loot.item, state="open",
+            guildPolicy=loot.council.guildPolicy,mainSpecFirst=loot.council.mainSpecFirst}
         self.lastCouncil = c
     elseif c then
         self.lastCouncil = nil
@@ -228,7 +229,9 @@ function Participation:PublishCouncil()
     end
     local now = self.clock()
     self.councilSent = now
-    self:Broadcast({"4","C",self.session,c.open,#ledger.database.events,c.item,now+COUNCIL_LIFE,c.state})
+    local fields={"4","C",self.session,c.open,#ledger.database.events,c.item,now+COUNCIL_LIFE,c.state}
+    if c.guildPolicy then fields[9],fields[10]=c.guildPolicy,c.mainSpecFirst and "yes" or "no" end
+    self:Broadcast(fields)
 end
 
 -- Group-wide state message (target false = the whole party or raid). The host never shows itself the popup.
@@ -246,6 +249,7 @@ function Participation:PublishAuction()
     if loot and loot.auction and loot.stage == "bidding" then
         a = {open=openIndex(ledger), item=loot.item, minimum=loot.auction.minimum, deadline=loot.deadline,
             window=loot.auction.window, rule=loot.auction.rule, state="open", profile=loot.auction.profile,
+            guildPolicy=loot.auction.guildPolicy,mainSpecFirst=loot.auction.mainSpecFirst,
             phase=loot.auction.profile=="pwb" and (loot.auction.version==2 and "open"
                 or addon.Rulesets.FlexOpen(loot) and "flex" or "ms") or nil}
         self.lastAuction = a
@@ -258,6 +262,7 @@ function Participation:PublishAuction()
     local fields={"4","B",self.session,a.open,#ledger.database.events,a.item,a.minimum,a.deadline,a.window,
         a.rule,math.max(now,a.deadline)+60,a.state}
     if a.profile=="pwb" then fields[13],fields[14]="pwb",a.phase end
+    if a.guildPolicy then fields[15],fields[16]=a.guildPolicy,a.mainSpecFirst and "yes" or "no" end
     self:Broadcast(fields)
     if a.state == "open" then
         self:PublishBalances(a)
@@ -497,14 +502,18 @@ function Participation:Receive(sender, message)
         error("Loot Master session changed; follow the Loot Master again to accept it",0)
     end
     if f[2] == "B" then
-        Check(#f == 12 or #f == 14 and f[13]=="pwb" and (f[14]=="ms" or f[14]=="flex" or f[14]=="open"), "Malformed auction popup")
+        local custom=#f==16 and f[15]==addon.Rulesets.CUSTOM_POLICY and (f[16]=="yes" or f[16]=="no")
+        Check(#f == 12 or (#f == 14 or custom) and f[13]=="pwb"
+            and (f[14]=="ms" or f[14]=="flex" or f[14]=="open"), "Malformed auction popup")
         local b = {
             auction=true, session=f[3], open=number(f[4],1), revision=number(f[5],1), item=number(f[6],1),
             minimum=number(f[7],1,1000), deadline=number(f[8],1), window=number(f[9],10,120), rule=f[10],
             expires=number(f[11],1), state=f[12], profile=f[13], phase=f[14]
         }
+        if custom then b.guildPolicy,b.mainSpecFirst=f[15],f[16]=="yes" end
         Check(b.rule == "full" or b.rule == "second", "Invalid auction price rule")
-        Check(b.profile~="pwb" or b.rule=="full" and b.minimum==10 and b.window==30, "Invalid silent-bid settings")
+        Check(b.profile~="pwb" or b.rule=="full" and (custom and b.phase=="open"
+            or not custom and b.minimum==10 and b.window==30), "Invalid silent-bid settings")
         Check(b.state == "open" or b.state == "closed", "Invalid auction state")
         Check(b.expires >= now and b.expires <= now + 300, "Expired or future-dated auction popup")
         local old = self.auction
@@ -578,9 +587,11 @@ function Participation:Receive(sender, message)
         return
     end
     if f[2] == "C" then
-        Check(#f == 8, "Malformed council popup")
+        local custom=#f==10 and f[9]==addon.Rulesets.CUSTOM_POLICY and (f[10]=="yes" or f[10]=="no")
+        Check(#f == 8 or custom, "Malformed council popup")
         local c = {council=true, session=f[3], open=number(f[4],1), revision=number(f[5],1),
             item=number(f[6],1), expires=number(f[7],1), state=f[8]}
+        if custom then c.guildPolicy,c.mainSpecFirst=f[9],f[10]=="yes" end
         Check(c.state == "open" or c.state == "closed", "Invalid council state")
         Check(c.expires >= now and c.expires <= now + COUNCIL_HORIZON, "Expired or future-dated council popup")
         local old = self.council

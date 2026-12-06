@@ -39,6 +39,13 @@ Apache-2.0 changes to this addon's existing modules. No external implementation,
 library, protocol or asset was copied or added. CLM LICENSE, NOTICE and the
 modified-model notices remain unchanged.
 
+The 0.1.55 configurable guild methods, journal-backed settings, cap/decay
+integration, popup extensions and public rules rendering are original
+Apache-2.0 code implementing the guild's approved decisions. No third-party
+source, library, protocol or asset was added. CLM attribution and modified-model
+notices are unchanged. Local simulator screenshots are development evidence,
+not bundled game assets or an in-game compatibility claim.
+
 The 0.1.53 DKP Rules council intake (`CouncilAnswers.lua`, and the council
 popup changes in `Participation.lua`, `ParticipationUI.lua` and
 `DistributionUI.lua`) is original Apache-2.0 code. The MS/OS/Pass idea is common

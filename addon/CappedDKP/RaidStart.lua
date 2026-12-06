@@ -60,7 +60,7 @@ function R.PageActions(ledger,page,status)
     elseif page==3 then
         local ok,now=pcall(addon.Client.Clock)
         local active=ok and s and s.week and now>=s.week.start and now<s.week.finish
-        if s and addon.Rulesets.PWB(s) then
+        if s and addon.Rulesets.UsesNights(s) then
             return gated({{"Start new week","week",active and ("Week active until "..addon.FormatTime(s.week.finish)) or nil},
                 {"Plan raid night","raidnight"},{"Start run","run"},{"Raid night","distribution"},{"Finish raid night","nightend"}})
         end
@@ -106,8 +106,8 @@ function R.Readiness(ledger,status)
     if not s.config then
         local master=addon.Client.IsGuildMaster()
         if master==true then
-            item(" ","Guild setup: adopted cap and guild roles not recorded",
-                {text="Record guild setup (the guild leader enters the adopted cap and roles)",label="Guild setup",command="setup",page=1})
+            item(" ","Guild setup: guild roles not recorded",
+                {text="Record guild setup; new journals start with Loot Council defaults",label="Guild setup",command="setup",page=1})
         else
             -- Raiders never record anything; officers copy the guild's journal from the recorder with sync.
             item("x",master==nil and "Guild records: none on this PC (checking your guild rank)"
@@ -119,7 +119,8 @@ function R.Readiness(ledger,status)
     elseif not s.config.membershipPolicy then
         item(" ","Rules: legacy policy still active",
             {text="Cancel any unfinished item, export a backup, then adopt the policy in Settings",label="Settings",command="settings",page=1})
-    else item("x","Guild setup recorded ("..(addon.Rulesets.PWB(s) and "no balance cap" or "cap "..tostring(s.config.cap))..")") end
+    else item("x","Guild setup recorded ("..(addon.Rulesets.Options(s) and addon.Rulesets.Label(s)
+        or addon.Rulesets.PWB(s) and "no balance cap" or "cap "..tostring(s.config.cap))..")") end
     if ledger:WritesPaused() then
         -- The guild leader gets the adoption form itself; an open item has to be cancelled first, which the pause allows.
         local step
@@ -191,7 +192,7 @@ function R.Readiness(ledger,status)
         else item("x","Week: active until "..addon.FormatTime(s.week.finish)) end
     end
     local run=s.runs and addon.Overview.LatestRun(s)
-    if addon.Rulesets.PWB(s) then
+    if addon.Rulesets.UsesNights(s) then
         local open=false
         for _,night in pairs(s.raidNights or {}) do
             if not night.finished and s.week and night.week==s.week.start then open=true end
@@ -269,7 +270,7 @@ function R.Report(ledger,status,network,page,ready)
     local s=ledger and ledger.state
     if page==1 then
         line("\nSETUP")
-        if s and addon.Rulesets.PWB(s) then
+        if s and (addon.Rulesets.PWB(s) or addon.Rulesets.Options(s)) then
             line(addon.Rulesets.Describe(s))
         else
         if s and s.config then

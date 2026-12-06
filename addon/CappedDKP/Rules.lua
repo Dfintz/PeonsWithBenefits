@@ -133,6 +133,10 @@ function Rules.Status(s, a)
 end
 
 function Rules.Cap(s, a)
+    if addon.Rulesets and addon.Rulesets.Options(s) then
+        local known = addon.Policy.Known(a)
+        return known and addon.Rulesets.CapForStatus(s,known.status) or math.huge
+    end
     if addon.Rulesets and addon.Rulesets.PWB(s) then return math.huge end
     if addon.Policy and addon.Policy.Active(s) then
         local known = addon.Policy.Known(a)
@@ -305,12 +309,18 @@ local function item(s, id)
     return s.tier.items[id]
 end
 
-local function costs(info)
+local function costs(info, s)
     local p = prices[info.category]
+    local class = info.category
     if info.category ~= "token" and (info.category == "weapon"
         or (info.category == "trinket" and info.rankOneSpecs >= 1)
         or (info.category == "normal" and info.rankOneSpecs >= 3)) then
-        return 100, 20
+        class,p = "weapon",prices.weapon
+    end
+    local options = s and addon.Rulesets and addon.Rulesets.Options(s)
+    if options then
+        local key = class == "normal" and "other" or class == "token" and "trinket" or class
+        return options[key.."Need"],options[key.."Greed"]
     end
     return p[1], p[2]
 end
@@ -323,32 +333,37 @@ function Rules.Priority(a, cost)
     return value >= cost and 1 or 2, value
 end
 
-function Rules.Costs(info) return costs(info) end
-function Rules.AutoPrice(class)
+function Rules.Costs(info, s) return costs(info,s) end
+function Rules.AutoPrice(class, s)
     local price = autoPrices[class]
-    if price then return price[1], price[2], autoPriceNames[class] end
+    if price then
+        local need,greed = costs({category=class,rankOneSpecs=0},s)
+        return need,greed,autoPriceNames[class]
+    end
 end
 function Rules.ItemCostLabel(s, itemID, class)
     if not s or type(itemID) ~= "number" or itemID < 1 or itemID ~= math.floor(itemID) then
         return "PwB Loot price unavailable"
     end
     if autoPrices[class] then
-        local need, greed, name = Rules.AutoPrice(class)
+        local need, greed, name = Rules.AutoPrice(class,s)
         return "PwB Loot price (" .. name .. "): Need " .. need .. " DKP; Greed " .. greed .. " DKP"
     end
     local tier = s.tier
+    local automatic = "weapon " .. Rules.AutoPrice("weapon",s) .. ", trinket or tier token "
+        .. Rules.AutoPrice("trinket",s) .. ", other " .. Rules.AutoPrice("normal",s) .. " Need"
     if not tier then
-        return "PwB Loot price: set from the item type when the item opens (weapon 100, trinket or tier token 75, other 50 Need)"
+        return "PwB Loot price: set from the item type when the item opens (" .. automatic .. ")"
     end
     if not tier or not tier.locked then
         return "PwB Loot price unavailable: the tier is not locked"
     end
     local info = tier.items and tier.items[itemID]
     if not info and addon.Policy and addon.Policy.Active(s) then
-        return "PwB Loot price: the Loot Master picks it when the item opens (weapon 100, trinket or tier token 75, other 50 Need)"
+        return "PwB Loot price: the Loot Master picks it when the item opens (" .. automatic .. ")"
     end
     if not info then return "PwB Loot price unavailable: item is not classified in this tier" end
-    local need, greed = costs(info)
+    local need, greed = costs(info,s)
     return "Fixed PwB Loot price (" .. info.category .. "): Need " .. need .. " DKP; Greed " .. greed .. " DKP"
 end
 Rules.Account, Rules.Member, Rules.Balance = account, member, balance
@@ -375,6 +390,8 @@ function handlers.setup(s, e, d)
     Check(not s.config, "Setup already exists; use logged administration commands")
     Integer(d.cap, "Adopted cap", 100)
     Check(d.membershipPolicy == nil or d.membershipPolicy == "membership-v1", "Unsupported membership policy")
+    Check(d.rulesPolicy == nil or d.rulesPolicy == addon.Rulesets.CUSTOM_POLICY,
+        "Unsupported initial guild rules; update the addon")
     Text(d.leader, "Guild Raid Leader")
     Check(d.leader == e.actor, "Initial setup must be recorded on the Guild Raid Leader's client")
     names(d.officers, "officers")
@@ -842,10 +859,10 @@ function handlers.open(s, e, d)
     elseif d.price ~= nil then
         Integer(d.item, "Item ID", 1)
         Check(autoPrices[d.price], "Price must be weapon, trinket, token or normal (read from the item type)")
-        need, greed = Rules.AutoPrice(d.price)
+        need, greed = Rules.AutoPrice(d.price,s)
     else
         info = item(s, d.item)
-        need, greed = costs(info)
+        need, greed = costs(info,s)
     end
     if d.drop then
         local drop=availableDrop(s,d.drop)
@@ -1310,7 +1327,9 @@ function handlers.creditrepair(s, e, d)
         Integer(boss, "Boss number", 1)
         Check(boss <= raid.count and not credit.bosses[boss], "Invalid/duplicate boss number")
         credit.bosses[boss] = true
-        credit.raw = credit.raw + (addon.Rulesets and addon.Rulesets.PWB(s) and 2 or boss == raid.count and 10 or 5)
+        local options = addon.Rulesets and addon.Rulesets.Options(s)
+        credit.raw = credit.raw + (options and (boss == raid.count and options.finalBoss or options.boss)
+            or addon.Rulesets and addon.Rulesets.PWB(s) and 2 or boss == raid.count and 10 or 5)
     end
     credit.bonus = not raid.farm and #d.bosses == raid.count
     a.credits[d.raid] = credit
@@ -1471,6 +1490,7 @@ function Rules.Apply(s, e)
     local policy = s.config and s.config.membershipPolicy
     local membershipChange = e.kind == "policy" or e.kind == "rankmap" or e.kind == "membership"
         or e.kind == "cap" or e.kind == "account" or e.kind == "rosteradd" or e.kind == "adopt" or e.kind == "ruleset"
+        or e.kind == "lootmode" or e.kind == "lootsetting"
     if policy and e.kind ~= "cancel" and e.kind ~= "decay" then
         Check(e.data.membershipSnapshot, "Missing recorded membership snapshot; preserve and reconcile the journal")
         if not membershipChange and e.kind ~= "verifyrank" then membershipSnapshot(s, e) end

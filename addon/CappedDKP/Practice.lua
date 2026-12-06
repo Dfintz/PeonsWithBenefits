@@ -44,6 +44,16 @@ function Practice.Scenarios()
     return result
 end
 
+-- These scenarios rehearse the historical fixed-price rules, including old auction commands.
+local function historicalSetup(ledger, data)
+    Check(ledger.practice and #ledger.database.events==0, "Historical setup is only for empty practice fixtures")
+    local entry={version=1,id=1,kind="setup",actor=ledger.actor,time=ledger.clock(),data=addon.Copy(data)}
+    entry.data.membershipPolicy="membership-v1"
+    local candidate=addon.Copy(ledger.state)
+    addon.Rules.Apply(candidate,entry)
+    ledger:Commit(entry,candidate,addon.Copy(entry))
+end
+
 function Practice.Build(scenario, clock)
     Check(scenarios[scenario] and scenario ~= "group",
         "Unknown practice scenario; use need, tie, debt, missed, greed, progression or refund")
@@ -71,7 +81,7 @@ function Practice.Build(scenario, clock)
             ranks = {{name = "Practice officer", index = 0}, {name = "Practice member", index = 1}}}
     end
     local function record(kind, data) return ledger:Execute(kind, data) end
-    record("setup", {cap = 100, leader = names.leader, officers = {names.leader, names.officer},
+    historicalSetup(ledger, {cap = 100, leader = names.leader, officers = {names.leader, names.officer},
         lootmasters = {names.leader}, raidleaders = {names.leader}})
     record("rankmap", {rank = "Practice member", status = "full", reason = evidence})
     record("rankmap", {rank = "Practice officer", status = "full", reason = evidence})
@@ -190,7 +200,7 @@ function Practice.BuildGroup(params, actor, clock)
     ledger.rankProvider, ledger.rosterProvider, everyone = groupProviders(p.roster, function() return time() end)
     local evidence = "GROUP TEST " .. p.id .. ": throwaway test DKP, not a live record"
     local function record(kind, data) return ledger:Execute(kind, data) end
-    record("setup", {cap = 100, leader = p.host, officers = everyone, lootmasters = p.roster, raidleaders = {p.host}})
+    historicalSetup(ledger, {cap = 100, leader = p.host, officers = everyone, lootmasters = p.roster, raidleaders = {p.host}})
     record("rankmap", {rank = GROUP_RANK, status = "full", reason = evidence})
     for _, name in ipairs(everyone) do record("account", {id = name, character = name, spec = GROUP_SPEC}) end
     record("adopt", {region = "GROUP TEST REGION", reason = evidence})

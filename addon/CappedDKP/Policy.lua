@@ -78,8 +78,10 @@ function P.Snapshot(s, e)
         if held then
             status = nil
         end
-        local unlimited = addon.Rulesets and addon.Rulesets.PWB(s)
-        local cap = status and (unlimited and 0 or math.min(s.config.cap, status == "full" and 280 or 100))
+        local limit = addon.Rulesets and addon.Rulesets.CapForStatus(s,status)
+            or math.min(s.config.cap,status == "full" and 280 or 100)
+        local unlimited = limit == math.huge
+        local cap = status and (unlimited and 0 or limit)
         Check(not s.loot or not status or (R.Status(s, a) == status and (unlimited or R.Cap(s, a) == cap)),
             "Verified membership changed during this item; cancel and reopen")
         if status then
@@ -217,13 +219,22 @@ function P.handlers.amend(s, e, d)
 end
 
 local function credit(s, e, a, id, amount, run, boss)
-    local retained, decayed = amount, 0
-    if e.data.lateCreditDecay then retained, decayed = addon.Auction.LateCredit(s, id, amount, e.data.killed) end
+    local retained, decayed, capped, steps = amount, 0, 0, nil
+    local capAware = e.data.lateCreditDecay == addon.Auction.GUILD_LATE_DECAY
+    if e.data.lateCreditDecay then
+        retained,decayed,capped,steps = addon.Auction.LateCredit(s,id,amount,e.data.killed,capAware)
+    end
     if P.Known(a) and not (s.pendingOrder and P.Pending(s, id)) then
-        local credited = points(a):Credit(amount, R.Cap(s, a))
+        local credited = points(a):Credit(capAware and retained or amount, R.Cap(s, a))
+        if capped > 0 then points(a):AddBlocked(capped) end
         if decayed > 0 then
+            if capAware then points(a):AddReceived(decayed) end
             points(a):AddSpent(decayed)
             a.points.decayed = (a.points.decayed or 0) + decayed
+        end
+        if capAware then
+            return {credited=credited,forfeited=capped+retained-credited,pending=0,
+                earned=(decayed+capped)>0 and amount or nil,decayed=decayed>0 and decayed or nil}
         end
         return {credited = credited - decayed, forfeited = amount - credited, pending = 0,
             earned = decayed > 0 and amount or nil, decayed = decayed > 0 and decayed or nil}
@@ -235,14 +246,16 @@ local function credit(s, e, a, id, amount, run, boss)
     else
         record = {account = id, amount = retained, run = run, boss = boss, killed = e.data.killed,
             entry = e.id, settled = false}
+        if steps and #steps > 0 then record.held2 = {base=amount, steps=steps} end
         s.pendingCredits[token] = record
     end
-    if decayed > 0 or record.earned then
+    if decayed > 0 or capped > 0 or record.earned then
         record.earned = (record.earned or previous) + amount
         record.decayed = (record.decayed or 0) + decayed
+        if capped > 0 then record.capped = (record.capped or 0) + capped end
     end
-    return {credited = 0, forfeited = 0, pending = retained, token = token,
-        earned = decayed > 0 and amount or nil, decayed = decayed > 0 and decayed or nil}
+    return {credited = 0, forfeited = capped, pending = retained, token = token,
+        earned = decayed+capped > 0 and amount or nil, decayed = decayed > 0 and decayed or nil}
 end
 
 function P.handlers.boss(s, e, d)
@@ -254,7 +267,8 @@ function P.handlers.boss(s, e, d)
     Check(d.killed <= e.time, "Boss-death time cannot be in the future")
     local run = s.runs[d.run]
     Check(d.lateCreditDecay == nil or d.lateCreditDecay == addon.Auction.LATE_CREDIT_DECAY
-        and run and run.profile == "pwb", "Unsupported late-credit decay policy")
+        and run and run.profile == "pwb" or d.lateCreditDecay == addon.Auction.GUILD_LATE_DECAY
+        and run and run.guildOptions, "Unsupported late-credit decay policy")
     local week = run and s.weeks[run.week]
     Check(week and d.killed >= week.start and d.killed < week.finish,
         "Boss-death time must belong to this run's official regional reset week")
@@ -283,7 +297,10 @@ function P.handlers.boss(s, e, d)
         if not c then c = {group = run.group, bosses = {}, raw = 0}; credits[run.raid] = c end
         local pwb = run.profile == "pwb"
         if c.group == run.group or pwb then
-            local raw = not c.bosses[d.boss] and (pwb and 2 or d.boss == raid.count and 10 or 5) or 0
+            local options = run.guildOptions
+            local earning = options and (d.boss == raid.count and options.finalBoss or options.boss)
+                or (pwb and 2 or d.boss == raid.count and 10 or 5)
+            local raw = not c.bosses[d.boss] and earning or 0
             local amount = not pwb and run.farm and math.ceil((c.raw + raw) / 2) - math.ceil(c.raw / 2) or raw
             c.raw, c.bosses[d.boss] = c.raw + raw, true
             c.groupBosses = c.groupBosses or {}
@@ -293,7 +310,9 @@ function P.handlers.boss(s, e, d)
             for boss = 1, raid.count do
                 if not (pwb and c.bosses[boss] or not pwb and c.groupBosses[run.group][boss]) then complete = false end
             end
-            if complete and not c.bonus and (pwb or not run.farm) then amount, c.bonus = amount + (pwb and 2 or 5), true end
+            if complete and not c.bonus and (pwb or not run.farm) then
+                amount,c.bonus = amount + (options and options.fullClear or pwb and 2 or 5),true
+            end
             local allowance = not a.firstRaidEntry and (run.allowance or 0) or 0
             amount = amount + allowance
             local result = amount > 0 and credit(s, e, a, id, amount, d.run, d.boss)
@@ -336,7 +355,7 @@ function P.handlers.settlecredit(s, e, d)
         previousBalance = R.Balance(a), credited = 0, forfeited = 0, credits = {}}
     local cap = R.Cap(s, a)
     -- Weekly decay charges recorded on held earnings are applied under the verified cap before release.
-    if addon.Auction then addon.Auction.ReplayHeld(pending, cap) end
+    if addon.Auction then addon.Auction.ReplayHeld(pending, cap, verified.status) end
     for _, item in ipairs(pending) do
         local record = item.record
         local before = R.Balance(a)
@@ -439,7 +458,11 @@ function P.Report(ledger)
     lines[#lines + 1] = P.RulesLine(s)
     if s.config and addon.Auction then lines[#lines + 1] = addon.Auction.Describe(s) end
     if not P.Active(s) then return table.concat(lines, "\n") end
-    lines[#lines + 1] = "Caps: Full 280, Trial 100. When a cap goes down, DKP above it is lost for good. Nothing new is archived or restored."
+    if addon.Rulesets and addon.Rulesets.Options(s) then
+        lines[#lines+1] = "Enabling or lowering a cap is refused while balances exceed it; reconcile them explicitly first."
+    else
+        lines[#lines + 1] = "Caps: Full 280, Trial 100. When a cap goes down, DKP above it is lost for good. Nothing new is archived or restored."
+    end
     lines[#lines + 1] = "Rank can't be read: the last verified rank and cap stay, with a warning. Rank never verified: the balance stays, new earnings wait as pending and paid loot is paused."
     lines[#lines + 1] = "Once the rank is verified, Settle pending DKP (People > select the player > Actions) pays them in kill order, using the verified status and cap for the whole period. The earlier rank is assumed, not checked. DKP lost to the cap stays lost."
     lines[#lines + 1] = "While a player has pending earnings, release them before their paid claims, awards or balance changes. Earnings from later bosses wait behind them; other players carry on. Their verified rank and cap stay frozen until the release. Cancel an open item that involves them first."
@@ -450,7 +473,9 @@ function P.Report(ledger)
     lines[#lines + 1] = "Progression Need: down to -200 and it counts as the weekly Need. Progression allocation: half the Need price rounded up, down to -150, and the weekly Need is unchanged."
     lines[#lines + 1] = "Progression awards name the item, player, boss and role reason in public. The approver can't be the proposer or the player. There is no extra progression limit."
     lines[#lines + 1] = "Need is for the main spec of the character in the raid (bind on pickup; no alts outside the raid); off-spec is Greed. The Loot Master checks it; an uninvolved officer checks the award. Older published matrix rows still apply to items opened without a price."
-    lines[#lines + 1] = "Items go in loot-window order (item ID if unclear). Prices by item type, Need / Greed: weapon 100/20, trinket or tier token 75/15, other gear 50/10. Confirmed non-gear items are free and go by /roll."
+    lines[#lines + 1] = addon.Rulesets and addon.Rulesets.Options(s)
+        and "Items go in loot-window order (item ID if unclear). The configured Need / Greed price is saved when the item opens. Non-gear stays free."
+        or "Items go in loot-window order (item ID if unclear). Prices by item type, Need / Greed: weapon 100/20, trinket or tier token 75/15, other gear 50/10. Confirmed non-gear items are free and go by /roll."
     end
     lines[#lines + 1] = "The boss kill time decides the raid week (regional reset). Boss DKP goes to the group in the instance; a disconnect counts only as a logged exception; late arrivals earn from the next kill."
     lines[#lines + 1] = "For each raid and week, a player earns only with the first group they kill a boss with in that raid. An approved reassign keeps their DKP but never combines kills from two full clears."

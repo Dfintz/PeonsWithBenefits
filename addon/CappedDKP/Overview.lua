@@ -92,7 +92,7 @@ function Overview.Build(ledger, runID, filter, options)
             discordName=a.discordName or "-",departed=a.departed,present=present[character]==true,
             count=0,loot={},membershipStatus=addon.Rules.Status(s,a),
             membershipCharacter=a.membershipCharacter,
-            cap=addon.Rulesets.PWB(s) and "No cap"
+            cap=addon.Rulesets.CapText(s,a)=="No cap" and "No cap"
                 or addon.Policy.Active(s) and not addon.Policy.Known(a) and "UNVERIFIED" or addon.Rules.Cap(s,a),
             floor=addon.Rules.Floor(s,a),reserve=a.points.reserve or 0, membershipIssue=a.membershipIssue,
             category=addon.Teams.Label(s,a),teams=addon.Teams.OfAccount(s,accountID),
@@ -185,7 +185,7 @@ function Overview.PlayerDetails(ledger,runID,character,itemLabel)
             ..(selected.altOf and (", alt of "..selected.altOf) or "")
             ..(#selected.teams>0 and (", teams "..table.concat(selected.teams,", ")) or ""),
         "Membership: "..selected.membershipStatus..", rank from "..(selected.membershipCharacter or "NOT SET")
-            ..(addon.Rulesets.PWB(s) and ", no cap" or ", cap "..selected.cap)..", floor "..selected.floor
+            ..(selected.cap=="No cap" and ", no cap" or ", cap "..selected.cap)..", floor "..selected.floor
             ..(selected.reserve~=0 and (", old reserve "..selected.reserve) or "")
             ..(selected.membershipIssue and (". Warning: "..selected.membershipIssue) or ""),
         "Discord ID: "..selected.discord,
@@ -430,9 +430,8 @@ function Overview.Distribution(ledger,runID,selection)
     table.sort(data.candidates,function(a,b)
         local x,y=rank(a),rank(b)
         if x~=y then return x<y end
-        -- Auction bids: main spec first, then the higher bid.
         if a.bid and b.bid then
-            if a.bidSpec~=b.bidSpec then return a.bidSpec=="ms" end
+            if loot.auction.mainSpecFirst~=false and a.bidSpec~=b.bidSpec then return a.bidSpec=="ms" end
             if a.bid~=b.bid then return a.bid>b.bid end
         end
         if (a.group or 6)~=(b.group or 6) then return (a.group or 6)<(b.group or 6) end

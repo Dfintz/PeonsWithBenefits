@@ -215,7 +215,7 @@ function UI.New(ledger,status,report,command,openForm,rollCapture,getSync,hooks)
             return "Need "..tostring(award.needPrice).." / Greed "..tostring(award.greedPrice).." DKP | "
                 ..addon.FormatTime(award.time,"%a %d %b %H:%M")
         end
-        local need,greed,name=addon.Rules.AutoPrice(addon.Client.ItemPriceClass(row.item))
+        local need,greed,name=addon.Rules.AutoPrice(addon.Client.ItemPriceClass(row.item),ledger.state)
         return need and ("Need "..need.." / Greed "..greed.." DKP ("..name:lower().." price)")
             or "Price: picked by the Loot Master when the item opens"
     end
@@ -851,11 +851,13 @@ function UI.New(ledger,status,report,command,openForm,rollCapture,getSync,hooks)
         local bosses=0
         for _ in pairs(runState and runState.bosses or {}) do bosses=bosses+1 end
         groups:SetText(data.isActive and data.loot.council and ("Officer council: players answer main spec, off spec or pass. "
-                .."Main spec comes first. An officer sets the cost (at most the player's DKP) and a second officer checks. "
+                ..(data.loot.council.mainSpecFirst==false and "Both specs compete together. " or "Main spec comes first. ")
+                .."An officer sets the cost (at most the player's DKP) and a second officer checks. "
                 .."Nobody interested: guild bank.")
             or data.isActive and data.loot.auction and (addon.Rulesets.Label(ledger.state)..": minimum "..data.loot.auction.minimum
                 .." DKP; the winner pays "..addon.Auction.PRICE_NAMES[data.loot.auction.rule]
-                ..". Main-spec bids beat off-spec bids; equal top bids /roll.")
+                ..(data.loot.auction.mainSpecFirst==false and ". Both specs compete together; equal top bids /roll."
+                    or ". Main-spec bids beat off-spec bids; equal top bids /roll."))
             or data.isActive and "Need claims by priority group: "..table.concat(counts,", ")
             ..(data.loot.ruleset=="confirmed-v2" and (data.loot.price and data.loot.major~=nil
                     and (data.loot.major and ". Major upgrade: Need can go down to -200."
@@ -1037,7 +1039,9 @@ function UI.New(ledger,status,report,command,openForm,rollCapture,getSync,hooks)
             if loot.council then
                 local interest=addon.Rulesets.CouncilInterest(loot)
                 hint:SetText(interest
-                    and "Officer council. Choose who gets it (main spec before off spec), then press Council award "
+                    and ("Officer council. Choose who gets it ("
+                        ..(loot.council.mainSpecFirst==false and "both specs compete together" or "main spec before off spec")
+                        .."), then press Council award ")
                         .."and enter the cost: whole DKP, at most their balance."
                     or "Officer council. Announce the item; answers arrive from the popup, raid chat or whispers, "
                         .."or record one yourself. If nobody wants it, send it to the guild bank.")
@@ -1045,7 +1049,7 @@ function UI.New(ledger,status,report,command,openForm,rollCapture,getSync,hooks)
                     formAction("Council award","councilaward",{chosen.character})
                 end
                 formAction("Record answer","councilanswer",chosen and {chosen.character})
-                formAction("Special assignment","specialaward")
+                if addon.Rulesets.Specials(ledger.state) then formAction("Special assignment","specialaward") end
                 if not interest then formAction("Guild bank / proceeds","bank") end
                 sharing(true)
             elseif loot.auction and loot.stage=="collect" then
@@ -1053,7 +1057,7 @@ function UI.New(ledger,status,report,command,openForm,rollCapture,getSync,hooks)
                     ..loot.auction.window.." seconds.")
                 if loot.auction.profile=="pwb" then
                     formAction("Open bidding","bidopen")
-                    formAction("Special assignment","specialaward")
+                    if addon.Rulesets.Specials(ledger.state) then formAction("Special assignment","specialaward") end
                 else runAction("Open bidding","bidopen") end
                 sharing(true)
             elseif loot.stage=="bidding" then
@@ -1164,8 +1168,10 @@ function UI.New(ledger,status,report,command,openForm,rollCapture,getSync,hooks)
                 sharing(false)
             elseif loot.stage=="ready" then
                 hint:SetText(loot.auction and loot.auction.price
-                    and ("Winner pays "..loot.auction.price.." DKP for a "..(loot.auction.group=="ms" and "main" or "off")
-                        .."-spec bid. Trade the item in game, then press Review & confirm award.")
+                    and ("Winner pays "..loot.auction.price.." DKP"
+                        ..(loot.auction.group=="all" and " with both specs pooled." or " for a "
+                            ..(loot.auction.group=="ms" and "main" or "off").."-spec bid.")
+                        .." Trade the item in game, then press Review & confirm award.")
                     or "Winner chosen. Trade the item in game, then press Review & confirm award.")
                 add("Review & confirm award",function()
                     local check=guard(data,true); check(); showAwardReview(data)

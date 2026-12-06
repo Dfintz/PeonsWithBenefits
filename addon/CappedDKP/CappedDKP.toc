@@ -4,7 +4,7 @@
 ## Title: PwB Loot - CLM-derived
 ## Notes: PwB Loot ledger and opt-in player loot popups. Forever native compatibility UNVERIFIED.
 ## Author: PwB Loot contributors; CLM model base by Lantis and contributors
-## Version: 0.1.54
+## Version: 0.1.55
 ## SavedVariables: CappedDKP_DB, CappedDKP_UI, CappedDKP_Sync, CappedDKP_Export, CappedDKP_Guilds
 ## X-License: Apache-2.0
 ## IconTexture: Interface\AddOns\CappedDKP\Media\Icon

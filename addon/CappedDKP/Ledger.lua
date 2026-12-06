@@ -299,11 +299,17 @@ function Ledger:Build(kind, data, actor)
     if kind == "raidpenalty" then entry.data.penaltyPolicy = "settled-v1" end
     if kind == "ruleset" then entry.data.runPolicy = "current-v1" end
     if kind == "setup" then entry.data.membershipPolicy = "membership-v1" end
+    if kind == "setup" or kind == "lootmode" or kind == "lootsetting" then
+        entry.data.rulesPolicy = addon.Rulesets.CUSTOM_POLICY
+        entry.data.options = addon.Rulesets.PrepareOptions(self.state,kind,entry.data)
+    end
     if kind == "category" then entry.data.categoryPolicy = "commitment-v1" end
     if kind == "lootrules" then entry.data.decayPolicy = addon.Auction.DECAY_POLICY end
     if kind == "decay" then entry.data.heldDecay = addon.Auction.HELD_DECAY end
-    if kind == "boss" and addon.Rulesets.PWB(self.state) then
-        entry.data.lateCreditDecay = addon.Auction.LATE_CREDIT_DECAY
+    if kind == "boss" then
+        local run = self.state.runs[data.run]
+        if run and run.guildOptions then entry.data.lateCreditDecay = addon.Auction.GUILD_LATE_DECAY
+        elseif addon.Rulesets.PWB(self.state) then entry.data.lateCreditDecay = addon.Auction.LATE_CREDIT_DECAY end
     end
     if kind == "close" and self.state.loot and self.state.loot.auction
         and self.state.loot.auction.profile == "pwb" then entry.data.tieRollPolicy = "standing-v1" end

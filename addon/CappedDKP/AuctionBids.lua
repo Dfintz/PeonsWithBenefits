@@ -100,7 +100,10 @@ function AuctionBids.New(ledger, status, report)
                 source = bid.source, order = bid.order}
         end
         table.sort(list, function(a, b)
-            if a.spec ~= b.spec then return a.spec == "ms" end
+            local loot=ledger.state.loot
+            if a.spec ~= b.spec and not (loot and loot.auction and loot.auction.mainSpecFirst==false) then
+                return a.spec == "ms"
+            end
             if a.amount ~= b.amount then return a.amount > b.amount end
             return a.character < b.character
         end)

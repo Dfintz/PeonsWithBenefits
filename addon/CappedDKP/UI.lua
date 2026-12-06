@@ -497,7 +497,7 @@ local fieldText = {
     ["raidpenalty.notified"] = {"Discord notice time", "server timestamp; 0 if no notice"},
     ["raidpenalty.excused"] = {"Excused by officers", "yes waives the charge; record the reason in evidence"},
     ["assignment.kind"] = {"Assignment type", "progression, resistance, or legendary"},
-    ["assignment.cost"] = {"Announced cost", "progression 10; required resistance 0; legendary announced charge"},
+    ["assignment.cost"] = {"Announced cost", "progression and resistance use the active guild rules; legendary announced charge"},
     ["assignment.ongoing"] = {"Ongoing requirement", "preannounced progression exception beyond day 14"},
     ["assignment.expires"] = {"Valid until", "future server timestamp"},
     ["specialaward.assignment"] = {"Assignment record", "event number of the unused matching announcement"},
@@ -1210,6 +1210,15 @@ local function autoFill(command, schema)
     end
     for i, field in ipairs(schema) do put(i, function() return suggestValue(command, field, s) end) end
     if not s then return end
+    if command == "assignment" then
+        local kindIndex,costIndex=fieldIndex(schema,"kind"),fieldIndex(schema,"cost")
+        form.derive=function(index)
+            if index==kindIndex then
+                derived(costIndex,addon.Rulesets.AssignmentCost(s,form.fields[kindIndex]:GetText()))
+            end
+        end
+        form.derive(kindIndex)
+    end
     if command == "ruleset" then
         local profileIndex = fieldIndex(schema, "profile")
         form.derive = function(index)
@@ -1543,6 +1552,16 @@ local function openForm(command,prefill,guard,presentation)
     if command == "addbid" and ledger and addon.Rulesets.PWB(ledger.state) and not presentation.note then
         presentation.note = "Manual fallback for a bid you received now. The fixed deadline applies to every source; no late edits."
     end
+    if command == "councilaward" and ledger and ledger.state.loot
+        and ledger.state.loot.council and ledger.state.loot.council.mainSpecFirst == false then
+        presentation.note = "Main and off spec compete together. Set the cost in whole DKP, at most the recipient's balance; "
+            .."a second officer on another account checks it."
+    end
+    if command == "assignment" and ledger and not presentation.note then
+        presentation.note = "Announce and independently approve the recipient before loot opens. Progression costs "
+            ..addon.Rulesets.AssignmentCost(ledger.state,"progression").." DKP; resistance costs "
+            ..addon.Rulesets.AssignmentCost(ledger.state,"resistance").." DKP. Neither can create debt."
+    end
     form.derive = nil
     form.title:SetText((ledger and ledger.practice and "TEST MODE | " or "")
         ..(presentation.title or command=="lock" and "Lock tier permanently? Record confirms; close cancels."
@@ -1669,9 +1688,9 @@ local function youLine()
     local balanceOK, balance = pcall(addon.Rules.Balance, a)
     local points = balanceOK and (balance .. " DKP") or "DKP unreadable"
     if s.config then
-        local capOK, cap = pcall(addon.Rules.Cap, s, a)
-        if addon.Rulesets.PWB(s) then points = points .. " (no cap)"
-        elseif capOK and cap == math.huge then points = points .. " (cap: verify rank)"
+        local capOK, cap = pcall(addon.Rulesets.CapText, s, a)
+        if capOK and cap == "No cap" then points = points .. " (no cap)"
+        elseif capOK and cap == "Unverified" then points = points .. " (cap: verify rank)"
         elseif capOK then points = points .. " (cap " .. cap .. ")" end
     end
     parts[#parts + 1] = points
@@ -2007,12 +2026,12 @@ local ACTIONS = {
         hosting=true,action=runCommand("publish")},
     {label="Stop popups",terms="network off stop popup disconnect",role="lootmasters",write=true,noPractice=true,
         action=runCommand("networkoff")},
-    {label="Record raid penalty",terms="penalty late absent consumables",role="officers",pwb=true,
+    {label="Record raid penalty",terms="penalty late absent consumables",role="officers",raidTools=true,penalty=true,
         action=formCommand("raidpenalty")},
     {label="Special loot assignment",terms="legendary progression resistance gear",role="officers",pwb=true,
         action=formCommand("assignment")},
-    {label="Change loot method",terms="loot rules council silent bids",role="leader",v2=true,emptyLoot=true,
-        action=formCommand("lootmethod")},
+    {label="Change loot method",terms="loot rules council cap bid",role="leader",emptyLoot=true,
+        action=function() settings:Show("guild") end},
     {label="Toggle minimap button",terms="minimap button show hide",action=runCommand("minimap")}
 }
 local actionFinder, actionSearch, actionHint, actionRows
@@ -2031,6 +2050,11 @@ local function actionReason(entry)
     if entry.write and not canWrite then return disabledReason or "This PC cannot record guild changes." end
     if entry.noPractice and ledger.practice then return "Popup sharing is unavailable in TEST MODE." end
     if entry.pwb and not addon.Rulesets.PWB(ledger.state) then return "Only available with the council or silent-bid rules." end
+    if entry.raidTools and not addon.Rulesets.RaidTools(ledger.state) then return "Choose a current loot method in Guild rules." end
+    local options=addon.Rulesets.Options(ledger.state)
+    if entry.penalty and options and not options.penaltiesEnabled and not options.consumablesEnabled then
+        return "Reviewed penalties are disabled in Guild rules."
+    end
     if entry.v2 and not addon.Rulesets.V2(ledger.state) then return "Only available with DKP Rules version 2." end
     if entry.emptyLoot and ledger.state.loot then return "Finish the open item in Raid night first." end
     if entry.openLoot and not ledger.state.loot then return "Open an item in Raid night first." end

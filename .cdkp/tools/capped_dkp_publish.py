@@ -82,7 +82,7 @@ PAGE_ACTIVITY = frozenset({
     "boss", "award", "disenchant", "progression", "tradeaward", "adjust", "repair", "creditrepair", "reverse",
     "improper", "week", "depart", "returned", "policy", "adopt", "cap", "appeal", "plan", "lateplan", "farm",
     "settlecredit", "reassign", "cutover", "bank", "account", "rosteradd", "alt", "lootrules", "decay",
-    "ruleset", "specialaward", "lootmethod", "councilaward",
+    "ruleset", "specialaward", "lootmethod", "councilaward", "lootmode", "lootsetting",
 })
 DISCORD_ACTIVITY = PAGE_ACTIVITY - {"account", "rosteradd", "alt"}
 
@@ -101,6 +101,7 @@ SUMMARY_SKIPPED = frozenset({"farm", "start", "finish", "killed", "effective"})
 COUNT_FIELDS = ("present", "items", "bosses", "names")
 
 LABELS = {
+    "lootmode": "Loot method defaults selected", "lootsetting": "Guild rule changed",
     "ruleset": "Ruleset selected", "specialaward": "Special assignment awarded",
     "lootmethod": "Loot method changed", "councilaward": "Council award recorded",
     "setup": "Guild setup recorded", "roles": "Roles changed", "cap": "DKP cap changed",
@@ -142,6 +143,22 @@ RULE_METHODS = {"capped": "PwB Loot: Fixed prices", "auction": "Blind auction"}
 RULE_PRICES = {"full": "the full bid", "second": "the second-highest bid + 1"}
 # PWB DKP Rules (ruleset version 2): the Guild Master switches between these between items.
 LOOT_METHODS = {"council": "Council", "bids": "Silent bids"}
+GUILD_POLICY = "guild-options-v1"
+GUILD_METHODS = {"council": "Loot Council", "capped": "DKP Cap", "bids": "DKP Bid"}
+GUILD_OPTION_LIMITS = {
+    "boss": (0, 1000), "finalBoss": (0, 1000), "fullClear": (0, 1000),
+    "allowance": (1, 1000), "fullCap": (1, 100000), "trialCap": (1, 100000),
+    "decay": (1, 50), "minimum": (1, 1000), "window": (10, 120),
+    "weaponNeed": (1, 10000), "weaponGreed": (0, 10000),
+    "trinketNeed": (1, 10000), "trinketGreed": (0, 10000),
+    "otherNeed": (1, 10000), "otherGreed": (0, 10000),
+    "latePenalty": (1, 1000), "noShowPenalty": (1, 1000), "consumablesPenalty": (1, 1000),
+    "resistanceCost": (0, 10000),
+}
+GUILD_OPTION_TOGGLES = frozenset({
+    "allowanceEnabled", "capEnabled", "decayEnabled", "penaltiesEnabled",
+    "consumablesEnabled", "specialEnabled", "mainSpecFirst",
+})
 PROGRESSION_PRICE = 10
 DKP_RULES_START_ALLOWANCE = 30
 STATUS_TEXT = {"full": "Full member", "trial": "Trial member"}
@@ -1102,9 +1119,31 @@ def linked_summary(event, items):
     return text[:at] + item_link(item, items) + text[end:]
 
 
+def checked_guild_options(options):
+    """Only bounded numbers and booleans can leave the private journal as guild settings."""
+    if not isinstance(options, dict) or set(options) != set(GUILD_OPTION_LIMITS) | GUILD_OPTION_TOGGLES:
+        raise ToolError("Invalid or unsupported guild options; update the publisher before publishing")
+    for key, bounds in GUILD_OPTION_LIMITS.items():
+        if not is_whole(options[key], *bounds):
+            raise ToolError(f"Invalid guild option: {key}")
+    for key in GUILD_OPTION_TOGGLES:
+        if type(options[key]) is not bool:
+            raise ToolError(f"Invalid guild toggle: {key}")
+    return {key: options[key] for key in (*GUILD_OPTION_LIMITS, *sorted(GUILD_OPTION_TOGGLES))}
+
+
 def event_fields(event, runs, character=None):
     kind, data = event["kind"], event["data"]
     result = event.get("result")
+    if kind in ("lootmode", "lootsetting") or kind == "setup" and data.get("rulesPolicy") is not None:
+        method = ("council" if kind == "setup" else data.get("method") if kind == "lootmode"
+                  else result.get("mode") if isinstance(result, dict) else None)
+        if data.get("rulesPolicy") != GUILD_POLICY or method not in GUILD_METHODS:
+            raise ToolError("Unsupported recorded guild rules; update the publisher before publishing")
+        options = checked_guild_options(data.get("options"))
+        if method == "capped" and not options["mainSpecFirst"]:
+            raise ToolError("DKP Cap must retain its Need/Greed eligibility")
+        return {"guildPolicy": GUILD_POLICY, "lootMode": method, "options": options}
     merged = {}
     for source, allowed in ((data, FIELDS), (result if kind != "boss" else None, RESULT_FIELDS)):
         if isinstance(source, dict):
@@ -1176,6 +1215,11 @@ def summarize(kind, label, fields, data=None, result=None):
     """One self-contained sentence per record; kinds without a dedicated sentence start with their label."""
     who = fields.get("character") or fields.get("account")
     raid, run = fields.get("raid"), fields.get("run")
+    if fields.get("guildPolicy") == GUILD_POLICY:
+        options = fields["options"]
+        return (f"Loot rules: {GUILD_METHODS[fields['lootMode']]}, {options['boss']} DKP per boss, "
+                f"{options['finalBoss']} final boss, +{options['fullClear']} full clear; "
+                + (f"{options['decay']}% weekly decay" if options["decayEnabled"] else "weekly decay off"))
     if kind in ("lootrules", "ruleset") and isinstance(data, dict) and rules_summary(data):
         return rules_summary(data)
     if kind == "lootmethod" and fields.get("method") in LOOT_METHODS:
@@ -1704,7 +1748,9 @@ def attendance_section(players):
 def current_rules(events):
     """The newest public loot-rules record, or None while the guild still runs the default Capped DKP."""
     for event in reversed(events or []):
-        if event.get("kind") in ("lootrules", "ruleset") and isinstance(event.get("fields"), dict):
+        fields = event.get("fields")
+        if isinstance(fields, dict) and (event.get("kind") in ("lootrules", "ruleset", "lootmode", "lootsetting")
+                                        or event.get("kind") == "setup" and fields.get("guildPolicy") == GUILD_POLICY):
             return event
     return None
 
@@ -1723,6 +1769,8 @@ def current_loot_method(events, change):
 def loot_system_label(events):
     change = current_rules(events)
     fields = change["fields"] if change else {}
+    if fields.get("guildPolicy") == GUILD_POLICY and fields.get("lootMode") in GUILD_METHODS:
+        return GUILD_METHODS[fields["lootMode"]]
     if fields.get("profile") == "pwb":
         method = current_loot_method(events, change)
         return f"PwB Loot: {LOOT_METHODS[method]}" if method else "PwB Loot: Silent bids (original)"
@@ -1843,11 +1891,133 @@ def dkp_rules_section(method, allowance):
     return page
 
 
+def configurable_rules_section(fields):
+    options = checked_guild_options(fields.get("options"))
+    method = fields.get("lootMode")
+    if method not in GUILD_METHODS:
+        raise ToolError("Unsupported public loot method")
+    priority = ("Main spec comes first; off spec is considered only without a main-spec answer or bid."
+                if options["mainSpecFirst"] else "Both specs compete together.")
+    if method == "council":
+        steps = [
+            "<strong>Answer main spec, off spec or pass</strong> in the popup, raid chat or a whisper.",
+            priority,
+            "<strong>Officers choose the recipient and cost.</strong> A second officer checks; the cost cannot "
+            "exceed the recipient's balance.",
+            "<strong>Nobody wants it?</strong> It goes to the guild bank.",
+        ]
+    elif method == "bids":
+        steps = [
+            f"<strong>Bid privately within {options['window']} seconds.</strong> Use whole numbers, at least "
+            f"{options['minimum']} DKP, and never more than your balance.",
+            priority,
+            "<strong>Highest eligible bid wins and pays its bid.</strong> Bids lock at the deadline; ties /roll.",
+            "<strong>No bids?</strong> The item goes to the guild bank free.",
+        ]
+    else:
+        steps = [
+            "<strong>Choose Need or Greed.</strong> The fixed price is shown when the item opens.",
+            "<strong>Eligible Need comes first.</strong> The five priority groups and their debt rules stay fixed.",
+            "<strong>Highest DKP in the first eligible group wins.</strong> Exact ties /roll.",
+            "<strong>Then Greed.</strong> Full members go before Trials; unclaimed items follow the recorded "
+            "guild-bank or disenchant decision.",
+        ]
+    facts = [
+        ("Each non-final boss", f"{options['boss']} DKP"),
+        ("Final boss", f"{options['finalBoss']} DKP"),
+        ("Personal full clear", f"+{options['fullClear']} DKP per raid, per week"),
+        ("First raid", f"{options['allowance']} DKP once" if options["allowanceEnabled"] else "Allowance off"),
+        ("Balance caps", f"Full {options['fullCap']}; Trial {options['trialCap']} DKP"
+         if options["capEnabled"] else "No balance cap"),
+        ("Weekly decay", f"{options['decay']}%; deduction rounded down" if options["decayEnabled"] else "Off"),
+    ]
+    if method == "bids":
+        facts += [("Minimum bid", f"{options['minimum']} DKP"), ("Bid deadline", f"{options['window']} seconds"),
+                  ("Loot cost", "Your winning bid")]
+    elif method == "council":
+        facts.append(("Loot cost", "Officers set it; within your balance"))
+    else:
+        facts += [
+            ("Weapon Need / Greed", f"{options['weaponNeed']} / {options['weaponGreed']} DKP"),
+            ("Trinket or token Need / Greed", f"{options['trinketNeed']} / {options['trinketGreed']} DKP"),
+            ("Other gear Need / Greed", f"{options['otherNeed']} / {options['otherGreed']} DKP"),
+        ]
+    page = [
+        '<section class="loot-guide" aria-labelledby="rules"><h2 id="rules">How our loot works</h2>',
+        f'<p class="rules-intro"><strong>Current rules:</strong> {GUILD_METHODS[method]}. '
+        'These are the guild&apos;s recorded settings, not just addon defaults.</p>',
+        '<div class="rules-overview"><div><h3>How loot is decided</h3><ol class="rules-steps">',
+        *[f"<li>{step}</li>" for step in steps],
+        '</ol><p class="note">One person shares one balance across linked characters. Bench time earns no DKP.</p></div>',
+        '<div><h3>DKP at a glance</h3><dl class="rules-facts">',
+        *[f"<div><dt>{label}</dt><dd>{value}</dd></div>" for label, value in facts],
+        '</dl></div></div><h3>Details</h3>',
+        '<details class="rules-detail"><summary>Earning, linked characters &amp; weekly decay</summary>',
+        '<p>Join late: earn only for bosses you attend. A personal full clear requires every boss in that raid '
+        'during the weekly lockout. A first-raid allowance, when enabled, is paid once per shared account at its '
+        'first confirmed boss participation; linked alts do not receive it again.</p>',
+        ('<p>DKP Cap keeps the first earning group for each raid and week. Farm earnings are halved, with cumulative '
+         'rounding up; farm clears have no full-clear bonus.</p>' if method == "capped" else
+         '<p>Raid earnings and full-clear credit continue normally during Loot Council.</p>'),
+        ('<p>Each fixed server reset deducts the configured percentage of positive DKP, rounded down. '
+         'Held earnings are treated as if paid in; missed reset charges catch up.</p>' if options["decayEnabled"]
+         else '<p>Weekly decay is off.</p>'),
+        '<p>Enabling or lowering a cap is refused while a balance exceeds it. Officers must explicitly reconcile '
+        'those balances first. Earnings and refunds above an enabled cap are forfeited.</p></details>',
+        '<details class="rules-detail"><summary>Eligibility, ties &amp; rule changes</summary>',
+    ]
+    if method == "capped":
+        page += [
+            '<p>Full members retain the five Need groups and normal &minus;100 floor; an eligible major-upgrade '
+            'exception can reach &minus;200. Trials use Greed only and cannot go below zero. Full-member Greed '
+            'takes priority over Trials. Free non-gear items stay free and use /roll.</p>',
+            '<p>With special assignments enabled, the existing capped progression allocation still costs half '
+            'the Need price, rounded up, with its &minus;150 floor. Progression Need follows its existing '
+            '&minus;200 limit and weekly Need flag.</p>',
+        ]
+    else:
+        page += [f"<p>{priority} Balances never go below zero. Paid awards require a verified membership rank "
+                 "and settled earnings.</p>",
+                 '<p>Tied top bids /roll and the winner pays the tied bid. A valid roll survives a missed '
+                 'repeat call. Bids, tie rolls and council answers stay private.</p>']
+    page += [
+        '<p>The Guild Master chooses Loot Council, DKP Cap or DKP Bid in Settings. Choosing a method loads its '
+        'defaults; numbers and toggles can then be customized. Changes are recorded before the week&apos;s first '
+        'confirmed boss and apply prospectively. Old records are never migrated automatically.</p></details>',
+        '<details class="rules-detail"><summary>Special loot &amp; costs</summary>',
+        ("<p>Progression allocation costs half the Need price, rounded up, and may reach &minus;150 DKP. "
+         "The special-assignment toggle enables or disables this existing capped exception.</p>"
+         if options["specialEnabled"] and method == "capped" else
+         f"<p>Officer assignments: progression {options['minimum'] if method == 'bids' else 10} DKP"
+         f"{' (the configured minimum bid)' if method == 'bids' else ''}; resistance "
+         f"{options['resistanceCost']} DKP. Legendaries are decided by officer council. Recipients and costs are "
+         "announced, independently checked and cannot create debt.</p>" if options["specialEnabled"]
+         else "<p>Special assignments are off.</p>"),
+        '</details><details class="rules-detail"><summary>Penalties &amp; notice</summary>',
+        (f"<p>Reviewed penalties: 15+ minutes late without notice, &minus;{options['latePenalty']} DKP; "
+         f"no-show without notice, &minus;{options['noShowPenalty']} DKP. They never stack. Discord notice at least "
+         "60 minutes before excuses lateness or absence.</p>" if options["penaltiesEnabled"]
+         else "<p>Late / no-show penalties: off.</p>"),
+        (f"<p>Reviewed missing-consumables penalty: &minus;{options['consumablesPenalty']} DKP per raid night. "
+         "Only an explicit officer excuse waives it; bag checks never deduct DKP automatically.</p>"
+         if options["consumablesEnabled"] else "<p>Consumables penalty: off.</p>"),
+        '<p>Penalties take only positive DKP, stopping at zero. Existing negative balances are unchanged. '
+        'Incidents and officer evidence stay private.</p></details>',
+        '<h3>Fair play</h3><p>No trading or gifting DKP and no deals to rig bids. Officers keep the records; '
+        'balances are public. Reversed awards and returned DKP remain in the public award history.</p>',
+        '<p class="note">Officer notes, identities and council reasoning stay private. Officers verify eligibility '
+        'and handovers; this page does not enforce in-game loot.</p></section>',
+    ]
+    return page
+
+
 def loot_rules_section(events=None, *, pending=False):
     """Member-facing summary of the Capped DKP Loot Rules as the guild runs them, checked 2026-11-21.
 
     A recorded loot-rules change (for example a switch to Blind auction or weekly decay) is shown first."""
     change = current_rules(events)
+    if change and change["fields"].get("guildPolicy") == GUILD_POLICY:
+        return configurable_rules_section(change["fields"])
     if pending and change is None:
         return dkp_rules_section(None, DKP_RULES_START_ALLOWANCE)
     if change and change["fields"].get("profile") == "pwb" and change["fields"].get("version") == 2:

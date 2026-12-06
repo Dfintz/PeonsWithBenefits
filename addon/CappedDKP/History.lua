@@ -29,7 +29,8 @@ local actionLabels = {
     nightend="Raid night finished", raidpenalty="Raid incident reviewed",
     assignment="Special assignment announced", specialaward="Special assignment awarded",
     bidreceipt="Private bid receipt", confirmbids="Locked bids checked",
-    lootmethod="Loot method changed", councilanswer="Council answer recorded",
+    lootmethod="Loot method changed", lootmode="Loot method defaults selected",lootsetting="Guild rule changed",
+    councilanswer="Council answer recorded",
     councilaward="Council award recorded"
 }
 

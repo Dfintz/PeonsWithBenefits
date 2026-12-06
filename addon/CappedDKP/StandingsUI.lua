@@ -25,7 +25,9 @@ function UI.New(ledger,report,openHistory,status,openForm,run)
         local value=record.membershipStatus
         if value=="full" then return "Full member" end
         if value=="trial" then
-            if addon.Rulesets.PWB(ledger.state) then return "Trial (no cap, floor 0)" end
+            if addon.Rulesets.CapForStatus(ledger.state,"trial")==math.huge then
+                return "Trial (no cap, floor "..tostring(record.normalFloor)..")"
+            end
             return "Trial (cap "..tostring(record.activeCap)..", floor "..tostring(record.normalFloor)..")"
         end
         if value=="unverified" then return "Rank not verified" end

@@ -260,7 +260,6 @@ local function readableBalances(ledger)
     table.sort(ids)
     local lines = {"== BALANCES (one line per shared account; its characters share this balance) =="}
     if #ids == 0 then lines[2] = "No accounts yet." end
-    local pwb = addon.Rulesets and addon.Rulesets.PWB(s)
     for _, id in ipairs(ids) do
         local account = s.accounts[id]
         local points = addon.Models.PointInfo.Attach(addon.Copy(account.points))
@@ -271,7 +270,8 @@ local function readableBalances(ledger)
             id .. ": " .. points:Balance() .. " DKP",
             "Need this week " .. (next(account.needs) and "yes" or "no"),
             "membership " .. addon.Rules.Status(s, account),
-            pwb and "no cap" or addon.Policy.Active(s) and not addon.Policy.Known(account) and "cap UNVERIFIED"
+            addon.Rulesets.CapText(s,account)=="No cap" and "no cap"
+                or addon.Policy.Active(s) and not addon.Policy.Known(account) and "cap UNVERIFIED"
                 or cap == math.huge and "no cap" or "cap " .. cap,
             floor == -math.huge and "no floor" or "floor " .. floor,
             "forfeited " .. (earnings + refunds + overCap) .. " (earnings " .. earnings .. ", refunds " .. refunds
@@ -294,7 +294,11 @@ function Console.State(ledger, now)
         lines[#lines + 1] = "NOT CONFIGURED. Confirm the cap, then setup. See help."
         return table.concat(lines, "\n")
     end
-    lines[#lines + 1] = (addon.Rulesets.PWB(s) and "No balance cap" or "Adopted cap: " .. s.config.cap)
+    local options=addon.Rulesets.Options(s)
+    local capText=options and (options.capEnabled
+        and ("Balance caps: Full "..options.fullCap..", Trial "..options.trialCap) or "No balance cap")
+        or (addon.Rulesets.PWB(s) and "No balance cap" or "Adopted cap: " .. s.config.cap)
+    lines[#lines + 1] = capText
         .. "  Guild Raid Leader: " .. s.config.leader
     if s.config.roleRanks then
         for _, role in ipairs({"officers", "lootmasters", "raidleaders"}) do
@@ -347,7 +351,7 @@ function Console.State(ledger, now)
         end
         if loot.auction and loot.auction.price and loot.winner then
             lines[#lines + 1] = "Auction price: " .. loot.auction.price .. " DKP ("
-                .. (loot.auction.group == "ms" and "main spec" or "off spec") .. " bids)"
+                .. (loot.auction.group == "all" and "pooled spec" or loot.auction.group == "ms" and "main spec" or "off spec") .. " bids)"
         end
         if not (loot.council or loot.auction) then
             lines[#lines + 1] = "Resolution phase: " .. (loot.rot and "ROT-PREVENTION NEED (published list)" or "ordinary floor-compliant claims")

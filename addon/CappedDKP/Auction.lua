@@ -10,6 +10,7 @@ A.DECAY_POLICY = "server-reset-v1"
 -- held-v1 entries decay them as if paid in; held-v2 entries (written now) also take what would go over the cap.
 A.HELD_DECAY, A.HELD_DECAY_V1 = "held-v2", "held-v1"
 A.LATE_CREDIT_DECAY = "reset-v1"
+A.GUILD_LATE_DECAY = "guild-reset-v1"
 
 A.DEFAULTS = {method = "capped", price = "second", minimum = 10, window = 30, decay = 0}
 A.LIMITS = {minimum = {1, 1000}, window = {10, 120}, decay = {0, 50}}
@@ -50,7 +51,7 @@ function A.ResetDue(s, time)
 end
 
 function A.Describe(s)
-    if addon.Rulesets and addon.Rulesets.PWB(s) then return addon.Rulesets.Describe(s) end
+    if addon.Rulesets and (addon.Rulesets.PWB(s) or addon.Rulesets.Options(s)) then return addon.Rulesets.Describe(s) end
     local c = A.Config(s)
     local lines = {}
     if c.method == "auction" then
@@ -97,14 +98,17 @@ end
 function A.Open(s, loot)
     local S = addon.Rulesets
     local pwb = S and S.PWB(s)
+    local options = S and S.Options(s)
     if pwb and S.Method(s) == "council" then
-        loot.council = {answers = {}}
+        loot.council = {answers = {}, mainSpecFirst=options and options.mainSpecFirst,
+            guildPolicy=options and S.CUSTOM_POLICY}
         return
     end
     if not A.Active(s) or loot.kind == "nongear" and not pwb then return end
     local c = A.Config(s)
     loot.auction = {rule = c.price, minimum = c.minimum, window = c.window, profile = pwb and "pwb" or nil,
-        version = pwb and S.V2(s) and 2 or nil}
+        version = pwb and S.V2(s) and 2 or nil, guildPolicy=options and S.CUSTOM_POLICY,
+        mainSpecFirst=options and options.mainSpecFirst}
 end
 
 local function context(s, e)
@@ -163,6 +167,11 @@ function A.Ranked(s, loot)
     end
     local group, spec = ms, "ms"
     if #ms == 0 then group, spec = os, "os" end
+    if loot.auction.mainSpecFirst == false then
+        group,spec = {}, "all"
+        for _, id in ipairs(ms) do group[#group+1] = id end
+        for _, id in ipairs(os) do group[#group+1] = id end
+    end
     table.sort(group, function(x, y)
         local a, b = loot.claims[x].bid, loot.claims[y].bid
         if a ~= b then return a > b end
@@ -300,13 +309,25 @@ local function decayBalances(s, percent, resets)
     return rows
 end
 
--- Keep the effective balance at each reset so backdated PwB earnings share that reset's rounding.
-local function rememberResets(s, d, percent)
-    if not (addon.Rulesets and addon.Rulesets.PWB(s)) then return end
-    local balances = {}
+local function guildCaps(s)
+    local options = addon.Rulesets and addon.Rulesets.Options(s)
+    if options then return {full=options.capEnabled and options.fullCap or 0,
+        trial=options.capEnabled and options.trialCap or 0} end
+end
+
+-- Keep the effective balance at each reset so backdated earnings share that reset's rounding.
+local function rememberResets(s, d, percent, entry)
+    local options = addon.Rulesets and addon.Rulesets.Options(s)
+    if not (addon.Rulesets and addon.Rulesets.PWB(s) or options) then return end
+    local balances,caps = {}, options and {} or nil
     for id, a in pairs(s.accounts) do
         balances[id] = not a.departed and R.Balance(a) or false
+        if caps then
+            local cap = R.Cap(s,a)
+            caps[id] = cap == math.huge and 0 or cap
+        end
     end
+    local paid = options and addon.Copy(balances)
     if d.heldDecay then
         for _, record in pairs(s.pendingCredits or {}) do
             local a = s.accounts[record.account]
@@ -317,28 +338,52 @@ local function rememberResets(s, d, percent)
         end
     end
     s.resetCreditHistory = s.resetCreditHistory or {}
+    if caps then
+        for id,cap in pairs(caps) do
+            if cap > 0 and balances[id] then balances[id] = math.min(balances[id],cap) end
+        end
+    end
     for index = 1, d.resets do
         local history = s.resetCreditHistory
         history[#history + 1] = {time = d.firstReset + (index - 1) * WEEK, percent = percent,
-            balances = addon.Copy(balances), late = {}}
+            balances = addon.Copy(balances), caps=addon.Copy(caps), late = {},
+            entry=options and entry or nil, paidBalances=addon.Copy(paid),
+            heldDecay=options and d.heldDecay or nil, limits=guildCaps(s)}
         for id, balance in pairs(balances) do
             if balance then balances[id] = balance - compounded(balance, percent, 1) end
+        end
+        for id, balance in pairs(paid or {}) do
+            if balance then paid[id] = balance - compounded(balance, percent, 1) end
         end
     end
 end
 
-function A.LateCredit(s, id, amount, killed)
-    local remaining = amount
+function A.LateCredit(s, id, amount, killed, capAware)
+    local remaining,forfeited,steps = amount,0,{}
     for _, reset in ipairs(s.resetCreditHistory or {}) do
         if reset.time > killed and reset.balances[id] ~= false then
+            if capAware and reset.paidBalances and reset.heldDecay == A.HELD_DECAY then
+                steps[#steps+1] = {entry=reset.entry, reset=reset.time,
+                    balance=reset.paidBalances[id] or 0, percent=reset.percent, resets=1,
+                    caps=addon.Copy(reset.limits)}
+            end
             local earlier = reset.late[id] or 0
             local balance = (reset.balances[id] or 0) + earlier
+            local cap = capAware and reset.caps and reset.caps[id]
+            if cap == 0 and reset.limits then
+                local known = addon.Policy.Known(s.accounts[id])
+                if known then cap = reset.limits[known.status] end
+            end
+            if cap and cap > 0 then
+                local lost = math.max(0,remaining-math.max(0,cap-balance))
+                remaining,forfeited = remaining-lost,forfeited+lost
+            end
             local loss = compounded(balance + remaining, reset.percent, 1) - compounded(balance, reset.percent, 1)
             reset.late[id] = earlier + remaining
             remaining = remaining - loss
         end
     end
-    return remaining, amount - remaining
+    return remaining, amount - remaining - forfeited, forfeited, steps
 end
 
 local function killOrder(left, right)
@@ -389,7 +434,7 @@ end
 
 -- Departed players and reconciliation holds stay frozen. held-v1 never caps and skips emptied records;
 -- held-v2 caps at the account's current cap and records each charge, so settlement can apply the verified cap.
-local function decayHeld(s, percent, resets, version, entry)
+local function decayHeld(s, percent, resets, version, entry, reset)
     local v2, accounts = version == A.HELD_DECAY, {}
     for token, record in pairs(s.pendingCredits or {}) do
         local a = s.accounts[record.account]
@@ -412,7 +457,8 @@ local function decayHeld(s, percent, resets, version, entry)
                 record.held2 = record.held2
                     or {base = record.amount, earned = record.earned, decayed = record.decayed, steps = {}}
                 local steps = record.held2.steps
-                steps[#steps + 1] = {entry = entry, balance = balance, percent = percent, resets = resets}
+                steps[#steps + 1] = {entry = entry, balance = balance, percent = percent, resets = resets,
+                    reset = reset, caps = reset and guildCaps(s) or nil}
             end
             if item.share + item.take > 0 then
                 record.earned = record.earned or record.amount
@@ -430,9 +476,10 @@ local function decayHeld(s, percent, resets, version, entry)
 end
 
 -- Settlement assumes the verified rank for the whole pending period, so it reruns every held-v2 charge on an
--- account's records with the cap at release and each charge's recorded balance. With the cap unchanged this
+-- account's records with the cap at release (or recorded guild limits) and each charge's recorded balance.
+-- With the cap unchanged this
 -- reproduces the charges exactly; a rank verified after a reset has its cap applied to that reset too.
-function A.ReplayHeld(list, cap)
+function A.ReplayHeld(list, cap, status)
     local groups, order, items = {}, {}, {}
     for _, entry in ipairs(list) do
         local held2 = entry.record.held2
@@ -440,20 +487,27 @@ function A.ReplayHeld(list, cap)
             local item = {token = entry.token, record = entry.record, amount = held2.base, shares = 0, takes = 0}
             items[#items + 1] = item
             for _, step in ipairs(held2.steps) do
-                local group = groups[step.entry]
+                local charges = groups[step.entry]
+                if not charges then charges = {}; groups[step.entry] = charges end
+                local key = step.reset or 0
+                local group = charges[key]
                 if not group then
                     group = {step = step, list = {}}
-                    groups[step.entry] = group
-                    order[#order + 1] = step.entry
+                    charges[key] = group
+                    order[#order + 1] = group
                 end
                 group.list[#group.list + 1] = item
             end
         end
     end
-    table.sort(order)
-    for _, id in ipairs(order) do
-        local group = groups[id]
-        heldStep(group.list, group.step.balance, cap, group.step.percent, group.step.resets)
+    table.sort(order, function(left,right)
+        if left.step.entry ~= right.step.entry then return left.step.entry < right.step.entry end
+        return (left.step.reset or 0) < (right.step.reset or 0)
+    end)
+    for _, group in ipairs(order) do
+        local historical = group.step.caps and group.step.caps[status]
+        local limit = historical and (historical == 0 and math.huge or historical) or cap
+        heldStep(group.list, group.step.balance, limit, group.step.percent, group.step.resets)
         for _, item in ipairs(group.list) do
             item.shares, item.takes = item.shares + item.share, item.takes + item.take
             item.amount = item.amount - item.share - item.take
@@ -477,6 +531,17 @@ function A.HeldNote(record)
     if #parts > 0 then return record.earned .. " earned, " .. table.concat(parts, ", ") end
 end
 
+local function mergeDecayRows(total, rows)
+    for id, row in pairs(rows) do
+        local previous = total[id]
+        if previous then
+            previous.decayed = previous.decayed + row.decayed
+            previous.balance, previous.held = row.balance, row.held
+            if row.capped then previous.capped = (previous.capped or 0) + row.capped end
+        else total[id] = row end
+    end
+end
+
 -- A separate journal entry keeps reset charges independent of manual raid-week setup.
 function A.handlers.decay(s, e, d)
     R.RequireRole(s, e.actor, "lootmasters")
@@ -487,10 +552,24 @@ function A.handlers.decay(s, e, d)
     Check(d.firstReset == due.firstReset and d.lastReset == due.lastReset and d.resets == due.resets,
         "Decay must cover exactly the due fixed server resets")
     local c = s.config.lootRules
-    rememberResets(s, d, c.decay)
+    rememberResets(s, d, c.decay, e.id)
     -- Held earnings are measured against the balance before this charge.
-    local held = d.heldDecay and decayHeld(s, c.decay, due.resets, d.heldDecay, e.id)
-    e.result = {decayPercent = c.decay, decay = decayBalances(s, c.decay, due.resets),
+    local held, decay
+    if addon.Rulesets and addon.Rulesets.Options(s) then
+        held, decay = {}, {}
+        -- Individual reset identities let late confirmations join the same historical held charge.
+        for index = 1, due.resets do
+            if d.heldDecay then
+                mergeDecayRows(held, decayHeld(s, c.decay, 1, d.heldDecay, e.id,
+                    due.firstReset + (index-1)*WEEK))
+            end
+            mergeDecayRows(decay, decayBalances(s, c.decay, 1))
+        end
+    else
+        held = d.heldDecay and decayHeld(s, c.decay, due.resets, d.heldDecay, e.id)
+        decay = decayBalances(s, c.decay, due.resets)
+    end
+    e.result = {decayPercent = c.decay, decay = decay,
         firstReset = due.firstReset, lastReset = due.lastReset, resets = due.resets}
     if held and next(held) then e.result.held = held end
     c.decayPolicy, c.nextDecay = A.DECAY_POLICY, due.lastReset + WEEK

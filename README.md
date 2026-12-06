@@ -65,6 +65,16 @@ Scheduled runs often start late when GitHub is busy, so raid sign-up counts can 
 
 Until the private ledger first mirrors `data/`, the page says the standings are awaiting their first publication.
 
+## Configurable guild rules (addon and uploader 0.1.55)
+
+The Loot rules tab renders the last published **Loot Council**, **DKP Cap** or
+**DKP Bid** method and its recorded earnings, prices, caps, decay and optional
+rules. Switching methods loads that method's defaults; the Guild Master can then
+customize bounded settings in the addon. Historical records remain unchanged.
+Without a publication, the page does not claim that a method has been activated.
+Update the toolkit with the scaffold as well as the uploader; uploading data
+alone does not replace the page renderer.
+
 ## One-time setup
 
 The repository owner does this once. None of it is done for you.

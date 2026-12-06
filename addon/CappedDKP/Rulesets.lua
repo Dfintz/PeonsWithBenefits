@@ -17,6 +17,135 @@ function S.PWB(s) return S.Profile(s) == "pwb" end
 S.METHODS = {council = "Council", bids = "Silent bids"}
 -- Council answers may also come from raid chat: unlike a bid, an answer is not secret.
 S.COUNCIL_SOURCES = {popup = true, raid = true, whisper = true, manual = true}
+S.CUSTOM_POLICY = "guild-options-v1"
+S.MODE_NAMES = {council="Loot Council", capped="DKP Cap", bids="DKP Bid"}
+S.OPTION_ORDER = {"boss","finalBoss","fullClear","allowanceEnabled","allowance","capEnabled","fullCap","trialCap",
+    "decayEnabled","decay","minimum","window","weaponNeed","weaponGreed","trinketNeed","trinketGreed",
+    "otherNeed","otherGreed","penaltiesEnabled","latePenalty","noShowPenalty","consumablesEnabled",
+    "consumablesPenalty","specialEnabled","resistanceCost","mainSpecFirst"}
+S.OPTION_FIELDS = {
+    boss={"Boss DKP",0,1000}, finalBoss={"Final boss DKP",0,1000}, fullClear={"Full-clear bonus",0,1000},
+    allowanceEnabled={"First-raid allowance"}, allowance={"First-raid DKP",1,1000},
+    capEnabled={"Balance caps"}, fullCap={"Full-member cap",1,100000}, trialCap={"Trial cap",1,100000},
+    decayEnabled={"Weekly decay"}, decay={"Weekly decay (%)",1,50},
+    minimum={"Minimum bid",1,1000}, window={"Bid window (seconds)",10,120},
+    weaponNeed={"Weapon Need",1,10000}, weaponGreed={"Weapon Greed",0,10000},
+    trinketNeed={"Trinket / token Need",1,10000}, trinketGreed={"Trinket / token Greed",0,10000},
+    otherNeed={"Other gear Need",1,10000}, otherGreed={"Other gear Greed",0,10000},
+    penaltiesEnabled={"Late / no-show penalties"}, latePenalty={"Late penalty",1,1000},
+    noShowPenalty={"No-show penalty",1,1000}, consumablesEnabled={"Reviewed consumables penalty"},
+    consumablesPenalty={"Consumables penalty",1,1000}, specialEnabled={"Special assignments"},
+    resistanceCost={"Resistance assignment cost",0,10000},
+    mainSpecFirst={"Main spec before off spec"},
+}
+
+function S.Options(s)
+    local profile = s.config and s.config.profile
+    return profile and profile.policy == S.CUSTOM_POLICY and profile.options or nil
+end
+
+function S.Defaults(method)
+    Check(S.MODE_NAMES[method], "Choose Loot Council, DKP Cap or DKP Bid")
+    local capped = method == "capped"
+    return {boss=capped and 5 or 2, finalBoss=capped and 10 or 2, fullClear=capped and 5 or 2,
+        allowanceEnabled=not capped, allowance=30, capEnabled=capped, fullCap=280, trialCap=100,
+        decayEnabled=not capped, decay=20, minimum=10, window=30,
+        weaponNeed=100,weaponGreed=20,trinketNeed=75,trinketGreed=15,otherNeed=50,otherGreed=10,
+        penaltiesEnabled=not capped,latePenalty=5,noShowPenalty=15,consumablesEnabled=not capped,
+        consumablesPenalty=5,specialEnabled=true,resistanceCost=0,mainSpecFirst=true}
+end
+
+function S.OptionValue(key, value)
+    local field = S.OPTION_FIELDS[key]
+    Check(field, "Unknown guild rule")
+    if field[2] then
+        value = tonumber(value)
+        Integer(value, field[1], field[2])
+        Check(value <= field[3], field[1] .. " must be at most " .. field[3])
+    else
+        Check(value == "true" or value == "false" or type(value) == "boolean", field[1] .. " must be on or off")
+        value = value == true or value == "true"
+    end
+    return value
+end
+
+function S.PrepareOptions(s, kind, d)
+    if kind == "setup" or kind == "lootmode" then return S.Defaults(kind == "setup" and "council" or d.method) end
+    local current = S.Options(s)
+    Check(current, "Choose a loot method before customizing guild rules")
+    local options = addon.Copy(current)
+    options[d.key] = S.OptionValue(d.key, d.value)
+    return options
+end
+
+function S.CapForStatus(s, status, options)
+    options = options or S.Options(s)
+    if options then return options.capEnabled and (status == "full" and options.fullCap or options.trialCap) or math.huge end
+    return S.PWB(s) and math.huge or math.min(s.config.cap, status == "full" and 280 or 100)
+end
+
+function S.Specials(s)
+    local options = S.Options(s)
+    return S.PWB(s) and (not options or options.specialEnabled)
+end
+
+function S.AssignmentCost(s, kind)
+    local options = S.Options(s)
+    if kind == "progression" then
+        return options and S.Method(s) == "bids" and options.minimum or 10
+    elseif kind == "resistance" then
+        return options and options.resistanceCost or 0
+    end
+end
+
+function S.RaidTools(s) return S.PWB(s) or S.Options(s) ~= nil end
+
+function S.UsesNights(s)
+    local options = S.Options(s)
+    return S.PWB(s) or options and (options.penaltiesEnabled or options.consumablesEnabled) or false
+end
+
+local function configure(s, e, method, options)
+    local expected = S.PrepareOptions(s, e.kind, e.data)
+    Check(e.data.rulesPolicy == S.CUSTOM_POLICY, "Unsupported guild rules; update the addon")
+    Check(type(options) == "table", "Recorded guild options required")
+    for key, value in pairs(options) do
+        Check(S.OPTION_FIELDS[key] and value == expected[key], "Guild options differ from the requested change")
+    end
+    for key, value in pairs(expected) do Check(options[key] == value, "Missing recorded guild option: " .. key) end
+    Check(method ~= "capped" or options.mainSpecFirst, "DKP Cap keeps its Need/Greed eligibility and priorities")
+    for _, a in pairs(s.accounts) do
+        Check(method == "capped" or R.Balance(a) >= 0, "Reconcile negative balances before Council or DKP Bid")
+        if options.capEnabled then
+            local ranks = e.data.membershipSnapshot and e.data.membershipSnapshot.ranks or {}
+            local rank = ranks[a.membershipCharacter]
+            local status = rank and s.config.rankMappings[rank] or R.Status(s,a)
+            Check(R.Balance(a) <= S.CapForStatus(s,status,options),
+                "Balance exceeds the new cap; explicitly reconcile it before changing guild rules")
+        end
+    end
+    addon.Auction.handlers.lootrules(s,e,{method=method=="capped" and "capped" or "auction",
+        price="full",minimum=options.minimum,window=options.window,decay=options.decayEnabled and options.decay or 0,
+        decayPolicy=addon.Auction.DECAY_POLICY,reason=e.data.reason or "New guild defaults"})
+    s.config.profile = {name=method=="capped" and "capped" or "pwb",version=3,method=method~="capped" and method or nil,
+        mode=method,policy=S.CUSTOM_POLICY,options=addon.Copy(options),
+        allowance=options.allowanceEnabled and options.allowance or 0,entry=e.id,time=e.time}
+    s.config.cap = options.fullCap
+    for _, a in pairs(s.accounts) do
+        local known = addon.Policy.Known(a)
+        if known then
+            local cap = S.CapForStatus(s,known.status)
+            known.cap = cap == math.huge and 0 or cap
+            a.activeCap = known.cap
+        end
+    end
+    for _, run in pairs(s.runs) do
+        if s.week and run.week == s.week.start and not next(run.bosses) then
+            run.profile,run.allowance,run.guildOptions = S.Profile(s),s.config.profile.allowance,addon.Copy(options)
+        end
+    end
+    e.result = addon.Copy(s.config.profile)
+end
 
 function S.Version(s)
     return s.config and s.config.profile and s.config.profile.version or 1
@@ -29,6 +158,7 @@ function S.Method(s)
 end
 
 function S.Label(s)
+    if S.Options(s) then return S.MODE_NAMES[s.config.profile.mode] end
     local method = S.Method(s)
     return method and ("PwB Loot: " .. S.METHODS[method]) or S.NAMES[S.Profile(s)]
 end
@@ -44,7 +174,7 @@ function S.Allowance(s, a)
 end
 
 function S.CapText(s, a)
-    if S.PWB(s) then return "No cap" end
+    if (S.PWB(s) or S.Options(s)) and S.CapForStatus(s,"full") == math.huge then return "No cap" end
     return addon.Policy.Known(a) and tostring(R.Cap(s, a)) or "Unverified"
 end
 
@@ -62,6 +192,36 @@ local function noActivity(s)
         Check(not s.week or run.week ~= s.week.start or not next(run.bosses),
             "Change the ruleset before this week's first confirmed boss; finish this week under its existing rules")
     end
+end
+
+local function optionsChange(s, e)
+    R.Idle(s)
+    R.RequireRole(s,e.actor,"leader")
+    Check(addon.Policy.Active(s), "Switch to new rules before choosing a method")
+    Text(e.data.reason,"Approved guild rule change")
+    noActivity(s)
+    for id,a in pairs(s.accounts) do
+        Check(not addon.Policy.Pending(s,id), "Settle pending earnings before changing guild rules")
+        for _,credit in pairs(a.credits) do
+            Check(not next(credit.bosses), "Change guild rules before this week's first confirmed boss credit")
+        end
+    end
+end
+
+function S.ConfigurationBlock(s, actor)
+    local ok,reason = pcall(optionsChange,s,{actor=actor,data={reason="Guild settings availability"}})
+    return not ok and tostring(reason) or nil
+end
+
+function S.handlers.lootmode(s,e,d)
+    optionsChange(s,e)
+    configure(s,e,d.method,d.options)
+end
+
+function S.handlers.lootsetting(s,e,d)
+    optionsChange(s,e)
+    Check(S.Options(s), "Choose a loot method before customizing guild rules")
+    configure(s,e,s.config.profile.mode,d.options)
 end
 
 function S.handlers.ruleset(s, e, d)
@@ -121,7 +281,42 @@ function S.Describe(s)
     if not s.config then return "Loot system unknown: no guild records on this PC. Check Loot rules on the guild page." end
     local allowance = s.config and s.config.profile and s.config.profile.allowance or 0
     local lines = {"Loot system: " .. S.Label(s) .. "."}
-    if S.V2(s) then
+    local options = S.Options(s)
+    if options then
+        lines[#lines+1] = "Earn "..options.boss.." per boss, "..options.finalBoss.." for the final boss, plus "
+            ..options.fullClear.." for a personal full clear. Bench: 0."
+        lines[#lines+1] = options.capEnabled and ("Balance caps: Full "..options.fullCap.."; Trial "..options.trialCap..".")
+            or "Balance cap: off."
+        if S.Profile(s) == "capped" then
+            lines[#lines+1] = "Need / Greed prices: weapon "..options.weaponNeed.." / "..options.weaponGreed
+                ..", trinket or token "..options.trinketNeed.." / "..options.trinketGreed
+                ..", other gear "..options.otherNeed.." / "..options.otherGreed.."."
+            lines[#lines+1] = "The five Need groups, debt floors, Greed eligibility and farm-credit rules stay unchanged."
+        elseif S.Method(s) == "council" then
+            lines[#lines+1] = "Officers choose the recipient and cost, with an independent check. Cost cannot exceed their DKP."
+        else
+            lines[#lines+1] = "Silent bids: minimum "..options.minimum.." whole DKP; "..options.window
+                .." seconds. Highest eligible bid wins and pays its bid. Ties /roll; no bids: guild bank."
+        end
+        if S.Profile(s) ~= "capped" then
+            lines[#lines+1] = options.mainSpecFirst and "Main spec comes before off spec. No debt."
+                or "Main and off spec compete together. No debt."
+        end
+        lines[#lines+1] = options.decayEnabled and ("Weekly decay: "..options.decay.."% of positive DKP, rounded down.")
+            or "Weekly decay: off."
+        lines[#lines+1] = options.penaltiesEnabled and ("Reviewed penalties: late "..options.latePenalty
+            .."; no-show "..options.noShowPenalty..". Discord notice 60+ minutes before excuses both.")
+            or "Late / no-show penalties: off."
+        lines[#lines+1] = options.consumablesEnabled and ("Reviewed consumables penalty: "..options.consumablesPenalty
+            .." per night. Bag checks never deduct DKP automatically.") or "Consumables penalty: off."
+        lines[#lines+1] = "Penalties take only positive DKP; existing debt is never increased."
+        lines[#lines+1] = options.specialEnabled and (S.Profile(s)=="capped"
+            and "Progression allocation: half the Need price, rounded up, with the existing -150 floor."
+            or ("Special assignments: progression "..S.AssignmentCost(s,"progression")
+                ..", resistance "..options.resistanceCost.."; no debt. Legendaries by officer council."))
+            or "Special assignments: off."
+        lines[#lines+1] = "Guild changes are recorded before the week's first confirmed boss; selecting a method loads its defaults."
+    elseif S.V2(s) then
         local method = S.Method(s)
         lines[#lines + 1] = "The Guild Master can switch between officer council and silent bids between items."
         lines[#lines + 1] = "Earn 2 DKP per boss and 2 for a personal full clear. Bench: 0. No balance cap; balances never go below 0."
@@ -156,7 +351,7 @@ function S.Describe(s)
 end
 
 local function pwb(s)
-    Check(S.PWB(s), "This action belongs to the council or silent-bid rules")
+    Check(S.RaidTools(s), "This action belongs to the council or silent-bid rules")
 end
 
 function S.handlers.raidtier(s, e, d)
@@ -239,6 +434,12 @@ function S.handlers.raidpenalty(s, e, d)
         "Finish the reviewed raid night and select an expected participant or recorded attendee")
     local amount = ({late = 5, consumables = 5, noshow = 15})[d.offence]
     Check(amount, "Offence must be late, consumables or noshow")
+    local options = S.Options(s)
+    if options then
+        Check(d.offence == "consumables" and options.consumablesEnabled
+            or d.offence ~= "consumables" and options.penaltiesEnabled, "This penalty is disabled in Guild rules")
+        amount = options[({late="latePenalty",consumables="consumablesPenalty",noshow="noShowPenalty"})[d.offence]]
+    end
     Integer(d.minutes, "Unannounced lateness in minutes", 0)
     Integer(d.notified, "Discord notice timestamp (0 for none)", 0)
     Check(d.notified <= e.time, "Notice time cannot be in the future")
@@ -255,12 +456,13 @@ function S.handlers.raidpenalty(s, e, d)
     Check(not penalties[d.offence], "This offence was already reviewed for this account and raid night")
     Check(d.offence == "consumables" or not penalties.late and not penalties.noshow,
         "Late and no-show penalties cannot stack for one raid night")
-    local notice = S.V2(s) and 3600 or 1800
+    local notice = (S.V2(s) or options) and 3600 or 1800
     local notified = d.notified > 0 and d.notified <= night.scheduled - notice
     local waived = d.excused or d.offence ~= "consumables" and notified
     -- Held earnings are not in the balance yet, so the zero floor would cut the charge short.
     if d.penaltyPolicy and not waived then addon.Policy.Settled(s, id) end
-    local charged = waived and 0 or math.min(R.Balance(a), amount)
+    local available = options and math.max(0,R.Balance(a)) or R.Balance(a)
+    local charged = waived and 0 or math.min(available, amount)
     addon.Models.PointInfo.Attach(a.points):AddSpent(charged)
     penalties[d.offence] = e.id
     night.penalties[id] = penalties
@@ -277,14 +479,17 @@ function S.handlers.assignment(s, e, d)
     Integer(d.item, "Item ID", 1)
     Integer(d.cost, "Preannounced DKP charge", 0)
     Integer(d.expires, "Assignment expiry", e.time + 1)
-    local v2 = S.V2(s)
+    local options = S.Options(s)
+    Check(S.Specials(s), "Special assignments are disabled here; DKP Cap uses its progression plan")
+    local v2 = S.V2(s) or options ~= nil
     Check(v2 and d.ongoing == nil or type(d.ongoing) == "boolean",
         "State whether this is an ongoing progression requirement")
     Check(d.kind == "progression" or d.kind == "resistance" or d.kind == "legendary",
         "Choose progression, resistance or legendary")
     Text(d.reason, "Published encounter requirement, recipient, charge and council reasoning")
     if d.kind == "progression" then
-        Check(d.cost == 10, "Progression-critical assignments cost 10 DKP")
+        local cost = S.AssignmentCost(s,"progression")
+        Check(d.cost == cost, "Progression-critical assignments cost " .. cost .. " DKP")
         -- The DKP Rules let officers assign key progression items at any time in the tier.
         if not v2 then
             Check(e.time < s.pwbTier.started + 14 * DAY,
@@ -293,7 +498,8 @@ function S.handlers.assignment(s, e, d)
                 "After day 14, only a preannounced ongoing progression requirement remains valid")
         end
     elseif d.kind == "resistance" then
-        Check(d.cost == 0, "Required resistance gear costs 0 DKP")
+        local cost = S.AssignmentCost(s,"resistance")
+        Check(d.cost == cost, "Required resistance gear costs " .. cost .. " DKP")
     end
     s.assignments = s.assignments or {}
     s.assignments[e.id] = {item = d.item, character = d.character, account = id, kind = d.kind,
@@ -304,12 +510,16 @@ end
 
 function S.handlers.specialaward(s, e, d)
     pwb(s); R.RequireRole(s, e.actor, "lootmasters"); R.ActiveWeek(s, e.time)
+    Check(S.Specials(s), "Special assignments are disabled in Guild rules")
     local loot = s.loot
     local plan = s.assignments and s.assignments[d.assignment]
     Check(loot and loot.stage == "collect" and plan and not plan.used,
         "Open the item and select its unused, preannounced assignment before bidding")
     Check(plan.item == loot.item and s.pwbTier and plan.tier == s.pwbTier.name
         and plan.time <= e.time and e.time < plan.expires, "Assignment item, tier or expiry does not match")
+    local currentCost=S.AssignmentCost(s,plan.kind)
+    Check(not S.Options(s) or currentCost==nil or plan.cost==currentCost,
+        "Guild assignment cost changed; cancel the item and announce a new checked assignment")
     local a, id = R.Member(s, plan.character)
     officer(s, e.actor, id)
     officer(s, d.checker, id, s.characters[e.actor])
@@ -417,6 +627,7 @@ end
 
 -- The earliest main-spec answer still standing, if any; off-spec answers wait for it.
 function S.CouncilMainSpec(loot)
+    if loot and loot.council and loot.council.mainSpecFirst == false then return end
     local first
     for _, answer in pairs(loot and loot.council and loot.council.answers or {}) do
         if answer.answer == "ms" and (not first or answer.order < first.order) then first = answer end
@@ -470,6 +681,8 @@ local councilBlocked = {claim=true, offer=true, start=true, roll=true, rollrepai
 
 function S.Schemas(s, schemas)
     if addon.Policy.Active(s) then
+        schemas.lootmode = "method:text reason:text"
+        schemas.lootsetting = "key:text value:text reason:text"
         schemas.ruleset = "profile:text price:text minimum:number window:number decay:number allowance:number reason:text method:tail"
         if s.config.profile then schemas.lootrules = nil end
     end
@@ -507,11 +720,45 @@ function S.Schemas(s, schemas)
             schemas.councilaward = "character:text cost:number tradeUntil:number checker:text reason:text evidence:text"
         end
     end
+    local options = S.Options(s)
+    if options then
+        schemas.ruleset,schemas.lootmethod,schemas.cap,schemas.flex = nil,nil,nil,nil
+        if not S.PWB(s) then
+            schemas.raidnight = "id:text scheduled:number expected:list evidence:text"
+            schemas.nightend = "night:text present:list checker:text evidence:text"
+            schemas.raidpenalty = "night:text character:text offence:text minutes:number notified:number excused:boolean checker:text evidence:text"
+            if S.UsesNights(s) then schemas.run = schemas.run .. " night:text" end
+        end
+        if S.Specials(s) then
+            schemas.assignment = "item:number kind:text character:text cost:number expires:number checker:text reason:text"
+            schemas.specialaward = "assignment:number tradeUntil:number checker:text evidence:text"
+        else
+            schemas.assignment,schemas.specialaward = nil,nil
+        end
+        if not options.specialEnabled then schemas.plan,schemas.lateplan,schemas.progression = nil,nil,nil end
+        if not options.penaltiesEnabled and not options.consumablesEnabled then schemas.raidpenalty = nil end
+    end
     return schemas
 end
 
 function S.Before(s, e)
     Check(not (s.config and s.config.profile and e.kind=="lootrules"), "Use Choose ruleset to update a named policy profile")
+    local options = S.Options(s)
+    if options then
+        Check(e.kind ~= "cap", "Change balance caps in Guild rules")
+        Check(e.kind ~= "ruleset" and e.kind ~= "lootmethod", "Choose Loot Council, DKP Cap or DKP Bid in Guild rules")
+        if e.kind == "plan" or e.kind == "lateplan" or e.kind == "progression" then
+            Check(options.specialEnabled, "Special assignments are disabled in Guild rules")
+        end
+        if not S.PWB(s) and S.UsesNights(s) then
+            local run = e.kind == "boss" and s.runs[e.data.run]
+            local night = s.raidNights and s.raidNights[run and run.night or e.data.night]
+            if e.kind == "run" or e.kind == "boss" then
+                Check(night and not night.finished and night.week == (run and run.week or s.week.start),
+                    "Select an open reviewed raid night while penalties are enabled")
+            end
+        end
+    end
     if not S.PWB(s) then return end
     Check(not cappedOnly[e.kind], "This action belongs to the capped policy; use the active council or bidding controls")
     local d = e.data
@@ -549,11 +796,16 @@ function S.Before(s, e)
 end
 
 function S.After(s, e)
-    if e.kind == "run" then
+    if e.kind == "setup" and e.data.rulesPolicy then
+        s.config.ruleset,s.config.sourceOfTruth = addon.Policy.version,"approved-github-ledger"
+        s.penalties,s.pendingCredits,s.weeks = {},{},{}
+        configure(s,e,"council",e.data.options)
+    elseif e.kind == "run" then
         local run = s.runs[e.data.id]
         run.profile = S.Profile(s)
         run.allowance = s.config and s.config.profile and s.config.profile.allowance or 0
         run.night = e.data.night
+        run.guildOptions = addon.Copy(S.Options(s))
     elseif e.kind == "boss" then
         local run = s.runs[e.data.run]
         local night = run and s.raidNights and s.raidNights[run.night]
