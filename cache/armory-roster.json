@@ -20,7 +20,7 @@
     },
     {
       "class": "Warrior",
-      "level": 52,
+      "level": 53,
       "name": "Ancient Spawn",
       "rank": "Break Room",
       "spec": "Fury",
@@ -259,7 +259,7 @@
     },
     {
       "class": "Shaman",
-      "level": 36,
+      "level": 37,
       "name": "Eh Eh",
       "rank": "Fresh Peon",
       "spec": "Enhancement",
@@ -349,7 +349,7 @@
     },
     {
       "class": "Warrior",
-      "level": 47,
+      "level": 48,
       "name": "Gree Malkin",
       "rank": "Peon Plus",
       "spec": "Protection",
@@ -394,7 +394,7 @@
     },
     {
       "class": "Paladin",
-      "level": 40,
+      "level": 41,
       "name": "Ji Mbo",
       "rank": "Peon Plus",
       "spec": "Retribution",
@@ -581,7 +581,7 @@
     },
     {
       "class": "Priest",
-      "level": 25,
+      "level": 26,
       "name": "Lymster Orel",
       "rank": "Side Hustle",
       "spec": "Discipline",
@@ -790,7 +790,7 @@
     },
     {
       "class": "Paladin",
-      "level": 40,
+      "level": 41,
       "name": "Ravenheart Sorrowlight",
       "rank": "Peon Plus",
       "spec": "Protection",
@@ -829,7 +829,7 @@
     },
     {
       "class": "Mage",
-      "level": 45,
+      "level": 46,
       "name": "Rufus Thornbury",
       "rank": "Peon Plus",
       "spec": "Frost",
@@ -1011,7 +1011,7 @@
     },
     {
       "class": "Shaman",
-      "level": 59,
+      "level": 60,
       "name": "Velaelyn Khora",
       "rank": "Peon Plus",
       "spec": "Enhancement",
@@ -1046,7 +1046,7 @@
     },
     {
       "class": "Rogue",
-      "level": 44,
+      "level": 45,
       "name": "Wheres Thetank",
       "rank": "Fresh Peon",
       "spec": "Combat",
@@ -1108,6 +1108,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zombie-git"
     }
   ],
-  "retrievedAt": "2026-12-06T16:39:27Z",
+  "retrievedAt": "2026-12-06T19:39:28Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
