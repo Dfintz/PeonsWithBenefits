@@ -22,6 +22,7 @@
       "class": "Warrior",
       "level": 52,
       "name": "Ancient Spawn",
+      "rank": "Break Room",
       "spec": "Fury",
       "specChecked": 1796510349,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/ancient-spawn"
@@ -42,16 +43,18 @@
       "class": "Druid",
       "level": 39,
       "name": "Areni Rue",
+      "rank": "Break Room",
       "spec": "Feral",
-      "specChecked": 1796467174,
+      "specChecked": 1796553326,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/areni-rue"
     },
     {
       "class": "Hunter",
       "level": 56,
       "name": "Aurenia Syriani",
+      "rank": "Break Room",
       "spec": "Beast Mastery",
-      "specChecked": 1796513057,
+      "specChecked": 1796553326,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/aurenia-syriani"
     },
     {
@@ -60,13 +63,14 @@
       "name": "Bamba Forever",
       "rank": "Peon Plus",
       "spec": "Feral",
-      "specChecked": 1796531207,
+      "specChecked": 1796553326,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/bamba-forever"
     },
     {
       "class": "Warrior",
       "level": 60,
       "name": "Bexleybeef Themoogeezer",
+      "rank": "Break Room",
       "spec": "Protection",
       "specChecked": 1796536494,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/bexleybeef-themoogeezer"
@@ -77,7 +81,7 @@
       "name": "Bird Ironfur",
       "rank": "Fresh Peon",
       "spec": "Feral",
-      "specChecked": 1796522041,
+      "specChecked": 1796553326,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/bird-ironfur"
     },
     {
@@ -100,8 +104,9 @@
     },
     {
       "class": "Priest",
-      "level": 38,
+      "level": 39,
       "name": "Blairy Witch",
+      "rank": "Break Room",
       "spec": "Shadow",
       "specChecked": 1796486042,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/blairy-witch"
@@ -131,8 +136,9 @@
       "class": "Druid",
       "level": 60,
       "name": "Bully Thorne",
+      "rank": "Break Room",
       "spec": "Feral",
-      "specChecked": 1796507650,
+      "specChecked": 1796553326,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/bully-thorne"
     },
     {
@@ -141,7 +147,7 @@
       "name": "Cat Pants",
       "rank": "Peon Plus",
       "spec": "Feral",
-      "specChecked": 1796467174,
+      "specChecked": 1796553326,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/cat-pants"
     },
     {
@@ -150,7 +156,7 @@
       "name": "Catriel Agartha",
       "rank": "Peon Plus",
       "spec": "Feral",
-      "specChecked": 1796467174,
+      "specChecked": 1796553326,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/catriel-agartha"
     },
     {
@@ -185,7 +191,7 @@
       "name": "Deadly Pastrami",
       "rank": "Peon Plus",
       "spec": "Feral",
-      "specChecked": 1796467174,
+      "specChecked": 1796553326,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/deadly-pastrami"
     },
     {
@@ -210,6 +216,7 @@
       "class": "Warrior",
       "level": 43,
       "name": "Dimitron Anton",
+      "rank": "Break Room",
       "spec": "Protection",
       "specChecked": 1796467174,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/dimitron-anton"
@@ -227,6 +234,7 @@
       "class": "Priest",
       "level": 14,
       "name": "Dispelvis Decaysley",
+      "rank": "Break Room",
       "spec": "Shadow",
       "specChecked": 1796478887,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/dispelvis-decaysley"
@@ -235,6 +243,7 @@
       "class": "Warlock",
       "level": 41,
       "name": "Dorlak Wayforger",
+      "rank": "Break Room",
       "spec": "Affliction",
       "specChecked": 1796503183,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/dorlak-wayforger"
@@ -243,6 +252,7 @@
       "class": "Mage",
       "level": 49,
       "name": "Eerikki Winterborn",
+      "rank": "Break Room",
       "spec": "Frost",
       "specChecked": 1796475269,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/eerikki-winterborn"
@@ -260,6 +270,7 @@
       "class": "Paladin",
       "level": 25,
       "name": "Eizala Northborn",
+      "rank": "Break Room",
       "spec": "Protection",
       "specChecked": 1796467174,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/eizala-northborn"
@@ -288,23 +299,25 @@
       "name": "Fintzgar Trapstampler",
       "rank": "Benefits Admin",
       "spec": "Beast Mastery",
-      "specChecked": 1796467174,
+      "specChecked": 1796553326,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/fintzgar-trapstampler"
     },
     {
       "class": "Druid",
       "level": 42,
       "name": "Gambino Ragehoof",
+      "rank": "Break Room",
       "spec": "Feral",
-      "specChecked": 1796467174,
+      "specChecked": 1796553326,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/gambino-ragehoof"
     },
     {
       "class": "Druid",
       "level": 60,
       "name": "Ginko Mushimaster",
+      "rank": "Break Room",
       "spec": "Feral",
-      "specChecked": 1796467174,
+      "specChecked": 1796553326,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/ginko-mushimaster"
     },
     {
@@ -313,7 +326,7 @@
       "name": "Gizu Lepwn",
       "rank": "Fresh Peon",
       "spec": "Feral",
-      "specChecked": 1796471670,
+      "specChecked": 1796553326,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/gizu-lepwn"
     },
     {
@@ -356,6 +369,7 @@
       "class": "Rogue",
       "level": 30,
       "name": "Hwan Ker",
+      "rank": "Break Room",
       "spec": "Assassination",
       "specChecked": 1796467174,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/hwan-ker"
@@ -364,6 +378,7 @@
       "class": "Priest",
       "level": 52,
       "name": "Integral Gramxi",
+      "rank": "Break Room",
       "spec": "Shadow",
       "specChecked": 1796522041,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/integral-gramxi"
@@ -372,6 +387,7 @@
       "class": "Paladin",
       "level": 60,
       "name": "Ittoryu Kokoro",
+      "rank": "Break Room",
       "spec": "Protection",
       "specChecked": 1796513057,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/ittoryu-kokoro"
@@ -407,16 +423,18 @@
       "class": "Druid",
       "level": 60,
       "name": "Johnny Oak",
-      "spec": "Restoration",
-      "specChecked": 1796513057,
+      "rank": "Break Room",
+      "spec": "Balance",
+      "specChecked": 1796553326,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/johnny-oak"
     },
     {
       "class": "Hunter",
       "level": 37,
       "name": "Joseyybear Lovey",
+      "rank": "Break Room",
       "spec": "Beast Mastery",
-      "specChecked": 1796522041,
+      "specChecked": 1796553326,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/joseyybear-lovey"
     },
     {
@@ -432,6 +450,7 @@
       "class": "Paladin",
       "level": 59,
       "name": "Kaylie Forever",
+      "rank": "Break Room",
       "spec": "Retribution",
       "specChecked": 1796505122,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/kaylie-forever"
@@ -440,17 +459,18 @@
       "class": "Warlock",
       "level": 60,
       "name": "Kelklet Cepeye",
+      "rank": "Break Room",
       "spec": "Affliction",
       "specChecked": 1796523568,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/kelklet-cepeye"
     },
     {
       "class": "Hunter",
-      "level": 24,
+      "level": 25,
       "name": "Kelklet Cettemeille",
       "rank": "Fresh Peon",
       "spec": "Beast Mastery",
-      "specChecked": 1796489682,
+      "specChecked": 1796553326,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/kelklet-cettemeille"
     },
     {
@@ -466,6 +486,7 @@
       "class": "Shaman",
       "level": 31,
       "name": "Kraft Angel",
+      "rank": "Break Room",
       "spec": "Enhancement",
       "specChecked": 1796522041,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/kraft-angel"
@@ -474,6 +495,7 @@
       "class": "Shaman",
       "level": 57,
       "name": "Kwt Segamsa",
+      "rank": "Break Room",
       "spec": "Enhancement",
       "specChecked": 1796471670,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/kwt-segamsa"
@@ -482,6 +504,7 @@
       "class": "Warlock",
       "level": 55,
       "name": "Lam Ram",
+      "rank": "Break Room",
       "spec": "Affliction",
       "specChecked": 1796488781,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/lam-ram"
@@ -499,6 +522,7 @@
       "class": "Paladin",
       "level": 28,
       "name": "Lemons Cakes",
+      "rank": "Break Room",
       "spec": "Retribution",
       "specChecked": 1796522041,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/lemons-cakes"
@@ -507,6 +531,7 @@
       "class": "Shaman",
       "level": 53,
       "name": "Lex Lightcaster",
+      "rank": "Break Room",
       "spec": "Restoration",
       "specChecked": 1796522041,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/lex-lightcaster"
@@ -515,6 +540,7 @@
       "class": "Mage",
       "level": 50,
       "name": "Lichard Rottingham",
+      "rank": "Break Room",
       "spec": "Frost",
       "specChecked": 1796489682,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/lichard-rottingham"
@@ -523,6 +549,7 @@
       "class": "Rogue",
       "level": 52,
       "name": "Lilith Pierce",
+      "rank": "Break Room",
       "spec": "Combat",
       "specChecked": 1796496849,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/lilith-pierce"
@@ -531,6 +558,7 @@
       "class": "Paladin",
       "level": 60,
       "name": "Lorilath Macabre",
+      "rank": "Peon Lead",
       "spec": "Retribution",
       "specChecked": 1796467174,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/lorilath-macabre"
@@ -544,7 +572,7 @@
     },
     {
       "class": "Priest",
-      "level": 24,
+      "level": 25,
       "name": "Lymster Orel",
       "rank": "Side Hustle",
       "spec": "Discipline",
@@ -555,14 +583,16 @@
       "class": "Druid",
       "level": 60,
       "name": "Madcow Trask",
+      "rank": "Break Room",
       "spec": "Feral",
-      "specChecked": 1796488781,
+      "specChecked": 1796553326,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/madcow-trask"
     },
     {
       "class": "Warrior",
       "level": 44,
       "name": "Mauri Kreth",
+      "rank": "Break Room",
       "spec": "Protection",
       "specChecked": 1796469873,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/mauri-kreth"
@@ -573,13 +603,14 @@
       "name": "Meliora Velaelyn",
       "rank": "Fresh Peon",
       "spec": "Restoration",
-      "specChecked": 1796491487,
+      "specChecked": 1796553326,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/meliora-velaelyn"
     },
     {
       "class": "Shaman",
       "level": 37,
       "name": "Micol Jordan",
+      "rank": "Break Room",
       "spec": "Elemental",
       "specChecked": 1796469873,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/micol-jordan"
@@ -590,23 +621,24 @@
       "name": "Moist Pasture",
       "rank": "Peon Plus",
       "spec": "Feral",
-      "specChecked": 1796469873,
+      "specChecked": 1796553326,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/moist-pasture"
     },
     {
       "class": "Druid",
       "level": 60,
       "name": "Moolaree Moonwhisper",
+      "rank": "Break Room",
       "signupRole": "Healer",
       "signupSeen": 1796515200,
       "signupSpec": "Restoration",
-      "spec": "Feral",
-      "specChecked": 1796513057,
+      "spec": "Restoration",
+      "specChecked": 1796553326,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/moolaree-moonwhisper"
     },
     {
       "class": "Warrior",
-      "level": 43,
+      "level": 44,
       "name": "Morgruul Strife",
       "rank": "Peon Plus",
       "spec": "Arms",
@@ -617,6 +649,7 @@
       "class": "Warrior",
       "level": 39,
       "name": "Mystoklin Teknoklin",
+      "rank": "Break Room",
       "spec": "Arms",
       "specChecked": 1796469873,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/mystoklin-teknoklin"
@@ -625,17 +658,19 @@
       "class": "Druid",
       "level": 58,
       "name": "No Fears",
+      "rank": "Break Room",
       "signupRole": "Healer",
       "signupSeen": 1796515200,
       "signupSpec": "Restoration",
       "spec": "Feral",
-      "specChecked": 1796536494,
+      "specChecked": 1796553326,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/no-fears"
     },
     {
       "class": "Mage",
       "level": 60,
       "name": "Nomak Kamon",
+      "rank": "Break Room",
       "spec": "Arcane",
       "specChecked": 1796500475,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/nomak-kamon"
@@ -649,7 +684,7 @@
       "signupSeen": 1796515200,
       "signupSpec": "Beastmastery",
       "spec": "Beast Mastery",
-      "specChecked": 1796469873,
+      "specChecked": 1796553326,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/n%C3%ADco-rob%C3%ACn"
     },
     {
@@ -670,7 +705,7 @@
       "signupSeen": 1796515200,
       "signupSpec": "Marksmanship",
       "spec": "Marksmanship",
-      "specChecked": 1796469873,
+      "specChecked": 1796553326,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/ox-milk"
     },
     {
@@ -684,13 +719,14 @@
       "class": "Priest",
       "level": 51,
       "name": "Pater Patapios",
+      "rank": "Break Room",
       "spec": "Shadow",
       "specChecked": 1796531207,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/pater-patapios"
     },
     {
       "class": "Druid",
-      "level": 13,
+      "level": 14,
       "name": "Paws Jenkins",
       "rank": "Fresh Peon",
       "spec": "Balance",
@@ -717,6 +753,7 @@
       "class": "Rogue",
       "level": 60,
       "name": "Pille Fjong",
+      "rank": "Break Room",
       "signupRole": "Melee",
       "signupSeen": 1796515200,
       "signupSpec": "Combat",
@@ -726,7 +763,7 @@
     },
     {
       "class": "Mage",
-      "level": 31,
+      "level": 32,
       "name": "Prophet Nostradamous",
       "rank": "Peon Plus",
       "spec": "Arcane",
@@ -836,6 +873,7 @@
       "class": "Priest",
       "level": 37,
       "name": "Soinier Allied",
+      "rank": "Break Room",
       "spec": "Discipline",
       "specChecked": 1796469873,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/soinier-allied"
@@ -862,8 +900,9 @@
       "class": "Druid",
       "level": 60,
       "name": "Sylphina Elysia",
+      "rank": "Break Room",
       "spec": "Feral",
-      "specChecked": 1796513057,
+      "specChecked": 1796553326,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/sylphina-elysia"
     },
     {
@@ -875,7 +914,7 @@
       "signupSeen": 1796515200,
       "signupSpec": "Marksmanship",
       "spec": "Marksmanship",
-      "specChecked": 1796469873,
+      "specChecked": 1796553326,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/tealiz-dapwn"
     },
     {
@@ -883,8 +922,8 @@
       "level": 60,
       "name": "Temu Rexar",
       "rank": "Peon Plus",
-      "spec": "Marksmanship",
-      "specChecked": 1796467174,
+      "spec": "Beast Mastery",
+      "specChecked": 1796553326,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/temu-rexar"
     },
     {
@@ -913,7 +952,7 @@
       "name": "Truespoon Wildmane",
       "rank": "Peon Plus",
       "spec": "Feral",
-      "specChecked": 1796469873,
+      "specChecked": 1796553326,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/truespoon-wildmane"
     },
     {
@@ -929,8 +968,9 @@
       "class": "Hunter",
       "level": 39,
       "name": "Turok Nergash",
+      "rank": "Break Room",
       "spec": "Marksmanship",
-      "specChecked": 1796522041,
+      "specChecked": 1796553326,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/turok-nergash"
     },
     {
@@ -974,13 +1014,14 @@
       "level": 10,
       "name": "Velial Earthbreaker",
       "rank": "Fresh Peon",
-      "specChecked": 1796524816,
+      "specChecked": 1796553326,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/velial-earthbreaker"
     },
     {
       "class": "Priest",
-      "level": 46,
+      "level": 47,
       "name": "Vicar Abracadaver",
+      "rank": "Break Room",
       "spec": "Shadow",
       "specChecked": 1796470764,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/vicar-abracadaver"
@@ -989,6 +1030,7 @@
       "class": "Mage",
       "level": 60,
       "name": "Voldemorph Jenkins",
+      "rank": "Peon Lead",
       "spec": "Arcane",
       "specChecked": 1796470764,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/voldemorph-jenkins"
@@ -1006,6 +1048,7 @@
       "class": "Warlock",
       "level": 60,
       "name": "Xave Shadowflame",
+      "rank": "Break Room",
       "spec": "Affliction",
       "specChecked": 1796493263,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/xave-shadowflame"
@@ -1014,8 +1057,9 @@
       "class": "Druid",
       "level": 60,
       "name": "Yipu Rabies",
-      "spec": "Restoration",
-      "specChecked": 1796503183,
+      "rank": "Break Room",
+      "spec": "Balance",
+      "specChecked": 1796553326,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/yipu-rabies"
     },
     {
@@ -1049,11 +1093,12 @@
       "class": "Rogue",
       "level": 60,
       "name": "Zombie Git",
+      "rank": "Break Room",
       "spec": "Combat",
       "specChecked": 1796536494,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zombie-git"
     }
   ],
-  "retrievedAt": "2026-12-06T08:26:43Z",
+  "retrievedAt": "2026-12-06T10:35:26Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }

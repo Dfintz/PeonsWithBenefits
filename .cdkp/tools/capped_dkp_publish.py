@@ -203,8 +203,10 @@ INDEX_ROBOTS = "index, follow, max-image-preview:large"
 PRIVATE_ROBOTS = "noindex, nofollow"
 VERIFICATION_TOKEN = re.compile(r"[A-Za-z0-9_-]{10,100}")
 PRIORITY_LABELS = {"high": "High need", "mid": "Medium need", "low": "Low need"}
-# Guild ranks the public roster leaves out; matched exactly against the snapshot's rank names.
-HIDDEN_RANKS = frozenset({"Side Hustle"})
+# The guild's confirmed main-character ranks, independent of DKP membership.
+MAIN_RANKS = ("Benefits Admin", "Head Peon", "Peon Lead", "Peon Plus", "Fresh Peon", "Break Room")
+SPEC_ALIASES = {"feral combat": "Feral", "elemental combat": "Elemental", "shadow magic": "Shadow",
+                "beastmastery": "Beast Mastery"}
 LEVEL_MAX = 100
 # Raid identities and boss counts match CappedDKP/Rules.lua; these are not inferred from loot drops.
 RAID_INFO = {"Deeps": ("Barrow Deeps", 8), "Hyjal": ("Hyjal Summit", 13), "Onyxia": ("Onyxia's Lair", 1)}
@@ -590,11 +592,15 @@ def brand_asset(name):
         raise ToolError(f"Cannot read branding asset {name}: {error}") from None
 
 
+def is_main_character(member):
+    return member.get("rank") in MAIN_RANKS
+
+
 def armory_roster(snapshot=None):
     """A dated, public Armory snapshot, separate from DKP membership and authority.
 
     Uses the given snapshot (such as the one capped_dkp_community.py fetch refreshes) or the bundled one.
-    Returns the members to show, the snapshot time and how many members a hidden rank left out."""
+    Returns the confirmed main characters, the snapshot time and how many other characters were left out."""
     try:
         if snapshot is None:
             snapshot = json.loads(brand_asset(ROSTER_FILE))
@@ -625,10 +631,8 @@ def armory_roster(snapshot=None):
                 if not isinstance(value, str) or not value.strip() or len(value) > 40 or clean(value, 40) != value:
                     raise ValueError(f"{field} for {name}")
             seen.add(url)
-            if member.get("rank") not in HIDDEN_RANKS:
+            if is_main_character(member):
                 shown.append(member)
-        if not shown:
-            raise ValueError("every member is hidden")
     except (ValueError, KeyError, TypeError, AttributeError) as error:
         raise ToolError(f"Invalid public Armory snapshot: {error}") from None
     return shown, stamp.astimezone(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), len(members) - len(shown)
@@ -650,11 +654,13 @@ def compatible_spec(text, klass):
     if not text:
         return None
     named = {name for name in CLASSES if name.lower() in spec_words(text)}
-    if klass:
-        if named and named != {klass}:
-            return None
-        text = text if named else f"{text} {klass}"
-    return text if spec_words(text) - CLASS_WORDS else None
+    if len(named) > 1 or klass and named and named != {klass}:
+        return None
+    klass = klass or spec_class(text)
+    label = re.sub(r"\b" + klass + r"\b", "", text, flags=re.IGNORECASE) if klass else text
+    label = " ".join(label.split())
+    label = SPEC_ALIASES.get(label.casefold(), label)
+    return (f"{label} {klass}" if klass else label) if label else None
 
 
 def named_role(spec):
@@ -675,17 +681,22 @@ def roster_choice(member, specs):
     The first source with anything to say decides the role: the officers' ledger, then the spec or role the player
     declared in a raid sign-up, then the talent tree read from the Armory profile. Mage and Warlock are always
     Ranged, Rogue is always Melee, and Survival Hunter is Melee. The spec shown is the first source's own spec.
-    A source that names another class is skipped."""
+    A source that names another class is skipped. An explicit sign-up role can resolve an ambiguous ledger spec
+    when the sign-up does not name a different spec."""
     klass = member.get("class")
     sources = ((specs.get(member["name"].casefold()), None),
                (member.get("signupSpec"), member.get("signupRole")),
                (member.get("spec"), None))
     spec, role, decided = None, None, False
     for text, declared in sources:
+        if text and klass and spec_words(text) & (CLASS_WORDS - {klass.lower()}):
+            continue
         text = compatible_spec(text, klass)
         spec = spec or text
         if not decided and (text or declared):
             decided, role = True, declared or (named_role(text) if text else None)
+        elif role is None and declared and (text is None or text.casefold() == spec.casefold()):
+            role = declared
     if klass in CLASS_ROLES:
         role = CLASS_ROLES[klass]
     return spec, role
@@ -770,7 +781,8 @@ def roster_statistics(members, specs):
              f'<p class="note">{known} of {total} characters have a known role &middot; {dps} DPS total. '
              f'Roles come from {sources}. Mage and Warlock are always Ranged, Rogue is always Melee, '
              'and Survival Hunters are Melee; other missing or ambiguous specs stay Unknown. '
-             'Feral Druids do too, because Bear and Cat share a talent tree.</p>',
+             'Feral Druids need a confirmed tank or cat role because Bear and Cat share a talent tree. '
+             'An unreadable Armory profile or a character with no talents can also leave a spec unknown.</p>',
              '<details><summary>View spec counts</summary><ul class="spec-counts">']
     for label, count in [*stats["specs"], ("Unknown / not recorded", stats["unknown_specs"])]:
         page.append(f'<li><span>{esc(label)}</span><strong>{count}</strong></li>')
@@ -781,12 +793,14 @@ def roster_statistics(members, specs):
 def guild_sections(specs=None, roster=None, profiles=None):
     members, stamp, hidden = armory_roster(roster)
     specs = specs or {}
-    ranks = " or ".join(sorted(HIDDEN_RANKS))
-    left_out = f" Characters at the {esc(ranks)} rank are not listed." if hidden else ""
-    page = ['<section aria-labelledby="roster"><h2 id="roster">The guild roster</h2>',
-            f'<p class="note">{len(members)} characters from the public Blizzard Armory, coloured by class, with '
+    ranks = ", ".join(MAIN_RANKS)
+    page = ['<section aria-labelledby="roster"><h2 id="roster">The main-character roster</h2>',
+            f'<p class="note">{len(members)} main characters from the public Blizzard Armory, coloured by class, with '
             f'their spec where one is known. Snapshot: {esc(stamp)}. Not a live feed or a DKP eligibility list.'
-            f'{left_out} Select a name to open its Armory profile.</p>']
+            f' Included WoW guild ranks: {esc(ranks)}. Side Hustle and unrecognized ranks are excluded from the '
+            f'list and all counts ({hidden} excluded). Select a name to open its Armory profile.</p>']
+    if not members:
+        return page + ['<p class="empty">No main characters could be confirmed from these guild ranks.</p></section>']
     page += roster_statistics(members, specs)
     page.append('<p class="note">Raider.IO profiles may not be indexed yet. Warcraft Logs opens a verified '
                 'character link where supplied; otherwise it opens the guild logs, not a character profile.</p>')

@@ -88,9 +88,10 @@ ARMORY_QUERY = {
     "extensions": {"persistedQuery": {
         "version": 1, "sha256Hash": "5f32b85faa248d321a08645d470fb38b82be64b9abd8b5b5fd2816620546794b"}},
 }
-# The Armory sends rank numbers only. These names were matched against the guild's ranks on 2026-11-15;
-# a rank missing here is saved without a name.
-ARMORY_RANKS = {0: "Benefits Admin", 1: "Head Peon", 4: "Peon Plus", 5: "Side Hustle", 6: "Fresh Peon"}
+# The Armory sends rank numbers only. The guild confirmed ranks 2 and 7 on 2026-12-06;
+# the other names were confirmed on 2026-11-15. Unmapped ranks never enter the public roster.
+ARMORY_RANKS = {0: "Benefits Admin", 1: "Head Peon", 2: "Peon Lead", 4: "Peon Plus",
+                5: "Side Hustle", 6: "Fresh Peon", 7: "Break Room"}
 PROFILE_SLUG = re.compile(r"(?:[a-z0-9-]|%[0-9A-F]{2})+")
 # The spec pass reads at most SPEC_FETCH_LIMIT character pages per run, SPEC_DELAY_SECONDS apart, and each character
 # at most once per SPEC_REFRESH_SECONDS. It stops early after SPEC_FAILURE_LIMIT failures in a row. Characters below
@@ -104,8 +105,6 @@ SIGNUP_KEEP_SECONDS = 30 * 86400
 # The profile page assigns its data to this variable as one JSON object; "specs" lists the talent trees with points.
 PROFILE_STATE = re.compile(r"characterProfileInitialState\s*=\s*")
 SPEC_LABEL = re.compile(r"[A-Za-z]+(?:[ '-][A-Za-z]+){0,3}")
-# Talent trees the Armory names differently from the spec players use.
-TREE_NAMES = {"feral combat": "Feral", "elemental combat": "Elemental", "shadow magic": "Shadow"}
 # What earlier runs learned about a character, kept when the character list is refreshed.
 KEPT_FIELDS = ("spec", "specChecked", "signupRole", "signupSpec", "signupSeen")
 SECRET_VARIABLES = ("RAIDHELPER_API_KEY",)
@@ -587,8 +586,9 @@ def raid_summaries(rows, server, start, end):
 
 def spec_label(name):
     """A talent tree or sign-up spec as the label saved and shown, or None when it is not a plain spec name."""
+    import capped_dkp_publish as publish
     label = " ".join(name.split())
-    label = TREE_NAMES.get(label.casefold(), label)
+    label = publish.SPEC_ALIASES.get(label.casefold(), label)
     return label if len(label) <= 40 and SPEC_LABEL.fullmatch(label) else None
 
 
@@ -772,9 +772,9 @@ def profile_spec(opener, member):
 
 def spec_due(member, now):
     """True when the character's page should be read now: its class is known, it is at least SPEC_MIN_LEVEL (or its
-    level is unknown), and it was never read or last read SPEC_REFRESH_SECONDS ago. Hidden ranks are never read."""
+    level is unknown), and it was never read or last read SPEC_REFRESH_SECONDS ago. Only main ranks are read."""
     import capped_dkp_publish as publish
-    if "class" not in member or member.get("rank") in publish.HIDDEN_RANKS:
+    if "class" not in member or not publish.is_main_character(member):
         return False
     if member.get("level", SPEC_MIN_LEVEL) < SPEC_MIN_LEVEL:
         return False
@@ -835,7 +835,7 @@ def apply_signups(members, declared, now):
     import capped_dkp_publish as publish
     names = {}
     for member in members:
-        if member.get("rank") not in publish.HIDDEN_RANKS:
+        if publish.is_main_character(member):
             names.setdefault(fold(member["name"]), []).append(member)
     seen, matched = now - now % 86400, set()
     for item in declared:

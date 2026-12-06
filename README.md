@@ -153,14 +153,21 @@ The public page keeps this guidance here instead of displaying an "About this pa
   role/spec may be attached to a unique matching visible roster character, but the dated Armory roster remains
   separate from the ledger and does not imply DKP balances or eligibility. Before the first approved publication,
   standings remain explicitly empty.
-- Roster statistics count visible characters, not accounts or raid sign-ups: each class and Tanks / Healers /
+- The roster shows main characters at these WoW guild ranks only: Benefits Admin (0), Head Peon (1),
+  Peon Lead (2), Peon Plus (4), Fresh Peon (6), and Break Room (7). Side Hustle (5), missing ranks and
+  unrecognized ranks are excluded from both the list and every total. The numeric mapping is guild-confirmed;
+  the public Armory does not provide rank names. An entirely excluded roster shows an explicit empty state.
+- Roster statistics count visible main characters, not accounts or raid sign-ups: each class and Tanks / Healers /
   Melee DPS / Ranged DPS / Unknown. Select a raid-role count to see its class breakdown; class counts are not
-  broken down by level. Levels remain on individual character entries. Side Hustle characters are excluded from
-  every total. Specs prefer the published ledger, then the current Raid-Helper sign-up for a unique matching roster
+  broken down by level. Levels remain on individual character entries. Specs prefer the published ledger,
+  then the current Raid-Helper sign-up for a unique matching roster
   character, then the character's Armory talent tree. A declared raid role fills in when its spec is not decisive.
+  An explicit sign-up role can also resolve an ambiguous ledger spec when the sign-up does not name a different
+  spec. Known aliases such as Beastmastery / Beast Mastery and class-first/class-last labels count together.
   Mages and Warlocks are always Ranged, Rogues are always Melee, and Survival Hunters are Melee. Other missing,
   conflicting or ambiguous roles stay Unknown, including Feral Druids without Bear/Cat. Expand **View spec counts**
-  for saved spec labels.
+  for saved spec labels. Unreadable profiles and characters without talents remain unknown; a class alone is
+  not enough to decide a Hunter's or Druid's raid role.
 - **Raid progression** uses all published boss records, not just recent activity or the gallery. It counts
   each boss ordinal once per raid across resets/groups, with the most recent recorded kill time. It is not a
   live Warcraft Logs feed; no record means unknown, not undefeated.
