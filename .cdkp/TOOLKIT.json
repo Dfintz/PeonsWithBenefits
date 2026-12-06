@@ -7,7 +7,7 @@
     "tools/capped_dkp_community.py": "9abe568cba939bb6a7d1bbf0e8f1191d41a1ce6f81516f87ea281f591f7df83f",
     "tools/capped_dkp_github.py": "a203c8338d04de8e06a41e49540e296dc90b040bc12fb7f79587800bac9f0d40",
     "tools/capped_dkp_ledger.py": "7ce6439beffd979609203858c7ea1ac96628d1d8353bc479668141c47edd3a3d",
-    "tools/capped_dkp_publish.py": "1476a5b4d73c014b6b46416b22087dcda9c3055672a74db02885309d2e1d19e9",
+    "tools/capped_dkp_publish.py": "0b7e544569c8adaa3359b16afb8eac68333dbf821523950f31ed0ba1f685f31f",
     "tools/capped_dkp_raidhelper.py": "924a9824179c81a91ea0e6438a01a79044a7d6b8dd9faa3809efa9ffd0cf5b77",
     "tools/capped_dkp_recruitment.py": "a4fa509e2818226703991eef87d6b913144a7c3b8f964d5af629efc7685a2113",
     "tools/capped_dkp_snapshot.py": "bead97a433d7935561a73311b01d502a3dc1c9d620fa31d77b402867005d604c",

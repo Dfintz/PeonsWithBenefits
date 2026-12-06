@@ -143,6 +143,7 @@ RULE_PRICES = {"full": "the full bid", "second": "the second-highest bid + 1"}
 # PWB DKP Rules (ruleset version 2): the Guild Master switches between these between items.
 LOOT_METHODS = {"council": "Council", "bids": "Silent bids"}
 PROGRESSION_PRICE = 10
+DKP_RULES_START_ALLOWANCE = 30
 STATUS_TEXT = {"full": "Full member", "trial": "Trial member"}
 
 GUILD_NAME = "Peons with Benefits"
@@ -518,6 +519,7 @@ html:has(.lightbox[open]){overflow:hidden}
 .rules-detail summary{font-weight:600}
 .rules-detail p{margin:.4rem 0 1rem}
 .rules-detail ol{padding-left:1.4rem}
+#rules h3{font-size:1.1rem;margin:1.5rem 0 .4rem}
 @media (max-width:40rem){.guild-facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1rem}}
 .roster-stats{padding:1.4rem;background:var(--head);border:1px solid var(--line);margin:1.5rem 0}
 .roster-stats h3{font:600 .95rem/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;margin:1.7rem 0 .25rem}
@@ -1700,26 +1702,37 @@ def loot_system_label(events):
 
 
 def dkp_rules_section(method, allowance):
-    """The PWB DKP Rules (ruleset version 2) as members need them; council reasoning and bids stay private."""
+    """The PWB DKP Rules (ruleset version 2) as members need them; council reasoning and bids stay private.
+
+    With method None (no ledger published yet) both methods are described and neither is marked current."""
+    council_tag = " (current)" if method == "council" else ""
+    bids_tag = " (current)" if method == "bids" else ""
     page = [
         '<section aria-labelledby="rules"><h2 id="rules">How our loot works</h2>',
-        f'<p class="rules-intro"><strong>Current rules:</strong> PwB Loot: {esc(LOOT_METHODS[method])}.</p>',
+        (f'<p class="rules-intro"><strong>Current rules:</strong> PwB Loot: {esc(LOOT_METHODS[method])}.</p>'
+         if method else
+         '<p class="rules-intro"><strong>Guild loot system:</strong> PwB Loot. The active method appears here after '
+         'the first publication; ask the Loot Master which one applies tonight.</p>'),
+        '<p><strong>First 2 weeks: Loot Council.</strong> For the first 2 weeks of raids, the Officer Council decides '
+        'who gets all loot. After that, silent bids start. DKP is earned normally during the council period.</p>',
         '<p>One person, one DKP balance shared across linked characters. Bids and council answers are never '
         'published; officer notes and council reasoning stay private.</p>',
+        '<h3>Earning DKP</h3>',
         '<p>Earn 2 DKP for each boss you are present for, and 2 more for each raid you personally fully clear in the '
         'weekly lockout (Hyjal, Barrow Deeps, Onyxia). Late joiners earn only for the bosses they attend. Bench time '
         'earns nothing and does not count toward a full clear. No balance cap; balances never go below 0.</p>',
+        '<h3>Loot</h3>',
     ]
-    if method == "council":
+    if method in (None, "council"):
         page.append(
-            '<p><strong>Officer council (current):</strong> for each item, answer main spec, off spec or pass in the '
+            f'<p><strong>Officer council{council_tag}:</strong> for each item, answer main spec, off spec or pass in the '
             'loot popup, in raid chat or by whispering the Loot Master. Anyone who answers main or off spec can '
             'receive it, whatever their balance. Main spec comes first: off spec can win only when nobody answered '
             'main spec. Officers decide who receives it and set its cost in whole DKP, never more than that player '
             'has; a second officer checks the decision. If nobody wants the item, it goes to the guild bank.</p>')
-    else:
+    if method in (None, "bids"):
         page.append(
-            '<p><strong>Silent bids (current):</strong> send your bid privately within 30 seconds of the Loot '
+            f'<p><strong>Silent bids{bids_tag}{" (after the first 2 weeks)" if method is None else ""}:</strong> send your bid privately within 30 seconds of the Loot '
             'Master\'s announcement. Bids are whole numbers, at least 10 DKP and never above your balance; with fewer '
             'than 10 DKP you cannot bid. Bids lock at the deadline. Main-spec bids beat off-spec bids: off-spec bids '
             'count only when nobody bid main spec. The highest bid wins and pays its own bid. Tied top bids /roll and '
@@ -1728,8 +1741,10 @@ def dkp_rules_section(method, allowance):
     page += [
         '<p>The Guild Master switches between the officer council and silent bids between items; each switch is '
         'listed in the history below.</p>',
-        '<p>After each weekly server reset, everyone loses a fifth of their DKP, rounded down (87 becomes 70). '
-        'Missed resets catch up separately before new credits.</p>',
+        '<h3>Weekly decay</h3>',
+        '<p>After each weekly server reset, before the raids, everyone loses a fifth of their DKP (balance &divide; 5, '
+        'rounded down): 87 &minus; 17 = 70. Missed resets catch up separately before new credits.</p>',
+        '<h3>Special loot and penalties</h3>',
         f'<p>Legendaries are decided by the officer council. Officers may assign key progression items for '
         f'{PROGRESSION_PRICE} DKP and required resistance gear for free. Assignments need a second officer\'s approval '
         'and a recorded handover.</p>',
@@ -1753,6 +1768,8 @@ def loot_rules_section(events=None, *, pending=False):
 
     A recorded loot-rules change (for example a switch to Blind auction or weekly decay) is shown first."""
     change = current_rules(events)
+    if pending and change is None:
+        return dkp_rules_section(None, DKP_RULES_START_ALLOWANCE)
     if change and change["fields"].get("profile") == "pwb" and change["fields"].get("version") == 2:
         method = current_loot_method(events, change)
         if method:
