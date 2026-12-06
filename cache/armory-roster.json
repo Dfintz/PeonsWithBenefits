@@ -241,7 +241,7 @@
     },
     {
       "class": "Mage",
-      "level": 48,
+      "level": 49,
       "name": "Eerikki Winterborn",
       "spec": "Frost",
       "specChecked": 1796475269,
@@ -464,7 +464,7 @@
     },
     {
       "class": "Shaman",
-      "level": 30,
+      "level": 31,
       "name": "Kraft Angel",
       "spec": "Enhancement",
       "specChecked": 1796522041,
@@ -497,7 +497,7 @@
     },
     {
       "class": "Paladin",
-      "level": 27,
+      "level": 28,
       "name": "Lemons Cakes",
       "spec": "Retribution",
       "specChecked": 1796522041,
@@ -561,7 +561,7 @@
     },
     {
       "class": "Warrior",
-      "level": 43,
+      "level": 44,
       "name": "Mauri Kreth",
       "spec": "Protection",
       "specChecked": 1796469873,
@@ -1054,6 +1054,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zombie-git"
     }
   ],
-  "retrievedAt": "2026-12-06T02:19:28Z",
+  "retrievedAt": "2026-12-06T05:24:59Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
