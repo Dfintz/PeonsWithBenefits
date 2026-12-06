@@ -1744,16 +1744,18 @@ def dkp_rules_section(method, allowance):
         '<h3>Weekly decay</h3>',
         '<p>After each weekly server reset, before the raids, everyone loses a fifth of their DKP (balance &divide; 5, '
         'rounded down): 87 &minus; 17 = 70. Missed resets catch up separately before new credits.</p>',
-        '<h3>Special loot and penalties</h3>',
+        '<h3>Special loot</h3>',
         f'<p>Legendaries are decided by the officer council. Officers may assign key progression items for '
         f'{PROGRESSION_PRICE} DKP and required resistance gear for free. Assignments need a second officer\'s approval '
         'and a recorded handover.</p>',
+        '<h3>Penalties</h3>',
         '<p>Reviewed penalties: 15+ minutes late without notice costs 5 DKP, missing consumables costs 5 per raid '
         'night, and a no-show without notice costs 15. Late and no-show do not stack. Telling officers in Discord at '
         'least 60 minutes before the start excuses lateness or absence; officers record the excuse. Missing '
         'consumables is waived only when an officer marks it excused. Private incidents '
         'are not published.</p>',
-        '<p>DKP cannot be traded or gifted. Officers keep the records; balances are public.</p>',
+        '<h3>Fair play</h3>',
+        '<p>DKP cannot be traded or gifted. No deals to rig bids. Officers keep the records; balances are public.</p>',
     ]
     if is_whole(allowance, 1, 1000):
         page.append(f'<p>Everyone starts with {allowance} DKP, once per shared main/alt account at its first '
