@@ -3,6 +3,9 @@
 local _, addon = ...
 local Ledger = {}
 Ledger.__index = Ledger
+-- SavedVariables 1 (raw) and 2 (packed) both belong to the retired journal.
+Ledger.VERSION, Ledger.PACKED_VERSION, Ledger.EVENT_VERSION = 3, 4, 2
+local update = "Unsupported guild journal; update the addon. Existing records were not changed."
 
 local function cachedExport(self, key, build, variant)
     self.exportCache = self.exportCache or {}
@@ -209,19 +212,6 @@ local function applyPrepared(state, entry)
         entry.result = addon.Copy(candidate.awards[entry.data.award])
     elseif entry.kind == "depart" then
         entry.result = addon.Copy(entry.departure)
-    elseif entry.kind == "boss" and not (addon.Policy and addon.Policy.Active(candidate)) then
-        entry.result = {}
-        for id, a in pairs(candidate.accounts) do
-            local old = state.accounts[id]
-            local credit = a.credits[candidate.runs[entry.data.run].raid]
-            local received, blocked = a.points.received - old.points.received, a.points.blocked - old.points.blocked
-            if credit then
-                entry.result[id] = {
-                    credited = received, forfeited = blocked, raw = credit.raw,
-                    group = credit.group, fullClearBonus = credit.bonus == true
-                }
-            end
-        end
     end
     local stored = addon.Copy(entry)
     if reference then stored.data.membershipSnapshot = reference end
@@ -233,7 +223,7 @@ end
 
 function Ledger.New(database, actor, clock, dispatcher)
     addon.Check(type(database) == "table" and type(database.events) == "table"
-        and database.version == 1, "Unsupported database; restore a backup, do not erase history")
+        and database.version == Ledger.VERSION, update)
     local count = 0
     for key in pairs(database.events) do
         addon.Integer(key, "Journal index", 1)
@@ -246,7 +236,8 @@ function Ledger.New(database, actor, clock, dispatcher)
         state = addon.Rules.Empty(), exportRevision = 0, exportCache = {}
     }, Ledger)
     for id, entry in ipairs(database.events) do
-        addon.Check(entry.id == id and entry.version == 1, "Invalid journal sequence/version")
+        addon.Check(type(entry) == "table" and entry.version == Ledger.EVENT_VERSION, update)
+        addon.Check(entry.id == id, "Invalid journal sequence")
         addon.Integer(entry.time, "Recorded server time", 0)
         addon.Check(type(entry.data) == "table", "Invalid journal payload")
         local replay = addon.Copy(entry)
@@ -266,30 +257,13 @@ function Ledger:WeeklyResetCheck(week)
         or {available = false, reason = "weekly reset verifier unavailable"}
 end
 
--- True while this live journal refuses new DKP and loot until the guild leader adopts confirmed-v2. The write guard
--- and the screens that grey out paused actions both ask here, so they can't disagree.
-function Ledger:WritesPaused()
-    return self.requireCurrentPolicy == true and addon.Policy.Paused(self.state)
-end
-
--- Only the live client's own journal sets requireCurrentPolicy: replay and replicated entries keep their history.
-function Ledger:RequireCurrentPolicy(kind)
-    if not (self.requireCurrentPolicy and self.state.config) then return end
-    if not self.state.config.membershipPolicy then
-        addon.Check(kind == "policy" or kind == "adopt" or kind == "cancel",
-            "Legacy ledger preserved: cancel any open item, export a backup, then the leader must record policy adoption")
-    elseif self:WritesPaused() then
-        addon.Check(addon.Policy.PAUSED_KINDS[kind], addon.Policy.PAUSED_MESSAGE)
-    end
-end
-
 -- Validates and prepares one event without writing it. actor lets an officer's replica dry-run the
 -- writer's request through the real rules (Preview); Execute always records as self.actor.
 function Ledger:Build(kind, data, actor)
     data = data or {}
-    self:RequireCurrentPolicy(kind)
+    addon.Rulesets.RequireAction(self.state,kind,data)
     local entry = {
-        version = 1, id = #self.database.events + 1, kind = kind,
+        version = Ledger.EVENT_VERSION, id = #self.database.events + 1, kind = kind,
         actor = actor or self.actor, time = self.clock(), data = addon.Copy(data)
     }
     entry.data.storage = nil
@@ -297,19 +271,19 @@ function Ledger:Build(kind, data, actor)
     if kind == "nightend" then entry.data.attendance = "reviewed-v1" end
     if kind == "creditrepair" then entry.data.firstRaidPolicy = "repair-v1" end
     if kind == "raidpenalty" then entry.data.penaltyPolicy = "settled-v1" end
-    if kind == "ruleset" then entry.data.runPolicy = "current-v1" end
-    if kind == "setup" then entry.data.membershipPolicy = "membership-v1" end
+    if kind == "setup" then
+        addon.Check(not self.guildKey or self.guildKey == data.guildKey, "Setup belongs to another guild")
+        entry.data.membershipPolicy = "membership-v1"
+        if entry.data.trackDKP == nil then entry.data.trackDKP = data.method ~= "council" end
+    end
     if kind == "setup" or kind == "lootmode" or kind == "lootsetting" then
         entry.data.rulesPolicy = addon.Rulesets.CUSTOM_POLICY
         entry.data.options = addon.Rulesets.PrepareOptions(self.state,kind,entry.data)
     end
     if kind == "category" then entry.data.categoryPolicy = "commitment-v1" end
-    if kind == "lootrules" then entry.data.decayPolicy = addon.Auction.DECAY_POLICY end
     if kind == "decay" then entry.data.heldDecay = addon.Auction.HELD_DECAY end
     if kind == "boss" then
-        local run = self.state.runs[data.run]
-        if run and run.guildOptions then entry.data.lateCreditDecay = addon.Auction.GUILD_LATE_DECAY
-        elseif addon.Rulesets.PWB(self.state) then entry.data.lateCreditDecay = addon.Auction.LATE_CREDIT_DECAY end
+        entry.data.lateCreditDecay = addon.Auction.GUILD_LATE_DECAY
     end
     if kind == "close" and self.state.loot and self.state.loot.auction
         and self.state.loot.auction.profile == "pwb" then entry.data.tieRollPolicy = "standing-v1" end
@@ -330,8 +304,7 @@ function Ledger:Build(kind, data, actor)
     if addon.Policy.Active(self.state) and (kind == "open" or kind == "opendrop") then
         entry.data.greedPriority = "full-first-v1"
     end
-    if kind ~= "decay" and (kind == "policy" or kind == "adopt" or kind == "rosteradd"
-        or self.state.config and self.state.config.membershipPolicy) then
+    if kind ~= "decay" and self.state.config then
         local snapshot
         if self.rankProvider then snapshot = self.rankProvider()
         elseif addon.Client then snapshot = addon.Client.GuildRanks()
@@ -383,11 +356,9 @@ function Ledger:Execute(kind, data)
     data = data or {}
     self:RequireGuild()
     if self.writeGuard then self.writeGuard(kind, data) end
-    -- Refuse a paused write before the reset-decay catch-up, so a refusal never records anything.
-    self:RequireCurrentPolicy(kind)
-    local adoptingLegacy = self.requireCurrentPolicy and self.state.config and not self.state.config.membershipPolicy
-        and (kind == "policy" or kind == "adopt")
-    if not adoptingLegacy and kind ~= "decay" and kind ~= "cancel" and kind ~= "handover" then
+    addon.Rulesets.RequireAction(self.state,kind,data)
+    if kind == "setup" and self.genesisGuard and not self.practice then self.genesisGuard(data) end
+    if kind ~= "decay" and kind ~= "cancel" and kind ~= "handover" then
         self:ApplyResetDecay()
     end
     if self.chatClaims then self.chatClaims:BeforeWrite(kind) end
@@ -416,11 +387,12 @@ end
 
 -- Approval previews apply the writer's recorded inputs, never the reviewer's live API readings.
 function Ledger:PreviewPrepared(prepared)
-    addon.Check(type(prepared) == "table" and prepared.version == 1
+    addon.Check(type(prepared) == "table" and prepared.version == Ledger.EVENT_VERSION
         and prepared.id == #self.database.events + 1 and type(prepared.data) == "table",
         "Approved record is not at the current journal position; request approval again")
-    self:RequireCurrentPolicy(prepared.kind)
     addon.Integer(prepared.time, "Prepared server time", 0)
+    if prepared.kind=="setup" then addon.Check(not self.guildKey or self.guildKey==prepared.data.guildKey,
+        "Prepared setup belongs to another guild") end
     local entry, candidate, stored = applyPrepared(self.state, {
         version = prepared.version, id = prepared.id, kind = prepared.kind, actor = prepared.actor,
         time = prepared.time, data = addon.Copy(prepared.data)
@@ -436,7 +408,10 @@ function Ledger:AppendVerified(entry)
     self:RequireGuild()
     addon.Check(type(entry) == "table" and type(entry.kind) == "string" and type(entry.actor) == "string"
         and type(entry.data) == "table", "Invalid replicated journal event")
-    addon.Check(entry.version == 1 and entry.id == #self.database.events + 1, "Replicated journal event is out of order")
+    addon.Check(entry.version == Ledger.EVENT_VERSION, update)
+    addon.Check(entry.id == #self.database.events + 1, "Replicated journal event is out of order")
+    if entry.kind=="setup" then addon.Check(not self.guildKey or self.guildKey==entry.data.guildKey,
+        "Replicated setup belongs to another guild") end
     addon.Integer(entry.time, "Recorded server time", 0)
     local candidate, replay = addon.Copy(self.state), addon.Copy(entry)
     addon.Rules.Apply(candidate, replay)
@@ -464,15 +439,23 @@ function Ledger:Balances()
         }, {}
         for id in pairs(self.state.accounts) do accounts[#accounts + 1] = id end
         table.sort(accounts)
+        if self.state.config and not addon.Rulesets.TracksDKP(self.state) then
+            lines={"account\tDKP\tbossesAttended\titemsReceived\tmain\toff\tpass"}
+            for _,id in ipairs(accounts) do
+                local row=addon.Rulesets.MemberCounts(self.state,id)
+                lines[#lines+1]=table.concat({id,"Not used",row.bosses,row.items,row.main,row.off,row.pass},"\t")
+            end
+            return table.concat(lines,"\n")
+        end
         for _, id in ipairs(accounts) do
             local account = self.state.accounts[id]
             local points = addon.Models.PointInfo.Attach(addon.Copy(account.points))
+            local cap=addon.Rules.Cap(self.state,account)
             lines[#lines + 1] = table.concat({
                 id, points:Balance(), next(account.needs) and "yes" or "no",
                 points.blocked + (points.refundForfeited or 0) + (points.capForfeited or 0), points.blocked, points.refundForfeited or 0,
                 addon.Rules.Status(self.state, account),
-                addon.Rulesets and addon.Rulesets.PWB(self.state) and "unlimited"
-                    or addon.Policy.Active(self.state) and not addon.Policy.Known(account) and "UNVERIFIED" or addon.Rules.Cap(self.state, account),
+                not addon.Policy.Known(account) and "UNVERIFIED" or cap==math.huge and "unlimited" or cap,
                 tostring(addon.Rules.Floor(self.state, account)), points.reserve or 0, account.membershipCharacter or "",
                 points.capForfeited or 0
             }, "\t")
@@ -489,6 +472,7 @@ function Ledger:CharacterRows()
         local id = self.state.characters[character]
         local account = self.state.accounts[id]
         local points = addon.Models.PointInfo.Attach(addon.Copy(account.points))
+        local cap=addon.Rules.Cap(self.state,account)
         rows[#rows + 1] = {
             character = character, account = id,
             battletag = account.battletag or "", battletagSource = account.battletag and "manual" or "missing",
@@ -502,9 +486,7 @@ function Ledger:CharacterRows()
             discordNameSource = account.discordName and "manual" or "missing",
             membershipStatus = addon.Rules.Status(self.state, account),
             membershipCharacter = account.membershipCharacter or "", membershipRank = account.membershipRank or "",
-            activeCap = addon.Rulesets and addon.Rulesets.PWB(self.state) and ""
-                or addon.Policy.Active(self.state) and not addon.Policy.Known(account) and ""
-                or addon.Rules.Cap(self.state, account),
+            activeCap = cap~=math.huge and cap or "",
             normalFloor = self.state.config.membershipPolicy and addon.Rules.Floor(self.state, account) or "",
             archivedReserve = points.reserve or 0,
             capForfeited = points.capForfeited or 0,
@@ -587,7 +569,7 @@ function Ledger:ExportJSON()
     return cachedExport(self, "journal.json", function()
         return jsonEncode({
             format = "CappedDKP",
-            exportVersion = 1,
+            exportVersion = 2,
             database = self.database,
             testMode = self.practice and true or nil,
             scenario = self.practice
@@ -609,7 +591,7 @@ function Ledger:ExportPrefixJSON(count)
     for key,value in pairs(self.database) do if key~="events" then database[key]=value end end
     database.events={}
     for id=1,count do database.events[id]=self.database.events[id] end
-    return jsonEncode({format="CappedDKP",exportVersion=1,database=database,
+    return jsonEncode({format="CappedDKP",exportVersion=2,database=database,
         testMode=self.practice and true or nil,scenario=self.practice})
 end
 

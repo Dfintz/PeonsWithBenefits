@@ -28,18 +28,8 @@ function AuctionBids.Parse(text)
     return {amount = amount, spec = spec or "ms"}
 end
 
--- The same checks the records apply, so the Loot Master sees why a bid would not count before recording.
-local function valid(s, loot, bid)
-    local a, id = R.Member(s, bid.character)
-    Check(bid.amount >= loot.auction.minimum, "bid below the minimum of " .. loot.auction.minimum .. " DKP")
-    Check(bid.amount <= R.Balance(a), "bid " .. bid.amount .. " DKP but has " .. R.Balance(a) .. " DKP")
-    Check(bid.spec == "os" or R.CanNeed(s, a), "is a trial and can bid off spec only")
-    if addon.Policy and addon.Policy.Active(s) then addon.Policy.RequirePaid(s, id, loot.run) end
-    return id
-end
-
 function AuctionBids.New(ledger, status, report)
-    local self = {book = {}, issues = {}, sequence = 0}
+    local self = {book = {}, issues = {}}
     local frame = CreateFrame("Frame")
     local database, open, context, changed
     local notices = {}
@@ -55,13 +45,13 @@ function AuctionBids.New(ledger, status, report)
     local function authorize()
         Check(status.canWrite, "Client writes are unavailable")
         R.RequireRole(ledger.state, ledger.actor, "lootmasters")
-        if ledger.writeGuard then ledger.writeGuard("bids", {}) end
+        if ledger.writeGuard then ledger.writeGuard("bidreceipt", {}) end
         R.ActiveWeek(ledger.state, now())
     end
     -- Whispered and popup bids are only taken while this PC may record them.
     local function accepting()
         if not status.canWrite or not R.RoleSource(ledger.state, ledger.actor, "lootmasters") then return false end
-        if ledger.writeGuard and not pcall(ledger.writeGuard, "bids", {}) then return false end
+        if ledger.writeGuard and not pcall(ledger.writeGuard, "bidreceipt", {}) then return false end
         return true
     end
     function self:Reset()
@@ -84,7 +74,7 @@ function AuctionBids.New(ledger, status, report)
             self:Reset()
             database, open, context = ledger.database, current, ledger.contextRevision
         end
-        if loot.auction.profile == "pwb" then self.book = loot.bidBook or {} end
+        self.book = loot.bidBook
         return self.book, loot
     end
     function self:Count()
@@ -109,50 +99,31 @@ function AuctionBids.New(ledger, status, report)
         end)
         return list
     end
-    -- One bid per account; the latest wins. Returns a status: ok, trial (taken as off spec), pass, low,
-    -- high, closed or unknown, plus the stored bid or the bidder's DKP for "high".
+    -- One receipt per response. The last one before the deadline determines the account's bid.
     function self:Take(character, amount, spec, source)
         Check(addon.Auction.SOURCES[source], "Bid source must be whisper, popup or manual")
-        local book, loot = self:Book()
+        local _, loot = self:Book()
         if not loot then return "closed" end
-        local pwb = loot.auction.profile == "pwb"
-        if (source ~= "manual" or pwb) and (not accepting() or now() >= loot.deadline) then return "closed" end
+        if not accepting() or now() >= loot.deadline then return "closed" end
         local s = ledger.state
         local id = s.characters[character]
         local a = id and s.accounts[id]
         if not a or a.departed then return "unknown" end
-        if pwb then
-            if spec ~= "pass" then
-                if type(amount) ~= "number" or amount % 1 ~= 0 or amount < loot.auction.minimum then return "low" end
-                if amount > R.Balance(a) then return "high", R.Balance(a) end
-                local ok, why = pcall(addon.Rulesets.BidEligible, s, loot, character, spec)
-                if not ok then
-                    report("Bid not accepted from " .. character .. ": " .. tostring(why))
-                    return "ineligible"
-                end
+        if spec ~= "pass" then
+            if type(amount) ~= "number" or amount % 1 ~= 0 or amount < loot.auction.minimum then return "low" end
+            if amount > R.Balance(a) then return "high", R.Balance(a) end
+            local ok, why = pcall(addon.Rulesets.BidEligible, s, loot, character, spec)
+            if not ok then
+                report("Bid not accepted from " .. character .. ": " .. tostring(why))
+                return "ineligible"
             end
-            ledger:Execute("bidreceipt", {character = character, amount = amount, spec = spec, source = source})
-            local current = self:Book()
-            notify()
-            return spec == "pass" and "pass" or "ok", current[id]
         end
-        if spec == "pass" then
-            book[id] = nil
-            notify()
-            return "pass"
-        end
-        if type(amount) ~= "number" or amount % 1 ~= 0 or amount < loot.auction.minimum then return "low" end
-        local balance = R.Balance(a)
-        if amount > balance then return "high", balance end
-        local result = "ok"
-        if spec ~= "os" and not R.CanNeed(s, a) then spec, result = "os", "trial" end
-        self.sequence = self.sequence + 1
-        book[id] = {character = character, amount = amount, spec = spec == "os" and "os" or "ms",
-            source = source, order = self.sequence}
+        ledger:Execute("bidreceipt", {character = character, amount = amount, spec = spec, source = source})
+        local current = self:Book()
         notify()
-        return result, book[id]
+        return spec == "pass" and "pass" or "ok", current[id]
     end
-    -- The Loot Master types a bid. It works after the timer too, for bids told by voice or a late whisper.
+    -- Manual, whispered and popup bids share the same deadline.
     function self:Add(character, amount, spec)
         authorize()
         Check(spec == "ms" or spec == "os", "Choose main spec (ms) or off spec (os)")
@@ -168,44 +139,23 @@ function AuctionBids.New(ledger, status, report)
     end
     function self:Remove(id)
         authorize()
-        local book, loot = self:Book()
+        local book = self:Book()
         Check(book[id], "That bid is gone; select it again")
-        if loot.auction.profile == "pwb" then
-            ledger:Execute("bidreceipt", {character = book[id].character, spec = "pass", source = "manual"})
-            self:Book()
-            notify()
-            return
-        end
-        book[id] = nil
+        ledger:Execute("bidreceipt", {character = book[id].character, spec = "pass", source = "manual"})
+        self:Book()
         notify()
     end
-    -- Records the checked bids. Bids that would not count are left out and listed, never guessed.
+    -- The checker confirms exactly the receipts already in the journal.
     function self:Record(checker, evidence)
         authorize()
         local _, loot = self:Book()
         Check(loot, "Open bidding first")
         Check(now() >= loot.deadline, "Wait until bidding time is over")
-        if loot.auction.profile == "pwb" then
-            local count = self:Count()
-            local id = ledger:Execute("confirmbids", {checker = checker, evidence = evidence})
-            self:Reset()
-            notify()
-            return id, count, {}
-        end
-        local bids, dropped = {}, {}
-        for _, bid in ipairs(self:List()) do
-            local ok, why = pcall(valid, ledger.state, loot, bid)
-            if ok then
-                bids[#bids + 1] = {character = bid.character, amount = bid.amount, spec = bid.spec, source = bid.source}
-            else
-                dropped[#dropped + 1] = bid.character .. " " .. tostring(why)
-            end
-        end
-        local id = ledger:Execute("bids", {bids = bids, checker = checker, evidence = evidence})
-        if #dropped > 0 then report("Left out of the bids: " .. table.concat(dropped, "; ") .. ".") end
+        local count = self:Count()
+        local id = ledger:Execute("confirmbids", {checker = checker, evidence = evidence})
         self:Reset()
         notify()
-        return id, #bids, dropped
+        return id, count, {}
     end
     function self:SetOnChange(callback)
         changed = callback
@@ -259,8 +209,8 @@ function AuctionBids.New(ledger, status, report)
         end
         local result, detail = self:Take(character, bid.amount, bid.pass and "pass" or bid.spec, "whisper")
         -- Amounts stay in the bid list, not in chat output, so a shared screen does not give them away.
-        if result == "ok" or result == "trial" then
-            report("Bid received from " .. character .. (result == "trial" and " (trial: counted as off spec)." or "."))
+        if result == "ok" then
+            report("Bid received from " .. character .. ".")
         elseif result == "pass" then
             report(character .. " passed; any earlier bid is withdrawn.")
         elseif result == "low" then
@@ -269,9 +219,7 @@ function AuctionBids.New(ledger, status, report)
             notice("high:" .. character, "Bid from " .. character .. " is more than their " .. tostring(detail)
                 .. " DKP; not counted.")
         elseif result == "closed" then
-            notice("closed:" .. character, "Bid from " .. character .. " came after bidding time; "
-                ..(loot.auction.profile=="pwb" and "Silent bids are locked, including manual entries."
-                    or "add it by hand if you accept it."))
+            notice("closed:" .. character, "Bid from " .. character .. " came after bidding time; bids are locked, including manual entries.")
         end
     end
     if not addon.SafeRegisterEvent(frame, "CHAT_MSG_WHISPER", "whispered auction bids") then

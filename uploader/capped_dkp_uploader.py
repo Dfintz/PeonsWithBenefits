@@ -1472,7 +1472,7 @@ def self_check(out=None):
         authorities = len(ssl.create_default_context().get_ca_certs())
         if Path(__file__).with_name("addon").is_dir():
             replay = core.Companion.publication_replay({})
-            if store.lua_rows(replay.addon, replay.lua, [], {"version": 1}) != []:
+            if store.lua_rows(replay.addon, replay.lua, [], {"version": store.snapshot.DB_VERSION}) != []:
                 raise ToolError("Bundled Lua replay returned unexpected empty-journal rows")
         with tempfile.TemporaryDirectory() as scratch:
             root = tk.Tk()

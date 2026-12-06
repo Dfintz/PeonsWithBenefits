@@ -6,9 +6,9 @@ local History = {}
 History.sortKeys = {id = true, time = true, kind = true, action = true, actor = true, summary = true}
 
 local actionLabels = {
-    setup="Guild setup recorded", roles="Roles changed", cap="DKP cap changed", policy="Rules adopted",
+    setup="Guild setup recorded", roles="Roles changed",
     rankmap="Ranks mapped", membership="Membership changed", guildrefresh="Roster refreshed",
-    rolemap="Rank roles mapped", rotlist="ROT list changed", tier="Loot guide changed",
+    rolemap="Rank roles mapped", tier="Loot guide changed",
     classify="Item classified", lock="Loot guide locked", account="Player added", rosteradd="Roster players added",
     alt="Alt linked", battletag="BattleTag changed", discord="Discord ID changed",
     discordname="Discord name changed", spec="Class or spec changed", week="Raid week started",
@@ -16,20 +16,20 @@ local actionLabels = {
     drops="Loot drops recorded", drop="Loot drop recorded", dropvoid="Loot drop voided",
     open="Loot item opened", opendrop="Observed drop opened", claim="Loot choice recorded",
     offer="Loot offer recorded", pass="Pass recorded", roll="Roll recorded", award="DKP award recorded",
+    start="Loot call started", close="Roll call closed",
     enchanter="Enchanter recorded", disenchant="Item disenchanted", cancel="Loot call cancelled",
     plan="Progression award planned", lateplan="Late progression award planned",
     progression="Progression award recorded", improper="Improper award recorded",
     reverse="Award reversed", tradeaward="Trade award recorded", repair="DKP repaired",
     adjust="DKP adjusted", creditrepair="Credit repaired", depart="Player departed",
-    returned="Player returned", appeal="Appeal recorded", adopt="Rules adopted",
+    returned="Player returned", appeal="Appeal recorded",
     category="Member category set", team="Team created or edited", teamretire="Team retired",
-    teammember="Team membership changed", lootrules="Loot rules changed", bidopen="Bidding opened",
-    bids="Bids recorded", decay="Weekly decay recorded", ruleset="Ruleset selected",
-    raidtier="Raid tier declared", flex="Flex designation reviewed", raidnight="Raid night planned",
+    teammember="Team membership changed", bidopen="Bidding opened",
+    decay="Weekly decay recorded", raidtier="Raid tier declared", raidnight="Raid night planned",
     nightend="Raid night finished", raidpenalty="Raid incident reviewed",
     assignment="Special assignment announced", specialaward="Special assignment awarded",
     bidreceipt="Private bid receipt", confirmbids="Locked bids checked",
-    lootmethod="Loot method changed", lootmode="Loot method defaults selected",lootsetting="Guild rule changed",
+    lootmode="Loot method defaults selected",lootsetting="Guild rule changed",
     councilanswer="Council answer recorded",
     councilaward="Council award recorded"
 }
@@ -72,6 +72,7 @@ end
 
 -- Personal home view: use amounts actually recorded for this account, never private notes or bids.
 function History.RecentDKP(ledger, accountID)
+    if not addon.Rulesets.TracksDKP(ledger.state) then return nil end
     local events = ledger.database.events
     for i = #events, 1, -1 do
         local event = events[i]
@@ -100,17 +101,9 @@ function History.RecentDKP(ledger, accountID)
     end
 end
 
-local function summarize(event, nameOf, character)
+local function summarize(event, nameOf, character, tracks)
     local data = event.data or {}
-    if event.kind == "lootrules" then
-        local c = addon.Auction.Config({config = {lootRules = data}})
-        return "method: " .. displayValue(tostring(c.method)) .. " | pays: " .. displayValue(tostring(c.price))
-            .. " | minimum: " .. displayValue(tostring(c.minimum)) .. " | seconds: " .. displayValue(tostring(c.window))
-            .. " | decay: " .. displayValue(tostring(c.decay)) .. "%"
-            .. (type(data.reason) == "string" and (" | reason: " .. displayValue(data.reason)) or "")
-    elseif event.kind == "bids" then
-        return "bids: " .. (type(data.bids) == "table" and #data.bids or 0)
-    elseif event.kind == "decay" then
+    if event.kind == "decay" then
         return tostring(event.result.decayPercent) .. "% per server reset | resets: " .. tostring(data.resets)
             .. " | first: " .. addon.FormatTime(data.firstReset) .. " | last: " .. addon.FormatTime(data.lastReset)
     end
@@ -120,7 +113,7 @@ local function summarize(event, nameOf, character)
         if key == "character" and raw == nil then raw = character end
         local value = displayValue(raw)
         if key == "item" and nameOf and type(raw) == "number" then value = displayValue(nameOf(raw)) .. " #" .. raw end
-        if value and value ~= "" then parts[#parts + 1] = key .. ": " .. value end
+        if value and value ~= "" and (tracks or key~="cost") then parts[#parts + 1] = key .. ": " .. value end
     end
     return #parts > 0 and table.concat(parts, " | ") or "No summary fields"
 end
@@ -195,7 +188,8 @@ function History.Loot(ledger, options)
                 action = displayValue(nameOf(award.item)) or ("Item #" .. tostring(award.item)),
                 actor = displayValue(winner), character = displayValue(winner), account = award.account,
                 run = award.run or "-", item = award.item, award = id, reversed = award.reversed == true,
-                summary = History.ModeLabel(award.mode) .. ", " .. tostring(award.cost) .. " DKP"
+                summary = History.ModeLabel(award.mode) .. (addon.Rulesets.TracksDKP(ledger.state)
+                    and (", " .. tostring(award.cost) .. " DKP") or ", DKP: Not used")
                     .. (award.reversed and " | REVERSED" or "") .. (award.run and (" | run " .. award.run) or "")
             }
             local haystack = table.concat({row.action, row.actor, row.summary, tostring(award.item)}, " "):lower()
@@ -250,7 +244,7 @@ function History.Build(ledger, options)
             character=displayValue(character) or "-",
             account=displayValue(account) or "-",
             run=displayValue(recordedRun) or "-",
-            summary = summarize(event, options.nameOf, character)
+            summary = summarize(event, options.nameOf, character,addon.Rulesets.TracksDKP(ledger.state))
         }
         if decay then
             row.summary = row.summary .. " | DKP: " .. decay.previousBalance .. " -> " .. decay.balance
@@ -263,7 +257,8 @@ function History.Build(ledger, options)
                     .. "-" .. capped .. " over the cap)") or (" (-" .. held.decayed .. ")"))
         end
         if credit then
-            row.summary = bossCredit(event,credit)
+            row.summary = addon.Rulesets.TracksDKP(ledger.state) and bossCredit(event,credit)
+                or ("Boss "..event.data.boss..": attended")
                 .. (credit.reason and (" | "..displayValue(credit.reason)) or "")
         end
         local haystack = table.concat({row.id, row.time, row.kind, row.action,row.actor,row.character,

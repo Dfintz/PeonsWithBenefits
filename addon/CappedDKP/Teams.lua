@@ -254,10 +254,11 @@ function Teams.Report(s)
     local parts = {}
     for _, label in ipairs(sorted(counts)) do
         if counts[label] > 0 then
-            parts[#parts + 1] = (label == "uncategorised" and "commitment not set" or label) .. " " .. counts[label]
+            parts[#parts + 1] = counts[label] .. " " .. (label == "uncategorised" and "with no raid commitment set"
+                or label=="unverified" and "with unverified membership" or label)
         end
     end
-    lines[#lines + 1] = "Members (Core/Casual: commitment; Trial: DKP membership): "
+    lines[#lines + 1] = "Members: "
         .. (#parts > 0 and table.concat(parts, ", ") or "none")
     local teams = s.teams or {}
     if next(teams) == nil then

@@ -172,7 +172,7 @@ function RosterUI.Preflight(ledger, proposal, roster, time)
     local state = addon.Copy(ledger.state)
     for index, data in ipairs(proposal) do
         local entry = {
-            version = 1, id = #ledger.database.events + index, kind = "rosteradd",
+            version = addon.Ledger.EVENT_VERSION, id = #ledger.database.events + index, kind = "rosteradd",
             actor = ledger.actor, time = time, data = addon.Copy(data)
         }
         entry.data.storage = "compact-v1"
@@ -645,7 +645,7 @@ function RosterUI.New(ledger, status, report, openForm, openHistory)
         local config = ledger and ledger.state.config
         addon.MarkTab(membersTab, view == "members")
         addon.MarkTab(rolesTab, view == "roles", not (config and config.membershipPolicy)
-            and "Set up the guild and adopt the membership policy first" or nil)
+            and "Create the guild ledger first" or nil)
         if view == "members" then
             summaryScroll:Show(); memberScroll:Show(); detail:Show()
             roleView:Hide(); proposalScroll:Hide(); checkerInput:Hide(); reasonInput:Hide()

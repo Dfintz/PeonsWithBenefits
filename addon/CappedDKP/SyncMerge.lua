@@ -191,7 +191,7 @@ function Sync.handlers.dprop(self, sender, m)
         and #m.events >= 1 and #m.events <= Sync.PROPOSAL_EVENTS
     if not shaped then return self:Drop("malformed") end
     for index, event in ipairs(m.events) do
-        if not (type(event) == "table" and event.version == 1 and isKind(event.kind) and type(event.data) == "table"
+        if not (type(event) == "table" and event.version == addon.Ledger.EVENT_VERSION and isKind(event.kind) and type(event.data) == "table"
             and isName(event.actor) and whole(event.time, 0, 4e9) and event.id == m.n + index) then
             return self:Drop("malformed")
         end

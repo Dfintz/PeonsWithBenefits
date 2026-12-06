@@ -24,6 +24,9 @@ local scenarios = {
     greed = "Unaffordable Greed fallback tie",
     progression = "Half-price non-Need progression",
     refund = "Capped refund forfeiture",
+    rules = "Try guild rules before the first boss",
+    council = "Loot Council: choose a recipient",
+    bids = "DKP Bid: rehearse silent bids",
     group = "Group test in a real party or raid"
 }
 
@@ -33,33 +36,34 @@ local scenarios = {
 local GROUP_CHECKER, GROUP_ITEM, GROUP_RUN = "Checker-GroupTest", 6948, "group-test"
 local GROUP_RANK, GROUP_SPEC = "Group test member", "Group test main spec"
 local GROUP_LIMIT, GROUP_STEP = 40, 5
+local PRACTICE_GUILD = "club:123"
 Practice.GROUP_CHECKER, Practice.GROUP_ITEM, Practice.GROUP_RUN = GROUP_CHECKER, GROUP_ITEM, GROUP_RUN
 Practice.GROUP_MODES = {tie = "Tie test", clear = "Clear winner"}
 
 function Practice.Scenarios()
     local result = {}
-    for _, key in ipairs({"need", "tie", "debt", "missed", "greed", "progression", "refund"}) do
+    for _, key in ipairs({"rules", "council", "bids", "need", "tie", "debt", "missed", "greed", "progression", "refund"}) do
         result[#result + 1] = {key = key, title = scenarios[key]}
     end
     return result
 end
 
--- These scenarios rehearse the historical fixed-price rules, including old auction commands.
-local function historicalSetup(ledger, data)
-    Check(ledger.practice and #ledger.database.events==0, "Historical setup is only for empty practice fixtures")
-    local entry={version=1,id=1,kind="setup",actor=ledger.actor,time=ledger.clock(),data=addon.Copy(data)}
-    entry.data.membershipPolicy="membership-v1"
-    local candidate=addon.Copy(ledger.state)
-    addon.Rules.Apply(candidate,entry)
-    ledger:Commit(entry,candidate,addon.Copy(entry))
+local function setup(ledger, method, ranks, officers, lootmasters, cap)
+    local trackDKP = method ~= "council"
+    local options = addon.Rulesets.Defaults(method, trackDKP)
+    if cap then options.fullCap, options.trialCap = cap, cap end
+    ledger.guildKey = PRACTICE_GUILD
+    ledger:Execute("setup", {leader = ledger.actor, guildKey = PRACTICE_GUILD, rankMappings = ranks,
+        method = method, trackDKP = trackDKP, options = options, officers = officers,
+        lootmasters = lootmasters, raidleaders = {ledger.actor}})
 end
 
 function Practice.Build(scenario, clock)
     Check(scenarios[scenario] and scenario ~= "group",
-        "Unknown practice scenario; use need, tie, debt, missed, greed, progression or refund")
+        "Unknown practice scenario; open Test mode to choose a rehearsal")
     local now = clock()
     addon.Integer(now, "Practice time", 0)
-    local ledger = addon.Ledger.New({version = 1, events = {}}, names.leader, clock)
+    local ledger = addon.Ledger.New({version = addon.Ledger.VERSION, events = {}}, names.leader, clock)
     ledger.practice = scenario
     local function practiceRank(name)
         return (name == names.leader or name == names.officer) and "Practice officer" or "Practice member"
@@ -81,23 +85,38 @@ function Practice.Build(scenario, clock)
             ranks = {{name = "Practice officer", index = 0}, {name = "Practice member", index = 1}}}
     end
     local function record(kind, data) return ledger:Execute(kind, data) end
-    historicalSetup(ledger, {cap = 100, leader = names.leader, officers = {names.leader, names.officer},
-        lootmasters = {names.leader}, raidleaders = {names.leader}})
-    record("rankmap", {rank = "Practice member", status = "full", reason = evidence})
-    record("rankmap", {rank = "Practice officer", status = "full", reason = evidence})
+    local method = (scenario == "council" or scenario == "bids") and scenario or "capped"
+    setup(ledger, method, {["Practice member"] = "full", ["Practice officer"] = "full"},
+        {names.leader, names.officer}, {names.leader}, method == "capped" and scenario ~= "rules" and 100 or nil)
     for _, id in ipairs({"leader", "officer", "alpha", "bravo", "charlie"}) do
         record("account", {id = id, character = names[id], spec = "Fictional practice main spec"})
     end
     record("alt", {id = "alpha", character = "AlphaAlt-Practice", spec = "Fictional practice alt"})
-    record("adopt", {region = "FICTIONAL TEST REGION", reason = evidence})
-    record("cap", {value = 100, reason = "TEST MODE fixture cap, not a live rules change"})
-    record("tier", {name = "Practice only", guide = "TEST FIXTURE - not a guild-adopted guide",
-        phase = "Practice", criteria = evidence})
-    record("classify", {item = ITEM, category = "normal", rankOneSpecs = 0, evidence = evidence})
-    record("matrix", {item = ITEM, spec = "Fictional practice main spec", kind = "minor", evidence = evidence})
-    record("matrix", {item = ITEM, spec = "Fictional practice alt", kind = "minor", evidence = evidence})
-    record("lock")
-    record("week", {start = now, finish = now + 604800, region = "FICTIONAL TEST REGION", evidence = evidence})
+    if addon.Client and addon.Client.RememberClass then
+        for character, token in pairs(classes) do addon.Client.RememberClass(character, token) end
+    end
+    record("week",{start=now,finish=now+604800,region="FICTIONAL TEST REGION",evidence=evidence})
+    if scenario=="rules" then return ledger end
+    if method ~= "capped" then
+        local players={names.alpha,names.bravo,names.charlie}
+        record("raidtier",{name="Practice tier",started=now,evidence=evidence})
+        record("raidnight",{id="practice-night",scheduled=now,expected=players,evidence=evidence})
+        record("run",{id="practice-run",raid="Deeps",group="practice-group",night="practice-night",evidence=evidence})
+        record("boss",{run="practice-run",boss=1,killed=now,present=players,checker=names.officer,evidence=evidence})
+        local drop=record("drop",{run="practice-run",boss=1,item=ITEM,quantity=1,evidence=evidence})
+        record("opendrop",{id=drop.."-1",kind="gear",method="master",order=evidence})
+        if scenario=="council" then
+            for i,answer in ipairs({"ms","os","pass"}) do
+                record("councilanswer",{character=players[i],answer=answer,source="manual"})
+            end
+        else
+            record("bidopen",{evidence=evidence})
+            for i,amount in ipairs({20,10}) do
+                record("bidreceipt",{character=players[i],spec="ms",amount=amount,source="manual"})
+            end
+        end
+        return ledger
+    end
     if scenario == "progression" then
         record("plan", {id = "practice-plan", item = ITEM, character = names.alpha,
             legitimate = false, duplicateTier = false, approval = names.officer, reason = evidence,
@@ -115,13 +134,11 @@ function Practice.Build(scenario, clock)
         or scenario == "progression" and {0, 0, 0}
         or {90, 60, 30}
     for i, id in ipairs({"alpha", "bravo", "charlie"}) do
-        record("adjust", {character = names[id],
+        record("adjust", {character = names[id], checker = names.officer,
             amount = targets[i] - addon.Rules.Balance(ledger.state.accounts[id]), reason = evidence})
     end
-    record("drop", {run = "practice-run", boss = 1, item = ITEM, quantity = 1, evidence = evidence})
-    local drop
-    for id in pairs(ledger.state.drops) do drop = id end
-    record("opendrop", {id = drop, order = evidence, kind = "gear", method = "master"})
+    local drop = record("drop", {run = "practice-run", boss = 1, item = ITEM, quantity = 1, evidence = evidence})
+    record("opendrop", {id = drop .. "-1", order = evidence, kind = "gear", method = "master", price = "normal"})
     if scenario ~= "progression" then
         for _, id in ipairs({"alpha", "bravo", "charlie"}) do
             record("claim", {character = names[id], mode = scenario == "greed" and "greed" or "need",
@@ -131,12 +148,9 @@ function Practice.Build(scenario, clock)
             record("start")
             local award = record("award", {character = names.alpha, mainSpecNeed = true,
                 tradeUntil = now + 3600, evidence = evidence, checker = names.officer})
-            record("adjust", {character = names.alpha, amount = 50, reason = evidence})
+            record("adjust", {character = names.alpha, amount = 50, checker = names.officer, reason = evidence})
             ledger.practiceAward = award
         end
-    end
-    if addon.Client and addon.Client.RememberClass then
-        for character, token in pairs(classes) do addon.Client.RememberClass(character, token) end
     end
     return ledger
 end
@@ -194,19 +208,16 @@ function Practice.BuildGroup(params, actor, clock)
     local p = Practice.GroupParams(params)
     local now = p.start
     local time = function() return now end
-    local ledger = addon.Ledger.New({version = 1, events = {}}, p.host, function() return time() end)
+    local ledger = addon.Ledger.New({version = addon.Ledger.VERSION, events = {}}, p.host, function() return time() end)
     ledger.practice = "group"
     local everyone
     ledger.rankProvider, ledger.rosterProvider, everyone = groupProviders(p.roster, function() return time() end)
     local evidence = "GROUP TEST " .. p.id .. ": throwaway test DKP, not a live record"
     local function record(kind, data) return ledger:Execute(kind, data) end
-    historicalSetup(ledger, {cap = 100, leader = p.host, officers = everyone, lootmasters = p.roster, raidleaders = {p.host}})
-    record("rankmap", {rank = GROUP_RANK, status = "full", reason = evidence})
+    setup(ledger, "capped", {[GROUP_RANK] = "full"}, everyone, p.roster, 100)
     for _, name in ipairs(everyone) do record("account", {id = name, character = name, spec = GROUP_SPEC}) end
-    record("adopt", {region = "GROUP TEST REGION", reason = evidence})
-    record("cap", {value = 100, reason = "GROUP TEST fixture cap, not a live rules change"})
-    record("tier", {name = "Group test", guide = "TEST FIXTURE - not a guild-adopted guide",
-        phase = "Group test", criteria = evidence})
+    -- The fixed test button opens its fictional gear without looking up Hearthstone's real item type.
+    record("tier", {name = "Group test", guide = "Fictional item list", phase = "Group test", criteria = evidence})
     record("classify", {item = GROUP_ITEM, category = "normal", rankOneSpecs = 0, evidence = evidence})
     record("matrix", {item = GROUP_ITEM, spec = GROUP_SPEC, kind = "minor", evidence = evidence})
     record("lock")
@@ -217,7 +228,9 @@ function Practice.BuildGroup(params, actor, clock)
     for index, name in ipairs(p.roster) do
         local target = p.mode == "tie" and 100 or 100 - GROUP_STEP * (index - 1)
         local amount = target - addon.Rules.Balance(ledger.state.accounts[name])
-        if amount ~= 0 then record("adjust", {character = name, amount = amount, reason = evidence}) end
+        if amount ~= 0 then
+            record("adjust", {character = name, amount = amount, checker = GROUP_CHECKER, reason = evidence})
+        end
     end
     ledger.groupTest = groupInfo(p, #ledger.database.events)
     time = clock or time
@@ -229,8 +242,8 @@ end
 function Practice.EmptyGroup(params, actor, clock)
     local p = Practice.GroupParams(params)
     Check(type(actor) == "string" and type(clock) == "function", "An empty group test copy needs its owner and clock")
-    local ledger = addon.Ledger.New({version = 1, events = {}}, actor, clock)
-    ledger.practice = "group"
+    local ledger = addon.Ledger.New({version = addon.Ledger.VERSION, events = {}}, actor, clock)
+    ledger.practice, ledger.guildKey = "group", PRACTICE_GUILD
     ledger.rankProvider, ledger.rosterProvider = groupProviders(p.roster, clock)
     ledger.groupTest = groupInfo(p, 0)
     return ledger
@@ -272,11 +285,12 @@ function Practice.Enter(ledger, candidate)
     if not ledger.practice then
         ledger.liveContext = {
             database = ledger.database, state = ledger.state, actor = ledger.actor, clock = ledger.clock,
-            rankProvider = ledger.rankProvider, rosterProvider = ledger.rosterProvider
+            rankProvider = ledger.rankProvider, rosterProvider = ledger.rosterProvider, guildKey = ledger.guildKey
         }
     end
     ledger.database, ledger.state = candidate.database, candidate.state
     ledger.actor, ledger.clock = candidate.actor, candidate.clock
+    ledger.guildKey = candidate.guildKey
     ledger.rankProvider, ledger.rosterProvider = candidate.rankProvider, candidate.rosterProvider
     ledger.practice, ledger.practiceAward = candidate.practice, candidate.practiceAward
     ledger.groupTest = candidate.practice == "group" and candidate.groupTest or nil
@@ -289,6 +303,7 @@ function Practice.Exit(ledger)
     local live = ledger.liveContext
     ledger.database, ledger.state = live.database, live.state
     ledger.actor, ledger.clock = live.actor, live.clock
+    ledger.guildKey = live.guildKey
     ledger.rankProvider, ledger.rosterProvider = live.rankProvider, live.rosterProvider
     ledger.practice, ledger.practiceAward, ledger.liveContext, ledger.groupTest = nil, nil, nil, nil
     if ledger.InvalidateExports then ledger:InvalidateExports() end
@@ -343,15 +358,27 @@ function Practice.Report(ledger)
     local lines = {
         "TEST MODE - " .. scenarios[scenario],
         "Made-up, temporary records. /reload or Exit test throws the practice away.",
-        "The cap of 100 and the Full ranks are made up for practice. Real caps: Full 280, Trial 100.",
-        ITEM_NAME .. " is a made-up item. Full members can go down to -100; a progression allocation down to -150.",
         "Sync and loot capture are off. Nobody really rolls and no item is handed over.",
         "The practice week isn't checked against the game's real weekly reset.",
         "Use Raid night, Loot & attendance and Settings as usual. Under Evidence, write practice notes, not real ones.",
-        "Run: practice-run. You are: " .. names.leader,
+        "You are: " .. names.leader,
         "Players: Alpha-Practice, Bravo-Practice, Charlie-Practice. AlphaAlt-Practice shares Alpha's DKP.",
         ""
     }
+    if scenario=="rules" then
+        lines[#lines+1]="Open Settings > Guild rules. Choose a method, then change a toggle or save a number. No boss has been confirmed."
+    elseif scenario=="council" then
+        lines[#lines+1]="In Raid night, select Alpha's main-spec answer and press Council award. Use Checker-Practice as the second officer. This guild counts awards without spending DKP."
+    elseif scenario=="bids" then
+        lines[#lines+1]="Alpha bid 20 DKP and Bravo bid 10. In Raid night, review the bids after the timer ends and confirm with Checker-Practice."
+    else
+        lines[#lines+1]="This fixed-price rehearsal uses a fictional cap of 100."
+        if scenario=="progression" then
+            lines[#lines+1]="This progression allocation may leave Alpha at -150 DKP, but no lower."
+        elseif scenario~="greed" and scenario~="refund" then
+            lines[#lines+1]="For this practice item, a Full member's Need award cannot leave them below -100 DKP."
+        end
+    end
     if scenario == "need" or scenario == "debt" then
         lines[#lines + 1] = "Press Start call: Alpha wins without a roll. Then record the award to practise charging 50 DKP."
     elseif scenario == "tie" or scenario == "missed" then
@@ -370,7 +397,6 @@ function Practice.Report(ledger)
         lines[#lines + 1] = "Expected: Alpha's 50 DKP refund is lost at the cap of 100 and their Need is removed; Bravo pays 50 and gets the Need."
     end
     lines[#lines + 1] = "\nPick another scenario in the test chooser. /cdkp testreport copies these steps; Exit test brings back your real records."
-    lines[#lines + 1] = addon.Policy.Report(ledger)
     lines[#lines + 1] = "Practice doesn't prove the addon works in the game: sync, saving, real rolls and trades aren't tested here."
     return table.concat(lines, "\n")
 end

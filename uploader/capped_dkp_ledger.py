@@ -149,7 +149,8 @@ def journal_bytes(events: list, rest: dict) -> bytes:
     for index, event in enumerate(events):
         lines.append(("," if index else "") + canonical(event))
     tail = canonical(rest)[1:-1]
-    lines.append("]" + ("," + tail if tail else "") + '},"exportVersion":1,"format":"CappedDKP"}')
+    lines.append("]" + ("," + tail if tail else "")
+                 + '},"exportVersion":' + str(snapshot.EXPORT_VERSION) + ',"format":"CappedDKP"}')
     return ("\n".join(lines) + "\n").encode("ascii")
 
 
@@ -404,7 +405,7 @@ def lua_rows(addon: Path, lua: str, events: list, rest: dict) -> list:
         journal.write_bytes(lua_journal(events, rest).encode("ascii"))
         try:
             run = subprocess.run(
-                [*lua_command(lua), str(REPLAY_SCRIPT), str(folder), str(journal), str(output)],
+                [*lua_command(lua), str(REPLAY_SCRIPT), str(folder), str(journal), str(output), *LUA_MODULES],
                 capture_output=True, text=True, timeout=REPLAY_TIMEOUT_SECONDS, check=False)
         except subprocess.TimeoutExpired:
             raise IntegrityError(f"The addon replay did not finish within {REPLAY_TIMEOUT_SECONDS} seconds") from None

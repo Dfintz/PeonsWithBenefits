@@ -242,7 +242,7 @@ function Sync.handlers.areq(self, sender, m)
     if m.o ~= self.me then return self:Drop("misaddressed") end
     if m.a ~= 2 then return deny(self, sender, m, "Update both addons: approval must bind the complete prepared event") end
     if type(m.p) ~= "table" or m.p.data ~= nil or m.p.kind ~= m.k or m.p.actor ~= sender
-        or m.p.version ~= 1 or m.p.id ~= m.n + 1 or not whole(m.p.time, 0, m.e) or m.d.remoteApproval ~= nil then
+        or m.p.version ~= addon.Ledger.EVENT_VERSION or m.p.id ~= m.n + 1 or not whole(m.p.time, 0, m.e) or m.d.remoteApproval ~= nil then
         return self:Drop("malformed")
     end
     local entry = addon.Copy(m.p)

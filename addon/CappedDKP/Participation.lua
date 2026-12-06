@@ -219,7 +219,8 @@ function Participation:PublishCouncil()
     local c = self.lastCouncil
     if loot and loot.council and loot.stage == "collect" then
         c = {open=openIndex(ledger), item=loot.item, state="open",
-            guildPolicy=loot.council.guildPolicy,mainSpecFirst=loot.council.mainSpecFirst}
+            guildPolicy=loot.council.guildPolicy,mainSpecFirst=loot.council.mainSpecFirst,
+            trackDKP=addon.Rulesets.TracksDKP(ledger.state)}
         self.lastCouncil = c
     elseif c then
         self.lastCouncil = nil
@@ -230,7 +231,7 @@ function Participation:PublishCouncil()
     local now = self.clock()
     self.councilSent = now
     local fields={"4","C",self.session,c.open,#ledger.database.events,c.item,now+COUNCIL_LIFE,c.state}
-    if c.guildPolicy then fields[9],fields[10]=c.guildPolicy,c.mainSpecFirst and "yes" or "no" end
+    fields[9],fields[10],fields[11]=c.guildPolicy,c.mainSpecFirst and "yes" or "no",c.trackDKP and "dkp" or "counts"
     self:Broadcast(fields)
 end
 
@@ -250,8 +251,7 @@ function Participation:PublishAuction()
         a = {open=openIndex(ledger), item=loot.item, minimum=loot.auction.minimum, deadline=loot.deadline,
             window=loot.auction.window, rule=loot.auction.rule, state="open", profile=loot.auction.profile,
             guildPolicy=loot.auction.guildPolicy,mainSpecFirst=loot.auction.mainSpecFirst,
-            phase=loot.auction.profile=="pwb" and (loot.auction.version==2 and "open"
-                or addon.Rulesets.FlexOpen(loot) and "flex" or "ms") or nil}
+            phase="open"}
         self.lastAuction = a
     elseif a then
         self.lastAuction = nil
@@ -503,17 +503,14 @@ function Participation:Receive(sender, message)
     end
     if f[2] == "B" then
         local custom=#f==16 and f[15]==addon.Rulesets.CUSTOM_POLICY and (f[16]=="yes" or f[16]=="no")
-        Check(#f == 12 or (#f == 14 or custom) and f[13]=="pwb"
-            and (f[14]=="ms" or f[14]=="flex" or f[14]=="open"), "Malformed auction popup")
+        Check(custom and f[13]=="pwb" and f[14]=="open","Unsupported DKP Bid popup; update the addon")
         local b = {
             auction=true, session=f[3], open=number(f[4],1), revision=number(f[5],1), item=number(f[6],1),
             minimum=number(f[7],1,1000), deadline=number(f[8],1), window=number(f[9],10,120), rule=f[10],
             expires=number(f[11],1), state=f[12], profile=f[13], phase=f[14]
         }
         if custom then b.guildPolicy,b.mainSpecFirst=f[15],f[16]=="yes" end
-        Check(b.rule == "full" or b.rule == "second", "Invalid auction price rule")
-        Check(b.profile~="pwb" or b.rule=="full" and (custom and b.phase=="open"
-            or not custom and b.minimum==10 and b.window==30), "Invalid silent-bid settings")
+        Check(b.rule == "full", "Invalid auction price rule")
         Check(b.state == "open" or b.state == "closed", "Invalid auction state")
         Check(b.expires >= now and b.expires <= now + 300, "Expired or future-dated auction popup")
         local old = self.auction
@@ -587,11 +584,11 @@ function Participation:Receive(sender, message)
         return
     end
     if f[2] == "C" then
-        local custom=#f==10 and f[9]==addon.Rulesets.CUSTOM_POLICY and (f[10]=="yes" or f[10]=="no")
-        Check(#f == 8 or custom, "Malformed council popup")
+        Check(#f==11 and f[9]==addon.Rulesets.CUSTOM_POLICY and (f[10]=="yes" or f[10]=="no")
+            and (f[11]=="dkp" or f[11]=="counts"),"Unsupported Loot Council popup; update the addon")
         local c = {council=true, session=f[3], open=number(f[4],1), revision=number(f[5],1),
             item=number(f[6],1), expires=number(f[7],1), state=f[8]}
-        if custom then c.guildPolicy,c.mainSpecFirst=f[9],f[10]=="yes" end
+        c.guildPolicy,c.mainSpecFirst,c.trackDKP=f[9],f[10]=="yes",f[11]=="dkp"
         Check(c.state == "open" or c.state == "closed", "Invalid council state")
         Check(c.expires >= now and c.expires <= now + COUNCIL_HORIZON, "Expired or future-dated council popup")
         local old = self.council

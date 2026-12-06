@@ -42,7 +42,7 @@ Sync.RETIP_COOLDOWN = 15
 Sync.SURVEY_COOLDOWN = 120
 -- Revision of the journal replay rules. Raise it whenever the same journal would replay to different balances, so
 -- role holders on an older build are named before the next weekly reset.
-Sync.RULES = 3
+Sync.RULES = 4
 
 local ROLES = {"leader", "officers", "lootmasters", "raidleaders"}
 
@@ -124,7 +124,7 @@ local function cleanRequest(item)
         and isHead(item.h) and whole(item.expires, 0, 4e9) and whole(item.at, 0, 4e9)) then return nil end
     if item.version ~= 2 or not isHead(item.intent) or type(item.prepared) ~= "string" then return nil end
     local prepared = Wire.Decode(item.prepared)
-    if type(prepared) ~= "table" or type(prepared.data) ~= "table" or prepared.version ~= 1
+    if type(prepared) ~= "table" or type(prepared.data) ~= "table" or prepared.version ~= addon.Ledger.EVENT_VERSION
         or prepared.id ~= item.n + 1 or prepared.kind ~= item.kind then return nil end
     local status = (item.status == "approved" or item.status == "rejected") and item.status or "waiting"
     return {id = item.id, key = item.key, digest = item.digest, officer = item.officer, kind = item.kind,
@@ -156,6 +156,7 @@ function Sync.Sanitize(raw)
     if raw.version ~= 2 and approvals.enforce ~= true then since = nil end
     local store = {
         version = 2,
+        missingSeed = raw.missingSeed==true or nil,
         mode = Sync.MODES[raw.mode] and raw.mode or "standalone",
         source = isName(raw.source) and raw.source or nil,
         accepted = cleanAccepted(raw.accepted),
@@ -168,6 +169,7 @@ function Sync.Sanitize(raw)
         }
     }
     if store.mode == "follow" and not store.source then store.mode = "standalone" end
+    if addon.MemberView and addon.MemberView.Sanitize then store.memberView = addon.MemberView.Sanitize(raw.memberView) end
     return store
 end
 
@@ -182,6 +184,8 @@ function Sync.New(options)
     Check(type(ledger) == "table" and ledger.database and ledger.state, "Sync needs a ledger")
     Check(type(options.send) == "function", "Sync needs a transport")
     Check(isName(options.self), "Sync needs the local character name")
+    Check(options.rehearsal==nil or type(options.rehearsal)=="table" and isName(options.rehearsal.checker)
+        and isScope(options.rehearsal.scope), "Group test sync needs a valid isolated test id")
     local clock = options.clock or ledger.clock
     Check(type(clock) == "function", "Sync needs a server clock")
     local counter = 0
@@ -189,14 +193,13 @@ function Sync.New(options)
     local self = setmetatable({
         ledger = ledger, store = Sync.Sanitize(options.store), clock = clock, send = options.send,
         me = options.self, online = options.online or function() end, report = report,
+        compatibilityProbe = options.compatibilityProbe,
         -- connected: true for a connected group member, false when out of the group or disconnected, nil if unknown.
         connected = options.connected or options.online or function() end,
         members = options.members or function() return {} end,
         member = type(options.member) == "function" and options.member or function() return nil end,
         notify = options.notify or function() end, practice = options.practice or function() return false end,
-        rehearsal = type(options.rehearsal) == "table" and isName(options.rehearsal.checker)
-            and {checker = options.rehearsal.checker,
-                scope = isScope(options.rehearsal.scope) and options.rehearsal.scope or nil} or nil,
+        rehearsal = options.rehearsal and {checker=options.rehearsal.checker,scope=options.rehearsal.scope} or nil,
         version = options.version, budget = options.budget or 5, rate = options.rate or Sync.RATE_PACKETS,
         token = options.token or function()
             counter = counter + 1
@@ -213,7 +216,14 @@ function Sync.New(options)
     self.gate = function(kind, data, entry, stored) return self:ApprovalGate(kind, data, entry, stored) end
     ledger.writeGuard, ledger.approvalGate = self.guard, self.gate
     self.unsubscribe = ledger.dispatcher:Subscribe(function(entry) self:OnEvent(entry) end)
+    if not self.rehearsal and #ledger.database.events==0 and
+        (self.store.mode~="standalone" or (self.store.approvals.since or 0)>0 or self.store.accepted) then
+        self.store.missingSeed=true
+    end
     self:OnWriterChange(nil)
+    if self.store.missingSeed and #ledger.database.events==0 then
+        self:Alert("warn","This PC previously used an officer journal. Restore the reviewed guild copy; do not start another journal.")
+    end
     if self.store.mode == "host" then self:StartAudit(#ledger.database.events) end
     return self
 end
@@ -309,20 +319,38 @@ local RULED = {
 }
 RULED.tip = RULED.pull
 
+local SEED = "Use the reviewed officer journal for this guild first; never start a second journal."
+function Sync:HasSeed()
+    local ledger = self.ledger
+    local first = ledger.database.events[1]
+    if self.rehearsal then
+        if ledger.practice~="group" or not ledger.groupTest or ledger.groupTest.id~=self.rehearsal.scope then return false end
+        if not first then return ledger.database.version==addon.Ledger.VERSION end
+    end
+    local key = first and first.data and first.data.guildKey
+    return ledger.database.version == addon.Ledger.VERSION and first and first.kind == "setup"
+        and first.version == addon.Ledger.EVENT_VERSION and type(key) == "string" and #key <= 25
+        and key:match("^club:[1-9]%d*$") and (self.rehearsal~=nil or key == ledger.guildKey)
+end
+
 function Sync:Transmit(target, kind, fields)
     if self.practice() then return nil, "Practice mode never communicates" end
     if self.ledger.guildLock then return nil, tostring(self.ledger.guildLock) end
     if self.store.mode == "standalone" then return nil, "Sync is off" end
-    local scope = self.rehearsal and self.rehearsal.scope
-    local guildKey = not self.rehearsal and self.ledger.guildKey
-    if scope or RULED[kind] or guildKey then
-        local copy = {}
-        for key, value in pairs(fields or {}) do copy[key] = value end
-        if scope then copy.g = scope end
-        if guildKey then copy.gk = guildKey end
-        if RULED[kind] then copy.r = Sync.RULES end
-        fields = copy
+    if not self:HasSeed() then return nil, SEED end
+    if not self.rehearsal then
+        if self.builds[target] and not RULED[kind] then return nil,"Incompatible officer: update the addon." end
+        if (kind=="batch" or kind=="dprop" or kind=="areq") and
+            (not self:Authority(self.me) or not self:Authority(target) or self.member(target)~=true) then
+            return nil,"Private records require a verified guild role."
+        end
     end
+    local scope = self.rehearsal and self.rehearsal.scope
+    local guildKey = not self.rehearsal and self.ledger.guildKey or nil
+    local copy = {}
+    for key, value in pairs(fields or {}) do copy[key] = value end
+    copy.g, copy.gk, copy.r = scope, guildKey, Sync.RULES
+    fields = copy
     local ok, text = pcall(Wire.Pack, kind, fields)
     if not ok then return nil, clip(text, 120) end
     if #text > Wire.MAX_MESSAGE then return nil, "Message is too large (" .. #text .. " bytes)" end
@@ -335,7 +363,8 @@ function Sync:Receive(sender, packet)
     if self.ledger.guildLock then return self:Drop("guild") end
     if not isName(sender) or sender == self.me then return end
     if not self:Known(sender) then return self:Drop("stranger") end
-    if not self.rehearsal and self.member(sender) == false then return self:Drop("roster") end
+    if not self:HasSeed() then return self:Drop("guild") end
+    if not self.rehearsal and self.member(sender) ~= true then return self:Drop("roster") end
     if not self:Admit(sender) then return self:Drop("rate") end
     local text, state, reason = self.assembler:Feed(sender, packet)
     if not text then
@@ -346,12 +375,12 @@ function Sync:Receive(sender, packet)
     local message = Wire.Unpack(text)
     if not message then return self:Drop("malformed") end
     -- A group test copy reads only its own test's messages; any other copy reads only messages without a test id.
-    if message.g ~= (self.rehearsal and self.rehearsal.scope) then return self:Drop("scope") end
-    if not self.rehearsal and message.gk ~= nil and message.gk ~= self.ledger.guildKey then
-        return self:Drop("guild")
-    end
+    if message.g ~= (self.rehearsal and self.rehearsal.scope)
+        or self.rehearsal and message.gk~=nil then return self:Drop("scope") end
+    if not self.rehearsal and message.gk ~= self.ledger.guildKey then return self:Drop("guild") end
     local ruled = RULED[message.t]
     if ruled and not self.rehearsal and ruled(message) then self:NoteBuild(sender, message.r) end
+    if message.r ~= Sync.RULES then return self:Drop("version") end
     local handler = Sync.handlers[message.t]
     if not handler then return self:Drop("unknown") end
     local ok, err = pcall(handler, self, sender, message)
@@ -384,6 +413,7 @@ end
 
 function Sync:Follow(source)
     Check(not self.practice(), "Practice mode never communicates")
+    Check(self:HasSeed(), SEED)
     Check(isName(source), "Name the source by full character name")
     Check(source ~= self.me, "A client cannot follow itself")
     Check(not self.offer, "Cancel the pending handover offer first")
@@ -639,6 +669,7 @@ end
 
 function Sync:WriteGuard(kind, data)
     local mode = self.store.mode
+    if kind=="setup" and not self.practice() and not self.rehearsal and self.store.missingSeed then error(SEED,0) end
     -- Practice writes go only to the disposable fictional ledger, so sync authority does not apply.
     if mode == "standalone" or self.override == kind or self.practice() then return end
     if mode == "follow" then
@@ -902,9 +933,7 @@ function Sync:AlertOnce(level, key, text)
     self:Alert(level, text)
 end
 
--- Notes which replay rules a role holder uses, from the `r` of its query, status, pull or tip. Nothing is paused:
--- copies on different rules agree on the journal but work out different balances, so this only warns, once per
--- character and session, and lists them until their messages name this build's rules.
+-- Name incompatible officers without pausing the current recorder or other compatible clients.
 function Sync:NoteBuild(sender, revision)
     local build
     if revision == nil then build = "older"
@@ -919,11 +948,10 @@ function Sync:NoteBuild(sender, revision)
     end
     self.builds[sender] = build
     if build == "older" then
-        self:AlertOnce("warn", "old:" .. sender, sender .. " runs an older PwB Loot build that calculates DKP "
-            .. "differently. Every officer must update before the next weekly reset.")
+        self:AlertOnce("warn", "old:" .. sender, sender .. " runs an older PwB Loot build: update the addon. No journal exchange.")
     elseif build == "newer" then
         self:AlertOnce("warn", "new:" .. sender, "This PC runs an older PwB Loot build than " .. sender
-            .. ". Update before the next weekly reset.")
+            .. ": update the addon. No journal exchange.")
     end
     self:Changed()
 end
@@ -1053,6 +1081,7 @@ end
 function Sync.handlers.pull(self, sender, m)
     if not (whole(m.n, 0, Sync.MAX_EVENTS) and isHead(m.h)) then return end
     if not self:Authority(sender) then return refuse(self, sender, "auth") end
+    if m.n == 0 and not self.rehearsal then return refuse(self, sender, "seed") end
     local count, head, ready = self:Position()
     if self.chain.failure then return self:Transmit(sender, "nack", {why = "chain"}) end
     if not ready then return self:Transmit(sender, "nack", {why = "busy"}) end
@@ -1132,6 +1161,7 @@ function Sync:Migrate(sender)
 end
 
 local NACK = {
+    seed = "requires a reviewed officer journal; no private journal was sent to an empty client",
     auth = "is not accepting this character: it holds no role in their ledger",
     busy = "is busy; the request is retried automatically",
     fork = "reports that this journal diverges from theirs",
@@ -1178,6 +1208,9 @@ function Sync.handlers.nack(self, sender, m)
 end
 
 function Sync.handlers.batch(self, sender, m)
+    if not self:HasSeed() or not self.rehearsal and (not self:Authority(self.me) or not self:Authority(sender)) then
+        return self:Drop("authority")
+    end
     -- A batch from someone other than the source is accepted only while switching to them (see Migrate): a
     -- replica whose recorder is gone, or a host that paused because this sender holds more events.
     local mode, migrating = self.store.mode, self.migrating
@@ -1187,7 +1220,12 @@ function Sync.handlers.batch(self, sender, m)
     if not switching and (mode ~= "follow" or self.blocked) then return end
     if not (whole(m.from, 1, Sync.MAX_EVENTS) and isHead(m.prev) and isHead(m.head) and isList(m.events)
         and #m.events >= 1 and #m.events <= Sync.BATCH_EVENTS) then return end
-    for _, event in ipairs(m.events) do if type(event) ~= "table" then return end end
+    for _, event in ipairs(m.events) do
+        if type(event) ~= "table" or event.version ~= addon.Ledger.EVENT_VERSION then
+            self:Alert("warn", "Incompatible journal from " .. sender .. ": update the addon. Batch not applied.")
+            return self:Drop("version")
+        end
+    end
     if not switching and not self:IsSource(sender) then
         return self:Alert("warn", "Ignored a journal batch from " .. sender .. ": it is not this replica's source")
     end
@@ -1333,7 +1371,9 @@ function Sync:Expire()
         self.outstanding = nil
         -- A silent source is asked again only after the refresh interval, not on every tick.
         self.lastContact = now
-        self:Alert("warn", "No reply from " .. out.target .. ". Check that they are online, run this addon version and list this character in their ledger.")
+        self:Alert("warn", "No reply from " .. out.target .. ". Check they are online and list this character; "
+            .. "update the addon on every officer PC. Do not start a second journal.")
+        if not self.rehearsal and self.compatibilityProbe then pcall(self.compatibilityProbe,out.target) end
     end
     if self.ExpireApprovals then self:ExpireApprovals(now) end
     if self.ExpireHandover then self:ExpireHandover(now) end

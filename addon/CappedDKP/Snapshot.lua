@@ -147,9 +147,6 @@ function S.Handoff(ledger, base, format)
                 lines[#lines+1]="  "..id.." | membership cap forfeiture "..row.capForfeited
             end
         end
-        if event.kind=="adopt" then
-            lines[#lines+1]="  Reserve migration: inspect this event's stored result in the private JSON/CSV; do not reapply it."
-        end
     end
     local kinds={}
     for kind in pairs(counts) do kinds[#kinds+1]=kind end

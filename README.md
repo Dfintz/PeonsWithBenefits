@@ -65,13 +65,19 @@ Scheduled runs often start late when GitHub is busy, so raid sign-up counts can 
 
 Until the private ledger first mirrors `data/`, the page says the standings are awaiting their first publication.
 
-## Configurable guild rules (addon and uploader 0.1.55)
+## Guild setup and member sharing (addon and uploader 0.1.57)
 
-The Loot rules tab renders the last published **Loot Council**, **DKP Cap** or
-**DKP Bid** method and its recorded earnings, prices, caps, decay and optional
-rules. Switching methods loads that method's defaults; the Guild Master can then
-customize bounded settings in the addon. Historical records remain unchanged.
-Without a publication, the page does not claim that a method has been activated.
+The Guild Master reviews ranks, method, values and roles, then publishes one
+setup entry. **Loot Council** starts with attendance, responses and item counts,
+without DKP; **DKP Cap** uses fixed prices and **DKP Bid** uses silent bids.
+Guild members can explicitly join a read-only in-game view. That does not
+publish anything to this site or give members an officer journal.
+
+**Breaking change:** 0.1.57 refuses old ledgers and officer clients running
+0.1.53–0.1.56. Update officers and the uploader together; keep old backups.
+No automatic migration. Native Forever behaviour and real two-client
+sharing remain unverified. The page shows the recorded method only after
+publication; until then it says **Awaiting guild setup**.
 Update the toolkit with the scaffold as well as the uploader; uploading data
 alone does not replace the page renderer.
 
@@ -189,12 +195,8 @@ The public page keeps this guidance here instead of displaying an "About this pa
   accounts with no recorded opportunities have no percentage. Older publications without this field still load;
   update the **private ledger toolkit too**, then publish through its normal approved workflow to populate it.
   Presence lists, actors, evidence and disciplinary details remain private.
-- **Loot rules** follow the published profile and latest recorded method. PwB Loot shows short Council or
-  Silent bids steps, earning/cost numbers, and collapsed details for eligibility, decay, special loot and
-  penalties. Before the first publication it explains both methods without claiming either is active.
-  The fixed-price and original silent-bid guides retain their own rules; they are not replaced by the newer
-  guide. Update `loot_rules_section` / `dkp_rules_section` in the source toolkit when policy changes;
-  the formal rules remain authoritative. This page neither declares addon cutover nor enforces awards in game.
+- **Loot rules** show the recorded method and its reviewed settings. Before first publication no rules are
+  assumed. The page does not enforce awards in game.
 
 ## When something fails
 

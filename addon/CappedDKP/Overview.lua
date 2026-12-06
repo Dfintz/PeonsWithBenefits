@@ -177,15 +177,16 @@ function Overview.PlayerDetails(ledger,runID,character,itemLabel)
     local selected
     for _,row in ipairs(data.players) do if row.character==character then selected=row; break end end
     addon.Check(selected,"Select a registered character")
+    local tracks=addon.Rulesets.TracksDKP(s)
     local lines={
-        (ledger.practice and "TEST MODE | " or "")..selected.character..": "..selected.balance.." DKP. Main: "
+        (ledger.practice and "TEST MODE | " or "")..selected.character..": "..(tracks and (selected.balance.." DKP") or "DKP: Not used")..". Main: "
             ..(selected.membershipCharacter or selected.account),
-        "Characters sharing this DKP: "..table.concat(selected.alts,", "),
+        "Linked characters: "..table.concat(selected.alts,", "),
         "Guild: "..(selected.category or "no commitment set")
             ..(selected.altOf and (", alt of "..selected.altOf) or "")
             ..(#selected.teams>0 and (", teams "..table.concat(selected.teams,", ")) or ""),
         "Membership: "..selected.membershipStatus..", rank from "..(selected.membershipCharacter or "NOT SET")
-            ..(selected.cap=="No cap" and ", no cap" or ", cap "..selected.cap)..", floor "..selected.floor
+            ..(tracks and ((selected.cap=="No cap" and ", no cap" or ", cap "..selected.cap)..", floor "..selected.floor) or "")
             ..(selected.reserve~=0 and (", old reserve "..selected.reserve) or "")
             ..(selected.membershipIssue and (". Warning: "..selected.membershipIssue) or ""),
         "Discord ID: "..selected.discord,
@@ -195,10 +196,15 @@ function Overview.PlayerDetails(ledger,runID,character,itemLabel)
         "Still to answer the open item: "..(selected.offeredCharacter or "nobody"),
         "Loot this run (all their characters):"
     }
+    if not tracks then
+        local counts=addon.Rulesets.MemberCounts(s,selected.account)
+        table.insert(lines,#lines,("All raids: %d bosses attended, %d items. Final answers: %d Main, %d Off, %d Pass.")
+            :format(counts.bosses,counts.items,counts.main,counts.off,counts.pass))
+    end
     if #selected.loot==0 then lines[#lines+1]="None" end
     for _,award in ipairs(selected.loot) do
         lines[#lines+1]="#"..award.id.." "..itemLabel(award.item).." - "..award.mode:gsub("^%l",string.upper)..", "
-            ..award.cost.." DKP, "..award.character..(award.reversed and ", reversed" or "")
+            ..(tracks and (award.cost.." DKP, ") or "")..award.character..(award.reversed and ", reversed" or "")
     end
     return table.concat(lines,"\n")
 end
@@ -350,13 +356,13 @@ function Overview.Distribution(ledger,runID,selection)
             local a=s.accounts[id]
             local balance=addon.Rules.Balance(a)
             data.candidates[#data.candidates+1]={account=id,character=answer.character,answer=answer.answer,
-                source=answer.source,balance=balance,count=players[id] and players[id].count or 0,
+                source=answer.source,balance=addon.Rulesets.TracksDKP(s) and balance or "Not used",count=players[id] and players[id].count or 0,
                 membershipStatus=addon.Rules.Status(s,a),
                 awardable=answer.answer=="ms" or answer.answer=="os" and not mainSpec,
                 eligibility=answer.answer=="pass" and "Passed"
                     or answer.answer=="os" and mainSpec and "Off spec: waits while anyone answered main spec"
                     or ("Asked for it as "..(answer.answer=="ms" and "main spec" or "off spec")
-                        ..". Cost at most "..math.max(0,balance).." DKP")}
+                        ..(addon.Rulesets.TracksDKP(s) and (". Cost at most "..math.max(0,balance).." DKP") or ". DKP: Not used"))}
         end
         table.sort(data.candidates,function(a,b)
             if order[a.answer]~=order[b.answer] then return order[a.answer]<order[b.answer] end

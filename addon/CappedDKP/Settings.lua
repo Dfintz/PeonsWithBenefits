@@ -12,11 +12,6 @@ local function hasRole(ledger,name)
     return pcall(addon.Rules.RequireRole,ledger.state,ledger.actor,name)
 end
 
--- A membership-v1 journal keeps its history; nothing new is recorded until the guild leader adopts the guild rules.
-local function paused(ledger)
-    return ledger~=nil and ledger:WritesPaused()
-end
-
 local function anyRole(ledger)
     return hasRole(ledger,"leader") or hasRole(ledger,"officers")
         or hasRole(ledger,"lootmasters") or hasRole(ledger,"raidleaders")
@@ -59,30 +54,17 @@ local function summary(ledger,status)
     lines[#lines+1]="Guild leader: "..(s.config and s.config.leader or "not set")
     if not status.canWrite then lines[#lines+1]="Recording is OFF. Support > Diagnostics explains why." end
     if not s.config then
-        lines[#lines+1]=addon.Client.IsGuildMaster()==true and "Guild setup is not recorded yet. Start it from Raid start."
+        lines[#lines+1]=addon.MemberView:HasJoined(addon.Client.GuildKey()) and "Already joined a recorder. Read the guild view in Member view."
+            or addon.Client.IsGuildMaster()==true and "Guild setup is not recorded yet. Start it from Raid start."
             or "No guild records on this PC. Raiders need none; only the in-game Guild Master sets up the guild."
         return lines
     end
     lines[#lines+1]=addon.Policy.RulesLine(s)
-    if not addon.Policy.Active(s) and s.config.membershipPolicy then
-        lines[#lines+1]="Balance cap: "..tostring(s.config.cap).." DKP."
-    end
+    local tracks=addon.Rulesets.TracksDKP(s)
     local rules=addon.Auction.Config(s)
-    if addon.Rulesets.PWB(s) or addon.Rulesets.Options(s) then
-        lines[#lines+1]=addon.Rulesets.Describe(s)
-    elseif rules.method=="auction" then
-        lines[#lines+1]="Loot rules: Blind auction (minimum bid "..rules.minimum.." DKP, "..rules.window
-            .." seconds to bid, winner pays "..addon.Auction.PRICE_NAMES[rules.price]..")."
-        lines[#lines+1]="Item prices: set by the bids. Free non-gear items still go by /roll."
-    else
-        lines[#lines+1]="Loot rules: PwB Loot: Fixed prices (Need and Greed)."
-        lines[#lines+1]="Item prices: automatic from the item type (weapon 100, trinket or tier token 75, everything else 50 DKP for Need)."
-    end
-    lines[#lines+1]=rules.decay>0 and ("Weekly decay: "..rules.decay.."% of positive DKP at each fixed server reset."
-        .." Pending earnings decay as if already paid in, losing what decay would have taken and anything over the cap.")
-        or "Weekly decay: off."
-    if not addon.Rulesets.PWB(s) and not addon.Rulesets.Options(s) then lines[#lines+1]=addon.Rulesets.Describe(s) end
-    if rules.decay>0 then
+    lines[#lines+1]=addon.Rulesets.Describe(s)
+    if not tracks then lines[#lines+1]="DKP: Not used" end
+    if tracks and rules.decay>0 then
         local reset=addon.Auction.NextReset(s)
         lines[#lines+1]=reset and ("Next unrecorded reset charge: "..addon.FormatTime(reset)..". Offline resets catch up.")
             or "Confirm the server reset in Start new week before decay can run."
@@ -154,75 +136,12 @@ local function details(ledger,status)
         lines[#lines+1]="Members and teams"
         for _,line in ipairs(addon.Teams.Report(s)) do lines[#lines+1]="  "..line end
     end
-    if addon.Policy.Active(s) then
+    if s.config then
         lines[#lines+1]="\n== POLICY =="
         lines[#lines+1]=addon.Policy.Report(ledger)
-        if addon.Auction.Active(s) then return table.concat(lines,"\n") end
-        lines[#lines+1]="Item prices: automatic from the item type"..(s.tier and ("; older price list "..s.tier.name.." still recorded") or "")
+        if not addon.Rulesets.TracksDKP(s) then lines[#lines+1]="DKP: Not used" end
         for rank,mapped in pairs(s.config.rankMappings) do lines[#lines+1]="Guild rank ["..rank.."] -> "..mapped end
-        lines[#lines+1]="Published matrix edits rows of an older price list. Verify guild rank records a rank you checked yourself."
-        lines[#lines+1]="Misclaim, appeal, reassign, bank, shadow and cutover are typed commands; /cdkp help lists their fields."
-        return table.concat(lines,"\n")
     end
-    lines[#lines+1]="\n== POLICY AND MEMBERSHIP =="
-    lines[#lines+1]=addon.Policy.Report(ledger)
-    lines[#lines+1]="Adopted balance cap: "..(s.config and tostring(s.config.cap) or "not set")
-    if s.config then
-        lines[#lines+1]=s.config.membershipPolicy and "Membership rules are on; guild ranks are saved with each record."
-            or "Switch to the new rules (adopt) before recording DKP or loot. Old records stay as they are."
-        lines[#lines+1]="Caps: Full 280, Trial 100. Floors: Full -100, Trial 0. Trials: off-spec Greed only."
-        lines[#lines+1]="Each shared account has one main character for membership. A guild rank that isn't mapped or can't be read counts as Trial."
-        for rank,mapped in pairs(s.config.rankMappings or {}) do
-            lines[#lines+1]="  Guild rank ["..rank.."] -> "..mapped
-        end
-        for id,a in pairs(s.accounts) do
-            lines[#lines+1]="  "..id..": "..addon.Rules.Status(s,a)..", main "..(a.membershipCharacter or "not chosen")
-                ..", rank "..(a.membershipRank or "unknown")..", cap "..addon.Rules.Cap(s,a)
-                ..", DKP "..addon.Rules.Balance(a)..", archived "..(a.points.reserve or 0)
-                ..(a.membershipIssue and (". "..a.membershipIssue) or "")
-        end
-    end
-    lines[#lines+1]="\n== ITEM PRICES (Need / Greed), automatic from the item type =="
-    lines[#lines+1]="  weapon: 100 / 20 DKP"
-    lines[#lines+1]="  trinket: 75 / 15 DKP"
-    lines[#lines+1]="  everything else: 50 / 10 DKP"
-    lines[#lines+1]="  The Loot Master's game reads the item type when it opens; the price is saved with it."
-    if s.tier then
-        local ids={}
-        for id in pairs(s.tier.items) do ids[#ids+1]=id end
-        table.sort(ids)
-        lines[#lines+1]="Older price list (used only for items opened without a price): "..s.tier.name
-            ..", "..(s.tier.locked and "locked" or "not locked")..", "..#ids.." items"
-        for _,id in ipairs(ids) do
-            local item=s.tier.items[id]
-            local need,greed=addon.Rules.Costs(item)
-            lines[#lines+1]="  #"..id.." "..item.category..": "..need.." / "..greed.." DKP. "..item.evidence
-        end
-    end
-    lines[#lines+1]="\n== WEEKLY NEED AND PROGRESSION =="
-    lines[#lines+1]="Weekly Need: "..(s.week and
-        (addon.FormatTime(s.week.start).." to "..addon.FormatTime(s.week.finish).." (the recorded reset)") or "not set")
-    lines[#lines+1]="Progression: a real Need pays the full Need price and sets the weekly Need."
-    lines[#lines+1]="  Not a Need (Full members only): half the Need price, rounded up: 25 / 38 / 50 DKP, down to -150; weekly Need unchanged."
-    lines[#lines+1]="  A real progression Need uses the normal -100 floor. Trials can't get either kind."
-    lines[#lines+1]="  An item nobody planned for: after it drops and before it's handed out, record the item, player and reason said in raid chat (lateplan)."
-    lines[#lines+1]="  Order: Need, then Greed within the floors, then Need for items on the published rot-prevention list, then disenchant."
-    for _,raid in ipairs(raids) do
-        local state=s.raids[raid]
-        if state then
-        lines[#lines+1]=(addon.Rules.RaidNames()[raid] or raid).." ("..state.count.." bosses): "..(state.farm and "farm" or "progression")
-                ..(state.pending and ("; "..(state.pending.farm and "farm" or "progression")
-                    .." announced from the reset on "..addon.FormatTime(state.pending.effective)) or "")
-        end
-    end
-    lines[#lines+1]="\n== REFUND, CAP AND DEPARTURE =="
-    lines[#lines+1]="Refunds above the cap are lost for good; earlier earnings and awards are not recalculated."
-    lines[#lines+1]="When a cap or status goes down, DKP above it is archived; only a later cap increase restores it, up to that cap."
-    lines[#lines+1]="New earnings or refunds above the cap are lost for good, never archived; existing debt is not forgiven."
-    lines[#lines+1]="A promotion may restore archived DKP up to the new cap; with nothing archived, the balance stays the same."
-    lines[#lines+1]="Leaving the guild sets positive DKP and archived DKP to zero; debt and history stay."
-    lines[#lines+1]="Farm status changes need one week's public notice and start no earlier than the announced reset."
-    lines[#lines+1]="Changes to prices, guides, who may claim, or group order need a published guild decision."
     return table.concat(lines,"\n")
 end
 
@@ -230,6 +149,7 @@ end
 function Settings.Report(ledger,status,showDetails)
     if not ledger then return "Records can't be read. Diagnostics explains why; saved data is not changed." end
     local head=ledger.practice and "TEST MODE - fictional settings. Your real settings are unchanged.\n" or ""
+    if not ledger.state.config then return head..table.concat(summary(ledger,status),"\n") end
     if not anyRole(ledger) then
         return head..addon.Rulesets.Describe(ledger.state).."\nGuild administration requires a recorded guild role."
     end
@@ -241,8 +161,9 @@ end
 local function nextAction(ledger,status)
     local s=ledger and ledger.state
     if not (s and status.canWrite) then return nil end
-    if not s.config then return addon.Client.IsGuildMaster()==true and {"Guild setup","setup"} or nil end
-    if paused(ledger) then return hasRole(ledger,"leader") and {"Switch to new rules","adopt"} or nil end
+    if not s.config then
+        return addon.Client.IsGuildMaster()==true and not addon.MemberView:HasJoined(addon.Client.GuildKey()) and {"Guild setup","setup"} or nil
+    end
     local lm=hasRole(ledger,"lootmasters")
     local ok,now=pcall(ledger.clock)
     if lm and (not s.week or (ok and type(now)=="number" and now>=s.week.finish)) then
@@ -254,7 +175,7 @@ function Settings.New(ledger,status,report,openForm,run,controls)
     controls=controls or {}
     local self={}
     local panel,text,title,scroll,content,actionButtons,primary,detailsButton,allButton,hint
-    local interfacePage,interfaceTab,guildTab,toggles,rulePanel,ruleNote
+    local interfacePage,interfaceTab,guildTab,toggles,rulePanel,ruleHeading,ruleNote
     local methodButtons,ruleFields = {},{}
     local showGuild=false
     local showDetails,showAll=false,false
@@ -267,27 +188,14 @@ function Settings.New(ledger,status,report,openForm,run,controls)
         local s=ledger and ledger.state
         local list={}
         if not s or not s.config then
-            if status.canWrite and ledger and addon.Client.IsGuildMaster()==true then list[#list+1]={"Guild setup","setup"} end
-            return list
-        end
-        -- Every other setting records something the pause refuses, so the adoption is the only button left.
-        if paused(ledger) then
-            if status.canWrite and hasRole(ledger,"leader") then list[#list+1]={"Switch to new rules","adopt"} end
+            if nextAction(ledger,status) then list[#list+1]={"Guild setup","setup"} end
             return list
         end
         if status.canWrite and ledger and hasRole(ledger,"leader") then
-            if not addon.Policy.Active(s) then list[#list+1]={"Switch to new rules","adopt"} end
-            if not addon.Rulesets.PWB(s) and not addon.Policy.Active(s) then list[#list+1]={"Change cap","cap"} end
-            if not addon.Policy.Active(s) then list[#list+1]={"Loot rules","lootrules"} end
             if addon.Rulesets.PWB(s) then list[#list+1]={"Declare raid tier","raidtier"} end
             if not addon.Rulesets.PWB(s) then
                 for _,raid in ipairs(raids) do list[#list+1]={"Farm: "..raid,"farm:"..raid} end
             end
-        end
-        -- Older guilds may still hold a published matrix for classified items; new guilds never see these.
-        if status.canWrite and addon.Policy.Active(s) and hasRole(ledger,"officers") then
-            if s.tier and not addon.Rulesets.PWB(s) then list[#list+1]={"Published matrix",s.tier.locked and "amend" or "matrix"} end
-            if addon.Rulesets.PWB(s) and not addon.Rulesets.V2(s) then list[#list+1]={"Designate flex","flex"} end
         end
         if status.canWrite and ledger and hasRole(ledger,"lootmasters") then
             list[#list+1]={"Set weekly reset","week"}
@@ -308,10 +216,6 @@ function Settings.New(ledger,status,report,openForm,run,controls)
     end
     local function open(action)
         if action[2]:match("^farm:") then openForm("farm",{action[2]:sub(6)})
-        elseif action[2]=="lootrules" then
-            -- Starts from the guild's current rules so changing one value keeps the others.
-            local c=addon.Auction.Config(ledger and ledger.state)
-            openForm("lootrules",{c.method,c.price,c.minimum,c.window,c.decay})
         else openForm(action[2]) end
     end
     local function layout()
@@ -329,23 +233,32 @@ function Settings.New(ledger,status,report,openForm,run,controls)
         local options=addon.Rulesets.Options(s)
         local block=not status.canWrite and "Recording is unavailable; see Diagnostics."
             or addon.Rulesets.ConfigurationBlock(s,ledger.actor)
-        local method=options and s.config.profile.mode
+        local method=s.config.profile.mode
+        local tracks=addon.Rulesets.TracksDKP(s)
         for key,b in pairs(methodButtons) do
             addon.MarkTab(b,key==method,block)
-            b:SetEnabled(block==nil and key~=method)
+            if tracks then b:Show() else b:Hide() end
+            b:SetEnabled(tracks and block==nil and key~=method)
         end
-        ruleNote:SetText(block or "Choosing a method records its defaults. Each toggle or saved value records a guild rule; old records stay unchanged.")
-        local y=116
+        ruleHeading:SetText("Current method: "..(addon.Rulesets.MODE_NAMES[method] or addon.Rulesets.Label(s)))
+        local note=block and ("Read only: "..block:gsub("%.$","")..". ") or ""
+        if not tracks then note=note.."DKP: Not used. This Council records attendance, items and responses." end
+        if ledger.practice and block then
+            note=note.."\nTo edit practice settings: Support > Change scenario > Try guild rules before the first boss."
+        elseif tracks and not block then note=note.."Choosing a method records its defaults. Changes affect future records only." end
+        ruleNote:SetText(note)
+        ruleNote:ClearAllPoints(); ruleNote:SetPoint("TOPLEFT",0,tracks and -70 or -28)
+        -- The page can still be hidden on first layout, before the client measures the wrapped note.
+        local y=(tracks and 82 or 40)+math.max(ruleNote.GetStringHeight and ruleNote:GetStringHeight() or 0,
+            addon.Overview.TextHeight(note,80,18,18))
         for _,key in ipairs(addon.Rulesets.OPTION_ORDER) do
             local row=ruleFields[key]
-            local prices=key:find("Need$") or key:find("Greed$")
-            local visible=options and (not prices or method=="capped")
-                and (key~="mainSpecFirst" or method~="capped")
-                and (key~="resistanceCost" or method~="capped")
-                and (key~="minimum" and key~="window" or method=="bids")
+            local visible=addon.GuildSetup.Visible(key,method,tracks,options)
             if visible then
                 row:Show(); row:ClearAllPoints(); row:SetPoint("TOPLEFT",0,-y)
-                if row.toggle then row.toggle:SetChecked(options[key]); row.toggle:SetEnabled(block==nil)
+                if row.toggle then
+                    row.label:SetText(addon.GuildSetup.OptionLabel(key,method))
+                    row.toggle:SetChecked(options[key]); row.toggle:SetEnabled(block==nil)
                 else
                     if row.value~=options[key] or row.mode~=method then
                         row.edit:SetText(tostring(options[key])); row.value,row.mode=options[key],method
@@ -356,7 +269,7 @@ function Settings.New(ledger,status,report,openForm,run,controls)
             else row:Hide() end
         end
         rulePanel:SetHeight(y)
-        return y+18
+        return y+4
     end
     function self:Refresh()
         if not panel then return end
@@ -366,7 +279,9 @@ function Settings.New(ledger,status,report,openForm,run,controls)
         text:SetText(reportText)
         local rulesHeight=refreshRules()
         text:ClearAllPoints(); text:SetPoint("TOPLEFT",0,-rulesHeight)
-        content:SetHeight(rulesHeight+addon.Overview.TextHeight(reportText,80,20,300))
+        local textHeight=text.GetStringHeight and text:GetStringHeight()
+        content:SetHeight(rulesHeight+(textHeight and textHeight>0 and textHeight
+            or addon.Overview.TextHeight(reportText,80,20,20))+8)
         local available=groupedActions()
         for i,b in ipairs(actionButtons) do
             local action=available[i]
@@ -382,12 +297,9 @@ function Settings.New(ledger,status,report,openForm,run,controls)
             if showAll and showGuild then b:Show() else b:Hide() end
             addon.MarkTab(b,b.group==settingGroup)
         end
-        hint:SetText(paused(ledger) and (hasActions
-                and "New DKP and loot are paused. Switch to new rules opens a form; nothing changes until you press Record."
-                or "New DKP and loot are paused until the guild leader switches to the new rules.")
-            or not hasActions and "You can read settings; changing them needs a guild role."
+        hint:SetText(not hasActions and "You can read settings; changing them needs a guild role."
             or showAll and #available==0 and "No settings in this section are available for your role and current setup."
-            or addon.Policy.Active(ledger.state) and "Guild rules are journal-backed. Administration buttons below open reviewed forms."
+            or ledger and addon.Policy.Active(ledger.state) and "Guild rules are journal-backed. Administration buttons below open reviewed forms."
             or "Every button opens a form. Nothing changes until you press Record.")
         layout()
         title:SetText((ledger and ledger.practice and "TEST MODE | " or "").."Settings")
@@ -506,11 +418,11 @@ function Settings.New(ledger,status,report,openForm,run,controls)
             diagnostics:SetSize(140,26); diagnostics:SetPoint("TOPLEFT",195,-500); diagnostics:SetText("Diagnostics")
             diagnostics:SetScript("OnClick",function() safe(function() panel:Hide(); run("diagnostics") end) end)
             self.toggles=toggles
-            scroll=CreateFrame("ScrollFrame",nil,panel,"UIPanelScrollFrameTemplate")
+            scroll=addon.ScrollArea(panel)
             content=CreateFrame("Frame",nil,scroll); content:SetWidth(755); content:SetHeight(300)
             rulePanel=CreateFrame("Frame",nil,content); rulePanel:SetPoint("TOPLEFT"); rulePanel:SetWidth(755)
-            local heading=rulePanel:CreateFontString(nil,"OVERLAY",addon.Font("Normal"))
-            heading:SetPoint("TOPLEFT"); heading:SetText("Loot method")
+            ruleHeading=rulePanel:CreateFontString(nil,"OVERLAY",addon.Font("Normal"))
+            ruleHeading:SetPoint("TOPLEFT")
             for i,key in ipairs({"council","capped","bids"}) do
                 local method=key
                 local b=CreateFrame("Button",nil,rulePanel,"UIPanelButtonTemplate")
@@ -536,6 +448,7 @@ function Settings.New(ledger,status,report,openForm,run,controls)
                     self:Refresh()
                 end
                 local label=row:CreateFontString(nil,"OVERLAY",addon.Font("Highlight"))
+                row.label=label
                 label:SetJustifyH("LEFT")
                 if not field[2] then
                     row.toggle=CreateFrame("CheckButton",nil,row,"UICheckButtonTemplate")

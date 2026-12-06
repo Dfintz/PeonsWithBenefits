@@ -159,6 +159,29 @@ function addon.StyledWindow(frame)
     return frame
 end
 
+-- Keep the template's wheel, thumb and arrow handlers; reserve its own gutter inside the clipped viewport.
+function addon.ScrollArea(parent)
+    local scroll=CreateFrame("ScrollFrame",nil,parent,"UIPanelScrollFrameTemplate")
+    scroll.scrollBarHideable=true
+    if scroll.SetClipsChildren then scroll:SetClipsChildren(true) end
+    local bar=scroll.ScrollBar
+    if bar then
+        bar:ClearAllPoints()
+        bar:SetPoint("TOPRIGHT",scroll,"TOPRIGHT",0,-16)
+        bar:SetPoint("BOTTOMRIGHT",scroll,"BOTTOMRIGHT",0,16)
+        local track=bar:CreateTexture(nil,"BACKGROUND")
+        track:SetWidth(4); track:SetPoint("TOP",bar,"TOP"); track:SetPoint("BOTTOM",bar,"BOTTOM")
+        track:SetColorTexture(0.46,0.43,0.37,0.85)
+        local function update(_,_,range)
+            if (range or scroll:GetVerticalScrollRange())>0 then bar:Show() else bar:Hide() end
+        end
+        bar:Hide()
+        scroll:HookScript("OnScrollRangeChanged",update)
+        scroll:HookScript("OnShow",update)
+    end
+    return scroll
+end
+
 -- Only one major window is open at a time; forms and menus stack above it.
 local majorWindows = {}
 function addon.MajorWindow(frame)

@@ -3,6 +3,7 @@ local addonName, addon = ...
 local ledger, panel, output, input, statusText, form, network, overview, distribution, history, records, raidStart, settings, roster, rollCapture
 local standings, followUp, raidHelper, timeline, syncNetwork, weekPicker, groupTest, raidCheck, lootCapture
 local canWrite, disabledReason, clientStatus
+local guildSetup
 local lastTimerText
 local titleText, practicePanel, showPractice
 local pendingEncounters = {}
@@ -82,6 +83,7 @@ local function display(message, kind, brief)
 end
 
 local function resetContext()
+    if guildSetup then guildSetup:Cancel() end
     if network then network:Stop() end
     if groupTest then groupTest:Context() end
     if ledger and ledger.chatClaims then ledger.chatClaims:Reset() end
@@ -100,6 +102,23 @@ end
 
 local function run(command)
     syncPendingEncounters()
+    if command=="setup" then
+        local ok,reason=pcall(function()
+            addon.Check(ledger and addon.GuildSetup,"Guild setup unavailable. See Diagnostics; existing copies are preserved.")
+            guildSetup=guildSetup or addon.GuildSetup.New(ledger,clientStatus,function()
+                local view=addon.MemberView
+                local ok,queued,why=pcall(view.HostAndAdvertise,view)
+                report("Guild ledger created. "..(ok and queued and "Recorder notice queued; guild delivery is not confirmed."
+                    or ("Notice not queued: "..tostring((ok and why or queued) or "Messaging unavailable")
+                        ..". Retry Host & announce in Member view; do not publish again.")))
+                view:Show()
+            end)
+            guildSetup:Show()
+            if panel then panel:Hide() end
+        end)
+        if not ok then report("ERROR: "..tostring(reason)); display("ERROR: "..tostring(reason)) end
+        return ok
+    end
     if command == "encounters" then
         if #pendingEncounters == 0 then display("No unconfirmed known ENCOUNTER_END events. Manual /cdkp boss remains available."); return end
         local lines = {"Successful kill candidates; no DKP is credited until an officer reviews attendance."
@@ -129,7 +148,7 @@ local function run(command)
         local ok, message = pcall(function()
         addon.Check(ledger and canWrite, "The game checks must pass before a boss can be confirmed")
         addon.Check(addon.Policy.Active(ledger.state),
-            "Automatic encounter confirmation requires the adopted guild rules; use manual boss entry under the legacy policy")
+            "A published guild setup is required to confirm an encounter")
         local fields = {}
         for value in (command.."|"):gmatch("(.-)|") do fields[#fields+1]=value end
         addon.Check(#fields==5,"Use encounterconfirm|RUN_ID|PRESENT_CHARACTER_LIST|EVIDENCE|SECOND_OFFICER")
@@ -175,7 +194,7 @@ local function run(command)
         local ok,reason=pcall(function()
             addon.Check(ledger,"Practice needs a readable local ledger; live data is preserved")
             if command=="testreport" then
-                display(addon.Practice.Report(ledger).."\n\n"..addon.Console.State(ledger,ledger.clock()))
+                display(addon.Practice.Report(ledger).."\n\n"..addon.Console.State(ledger,ledger.clock(),true))
                 return
             end
             local scenario
@@ -337,13 +356,13 @@ local function run(command)
     end
     if handled then return true end
     if not ledger then report("Database is unavailable; check the visible startup error."); return end
-    local ok, message = pcall(addon.Console.Run, ledger, command, canWrite)
+    local ok, message, receipt = pcall(addon.Console.Run, ledger, command, canWrite)
     if not ok then
         report("ERROR: " .. tostring(message))
         display("ERROR: " .. tostring(message))
         return
     end
-    display(message, outputKind(command),message:match("^(Recorded entry [^\n]+)"))
+    display(message, outputKind(command),receipt)
     if command:sub(1,14)=="snapshotcheck|" and raidStart then raidStart:Refresh() end
     if command:sub(1,5)=="boss|" then addon.EncounterReview.SetFallback(nil) end
     return true
@@ -392,7 +411,7 @@ end
 showPractice = function()
     if not practicePanel then
         practicePanel=CreateFrame("Frame","CappedDKPPractice",UIParent,"BackdropTemplate")
-        practicePanel:SetSize(650,440); practicePanel:SetPoint("CENTER")
+        practicePanel:SetSize(650,465); practicePanel:SetPoint("CENTER")
         practicePanel:SetFrameStrata("FULLSCREEN_DIALOG"); practicePanel:SetClampedToScreen(true)
         practicePanel:EnableMouse(true)
         practicePanel:SetBackdrop({bgFile="Interface\\DialogFrame\\UI-DialogBox-Background",
@@ -411,16 +430,19 @@ showPractice = function()
             local b=CreateFrame("Button",nil,practicePanel,"UIPanelButtonTemplate")
             b:SetSize(285,27); b:SetPoint("TOPLEFT",25+((i-1)%2)*305,-110-math.floor((i-1)/2)*40)
             b:SetText(scenario.title)
-            b:SetScript("OnClick",function() run("testmode|"..key); updateStatus() end)
+            b:SetScript("OnClick",function()
+                if run("testmode|"..key) and key=="rules" then practicePanel:Hide(); run("settings|guild") end
+                updateStatus()
+            end)
         end
         -- The group test uses the real party or raid: real popups, /roll lines and sync, on test channels only.
         local group=practicePanel:CreateFontString(nil,"OVERLAY",addon.Font("Normal"))
-        group:SetPoint("TOPLEFT",25,-278); group:SetWidth(590); group:SetJustifyH("LEFT")
+        group:SetPoint("TOPLEFT",25,-316); group:SetWidth(590); group:SetJustifyH("LEFT")
         group:SetText("Group test with your real party or raid: real popups, /roll and sync, test DKP only")
         for i,entry in ipairs({{"Group test: everyone 100 (rolls)","grouptest|tie"},
             {"Group test: clear winner","grouptest|clear"}}) do
             local b=CreateFrame("Button",nil,practicePanel,"UIPanelButtonTemplate")
-            b:SetSize(285,27); b:SetPoint("TOPLEFT",25+(i-1)*305,-304)
+            b:SetSize(285,27); b:SetPoint("TOPLEFT",25+(i-1)*305,-347)
             b:SetText(entry[1])
             b:SetScript("OnClick",function() practicePanel:Hide(); run(entry[2]); updateStatus() end)
         end
@@ -453,9 +475,9 @@ local formNames = {
     opendrop = "Open dropped item", invite = "Invite", claim = "Player choice", pass = "Record pass",
     award = "Award winner", disenchant = "Disenchant item", bank = "Bank or disenchant",
     boss = "Confirm boss", encounterconfirm = "Confirm boss", run = "Start run", week = "Start new week",
-    setup = "Set up guild", cap = "Change cap", farm = "Farm status", adjust = "Adjust DKP",
     drop = "Loot drop", tier = "Tier guide", classify = "Classify item", rankmap = "Rank mapping",
-    membership = "Make main", roles = "Change roles", adopt = "Adopt confirmed rules",
+    farm = "Farm status", adjust = "Adjust DKP",
+    membership = "Make main", roles = "Change roles",
     rolemap = "Map rank to role", settlecredit = "Settle pending DKP",
     category = "Set category", team = "Create or edit team", teamretire = "Retire team",
     teammember = "Team member", cancel = "Cancel item", dropvoid = "Void drop", reverse = "Reverse award",
@@ -464,22 +486,13 @@ local formNames = {
     rosteradd = "Add from guild roster", improper = "Fix improper award", repair = "Repair award",
     progression = "Progression award", plan = "Allocation plan", lateplan = "Late allocation plan",
     enchanter = "Set enchanter", creditrepair = "Fix boss credit", rotlist = "Publish rot list",
-    appeal = "Record appeal", lootrules = "Loot rules", bidopen = "Open bidding", bids = "Record bids",
-    addbid = "Add bid", ruleset = "Choose ruleset", raidtier = "Declare raid tier",
+    appeal = "Record appeal", bidopen = "Open bidding", bids = "Record bids",
+    addbid = "Add bid", raidtier = "Declare raid tier",
     flex = "Designate flex", raidnight = "Plan raid night", nightend = "Finish raid night",
     raidpenalty = "Review raid penalty", assignment = "Announce special assignment",
     specialaward = "Award special assignment", confirmbids = "Check locked bids",
-    lootmethod = "Change loot method", councilanswer = "Record council answer", councilaward = "Council award"
 }
 local fieldText = {
-    ["ruleset.profile"] = {"Loot system", "Fixed prices, Blind auction, or Council / Silent bids"},
-    ["ruleset.price"] = {"Winner pays", "full bid or second-highest + 1; Council / Silent bids requires full"},
-    ["ruleset.minimum"] = {"Minimum bid", "whole DKP; Council / Silent bids requires 10"},
-    ["ruleset.window"] = {"Bidding time", "seconds; Council / Silent bids requires 30"},
-    ["ruleset.decay"] = {"Reset decay", "percent, 0 = off; Council / Silent bids requires 20"},
-    ["ruleset.allowance"] = {"First-raid allowance", "0 = off; 30 DKP once per shared main/alt account"},
-    ["ruleset.method"] = {"Loot method", "Council or Silent bids. Original bids keeps the older bidding rules."},
-    ["lootmethod.method"] = {"Loot method", "council (officers set each item's cost) or bids (silent bids)"},
     ["councilanswer.answer"] = {"Answer", "ms (main spec), os (off spec) or pass"},
     ["councilanswer.source"] = {"Heard by", "popup, raid, whisper or manual"},
     ["councilaward.cost"] = {"Cost (DKP)", "whole DKP, 0 or more, at most the player's balance"},
@@ -503,23 +516,12 @@ local fieldText = {
     ["specialaward.assignment"] = {"Assignment record", "event number of the unused matching announcement"},
     ["bidopen.eligible"] = {"Eligible main specs", "reviewed upgrade recipients; - only when there are none"},
     ["bidopen.evidence"] = {"Announcement", "item, declared-spec upgrade review and announcement made now"},
-    ["lootrules.method"] = {"Loot method", "capped (PwB Loot, fixed prices) or auction (blind bids)"},
-    ["lootrules.price"] = {"Winner pays", "full (their bid) or second (second-highest bid + 1)"},
-    ["lootrules.minimum"] = {"Minimum bid", "DKP, 1 to 1000"},
-    ["lootrules.window"] = {"Bidding time", "seconds, 10 to 120"},
-    ["lootrules.decay"] = {"Weekly decay", "percent of positive DKP, 0 to 50; 0 = off"},
-    ["lootrules.reason"] = {"Reason", "why the rules change; shown in the records"},
     ["bids.bids"] = {"Bids", "NAME:AMOUNT:ms or os, comma-separated; - for no bids"},
     ["addbid.amount"] = {"Bid", "whole DKP; at least the minimum, at most their DKP"},
     ["addbid.spec"] = {"Spec", "ms (main spec) or os (off spec)"},
-    ["setup.cap"] = {"Balance cap", "guild-adopted number; no default"},
-    ["setup.leader"] = {"Guild leader", "your full name; must be you"},
     officers = {"Officers", "full names, comma-separated"},
     lootmasters = {"Loot Masters", "full names, comma-separated"},
     raidleaders = {"Raid leaders", "full names, comma-separated"},
-    ["setup.officers"] = {"Officers", "full names, comma-separated - or From ranks"},
-    ["setup.lootmasters"] = {"Loot Masters", "full names, comma-separated - or From ranks"},
-    ["setup.raidleaders"] = {"Raid leaders", "full names, comma-separated - or From ranks"},
     role = {"Role", "officers, lootmasters, raidleaders or leader"},
     ["rolemap.role"] = {"Role", "officers, lootmasters or raidleaders"},
     ["rolemap.ranks"] = {"Guild ranks", "exact in-game rank names, comma-separated; - stops syncing"},
@@ -566,7 +568,6 @@ local fieldText = {
     boss = {"Boss number", "kill order; final boss last"},
     ["roll.value"] = {"Roll", "1-100 as seen in chat"},
     ["rollrepair.value"] = {"Correct score", "the original roll; not a reroll"},
-    ["cap.value"] = {"New cap", "guild-adopted number"},
     ["adjust.amount"] = {"Amount", "positive or negative"},
     ["bank.method"] = {"Method", "de, vendor or bank"},
     method = {"Loot method", "master or equivalent"},
@@ -596,10 +597,8 @@ local fieldText = {
     guide = {"BiS guide", "the guild-adopted published guide"},
     phase = {"Guide phase", "e.g. Phase 1"},
     criteria = {"Main-spec rules", "published eligibility criteria"},
-    ["adopt.region"] = {"Reset region", "official game region; verify reset times"},
-    ["adopt.reason"] = {"Adoption record", "published adoption reference"},
     ["encounterconfirm.present"] = {"Attendance at kill", "Review the captured group names and correct them to actual attendees"},
-    ["encounterconfirm.checker"] = {"Second officer", "independent registered officer; required under the adopted guild rules"},
+    ["encounterconfirm.checker"] = {"Second officer", "required; use an independent registered officer"},
     evidence = {"Evidence", "what you saw or checked"},
     reason = {"Reason", "short note for the record"}
 }
@@ -610,23 +609,17 @@ local typeHints = {
 local formNotes = {
     lock = "",
     claim = "Chat only reports a choice. Check main spec and duplicate tier yourself; Record still applies every rule.",
-    adopt = "Export backup first. Confirm permanent legacy reserve forfeiture and adoption of the published guild rules.",
-    setup = "Type names, or press From ranks to copy everyone in the guild ranks you tick. Check the names, then press Record.",
     alt = "Pick the player's main, then the alt to add. The alt shares the main's DKP.",
     membership = "The new main's guild rank decides Full or Trial. DKP and history stay with the player.",
     snapshotcheck = "Copy these from the guild's ledger page. This only compares; nothing is downloaded.",
-    ruleset = "Guild-wide policy, not a local toggle. Change before this week's first boss. Old records stay unchanged. Council / Silent bids has fixed bid and decay settings.",
     raidnight = "Record the scheduled time and expected roster before the run. This does not award attendance DKP.",
     nightend = "Review all attendees, including wipe-only players, before closing the raid night.",
     raidpenalty = "Review evidence with an independent officer. Never penalize an unknown bag check. Late/no-show do not stack; balances stop at zero.",
     assignment = "Announce the recipient, encounter requirement and charge before bidding. An independent officer must approve.",
     confirmbids = "Check the locked receipts with an independent officer. This cannot add, replace or remove bids.",
-    lootmethod = "Guild Master only, between items. The DKP earned so far stays; the next item uses the new method.",
     councilanswer = "Record what the player answered. A new answer replaces their earlier one until the item is awarded.",
     councilaward = "The officer council chose this player. Set the cost in whole DKP, at most their balance;"
         .. " an off-spec answer can win only when nobody answered main spec. A second officer on another account checks it.",
-    lootrules = "Changes apply from the next item. Decay follows each fixed server reset, with offline catch-up;"
-        .. " pending earnings decay as if already paid in, cap included.",
     creditrepair = "Listing bosses counts as this player's first raid. Include any first-raid allowance in the balance correction.",
     addbid = "For a bid told by voice, a late whisper or one the addon could not read. It works after time is up too."
         .. " A new bid replaces that player's earlier one."
@@ -737,131 +730,7 @@ local function chipFarmReset()
     return tostring(effective)
 end
 
--- Setup role lists can be copied from guild ranks the leader ticks; nothing is recorded until Record.
-local rankPicker
-local pickerRoles = {officers = "Officers", lootmasters = "Loot Masters", raidleaders = "Raid leaders"}
-local PICKER_ROWS = 10
 local FIELD_LETTERS = 2000
-
-local function rosterProblem(roster)
-    if type(roster) ~= "table" then return "the guild roster could not be read" end
-    if roster.issue then return "the guild roster read was incomplete (" .. tostring(roster.issue) .. ")" end
-    if roster.fresh ~= true then return "waiting for the game to send the guild roster" end
-    if type(roster.members) ~= "table" or #roster.members == 0 then return "no guild members were readable" end
-    return "no guild ranks were readable"
-end
-
-local function refreshRankPicker()
-    local p = rankPicker
-    local roster = addon.RosterUI.Read(ledger)
-    p.roster = roster
-    local usable = addon.RosterUI.Usable(roster)
-    local ranks = usable and addon.RosterUI.RankMembers(roster) or {}
-    if usable then
-        p.status:SetText("Guild roster: " .. #roster.members .. " members in " .. #ranks .. " ranks.")
-    else
-        p.status:SetText("|cffff6060Cannot list ranks yet: " .. rosterProblem(roster)
-            .. ".|r This updates by itself; you can also type names.")
-    end
-    for i = 1, PICKER_ROWS do
-        local row, entry = p.rows[i], ranks[i]
-        if entry then
-            row.rank = entry.name
-            row.check:SetChecked(p.picks[entry.name] == true)
-            row.check:SetEnabled(#entry.members > 0)
-            row.text:SetText(entry.name .. " (" .. #entry.members .. ")"
-                .. (#entry.members > 0 and (": " .. addon.RosterUI.ShortNames(entry.members, 6)) or ": no members"))
-            row.check:Show(); row.text:Show()
-        else
-            row.rank = nil
-            row.check:Hide(); row.text:Hide()
-        end
-    end
-    p.more:SetText(#ranks > PICKER_ROWS and ((#ranks - PICKER_ROWS) .. " more ranks not shown; type those names.") or "")
-    local names = usable and addon.RosterUI.NamesForRanks(roster, p.picks) or {}
-    local text = table.concat(names, ", ")
-    p.names, p.text = names, text
-    local fits = #text <= FIELD_LETTERS
-    if #names == 0 then
-        p.summary:SetText("Tick at least one rank.")
-    elseif not fits then
-        p.summary:SetText("|cffff6060" .. #names .. " names are too many for one field. Tick fewer ranks.|r")
-    else
-        p.summary:SetText(#names .. (#names == 1 and " name" or " names") .. " will replace the "
-            .. pickerRoles[p.role] .. " field.")
-    end
-    p.fill:SetText(#names > 0 and fits and ("Fill in " .. #names .. (#names == 1 and " name" or " names")) or "Fill in names")
-    p.fill:SetEnabled(#names > 0 and fits)
-end
-
-local function createRankPicker()
-    local p = CreateFrame("Frame", "CappedDKPRankPicker", form, "BackdropTemplate")
-    p:SetAllPoints(form)
-    if type(form.GetFrameLevel) == "function" then p:SetFrameLevel(form:GetFrameLevel() + 20) end
-    p:EnableMouse(true)
-    p:SetBackdrop({
-        bgFile = "Interface\\DialogFrame\\UI-DialogBox-Background",
-        edgeFile = "Interface\\DialogFrame\\UI-DialogBox-Border",
-        tile = true, tileSize = 32, edgeSize = 32
-    })
-    addon.SolidWindow(p)
-    local function font(template, x, y, width)
-        local text = p:CreateFontString(nil, "OVERLAY", template)
-        text:SetPoint("TOPLEFT", x, y); text:SetWidth(width); text:SetJustifyH("LEFT")
-        return text
-    end
-    p.title = font(addon.Font("Normal"), 25, -25, 590)
-    p.note = font(addon.Font("Highlight"), 25, -45, 590)
-    p.status = font(addon.Font("Highlight"), 25, -75, 590)
-    p.rows = {}
-    for i = 1, PICKER_ROWS do
-        local y = -95 - (i - 1) * 27
-        local row = {}
-        row.check = CreateFrame("CheckButton", nil, p, "UICheckButtonTemplate")
-        row.check:SetSize(24, 24); row.check:SetPoint("TOPLEFT", 25, y)
-        row.check:SetScript("OnClick", function(self)
-            if row.rank then p.picks[row.rank] = self:GetChecked() == true or nil end
-            refreshRankPicker()
-        end)
-        row.text = font(addon.Font("Highlight"), 55, y - 5, 560)
-        row.text:SetWordWrap(false)
-        p.rows[i] = row
-    end
-    p.more = font(addon.Font("Highlight"), 25, -95 - PICKER_ROWS * 27, 590)
-    p.summary = p:CreateFontString(nil, "OVERLAY", addon.Font("Highlight"))
-    p.summary:SetPoint("BOTTOMLEFT", 25, 52); p.summary:SetWidth(590); p.summary:SetJustifyH("LEFT")
-    p.fill = CreateFrame("Button", nil, p, "UIPanelButtonTemplate")
-    p.fill:SetSize(160, 25); p.fill:SetPoint("BOTTOMLEFT", 25, 20); p.fill:SetText("Fill in names")
-    p.fill:SetScript("OnClick", function()
-        if not p.edit or not p.names or #p.names == 0 or #p.text > FIELD_LETTERS then return end
-        p.edit:SetText(p.text)
-        p:Hide()
-    end)
-    local cancel = CreateFrame("Button", nil, p, "UIPanelButtonTemplate")
-    cancel:SetSize(100, 25); cancel:SetPoint("BOTTOMLEFT", 195, 20); cancel:SetText("Cancel")
-    cancel:SetScript("OnClick", function() p:Hide() end)
-    p:Hide()
-    addon.Client.OnRosterUpdate(function()
-        if p:IsShown() and form:IsShown() then refreshRankPicker() end
-    end)
-    rankPicker = p
-end
-
-local function openRankPicker(role, edit)
-    if not rankPicker then createRankPicker() end
-    local p = rankPicker
-    p.role, p.edit, p.picks = role, edit, {}
-    if type(edit.ClearFocus) == "function" then edit:ClearFocus() end
-    p.title:SetText((ledger and ledger.practice and "TEST MODE | " or "") .. pickerRoles[role] .. " from guild ranks")
-    p.note:SetText("Tick the ranks whose members should be " .. pickerRoles[role]
-        .. ". Their names are copied into the form. Nothing is saved until you press Record.")
-    refreshRankPicker()
-    p:Show()
-end
-
-local function chipRanks(role)
-    return function(edit) openRankPicker(role, edit) end
-end
 
 -- Registered players, each shown by main with their other characters; picking fills one name.
 local playerPicker
@@ -1014,10 +883,6 @@ local upgradeKinds = options("major", "catchup", "minor", "ineligible")
 local fieldChips = {
     character = {{"Target", chipTarget}, {"Me", chipMe}},
     ["roles.character"] = {{"Target", chipTarget}, {"Me", chipMe}, {"None", "-"}},
-    ["setup.leader"] = {{"Me", chipMe}},
-    ["setup.officers"] = {{"From ranks", chipRanks("officers")}},
-    ["setup.lootmasters"] = {{"From ranks", chipRanks("lootmasters")}},
-    ["setup.raidleaders"] = {{"From ranks", chipRanks("raidleaders")}},
     ["alt.id"] = {{"Pick player", chipPlayer}, {"Target", chipTarget}},
     ["membership.character"] = {{"Pick player", chipPlayer}, {"Target", chipTarget}},
     ["membership.main"] = {{"Their characters", chipOwnCharacter}, {"Target", chipTarget}},
@@ -1040,15 +905,6 @@ local fieldChips = {
     ["open.method"] = options("master", "equivalent"),
     ["opendrop.method"] = options("master", "equivalent"),
     ["bank.method"] = options("de", "vendor", "bank"),
-    ["lootrules.method"] = {{"Fixed prices", "capped"}, {"Blind auction", "auction"}},
-    ["lootrules.price"] = {{"Full bid", "full"}, {"Second + 1", "second"}},
-    ["lootrules.decay"] = {{"Off", "0"}, {"10%", "10"}},
-    ["ruleset.profile"] = {{"Fixed prices", "capped"}, {"Blind auction", "auction"}, {"Council / Silent bids", "pwb"}},
-    ["ruleset.price"] = {{"Full bid", "full"}, {"Second + 1", "second"}},
-    ["ruleset.decay"] = {{"Off", "0"}, {"20%", "20"}},
-    ["ruleset.allowance"] = {{"Off", "0"}, {"Enable 30 DKP", "30"}},
-    ["ruleset.method"] = {{"Council", "council"}, {"Silent bids", "bids"}, {"Original bids", "-"}},
-    ["lootmethod.method"] = {{"Council", "council"}, {"Silent bids", "bids"}},
     ["councilanswer.character"] = {{"Pick player", chipPlayer}, {"Target", chipTarget}},
     ["councilanswer.answer"] = {{"Main spec", "ms"}, {"Off spec", "os"}, {"Pass", "pass"}},
     ["councilanswer.source"] = {{"Whisper", "whisper"}, {"Raid chat", "raid"}, {"Typed", "manual"}},
@@ -1167,18 +1023,6 @@ local function suggestValue(command, field, s)
         end
         return found
     end
-    if command == "ruleset" then
-        if name == "profile" then return addon.Rulesets.Profile(s) end
-        if name == "allowance" then return s.config and s.config.profile and s.config.profile.allowance or 0 end
-        -- Auction.Config also has a "method" (capped or auction); the ruleset's method is the PWB v2 loot method.
-        -- "-" keeps the original rules; the Guild Master picks council or bids deliberately.
-        if name == "method" then return addon.Rulesets.Method(s) or "-" end
-        return addon.Auction.Config(s)[name]
-    end
-    if command == "lootmethod" and name == "method" then
-        local current = addon.Rulesets.Method(s)
-        return current == "council" and "bids" or current == "bids" and "council" or nil
-    end
     if command == "councilanswer" and name == "source" then return "manual" end
     -- An item is an ordinary upgrade unless the Loot Master deliberately marks it.
     if name == "major" and (command == "open" or command == "opendrop") then return "no" end
@@ -1218,38 +1062,6 @@ local function autoFill(command, schema)
             end
         end
         form.derive(kindIndex)
-    end
-    if command == "ruleset" then
-        local profileIndex = fieldIndex(schema, "profile")
-        form.derive = function(index)
-            if index ~= profileIndex then return end
-            local profile = form.fields[index]:GetText()
-            for name, value in pairs({price="full", minimum=10, window=30, decay=20}) do
-                local i = fieldIndex(schema, name)
-                local edit = form.fields[i]
-                local locked = profile == "pwb" or profile == "capped" and name ~= "decay"
-                if profile == "pwb" then edit:SetText(tostring(value)) end
-                edit.readOnly = locked
-                edit:EnableMouse(not locked); edit:EnableKeyboard(not locked)
-                if locked then edit:ClearFocus() end
-                for _, chip in ipairs(form.chips) do
-                    if chip.edit == edit then chip:SetEnabled(not locked) end
-                end
-            end
-            -- The loot method belongs to the PWB DKP Rules only; other profiles record "-" and cannot edit it.
-            local methodIndex = fieldIndex(schema, "method")
-            if methodIndex then
-                local edit, locked = form.fields[methodIndex], profile ~= "pwb"
-                if locked and edit:GetText() ~= "-" then edit:SetText("-") end
-                edit.readOnly = locked
-                edit:EnableMouse(not locked); edit:EnableKeyboard(not locked)
-                if locked then edit:ClearFocus() end
-                for _, chip in ipairs(form.chips) do
-                    if chip.edit == edit then chip:SetEnabled(not locked) end
-                end
-            end
-        end
-        form.derive(profileIndex)
     end
     local runIndex, bossIndex = fieldIndex(schema, "run"), fieldIndex(schema, "boss")
     local runState = runIndex and s.runs and s.runs[form.fields[runIndex]:GetText()]
@@ -1518,12 +1330,7 @@ end
 
 -- presentation optionally renames the title, note and Record button; it never changes the recorded command.
 local function openForm(command,prefill,guard,presentation)
-    -- Guild setup starts the guild's one journal, so only the in-game Guild Master is offered it. The typed
-    -- /cdkp setup|... command stays available as the deliberate fallback.
-    if command == "setup" and not (ledger and ledger.practice) then
-        addon.Check(addon.Client.IsGuildMaster() == true,
-            "Only the in-game Guild Master sets up the guild. Raiders need no setup; officers copy the records with sync.")
-    end
+    if command=="setup" then return run("setup") end
     -- The raid week is picked on a calendar instead of typed as server-time numbers.
     if command == "week" and weekPicker and not prefill and not presentation then
         if form then form:Hide() end
@@ -1532,7 +1339,6 @@ local function openForm(command,prefill,guard,presentation)
     end
     local schema = formSchema(command)
     if not form then createForm() end
-    if rankPicker then rankPicker:Hide() end
     if playerPicker then playerPicker:Hide() end
     form.command, form.schema, form.guard = command, schema, guard
     form.contextRevision=ledger and ledger.contextRevision
@@ -1552,7 +1358,9 @@ local function openForm(command,prefill,guard,presentation)
     if command == "addbid" and ledger and addon.Rulesets.PWB(ledger.state) and not presentation.note then
         presentation.note = "Manual fallback for a bid you received now. The fixed deadline applies to every source; no late edits."
     end
-    if command == "councilaward" and ledger and ledger.state.loot
+    if command=="councilaward" and ledger and not addon.Rulesets.TracksDKP(ledger.state) then
+        presentation.note="DKP: Not used. Review the recipient, independent checker and actual handover."
+    elseif command == "councilaward" and ledger and ledger.state.loot
         and ledger.state.loot.council and ledger.state.loot.council.mainSpecFirst == false then
         presentation.note = "Main and off spec compete together. Set the cost in whole DKP, at most the recipient's balance; "
             .."a second officer on another account checks it."
@@ -1681,9 +1489,21 @@ local function youLine()
     if not ledger then return "You: unknown - the DKP records can't be read; see Diagnostics." end
     if ledger.guildLock and not ledger.practice then return "Your DKP: not confirmed for this guild." end
     local s, actor = ledger.state, ledger.actor
-    if not s.config then return "You: " .. actor .. " - no guild records on this PC; check the guild page for DKP." end
-    local found, a, id = pcall(addon.Rules.Account, s, actor)
-    if not found then return "You: " .. actor .. " - not listed in this copy; ask an officer." end
+    if not s.config then return "You: " .. actor .. " - no private guild journal on this PC." end
+    local roles = {}
+    for _, entry in ipairs({{"leader", "Leader"}, {"officers", "Officer"}, {"lootmasters", "Loot Master"},
+        {"raidleaders", "Raid leader"}}) do
+        if hasRole(entry[1]) then roles[#roles + 1] = entry[2] end
+    end
+    local roleLine=#roles>0 and ("\nRoles: "..table.concat(roles,", ")) or ""
+    local id=s.characters[actor]
+    if not addon.Rulesets.TracksDKP(s) then
+        local n=id and addon.Rulesets.MemberCounts(s,id)
+        return "You: "..actor.." | DKP: Not used. "..(n and (n.bosses.." bosses, "..n.items.." items; Main "..n.main
+            ..", Off "..n.off..", Pass "..n.pass) or "No personal account linked in this copy.")..roleLine
+    end
+    if not id then return "You: "..actor.." - no personal DKP account linked in this copy."..roleLine end
+    local a=addon.Rules.Account(s,actor)
     local parts = {"You: " .. actor}
     local balanceOK, balance = pcall(addon.Rules.Balance, a)
     local points = balanceOK and (balance .. " DKP") or "DKP unreadable"
@@ -1708,14 +1528,9 @@ local function youLine()
         local needOK, canNeed = pcall(addon.Rules.CanNeed, s, a)
         if needOK and not canNeed then parts[#parts + 1] = "Need: not eligible yet" end
     end
-    local roles = {}
-    for _, entry in ipairs({{"leader", "Leader"}, {"officers", "Officer"}, {"lootmasters", "Loot Master"},
-        {"raidleaders", "Raid leader"}}) do
-        if hasRole(entry[1]) then roles[#roles + 1] = entry[2] end
-    end
     local recent = addon.History.RecentDKP(ledger,id)
     return table.concat(parts, " | ") .. (recent and ("\nRecent DKP record: " .. recent) or "")
-        .. (#roles > 0 and ("\nRoles: " .. table.concat(roles, ", ")) or "")
+        .. roleLine
 end
 
 -- While this PC is a sync copy, the recorder's PC records. When the recorder dropped, a Loot Master may take over.
@@ -1748,36 +1563,25 @@ local function nowState(context)
     end
     local s = ledger.state
     if not s.config then
+        if addon.MemberView:HasJoined(addon.Client.GuildKey()) then
+            return "You joined the recorder's read-only guild view.", "Member view", function() run("sync members") end
+        end
         local master = addon.Client.IsGuildMaster()
         if master == true then
-            return "First step: record the guild setup (cap, leader and roles).", "Set up guild", function() run("raidstart") end
+            return "First step: review your guild ranks, loot method and roles.", "Set up guild", function() run("setup") end
         end
         if master == nil then return "Checking your guild rank; only the Guild Master sets up the guild.", nil end
-        return "Nothing to set up: raiders need no guild records here. Your DKP is on the guild page.", nil
+        return "No private guild records needed. Join the recorder's read-only guild view.", "Member view",
+            function() run("sync members") end
     end
     local lm, officer, raidLead = hasRole("lootmasters"), hasRole("officers"), hasRole("raidleaders")
     if not (lm or officer or raidLead or hasRole("leader")) then
-        if s.loot then return "Follow the Loot Master's call for this item. Check DKP in People.", nil end
-        return "Wait for the Loot Master to announce an item. Check DKP in People.", nil
+        local people=addon.Rulesets.TracksDKP(s) and " Check DKP in People." or " DKP: Not used."
+        if s.loot then return "Follow the Loot Master's call for this item."..people, nil end
+        return "Wait for the Loot Master to announce an item."..people, nil
     end
     local copyText, copyLabel, copyAction = recorderState()
     if copyText then return copyText, copyLabel, copyAction end
-    -- A membership-v1 journal refuses new DKP and loot, so the next step is the adoption, never a week or a roll.
-    if ledger:WritesPaused() then
-        if s.loot then
-            local item = addon.Client.ItemName(s.loot.item, ledger.practice) or ("item #" .. tostring(s.loot.item))
-            if lm then
-                return "Loot is paused until the guild rules are adopted: cancel " .. item .. " first.", "Cancel item",
-                    function() openForm("cancel") end
-            end
-            return "Loot is paused until the guild rules are adopted: a Loot Master cancels " .. item .. " first.", nil
-        end
-        if hasRole("leader") then
-            return "New DKP and loot are paused until you switch to the new rules.", "Switch to new rules",
-                function() openForm("adopt") end
-        end
-        return "New DKP and loot are paused until the guild leader switches to the new rules.", nil
-    end
     local loot = s.loot
     if loot then
         local item = addon.Client.ItemName(loot.item, ledger.practice) or ("item #" .. tostring(loot.item))
@@ -1884,7 +1688,10 @@ homeSignature = function()
         parts[#parts + 1] = tostring(ledger.actor)
         parts[#parts + 1] = tostring(ledger.contextRevision)
         parts[#parts + 1] = ledger.state.loot and ledger.state.loot.stage or "-"
-        if not ledger.state.config then parts[#parts + 1] = tostring(addon.Client.IsGuildMaster()) end
+        if not ledger.state.config then
+            parts[#parts + 1] = tostring(addon.Client.IsGuildMaster())
+            parts[#parts + 1] = tostring(addon.MemberView:HasJoined(addon.Client.GuildKey()))
+        end
         local sync = syncNetwork and syncNetwork.sync
         if sync and sync.store.mode == "follow" then
             parts[#parts + 1] = "follow:" .. tostring(syncNetwork.enabled) .. ":" .. tostring(sync:RecorderAway() == true)
@@ -1907,11 +1714,25 @@ refreshHome = function()
     local signatureOK, signature = pcall(homeSignature)
     lastHomeSignature = signatureOK and signature or nil
     local ok = pcall(function()
-        local x = 20
+        homeYou:SetText(youLine())
+        local text,label,action=nowState()
+        if ledger and ledger.practice then
+            text="TEST MODE: "..text
+            if not label then label,action="Test report",function() run("testreport") end end
+        end
+        homeNow:SetText("Now: "..text)
+        local nowY=96+math.max(52,homeYou.GetStringHeight and homeYou:GetStringHeight() or 0)
+        local rowY=nowY+math.max(36,homeNow.GetStringHeight and homeNow:GetStringHeight() or 0)+9
+        homeNow:SetPoint("TOPLEFT",25,-nowY)
+        nowButton:SetPoint("TOPRIGHT",-25,-nowY+3)
+        nowButton.action=action
+        if label then nowButton:SetText(label); nowButton:Show() else nowButton:Hide() end
+        outputScroll:SetPoint("TOPLEFT",25,-rowY-38)
+        local x = 25
         for _, primary in ipairs(primaries) do
             if not primary.visible or primary.visible() then
                 primary.button:ClearAllPoints()
-                primary.button:SetPoint("TOPLEFT", homeNow, "BOTTOMLEFT", x-20, -16)
+                primary.button:SetPoint("TOPLEFT",panel,"TOPLEFT",x,-rowY)
                 primary.button:Show()
                 x = x + (primary.width or 100) + 5
             else
@@ -1919,22 +1740,13 @@ refreshHome = function()
             end
         end
         finderButton:ClearAllPoints()
-        finderButton:SetPoint("TOPLEFT", homeNow, "BOTTOMLEFT", x-20, -16)
+        finderButton:SetPoint("TOPLEFT",panel,"TOPLEFT",x,-rowY)
         finderButton:Show()
         x=x+105
         supportButton:ClearAllPoints()
-        supportButton:SetPoint("TOPLEFT", homeNow, "BOTTOMLEFT", x-20, -16)
+        supportButton:SetPoint("TOPLEFT",panel,"TOPLEFT",x,-rowY)
         supportButton:Show()
         if refreshSupport then refreshSupport() end
-        homeYou:SetText(youLine())
-        local text, label, action = nowState()
-        if ledger and ledger.practice then
-            text = "TEST MODE: " .. text
-            if not label then label, action = "Test report", function() run("testreport") end end
-        end
-        homeNow:SetText("Now: " .. text)
-        nowButton.action = action
-        if label then nowButton:SetText(label); nowButton:Show() else nowButton:Hide() end
     end)
     if not ok then
         homeNow:SetText("Home status unavailable; use Records > Ledger summary.")
@@ -1991,7 +1803,8 @@ local function runCommand(name) return function() run(name) end end
 local function formCommand(name) return function() openForm(name) end end
 
 local ACTIONS = {
-    {label="Set up guild",terms="setup guild first raid start",guildMaster=true,action=runCommand("raidstart")},
+    {label="Set up guild",terms="setup guild first raid start",guildMaster=true,action=runCommand("setup")},
+    {label="Member view",terms="join guild public member view recorder",action=runCommand("sync members")},
     {label="Review boss attendance",terms="attendance kill encounter boss",pending=true,action=runCommand("encounters")},
     {label="Open guild roster",terms="roster guild rank mapping role roles",action=runCommand("roster")},
     {label="Start raid",terms="raid start new run",overview=true,action=runCommand("raidstart")},
@@ -2030,7 +1843,7 @@ local ACTIONS = {
         action=formCommand("raidpenalty")},
     {label="Special loot assignment",terms="legendary progression resistance gear",role="officers",pwb=true,
         action=formCommand("assignment")},
-    {label="Change loot method",terms="loot rules council cap bid",role="leader",emptyLoot=true,
+    {label="Guild rules",terms="loot rules council cap bid method values",role="leader",setup=true,
         action=function() settings:Show("guild") end},
     {label="Toggle minimap button",terms="minimap button show hide",action=runCommand("minimap")}
 }
@@ -2038,8 +1851,10 @@ local actionFinder, actionSearch, actionHint, actionRows
 
 local function actionReason(entry)
     if not ledger then return "Your records can't be read on this PC." end
-    if entry.guildMaster and not ledger.state.config and addon.Client.IsGuildMaster() ~= true then
-        return "Only the in-game Guild Master sets up the guild."
+    if entry.guildMaster then
+        if ledger.state.config then return "Guild setup has already been published." end
+        if addon.MemberView:HasJoined(addon.Client.GuildKey()) then return "Already joined a guild recorder. Open Member view." end
+        if addon.Client.IsGuildMaster()~=true then return "Only the in-game Guild Master sets up the guild." end
     end
     if entry.setup and not ledger.state.config then return "Set up the guild first." end
     if entry.role and not hasRole(entry.role) then
@@ -2178,10 +1993,11 @@ local function show()
     })
     addon.StyledWindow(addon.SolidWindow(panel, "DIALOG"))
     titleText = panel:CreateFontString(nil, "OVERLAY", addon.Font("Normal"))
-    titleText:SetPoint("TOPLEFT", 20, -20)
+    titleText:SetPoint("TOPLEFT", 25, -32)
+    titleText:SetWidth(665); titleText:SetJustifyH("LEFT")
     statusText = panel:CreateFontString(nil, "OVERLAY", addon.Font("Highlight"))
-    statusText:SetPoint("TOPLEFT", 20, -42)
-    statusText:SetWidth(680)
+    statusText:SetPoint("TOPLEFT", 25, -58)
+    statusText:SetWidth(685); statusText:SetJustifyH("LEFT")
     local elapsed = 0
     panel:SetScript("OnUpdate", function(_, delta)
         elapsed = elapsed + delta
@@ -2200,6 +2016,7 @@ local function show()
         {label="Help", action=runCommand("help"), visible=function() return true end},
         {label="Diagnostics", action=runCommand("diagnostics"), visible=function() return true end},
         {label="Test mode", action=runCommand("testmode"), visible=function() return not (ledger and ledger.practice) end},
+        {label="Change scenario", action=runCommand("testmode"), visible=function() return addon.Practice.Offline(ledger) end},
         {label="Group test", action=runCommand("grouptest"), visible=function() return groupTest~=nil end},
         {label="Test report", action=runCommand("testreport"), visible=function() return ledger and ledger.practice end},
         {label="Practice step", action=function()
@@ -2229,18 +2046,16 @@ local function show()
     panel:SetScript("OnHide", function() supportMenu:Hide() end)
     -- Two lines: who you are and your DKP, then your roles, so neither is cut off.
     homeYou = panel:CreateFontString(nil, "OVERLAY", addon.Font("Highlight"))
-    homeYou:SetPoint("TOPLEFT", statusText, "BOTTOMLEFT", 0, -6)
-    homeYou:SetWidth(700)
+    homeYou:SetPoint("TOPLEFT", 25, -88)
+    homeYou:SetWidth(685)
     homeYou:SetJustifyH("LEFT")
     homeYou:SetWordWrap(true)
     homeNow = panel:CreateFontString(nil, "OVERLAY", addon.Font("Highlight"))
-    homeNow:SetPoint("TOPLEFT", homeYou, "BOTTOMLEFT", 0, -8)
-    homeNow:SetWidth(535)
+    homeNow:SetWidth(510)
     homeNow:SetJustifyH("LEFT")
     homeNow:SetWordWrap(true)
-    nowButton = CreateFrame("Button", nil, panel, "UIPanelButtonTemplate")
-    nowButton:SetSize(150, 24)
-    nowButton:SetPoint("TOPLEFT", homeNow, "TOPRIGHT", 10, 3)
+    nowButton = CreateFrame("Button", "CappedDKPHomeAction", panel, "UIPanelButtonTemplate")
+    nowButton:SetSize(160, 26)
     nowButton:SetScript("OnClick", function()
         local action = nowButton.action
         if action then act(action) end
@@ -2266,9 +2081,9 @@ local function show()
     supportButton=CreateFrame("Button",nil,panel,"UIPanelButtonTemplate")
     supportButton:SetSize(80,24); supportButton:SetText("Support")
     supportButton:SetScript("OnClick",function() toggleMenu(supportMenu,supportButton) end)
-    local scroll = CreateFrame("ScrollFrame", nil, panel, "UIPanelScrollFrameTemplate")
+    local scroll = addon.ScrollArea(panel)
     outputScroll=scroll
-    scroll:SetPoint("TOPLEFT", primaries[1].button, "BOTTOMLEFT", 0, -8)
+    scroll:SetPoint("TOPLEFT", 25, -231)
     scroll:SetPoint("BOTTOMRIGHT", -40, 98)
     output = CreateFrame("EditBox", nil, scroll)
     output:SetMultiLine(true)
@@ -2276,14 +2091,15 @@ local function show()
     output:SetAutoFocus(false)
     output:SetFontObject(addon.FontObject("Highlight"))
     output:SetWidth(660)
-    output:SetHeight(340)
+    output:SetHeight(24)
+    output:SetJustifyV("TOP")
     output:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
     output:SetScript("OnTextChanged", function(self)
         local rows = 0
         for line in (self:GetText() .. "\n"):gmatch("(.-)\n") do
             rows = rows + math.max(1, math.ceil(#line / 55))
         end
-        self:SetHeight(math.max(340, rows * 24))
+        self:SetHeight(math.max(24, rows * 24))
     end)
     scroll:SetScrollChild(output)
     outputLabel = panel:CreateFontString(nil, "OVERLAY", addon.Font("Normal"))
@@ -2324,10 +2140,9 @@ local function show()
     runButton:SetText("Run")
     runButton:SetScript("OnClick", function() act(function() run(input:GetText()) end) end)
     local welcome=(ledger and not ledger.state.config)
-        and ("No guild DKP records on this PC. That's normal for raiders: your DKP and loot are on the guild page, "
-            ..addon.GUILD_PAGE.." (DKP & loot tab).\n"
+        and ("No private guild journal on this PC. Raiders can join the read-only guild view with /cdkp sync members.\n"
             .."Item popups: each time you log in, type /cdkp follow| and the Loot Master's full name the officers post.\n"
-            .."Officers and Loot Masters: /cdkp sync follow| and the recorder's full name copies the guild's records to this PC. "
+            .."Officers and Loot Masters need a reviewed copy of this guild's journal before /cdkp sync follow|RECORDER can update it. "
             .."The in-game Guild Master sets up the guild once from the Now line.")
         or ("Use People to browse members; select one and press Actions (or right-click) for what you can do.\n"
             .."Settings contains your toggles. Drag the bottom-right corner to resize.")
@@ -2530,7 +2345,7 @@ local function initialize()
     addon.EncounterReview.Initialize(report)
     addon.WipeLog.Initialize(report)
     syncPendingEncounters()
-    if CappedDKP_DB == nil then CappedDKP_DB = { version = 1, events = {} } end
+    if CappedDKP_DB == nil then CappedDKP_DB = { version = addon.Ledger.VERSION, events = {} } end
     if clientStatus.actor then
         local ok, result = pcall(function()
             return addon.Ledger.New(addon.Storage.Unpack(CappedDKP_DB), clientStatus.actor,
@@ -2539,7 +2354,6 @@ local function initialize()
         if ok then
             ledger = result
             CappedDKP_DB = ledger.database
-            ledger.requireCurrentPolicy = true
             ledger.dispatcher:Subscribe(function(event)
                 if addon.Preferences.DebugEnabled() then
                     report((ledger.practice and "TEST MODE: temporary entry " or "Saved entry ")
@@ -2605,6 +2419,7 @@ local function initialize()
         distribution=addon.DistributionUI.New(ledger,clientStatus,report,run,openForm,rollCapture,
             function() return syncNetwork and syncNetwork.sync end,{
                 capture=lootCapture,
+                awardReceipt=function(result,receipt) display(result,"report",receipt) end,
                 now=function()
                     local text,label,action=nowState("distribution")
                     if ledger and ledger.practice then text="TEST MODE: "..text end

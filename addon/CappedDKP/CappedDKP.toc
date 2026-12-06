@@ -4,7 +4,7 @@
 ## Title: PwB Loot - CLM-derived
 ## Notes: PwB Loot ledger and opt-in player loot popups. Forever native compatibility UNVERIFIED.
 ## Author: PwB Loot contributors; CLM model base by Lantis and contributors
-## Version: 0.1.55
+## Version: 0.1.57
 ## SavedVariables: CappedDKP_DB, CappedDKP_UI, CappedDKP_Sync, CappedDKP_Export, CappedDKP_Guilds
 ## X-License: Apache-2.0
 ## IconTexture: Interface\AddOns\CappedDKP\Media\Icon
@@ -26,6 +26,7 @@ SHA256.lua
 Chain.lua
 Wire.lua
 Storage.lua
+MemberView.lua
 Sync.lua
 SyncApprovals.lua
 SyncHandover.lua
@@ -44,6 +45,7 @@ AuctionBids.lua
 CouncilAnswers.lua
 Participation.lua
 ParticipationUI.lua
+MemberViewUI.lua
 SyncUI.lua
 GroupTestUI.lua
 RaidCheckUI.lua
@@ -70,4 +72,5 @@ RaidStart.lua
 Settings.lua
 RosterUI.lua
 WeekUI.lua
+GuildSetup.lua
 UI.lua

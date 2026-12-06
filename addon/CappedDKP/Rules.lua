@@ -128,42 +128,22 @@ local function points(a) return addon.Models.PointInfo.Attach(a.points) end
 local function balance(a) return points(a):Balance() end
 
 function Rules.Status(s, a)
-    if not s.config or not s.config.membershipPolicy then return "legacy" end
-    return a.membershipStatus or "trial"
+    return a.membershipStatus or "unverified"
 end
 
 function Rules.Cap(s, a)
-    if addon.Rulesets and addon.Rulesets.Options(s) then
-        local known = addon.Policy.Known(a)
-        return known and addon.Rulesets.CapForStatus(s,known.status) or math.huge
-    end
-    if addon.Rulesets and addon.Rulesets.PWB(s) then return math.huge end
-    if addon.Policy and addon.Policy.Active(s) then
-        local known = addon.Policy.Known(a)
-        if not known then return math.huge end
-        -- PWB stores zero as its unlimited-cap sentinel; it is not a real cap
-        -- when a later capped-profile rank read is temporarily unavailable.
-        if known.cap == 0 then
-            return math.min(s.config.cap, known.status == "full" and 280 or 100)
-        end
-        return known.cap
-    end
-    if not s.config.membershipPolicy then return s.config.cap end
-    return math.min(s.config.cap, Rules.Status(s, a) == "full" and 280 or 100)
+    local known=addon.Policy.Known(a)
+    return known and addon.Rulesets.CapForStatus(s,known.status) or math.huge
 end
 
 function Rules.Floor(s, a)
     if addon.Rulesets and addon.Rulesets.PWB(s) then return 0 end
-    if not s.config.membershipPolicy then return -math.huge end
     return Rules.Status(s, a) == "full" and -100 or 0
 end
 
 function Rules.CanNeed(s, a)
     if addon.Rulesets and addon.Rulesets.PWB(s) then return addon.Policy.Known(a) ~= nil end
-    if addon.Policy and addon.Policy.Active(s) then
-        return addon.Policy.Known(a) and Rules.Status(s, a) == "full"
-    end
-    return not s.config.membershipPolicy or Rules.Status(s, a) == "full"
+    return addon.Policy.Known(a) and Rules.Status(s, a) == "full"
 end
 
 function Rules.WithinFloor(s, a, cost)
@@ -171,39 +151,7 @@ function Rules.WithinFloor(s, a, cost)
 end
 
 local function membershipSnapshot(s, e)
-    if addon.Policy and addon.Policy.Active(s) then return addon.Policy.Snapshot(s, e) end
-    local snapshot = e.data.membershipSnapshot
-    Check(type(snapshot) == "table" and type(snapshot.ranks) == "table",
-        "Readable guild-rank snapshot required; unavailable ranks must be explicitly recorded")
-    e.membership = e.membership or {}
-    for id, a in pairs(s.accounts) do
-        local rank = a.membershipCharacter and snapshot.ranks[a.membershipCharacter] or nil
-        Check(rank == nil or type(rank) == "string", "Invalid guild rank")
-        local status = rank and s.config.rankMappings[rank] or "trial"
-        status = status or "trial"
-        local oldStatus, oldCap = Rules.Status(s, a), a.activeCap or s.config.cap
-        local newCap = math.min(s.config.cap, status == "full" and 280 or 100)
-        local before, reserve = balance(a), a.points.reserve or 0
-        Check(not s.loot or (oldStatus == status and oldCap == newCap),
-            "Guild membership changed during this item; cancel and reopen before allocating")
-        a.membershipStatus, a.membershipRank = status, rank
-        a.membershipIssue = snapshot.issue
-        a.points.reserve = reserve
-        if before > newCap then
-            a.points.reserve = reserve + before - newCap
-        elseif newCap > oldCap and reserve > 0 then
-            a.points.reserve = reserve - math.min(reserve, math.max(0, newCap - before))
-        end
-        a.activeCap = newCap
-        local previous = e.membership[id]
-        e.membership[id] = {
-            character = a.membershipCharacter or "", rank = rank or "", status = status,
-            previousCap = previous and previous.previousCap or oldCap, cap = newCap,
-            previousBalance = previous and previous.previousBalance or before, balance = balance(a),
-            previousReserve = previous and previous.previousReserve or reserve,
-            reserve = a.points.reserve, issue = snapshot.issue or ""
-        }
-    end
+    return addon.Policy.Snapshot(s,e)
 end
 
 local function member(s, character)
@@ -388,20 +336,27 @@ end
 
 function handlers.setup(s, e, d)
     Check(not s.config, "Setup already exists; use logged administration commands")
-    Integer(d.cap, "Adopted cap", 100)
-    Check(d.membershipPolicy == nil or d.membershipPolicy == "membership-v1", "Unsupported membership policy")
-    Check(d.rulesPolicy == nil or d.rulesPolicy == addon.Rulesets.CUSTOM_POLICY,
+    Check(e.id==1 and d.membershipPolicy=="membership-v1" and d.rulesPolicy==addon.Rulesets.CUSTOM_POLICY,
         "Unsupported initial guild rules; update the addon")
+    Check(type(d.guildKey)=="string" and #d.guildKey<=25 and d.guildKey:match("^club:[1-9]%d*$"),
+        "Verified guild club ID required")
+    Check(type(d.trackDKP)=="boolean" and type(d.options)=="table","Reviewed guild rules required")
+    Check(type(d.rankMappings)=="table","Review the guild ranks first")
+    local rankCount=0
+    for rank,status in pairs(d.rankMappings) do
+        Text(rank,"Guild rank"); rankCount=rankCount+1
+        Check(rankCount<=128 and #rank<=160 and (status=="trial" or status=="full"),"Invalid guild rank mapping")
+    end
     Text(d.leader, "Guild Raid Leader")
     Check(d.leader == e.actor, "Initial setup must be recorded on the Guild Raid Leader's client")
     names(d.officers, "officers")
     names(d.lootmasters, "lootmasters")
     names(d.raidleaders, "raidleaders")
     s.config = {
-        cap = d.cap, leader = d.leader, officers = d.officers,
+        cap = d.options.fullCap, guildKey=d.guildKey, leader = d.leader, officers = d.officers,
         lootmasters = d.lootmasters, raidleaders = d.raidleaders,
         membershipPolicy = d.membershipPolicy,
-        rankMappings = d.membershipPolicy and {Trial = "trial", Newcomer = "trial"} or nil
+        rankMappings = addon.Copy(d.rankMappings)
     }
     for raid, count in pairs(raidSizes) do
         s.raids[raid] = {count = count, farm = false, name = raidInfo[raid].name,
@@ -423,31 +378,6 @@ function handlers.roles(s, e, d)
         for _, name in ipairs(d.names) do account(s, name) end
         s.config[d.role] = d.names
     end
-end
-
-function handlers.cap(s, e, d)
-    idle(s)
-    requireRole(s, e.actor, "leader")
-    Integer(d.value, "Adopted cap", 100)
-    Text(d.reason, "Guild adoption record")
-    if not s.config.membershipPolicy then
-        for _, a in pairs(s.accounts) do
-            Check(balance(a) <= d.value, "Balance above new cap; reconcile by logged correction first")
-        end
-    end
-    s.config.cap = d.value
-end
-
-function handlers.policy(s, e, d)
-    idle(s)
-    requireRole(s, e.actor, "leader")
-    Check(not s.config.membershipPolicy, "Membership policy already active")
-    Text(d.reason, "Confirmed policy adoption and balance migration record")
-    local oldCap = s.config.cap
-    s.config.membershipPolicy = "membership-v1"
-    s.config.rankMappings = {Trial = "trial", Newcomer = "trial"}
-    s.config.cap = 280
-    for _, a in pairs(s.accounts) do a.activeCap = oldCap end
 end
 
 function handlers.rankmap(s, e, d)
@@ -505,20 +435,6 @@ function handlers.rolemap(s, e, d)
         s.config.roleRanks[d.role] = addon.Copy(d.ranks)
     end
     if next(s.config.roleRanks) == nil then s.config.roleSyncIssue = nil end
-end
-
-function handlers.rotlist(s, e, d)
-    idle(s)
-    requireRole(s, e.actor, "leader")
-    Check(s.tier and not s.tier.locked, "Publish the rot list before tier lock")
-    Check(type(d.items) == "table", "Explicit published item list required")
-    Text(d.evidence, "Published tier major-upgrade/catch-up list reference; guide selection is not inferred")
-    s.tier.rotItems, s.tier.rotEvidence = {}, d.evidence
-    for _, id in ipairs(d.items) do
-        Integer(id, "Listed rot-prevention item", 1)
-        Check(s.tier.items[id], "Classify each listed item first")
-        s.tier.rotItems[id] = true
-    end
 end
 
 function handlers.tier(s, e, d)
@@ -730,67 +646,6 @@ local function currentRun(s, id)
     return run
 end
 Rules.CurrentRun = currentRun
-
-function handlers.boss(s, e, d)
-    idle(s)
-    if d.encounterName then requireRole(s, e.actor, "officers")
-    else requireRole(s, e.actor, "lootmasters") end
-    activeWeek(s, e.time)
-    local run = currentRun(s, d.run)
-    local raid = s.raids[run.raid]
-    Integer(d.boss, "Boss number", 1)
-    Check(d.boss <= raid.count and not run.bosses[d.boss], "Boss number invalid or already credited in run")
-    if d.encounterName then
-        Text(d.encounterName, "Officer-confirmed Forever encounter name")
-        Check(d.encounterName == Rules.BossName(run.raid, d.boss), "Confirmed encounter does not match run and boss number")
-        Integer(d.encounterID, "Forever encounter ID", 1)
-        Check(d.killed == d.encounterKilled, "Confirmation must preserve detected encounter time")
-        Check(type(d.detectedPresent) == "table" and type(d.detectedPresentComplete) == "boolean",
-            "Encounter review must preserve the event-time group snapshot and its completeness")
-        local observed = {}
-        for _, character in ipairs(d.detectedPresent) do
-            Text(character, "Observed group member")
-            Check(not observed[character], "Encounter snapshot contains a duplicate group member")
-            observed[character] = true
-        end
-    end
-    if addon.Policy.Active(s) then
-        local _, actorAccount = account(s, e.actor)
-        independent(s, d.checker, actorAccount)
-    end
-    names(d.present, "Present characters, including dead/disconnected; no bench")
-    Text(d.evidence, "Presence verification")
-    local seen = {}
-    for _, character in ipairs(d.present) do
-        local a, id = member(s, character)
-        Check(not seen[id], "An account may receive only one credit per kill")
-        seen[id] = true
-        local credit = a.credits[run.raid]
-        if not credit then
-            credit = { group = run.group, bosses = {}, raw = 0 }
-            a.credits[run.raid] = credit
-        end
-        if credit.group == run.group and not credit.bosses[d.boss] then
-            local raw = d.boss == raid.count and 10 or 5
-            local amount = raw
-            if raid.farm then
-                amount = math.ceil((credit.raw + raw) / 2) - math.ceil(credit.raw / 2)
-            end
-            credit.raw = credit.raw + raw
-            credit.bosses[d.boss] = true
-            points(a):Credit(amount, Rules.Cap(s, a))
-            local complete = true
-            for boss = 1, raid.count do
-                if not credit.bosses[boss] then complete = false end
-            end
-            if complete and not credit.bonus and not raid.farm then
-                points(a):Credit(5, Rules.Cap(s, a))
-                credit.bonus = true
-            end
-        end
-    end
-    run.bosses[d.boss] = e.id
-end
 
 function handlers.drops(s, e, d)
     Rules.RequireOverview(s,e.actor)
@@ -1461,7 +1316,26 @@ local function resolveSnapshot(s, e)
     end
 end
 
+local eventPolicies = {
+    open={needResolution="balance-v1",greedPriority="full-first-v1"},
+    opendrop={needResolution="balance-v1",greedPriority="full-first-v1"},
+    boss={lateCreditDecay="guild-reset-v1"}, decay={heldDecay="held-v2"},
+    nightend={attendance="reviewed-v1"}, creditrepair={firstRaidPolicy="repair-v1"},
+    raidpenalty={penaltyPolicy="settled-v1"}, category={categoryPolicy="commitment-v1"},
+}
+
 function Rules.Apply(s, e)
+    Check(e.version == addon.Ledger.EVENT_VERSION, "Unsupported journal event; update the addon")
+    addon.Rulesets.RequireAction(s,e.kind,e.data)
+    if e.kind~="setup" then
+        Check(e.data.pendingOrder=="hold-v2","Unsupported rank policy; update the addon")
+        for field,value in pairs(eventPolicies[e.kind] or {}) do
+            Check(e.data[field]==value,"Unsupported "..e.kind.." policy; update the addon")
+        end
+        if e.kind=="close" and s.loot and s.loot.auction then
+            Check(e.data.tieRollPolicy=="standing-v1","Unsupported tie policy; update the addon")
+        end
+    end
     Check(e.time >= s.lastTime, "Server clock moved backwards; reconcile clock before writing")
     Text(e.actor, "Recording character")
     if s.writer and not (e.kind == "handover" and (role(s, e.actor, "leader")
@@ -1471,25 +1345,23 @@ function Rules.Apply(s, e)
     end
     resolveSnapshot(s, e)
     local decayRules = s.config and s.config.lootRules
-    -- A frozen legacy ledger must be adoptable before any new balance writes are allowed.
-    local adoptingLegacy = s.config and not s.config.membershipPolicy and (e.kind == "policy" or e.kind == "adopt")
     if addon.Auction and decayRules and decayRules.decayPolicy == addon.Auction.DECAY_POLICY
-        and not adoptingLegacy and e.kind ~= "decay" and e.kind ~= "cancel" and e.kind ~= "handover" then
+        and e.kind ~= "decay" and e.kind ~= "cancel" and e.kind ~= "handover" then
         Check(not addon.Auction.ResetDue(s, e.time), "Apply due server reset decay before recording new changes")
     end
     local v2 = addon.Policy and addon.Policy.Active(s)
-    s.pendingOrder = v2 and (e.data.pendingOrder == "hold-v1" or e.data.pendingOrder == "hold-v2")
+    s.pendingOrder = v2
     if s.pendingOrder then addon.Policy.Before(s, e) end
     local prospective = addon.Policy and addon.Policy.handlers[e.kind]
     local handler = (addon.Rulesets and addon.Rulesets.handlers[e.kind])
-        or ((v2 or e.kind == "adopt") and prospective)
+        or (v2 and prospective)
         or handlers[e.kind] or (addon.Rolls and addon.Rolls.handlers[e.kind])
         or (addon.Teams and addon.Teams.handlers[e.kind])
         or (addon.Auction and addon.Auction.handlers[e.kind])
     Check(handler, "Unknown event kind: " .. tostring(e.kind))
     local policy = s.config and s.config.membershipPolicy
-    local membershipChange = e.kind == "policy" or e.kind == "rankmap" or e.kind == "membership"
-        or e.kind == "cap" or e.kind == "account" or e.kind == "rosteradd" or e.kind == "adopt" or e.kind == "ruleset"
+    local membershipChange = e.kind == "rankmap" or e.kind == "membership"
+        or e.kind == "account" or e.kind == "rosteradd"
         or e.kind == "lootmode" or e.kind == "lootsetting"
     if policy and e.kind ~= "cancel" and e.kind ~= "decay" then
         Check(e.data.membershipSnapshot, "Missing recorded membership snapshot; preserve and reconcile the journal")
@@ -1499,7 +1371,11 @@ function Rules.Apply(s, e)
     if s.pendingOrder then addon.Policy.Before(s, e) end
     if addon.Teams then addon.Teams.Scope(s, e) end
     if addon.Rulesets then addon.Rulesets.Before(s, e) end
+    local answers = s.loot and s.loot.council and s.loot.council.answers
     handler(s, e, e.data)
+    if answers and not s.loot and (e.kind=="councilaward" or e.kind=="bank") then
+        addon.Rulesets.CountAnswers(s,answers)
+    end
     if addon.Rulesets then addon.Rulesets.After(s, e) end
     if s.config and s.config.membershipPolicy and not s.loot and membershipChange then
         membershipSnapshot(s, e)

@@ -14,6 +14,41 @@ from pathlib import Path
 
 MAX_EXPORT_BYTES = 16 * 1024 * 1024
 MAX_SAVED_BYTES = 64 * 1024 * 1024
+DB_VERSION, PACKED_VERSION, EVENT_VERSION, EXPORT_VERSION = 3, 4, 2, 2
+GUILD_POLICY = "guild-setup-v2"
+GUILD_KEY = re.compile(r"club:[1-9][0-9]{0,19}\Z")
+RETIRED_RULES = frozenset(("adopt", "policy", "cap", "ruleset", "lootmethod", "lootrules", "flex", "rotlist", "bids"))
+POINTS_ONLY = frozenset(("adjust", "creditrepair", "decay", "settlecredit", "raidpenalty", "assignment",
+                         "specialaward", "plan", "lateplan", "progression", "lootmode"))
+GUILD_OPTION_LIMITS = {
+    "boss": (0, 1000), "finalBoss": (0, 1000), "fullClear": (0, 1000),
+    "allowance": (1, 1000), "fullCap": (1, 100000), "trialCap": (1, 100000),
+    "decay": (1, 50), "minimum": (1, 1000), "window": (10, 120),
+    "weaponNeed": (1, 10000), "weaponGreed": (0, 10000), "trinketNeed": (1, 10000),
+    "trinketGreed": (0, 10000), "otherNeed": (1, 10000), "otherGreed": (0, 10000),
+    "latePenalty": (1, 1000), "noShowPenalty": (1, 1000), "consumablesPenalty": (1, 1000),
+    "resistanceCost": (0, 10000),
+}
+FINANCIAL_TOGGLES = frozenset(("allowanceEnabled", "capEnabled", "decayEnabled", "penaltiesEnabled",
+                               "consumablesEnabled", "specialEnabled"))
+GUILD_OPTION_TOGGLES = FINANCIAL_TOGGLES | {"mainSpecFirst"}
+
+
+def check_rules(method, track, options):
+    if (method not in ("council", "capped", "bids") or type(track) is not bool
+            or not track and method != "council"):
+        raise ValueError("Invalid guild method or DKP tracking; update the addon")
+    if not isinstance(options, dict) or options.keys() != GUILD_OPTION_LIMITS.keys() | GUILD_OPTION_TOGGLES:
+        raise ValueError("Invalid or unsupported guild options; update the addon")
+    for key, (low, high) in GUILD_OPTION_LIMITS.items():
+        if type(options[key]) is not int or not low <= options[key] <= high:
+            raise ValueError(f"Invalid guild option: {key}")
+    if any(type(options[key]) is not bool for key in GUILD_OPTION_TOGGLES):
+        raise ValueError("Invalid guild toggle")
+    if method == "capped" and not options["mainSpecFirst"]:
+        raise ValueError("DKP Cap must retain its Need/Greed eligibility")
+    if not track and any(options[key] for key in FINANCIAL_TOGGLES | {"boss", "finalBoss", "fullClear"}):
+        raise ValueError("Financial rules must be off when DKP is not used")
 
 
 def bounded_read(path: Path, limit: int) -> bytes:
@@ -71,23 +106,54 @@ def read_export(path: Path) -> tuple[bytes, dict]:
 
 def check_export(document: dict) -> None:
     if document.get("format") != "CappedDKP" or type(document.get("exportVersion")) is not int \
-            or document["exportVersion"] != 1:
-        raise ValueError("Use the complete /cdkp export|json version-1 journal")
+            or document["exportVersion"] != EXPORT_VERSION:
+        raise ValueError("Unsupported journal export; update the addon and use its complete /cdkp export|json")
     if "testMode" in document or "scenario" in document:
         raise ValueError("Practice exports cannot identify an official snapshot")
     database = document.get("database")
     if not isinstance(database, dict) or type(database.get("version")) is not int \
-            or database["version"] != 1 or not isinstance(database.get("events"), list):
-        raise ValueError("Expected version-1 database with a journal event array")
+            or database["version"] != DB_VERSION or not isinstance(database.get("events"), list):
+        raise ValueError("Unsupported journal database; update the addon and start a new guild ledger")
+    track, method = None, None
     for index, event in enumerate(database["events"], 1):
         if not isinstance(event, dict) or type(event.get("id")) is not int or event["id"] != index:
             raise ValueError(f"Gap, duplicate or invalid event identity at row {index}")
-        if type(event.get("version")) is not int or event["version"] != 1 \
-                or type(event.get("time")) is not int or event["time"] < 0 \
+        if type(event.get("version")) is not int or event["version"] != EVENT_VERSION:
+            raise ValueError(f"Unsupported journal entry at row {index}; update the addon")
+        if type(event.get("time")) is not int or event["time"] < 0 \
                 or not isinstance(event.get("data"), dict) \
                 or not isinstance(event.get("kind"), str) or not event["kind"] \
                 or not isinstance(event.get("actor"), str) or not event["actor"]:
             raise ValueError(f"Invalid event envelope at row {index}")
+        kind, data = event["kind"], event["data"]
+        if (index == 1) != (kind == "setup") or kind in RETIRED_RULES:
+            raise ValueError("Expected a current guild setup followed by current records; update the addon")
+        if kind == "setup":
+            method, track = data.get("method"), data.get("trackDKP")
+            ranks = data.get("rankMappings")
+            if (not isinstance(data.get("guildKey"), str) or not GUILD_KEY.fullmatch(data["guildKey"])
+                    or data.get("membershipPolicy") != "membership-v1" or data.get("leader") != event["actor"]
+                    or not isinstance(ranks, dict) or len(ranks) > 128
+                    or any(not name or len(name.encode("utf-8")) > 160 or status not in ("full", "trial")
+                           for name, status in ranks.items())
+                    or any(not isinstance(data.get(role), list) or not data[role]
+                           or not all(isinstance(name, str) and name for name in data[role])
+                           or len(set(data[role])) != len(data[role])
+                           for role in ("officers", "lootmasters", "raidleaders"))):
+                raise ValueError("Invalid guild setup, roles or rank mappings; update the addon")
+        elif "trackDKP" in data and data["trackDKP"] is not track:
+            raise ValueError("DKP tracking cannot change within a guild ledger")
+        if kind == "lootmode":
+            method = data.get("method")
+        if kind in ("setup", "lootsetting", "lootmode"):
+            if data.get("rulesPolicy") != GUILD_POLICY:
+                raise ValueError("Unsupported guild rules; update the addon")
+            check_rules(method, track, data.get("options"))
+        if not track and (kind in POINTS_ONLY or kind == "lootsetting" and data.get("key") != "mainSpecFirst"
+                          or kind == "councilaward" and any(
+                              type(source["cost"]) is not int or source["cost"] != 0
+                              for source in (data, event.get("result")) if isinstance(source, dict) and "cost" in source)):
+            raise ValueError("DKP is not used by this Council")
 
 
 def export_identity(path: Path) -> tuple[int, str]:

@@ -238,7 +238,7 @@ function UI.New(ledger,status,report,openIdentityForm,openHistory,openInRaidNigh
             addon.LearnClasses(ledger)
             fill(playerTable,data.players,function(row)
                 if row.character==selectedPlayer then selected=row end
-                return {row.character,row.membershipCharacter or row.account,row.balance,row.need and "Yes" or "No",row.count,
+                return {row.character,row.membershipCharacter or row.account,addon.Rulesets.TracksDKP(ledger.state) and row.balance or "Not used",row.need and "Yes" or "No",row.count,
                     row.departed and "Departed" or row.present and "Recorded" or "-"}
             end,function(row) selectedPlayer=row.character; selectedDrop=nil; self:Refresh() end,false,
                 function(row) return row.character==selectedPlayer end)
@@ -248,7 +248,7 @@ function UI.New(ledger,status,report,openIdentityForm,openHistory,openInRaidNigh
             local drop
             fill(dropTable,data.drops,function(row)
                 if row.id==selectedDrop then drop=row end
-                return {row.id,itemLabel(row.item),row.boss,row.status,row.recipient,row.balance,row.source}
+                return {row.id,itemLabel(row.item),row.boss,row.status,row.recipient,addon.Rulesets.TracksDKP(ledger.state) and row.balance or "Not used",row.source}
             end,function(row) selectedDrop=row.id; selectedPlayer=nil; self:Refresh() end,true,
                 function(row) return row.id==selectedDrop end)
             for _,row in ipairs(dropTable.rows) do

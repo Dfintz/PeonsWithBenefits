@@ -554,8 +554,8 @@ function Network.New(ledger, status, report)
             outcome:SetText((testing() and "TEST - " or "")
                 .. (open and "PwB Loot: Council - answers open" or "PwB Loot: Council - answers closed"))
             outcome:SetTextColor(1, 0.82, 0.35)
-            details:SetText("Answer main spec, off spec or pass. The officers choose who gets it and set the DKP"
-                .. " cost, never more than that player has. "
+            details:SetText("Answer main spec, off spec or pass. Officers choose who gets it. "
+                .. (p.trackDKP and "The cost cannot exceed the player's balance. " or "DKP: Not used. ")
                 .. (p.mainSpecFirst==false and "Main and off spec compete together." or "Main spec comes before off spec."))
             timerLabel:SetText(self.session:AnswerText())
             hint:SetText(expiredCouncil and "Out of date: ask the Loot Master to press Publish."
@@ -568,7 +568,7 @@ function Network.New(ledger, status, report)
                 "Item #" .. p.item,
                 (p.mainSpecFirst==false and "Loot Council. Officers consider both specs together,"
                     or "PwB Loot: Council. The officers pick from main-spec answers first, then off spec,")
-                    .. " and set a whole-DKP cost of 0 or more.",
+                    .. (p.trackDKP and " and set a whole-DKP cost of 0 or more." or " with no DKP charge."),
                 "Council popup answers are not yet tested in WoW: Forever. If your answer isn't confirmed, type"
                     .. " ms, os or pass in raid chat.",
             }
@@ -588,13 +588,11 @@ function Network.New(ledger, status, report)
             addon.MarkTab(offSpecButton,bidSpec=="os")
             if bidSpec=="ms" then specButton.tick:Show(); offSpecButton.tick:Hide()
             else specButton.tick:Hide(); offSpecButton.tick:Show() end
-            offSpecButton:SetText(p.profile=="pwb" and p.phase~="open" and "Off spec (flex)" or "Off spec")
+            offSpecButton:SetText("Off spec")
             local expiredAuction = now >= p.expires
             local open = p.state == "open" and not expiredAuction and now < p.deadline
             outcome:SetText((testing() and "TEST - " or "")
-                .. (open and ((p.profile=="pwb" and (p.phase=="open" and "PwB Loot: Silent bids"
-                    or "PwB Loot: Silent bids (original)") or "Blind auction") .. ": bidding open")
-                    or "Bidding closed"))
+                .. (open and "DKP Bid: bidding open" or "Bidding closed"))
             outcome:SetTextColor(1, 0.82, 0.35)
             details:SetText("Minimum bid " .. p.minimum .. " DKP. The winner pays "
                 .. (p.rule == "full" and "their full bid" or "the second-highest bid + 1")
@@ -607,23 +605,17 @@ function Network.New(ledger, status, report)
                 or "Time to bid")
             timerBar:SetValue(open and math.min(1, remaining / p.window) or 0)
             timerBar:SetStatusBarColor(remaining <= 5 and 0.9 or 0.75, remaining <= 5 and 0.22 or 0.6, 0.2)
-            hint:SetText(open and (p.profile=="pwb" and
-                (p.phase=="open" and (p.mainSpecFirst==false and "Both specs compete together. Bids lock at the deadline."
+            hint:SetText(open and (p.mainSpecFirst==false and "Both specs compete together. Bids lock at the deadline."
                     or "Main-spec bids beat off-spec bids. Bids lock at the deadline.")
-                    or p.phase=="flex" and "Main specs passed. Approved flex players may bid. All bids lock at the deadline."
-                    or "Main-spec bidding. Off-spec is for approved flex after all eligible main specs pass.")
-                or "Enter DKP, choose your spec, then Send bid. You can replace your bid before time runs out.")
                 or "Bidding closed. The Loot Master checks the bids and names the winner.")
             hint:SetJustifyH("CENTER")
             popup.technical = {
                 "Loot Master: " .. self.session.following,
                 "Sent from the Loot Master's PC, entry " .. p.revision .. ". The guild page is the official record.",
                 "Item #" .. p.item,
-                p.profile=="pwb" and p.phase=="open" and ("Minimum "..p.minimum..", whole DKP, never above your balance. "
+                "Minimum "..p.minimum..", whole DKP, never above your balance. "
                     ..(p.mainSpecFirst==false and "Both specs compete together. " or "Main spec beats off spec. ")
-                    .."Tied top bids /roll and the winner pays the tied bid. No bids: guild bank.")
-                    or p.profile=="pwb" and "Original bids: reviewed main-spec upgrades, then designated flex. No changes after the deadline, including manual bids. Tied top bids /roll."
-                    or "Blind auction: highest main-spec bid first, otherwise off spec. Equal top bids /roll. Affordable bids only; trials bid off spec.",
+                    .."Tied top bids /roll and the winner pays the tied bid. No bids: guild bank.",
                 "Popup bidding is not yet tested in WoW: Forever. If your bid isn't confirmed, whisper the Loot Master.",
                 "Your DKP comes from the Loot Master's client; the Loot Master still checks every bid."
             }

@@ -2,10 +2,7 @@
 local _, addon = ...
 local Console = {}
 local schemas = {
-    setup = "cap:number leader:text officers:list lootmasters:list raidleaders:list",
     roles = "role:text character:optional names:list reason:text",
-    cap = "value:number reason:text",
-    policy = "reason:text",
     rankmap = "rank:text status:text reason:text",
     rolemap = "role:text ranks:list reason:text",
     membership = "character:text main:text reason:text",
@@ -56,12 +53,10 @@ local schemas = {
     team = "id:text name:text size:number parent:optional leads:list lootmasters:list reason:text",
     teamretire = "id:text reason:text",
     teammember = "team:text character:text action:text reason:text",
-    lootrules = "method:text price:text minimum:number window:number decay:number reason:text",
     bidopen = "",
     bids = "bids:bidlist"
 }
 local confirmedSchemas = {
-    adopt = "region:text reason:text",
     verifyrank = "character:text rank:text evidence:text",
     matrix = "item:number spec:text kind:text evidence:text",
     amend = "item:number spec:text kind:text evidence:text approval:optional reason:text",
@@ -85,7 +80,6 @@ local confirmedSchemas = {
 
 function Console.Schemas(ledger)
     local result = addon.Copy(schemas)
-    result.adopt = confirmedSchemas.adopt
     -- The team field only appears once a team exists, so guilds without teams keep the original run form.
     if ledger and ledger.state and ledger.state.teams and next(ledger.state.teams) ~= nil then
         result.run = result.run .. " team:tail"
@@ -153,11 +147,11 @@ function Console.Help(ledger)
         "Officers: /cdkp opens Raid night; everyone else gets this console. /cdkp home opens this console; /cdkp command|arg|arg also works.",
         "raidstart opens guided Setup / People / Raid / Diagnostics steps; Next never records a change.",
         "Item prices are automatic from the item type (Need/Greed): weapon 100/20, trinket 75/15, everything else 50/10; tier tokens 75/15 are picked by the Loot Master. open and opendrop take the price next to last: weapon, trinket, token or normal.",
-        "Need is for the main spec of the character in the raid; off-spec is Greed. Under the adopted guild rules, the last open/opendrop field marks a major upgrade (yes/no): Need on that item may go down to -200 instead of -100. The second officer checks it with the award.",
+        "For DKP Cap, Need is for the main spec of the character in the raid; off-spec is Greed. The last open/opendrop field marks a major upgrade: Need on that item may go down to -200 instead of -100. The second officer checks it with the award.",
         "settings shows current policy and opens only existing journal-backed settings; Need-group order is fixed.",
         "Full-member allocations: ceil(Need / 2), minimum -150; weekly Need unchanged. Trials cannot receive progression.",
-        "Membership uses one designated main. The adopted guild rules retain last verified rank/cap; never verified means pending earnings and no paid loot.",
-        "Use rankmap, membership and verifyrank; guildrefresh logs changes. Export backup, then switch to the new rules; old events are never rewritten.",
+        "Membership uses one designated main. The last verified rank is retained; unknown ranks never authorize paid loot.",
+        "Use rankmap, membership and verifyrank; guildrefresh logs verified changes.",
         "roster opens the guild roster. rolemap|ROLE|RANK,RANK|REASON (leader) approves which guild ranks hold officers, lootmasters or raidleaders; - stops syncing that role.",
         "Synced roles add to the recorded lists and update on each recorded entry from a fresh, complete roster read. Stale, partial or empty reads change nothing.",
         "After verification: settlecredit|CHARACTER|RECONCILIATION_REASON releases all account pending earnings in kill order; later verified rank/cap is ASSUMED for that period, overflow logged/forfeited.",
@@ -177,8 +171,8 @@ function Console.Help(ledger)
         "Popup protocol 4 requires the same release; choices have bounded retries and LM-confirmed status. Timeout is never Pass.",
         "Raid names: Barrow Deeps (8), Hyjal Summit (13), Onyxia's Lair (1); legacy Deeps/Hyjal keys remain compatible.",
         "Departure clears positive active DKP and archived reserve; negative debt and historical archive records remain.",
-        "lootrules|capped or auction|full or second|MINIMUM|SECONDS|DECAY_PERCENT|REASON (Guild Master, no item open) changes the loot rules from the next item. Weekly decay (0 = off) takes that percent of positive DKP at each fixed server reset; pending earnings decay as if already paid in, losing what decay would have taken and anything over the cap. The recorder catches up offline resets before new records; debt is untouched.",
-        "Blind auction: open the item, then bidopen starts the bidding time. Players whisper the Loot Master (50, 50 os, pass) or use the popup. When time is up, bids|NAME:AMOUNT:ms,NAME:AMOUNT:os (or bids|- for none) records them. Main spec beats off spec; equal top bids /roll. Whisper and popup bidding are not yet tested in WoW: Forever; typed bids always work.",
+        "DKP Bid: open the item and start the timed bid window. The recipient pays their winning bid. A second officer checks the locked receipts before handover.",
+        "Loot Council: by default DKP is not used. Attendance, final responses and items count; the council records a reason and an independent check.",
         "Tax and other point modes are not active.",
         "acceptance opens pending native test instructions and copyable build/replay evidence; no automatic certification.",
         "testmode opens a disposable fictional raid; testmode|need/tie/debt/missed/greed/progression/refund resets its scenario.",
@@ -189,7 +183,7 @@ function Console.Help(ledger)
         "raidcheck shows who in your party or raid has PwB Loot and whether they carry the flasks, food, elixirs and potions on the list for a 3-4 hour raid; raidcheck|list edits that list on this PC. Only the raid leader or an assistant can ask the group; anyone can check themselves. Players can hide their bags in Settings. Advice only, never part of DKP; unverified in Forever.",
         "All commands are literal data, NOT Lua. Use exact full character names (on WoW: Forever: first name and surname, no realm).",
         "Fields separated by | ; lists by comma ; booleans yes/no. Checker: a second, uninvolved officer; - only where the form allows none.",
-        "Full/trial caps: 280/100 (also limited by adopted global cap). Normal floors: -100/0.",
+        "DKP Cap defaults: 280 Full / 100 Trial. Normal floors: -100/0. See Guild rules for this guild's values.",
         "Manually attest published criteria, second approvals, actual loot and trade windows.",
         "Need: highest active group, highest current DKP within it (G5 least negative); roll only exact highest-balance ties.",
         "Start resolves unique Need winners immediately. Called ties: observe /roll 1-100, record roll, wait 30s, close.",
@@ -228,7 +222,8 @@ function Console.Help(ledger)
     local lines = {
         "== QUICK START ==",
         "Officers open Raid night with /cdkp; its Menu button or /cdkp home opens this console. The Now line shows your next step; Find action searches everything else and Support has Help, Diagnostics and test mode.",
-        "raidstart is the guided raid checklist; Next never records a change. settings shows the current rules.",
+        "setup opens the Guild Master's five-step review. Only Publish records the initial setup; typed setup fields are not accepted.",
+        "raidstart is the guided raid checklist; sync members opens the read-only member view. settings shows the current rules.",
         "standings and history open read-only searchable rows; state shows deadlines and the winner.",
         "export copies the public sheet/log; diagnostics copies client checks. People and its Actions menu avoid typing pipes.",
         "Commands are literal data, not Lua. Use exact full character names (first name and surname on Forever); fields are separated by |."
@@ -259,6 +254,14 @@ local function readableBalances(ledger)
     for id in pairs(s.accounts) do ids[#ids + 1] = id end
     table.sort(ids)
     local lines = {"== BALANCES (one line per shared account; its characters share this balance) =="}
+    if not addon.Rulesets.TracksDKP(s) then
+        lines={"== MEMBER COUNTS ==   DKP: Not used"}
+        for _,id in ipairs(ids) do
+            local n=addon.Rulesets.MemberCounts(s,id)
+            lines[#lines+1]=id..": "..n.bosses.." bosses, "..n.items.." items; Main "..n.main..", Off "..n.off..", Pass "..n.pass
+        end
+        return table.concat(lines,"\n")
+    end
     if #ids == 0 then lines[2] = "No accounts yet." end
     for _, id in ipairs(ids) do
         local account = s.accounts[id]
@@ -284,20 +287,19 @@ local function readableBalances(ledger)
     return table.concat(lines, "\n")
 end
 
-function Console.State(ledger, now)
+function Console.State(ledger, now, omitPolicy)
     local s, lines = ledger:Snapshot(), {}
     if ledger.practice then lines[#lines + 1] = "TEST MODE - fictional temporary ledger: " .. ledger.practice end
     lines[#lines + 1] = "LOCAL APPEND-ONLY JOURNAL; GitHub remains authoritative. In-game sync and officer receipts are not cryptographic proof."
-    lines[#lines + 1] = addon.Policy.Report(ledger)
+    if not omitPolicy then lines[#lines + 1] = addon.Policy.Report(ledger) end
     lines[#lines + 1] = "Server time: " .. now .. "  Journal entries: " .. #ledger.database.events
     if not s.config then
-        lines[#lines + 1] = "NOT CONFIGURED. Confirm the cap, then setup. See help."
+        lines[#lines + 1] = "Not configured. The in-game Guild Master can open /cdkp setup."
         return table.concat(lines, "\n")
     end
     local options=addon.Rulesets.Options(s)
-    local capText=options and (options.capEnabled
-        and ("Balance caps: Full "..options.fullCap..", Trial "..options.trialCap) or "No balance cap")
-        or (addon.Rulesets.PWB(s) and "No balance cap" or "Adopted cap: " .. s.config.cap)
+    local capText=not addon.Rulesets.TracksDKP(s) and "DKP: Not used" or options.capEnabled
+        and ("Balance caps: Full "..options.fullCap..", Trial "..options.trialCap) or "No balance cap"
     lines[#lines + 1] = capText
         .. "  Guild Raid Leader: " .. s.config.leader
     if s.config.roleRanks then
@@ -370,9 +372,7 @@ function Console.State(ledger, now)
             for id, offer in pairs(loot.offers or {}) do
                 if not loot.claims[id] then lines[#lines+1]="AWAITING popup choice: "..offer.character end
             end
-            lines[#lines+1]=loot.needResolution=="balance-v1"
-                and "Need policy: group > highest current DKP > exact tied rolls (G5 least negative)"
-                or "Need policy: historical group > roll (item opened before hybrid adoption)"
+            lines[#lines+1]="Need policy: group > highest current DKP > exact tied rolls (G5 least negative)"
         end
         if loot.stage == "rolling" then
             lines[#lines + 1] = "Deadline: " .. loot.deadline .. " ("
@@ -426,6 +426,7 @@ end
 function Console.Run(ledger, command, canWrite)
     local parts = split(command, "|")
     local name = table.remove(parts, 1)
+    addon.Check(name~="setup","Use /cdkp setup and review the five steps. Typed setup fields are not accepted.")
     if name == "help" then return Console.Help(ledger) end
     if name == "state" then return Console.State(ledger, ledger.clock()) end
     if name == "export" then
@@ -479,7 +480,11 @@ function Console.Run(ledger, command, canWrite)
         if parts[index] ~= nil then data[key] = parse(parts[index], kind) end
     end
     local id = ledger:Execute(name, data)
-    return "Recorded entry " .. id .. " (" .. name .. ").\n" .. Console.State(ledger, ledger.clock())
+    local award=(name=="award" or name=="councilaward") and ledger.state.awards[id]
+    local receipt=award and data.character and ("Award recorded: "..data.character
+        ..(addon.Rulesets.TracksDKP(ledger.state) and (" paid "..award.cost.." DKP.") or ". DKP: Not used."))
+        or addon.History.ActionLabel(name).."."
+    return receipt.."\n"..Console.State(ledger,ledger.clock()),receipt
 end
 
 addon.Console = Console

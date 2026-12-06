@@ -537,7 +537,8 @@ class Build:
             replay = subprocess.run(
                 [str(python), "-B", "-c",
                  "import capped_dkp_companion as c, capped_dkp_ledger as s; "
-                 "r=c.Companion.publication_replay({}); assert s.lua_rows(r.addon,r.lua,[],{'version':1}) == []; "
+                 "r=c.Companion.publication_replay({}); "
+                 "assert s.lua_rows(r.addon,r.lua,[],{'version':s.snapshot.DB_VERSION}) == []; "
                  "print('ok: isolated Lua addon replay')"],
                 capture_output=True, text=True, errors="replace", env=environ, cwd=elsewhere, timeout=120)
             if replay.returncode:

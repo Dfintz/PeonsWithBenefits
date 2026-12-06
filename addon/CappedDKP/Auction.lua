@@ -1,21 +1,16 @@
 -- SPDX-License-Identifier: Apache-2.0
--- Original CappedDKP code: switchable loot rules, blind-auction bidding and weekly decay.
--- Records without a lootrules event replay exactly as before: PwB Loot (fixed prices) and no decay.
+-- Original CappedDKP code: silent bidding and fixed server-reset decay.
 local _, addon = ...
 local Check, Text, Integer, R = addon.Check, addon.Text, addon.Integer, addon.Rules
 local A = {handlers = {}}
 local WEEK = 7 * 24 * 60 * 60
 A.DECAY_POLICY = "server-reset-v1"
--- Decay entries carrying a held-decay marker also decay held (pending) earnings; unmarked entries replay unchanged.
--- held-v1 entries decay them as if paid in; held-v2 entries (written now) also take what would go over the cap.
-A.HELD_DECAY, A.HELD_DECAY_V1 = "held-v2", "held-v1"
-A.LATE_CREDIT_DECAY = "reset-v1"
+A.HELD_DECAY = "held-v2"
 A.GUILD_LATE_DECAY = "guild-reset-v1"
 
-A.DEFAULTS = {method = "capped", price = "second", minimum = 10, window = 30, decay = 0}
+A.DEFAULTS = {method = "capped", price = "full", minimum = 10, window = 30, decay = 0}
 A.LIMITS = {minimum = {1, 1000}, window = {10, 120}, decay = {0, 50}}
-A.METHOD_NAMES = {capped = "PwB Loot: Fixed prices", auction = "Blind auction"}
-A.PRICE_NAMES = {full = "the full bid", second = "the second-highest bid + 1"}
+A.PRICE_NAMES = {full = "the full bid"}
 A.SOURCES = {whisper = true, popup = true, manual = true}
 
 local function points(a) return addon.Models.PointInfo.Attach(a.points) end
@@ -51,24 +46,7 @@ function A.ResetDue(s, time)
 end
 
 function A.Describe(s)
-    if addon.Rulesets and (addon.Rulesets.PWB(s) or addon.Rulesets.Options(s)) then return addon.Rulesets.Describe(s) end
-    local c = A.Config(s)
-    local lines = {}
-    if c.method == "auction" then
-        lines[1] = "Loot rules: Blind auction. Players bid in secret by whisper or in the popup. Minimum bid "
-            .. c.minimum .. " DKP, bidding stays open " .. c.window .. " seconds. You can bid up to the DKP you have."
-        lines[2] = "Main-spec bids beat off-spec bids. Trials bid off spec only. The highest bid wins and pays "
-            .. A.PRICE_NAMES[c.price] .. (c.price == "second" and " (a lone bid pays the minimum)" or "")
-            .. ". Equal top bids /roll. Free non-gear items still go by /roll."
-    else
-        lines[1] = "Loot rules: PwB Loot: Fixed prices (Need and Greed)."
-    end
-    lines[#lines + 1] = c.decay > 0
-        and ("Weekly decay: " .. c.decay .. "% of positive DKP at each fixed server reset. "
-            .. "Pending earnings, held until a rank check, decay as if already paid in, losing what decay would have taken and anything over the cap. "
-            .. "The recorder catches up missed resets before new records; starting a raid week never charges it twice.")
-        or "Weekly decay: off."
-    return table.concat(lines, "\n")
+    return addon.Rulesets.Describe(s)
 end
 
 local function bounded(value, name, label)
@@ -78,11 +56,11 @@ local function bounded(value, name, label)
 end
 
 -- Guild Master only, between items. It applies from the next item that opens.
-function A.handlers.lootrules(s, e, d)
+function A.Configure(s, e, d)
     R.Idle(s)
     R.RequireRole(s, e.actor, "leader")
     Check(d.method == "capped" or d.method == "auction", "Loot method must be capped or auction")
-    Check(d.price == "full" or d.price == "second", "Price must be full (the bid) or second (second bid + 1)")
+    Check(d.price == "full", "DKP Bid charges the full winning bid")
     bounded(d.minimum, "minimum", "Minimum bid")
     bounded(d.window, "window", "Bidding time in seconds")
     bounded(d.decay, "decay", "Weekly decay percent")
@@ -123,23 +101,8 @@ function A.handlers.bidopen(s, e)
     Check(loot.auction, "This item is not sold by auction")
     Check(loot.stage == "collect", "Bidding is already open or finished for this item")
     local d = e.data
-    if loot.auction.version == 2 then
-        Text(d.evidence, "Actual loot announcement in raid")
-        loot.bidBook, loot.bidPasses = {}, {}
-    elseif loot.auction.profile == "pwb" then
-        Check(type(d.eligible) == "table", "Review the eligible main-spec characters before announcing bidding")
-        Text(d.evidence, "Actual loot announcement and reviewed genuine main-spec upgrades")
-        loot.auction.eligibleMS, loot.auction.eligibleMSSpec = {}, {}
-        for _, character in ipairs(d.eligible) do
-            local a, id = R.Member(s, character)
-            addon.Policy.RequirePaid(s, id, loot.run)
-            Check(not loot.auction.eligibleMS[id], "List each eligible account once")
-            Check(s.specs[character] and s.specs[character] ~= "", "Declare the raiding spec first")
-            loot.auction.eligibleMS[id] = character
-            loot.auction.eligibleMSSpec[id] = s.specs[character]
-        end
-        loot.bidBook, loot.bidPasses = {}, {}
-    end
+    Text(d.evidence, "Actual loot announcement in raid")
+    loot.bidBook, loot.bidPasses = {}, {}
     loot.stage = "bidding"
     loot.deadline = e.time + loot.auction.window
     loot.auction.opened = e.time
@@ -181,12 +144,7 @@ function A.Ranked(s, loot)
 end
 
 function A.Price(loot, group, winner)
-    local bid = loot.claims[winner].bid
-    if loot.auction.rule == "full" then return bid end
-    for _, id in ipairs(group) do
-        if id ~= winner then return math.min(bid, loot.claims[id].bid + 1) end
-    end
-    return math.min(bid, loot.auction.minimum)
+    return loot.claims[winner].bid
 end
 
 -- Decides the winner from the recorded bids. Equal top bids /roll in the shared roll window; a later
@@ -224,7 +182,7 @@ end
 
 -- Closes bidding with the Loot Master's checked list. Every bid must be valid; the client drops
 -- invalid ones and shows why before recording.
-function A.handlers.bids(s, e, d)
+function A.Confirm(s, e, d)
     local loot = context(s, e)
     Check(loot.auction and loot.stage == "bidding", "Open bidding first")
     Check(e.time >= loot.deadline, "Wait until bidding time is over")
@@ -358,18 +316,18 @@ local function rememberResets(s, d, percent, entry)
     end
 end
 
-function A.LateCredit(s, id, amount, killed, capAware)
+function A.LateCredit(s, id, amount, killed)
     local remaining,forfeited,steps = amount,0,{}
     for _, reset in ipairs(s.resetCreditHistory or {}) do
         if reset.time > killed and reset.balances[id] ~= false then
-            if capAware and reset.paidBalances and reset.heldDecay == A.HELD_DECAY then
+            if reset.paidBalances and reset.heldDecay == A.HELD_DECAY then
                 steps[#steps+1] = {entry=reset.entry, reset=reset.time,
                     balance=reset.paidBalances[id] or 0, percent=reset.percent, resets=1,
                     caps=addon.Copy(reset.limits)}
             end
             local earlier = reset.late[id] or 0
             local balance = (reset.balances[id] or 0) + earlier
-            local cap = capAware and reset.caps and reset.caps[id]
+            local cap = reset.caps[id]
             if cap == 0 and reset.limits then
                 local known = addon.Policy.Known(s.accounts[id])
                 if known then cap = reset.limits[known.status] end
@@ -432,15 +390,12 @@ local function heldStep(list, balance, cap, percent, resets)
     return held, capped, loss
 end
 
--- Departed players and reconciliation holds stay frozen. held-v1 never caps and skips emptied records;
--- held-v2 caps at the account's current cap and records each charge, so settlement can apply the verified cap.
-local function decayHeld(s, percent, resets, version, entry, reset)
-    local v2, accounts = version == A.HELD_DECAY, {}
+-- Preserve each reset for settlement under the verified rank. Departed accounts stay frozen.
+local function decayHeld(s, percent, resets, entry, reset)
+    local accounts = {}
     for token, record in pairs(s.pendingCredits or {}) do
         local a = s.accounts[record.account]
-        if not record.settled and a and not a.departed and not (a.lastDeparture and record.entry < a.lastDeparture)
-            and (v2 or record.amount > 0) then
-            Check(v2 or not record.held2, "Held earnings already decay under " .. A.HELD_DECAY .. "; update the addon")
+        if not record.settled and a and not a.departed and not (a.lastDeparture and record.entry < a.lastDeparture) then
             local list = accounts[record.account]
             if not list then list = {}; accounts[record.account] = list end
             list[#list + 1] = {token = token, record = record, amount = record.amount}
@@ -450,16 +405,14 @@ local function decayHeld(s, percent, resets, version, entry, reset)
     for id, list in pairs(accounts) do
         local a = s.accounts[id]
         local balance = R.Balance(a)
-        local held, capped, loss = heldStep(list, balance, v2 and R.Cap(s, a) or math.huge, percent, resets)
+        local held, capped, loss = heldStep(list, balance, R.Cap(s, a), percent, resets)
         for _, item in ipairs(list) do
             local record = item.record
-            if v2 then
-                record.held2 = record.held2
-                    or {base = record.amount, earned = record.earned, decayed = record.decayed, steps = {}}
-                local steps = record.held2.steps
-                steps[#steps + 1] = {entry = entry, balance = balance, percent = percent, resets = resets,
-                    reset = reset, caps = reset and guildCaps(s) or nil}
-            end
+            record.held2 = record.held2
+                or {base = record.amount, earned = record.earned, decayed = record.decayed, steps = {}}
+            local steps = record.held2.steps
+            steps[#steps + 1] = {entry = entry, balance = balance, percent = percent, resets = resets,
+                reset = reset, caps = guildCaps(s)}
             if item.share + item.take > 0 then
                 record.earned = record.earned or record.amount
                 record.decayed = (record.decayed or 0) + item.share
@@ -545,7 +498,7 @@ end
 -- A separate journal entry keeps reset charges independent of manual raid-week setup.
 function A.handlers.decay(s, e, d)
     R.RequireRole(s, e.actor, "lootmasters")
-    Check(d.heldDecay == nil or d.heldDecay == A.HELD_DECAY or d.heldDecay == A.HELD_DECAY_V1,
+    Check(d.heldDecay == A.HELD_DECAY,
         "Unsupported held-earnings decay policy; update the addon")
     local due = A.ResetDue(s, e.time)
     Check(due, "No server reset decay is due")
@@ -554,20 +507,10 @@ function A.handlers.decay(s, e, d)
     local c = s.config.lootRules
     rememberResets(s, d, c.decay, e.id)
     -- Held earnings are measured against the balance before this charge.
-    local held, decay
-    if addon.Rulesets and addon.Rulesets.Options(s) then
-        held, decay = {}, {}
-        -- Individual reset identities let late confirmations join the same historical held charge.
-        for index = 1, due.resets do
-            if d.heldDecay then
-                mergeDecayRows(held, decayHeld(s, c.decay, 1, d.heldDecay, e.id,
-                    due.firstReset + (index-1)*WEEK))
-            end
-            mergeDecayRows(decay, decayBalances(s, c.decay, 1))
-        end
-    else
-        held = d.heldDecay and decayHeld(s, c.decay, due.resets, d.heldDecay, e.id)
-        decay = decayBalances(s, c.decay, due.resets)
+    local held, decay = {}, {}
+    for index = 1, due.resets do
+        mergeDecayRows(held, decayHeld(s, c.decay, 1, e.id, due.firstReset + (index-1)*WEEK))
+        mergeDecayRows(decay, decayBalances(s, c.decay, 1))
     end
     e.result = {decayPercent = c.decay, decay = decay,
         firstReset = due.firstReset, lastReset = due.lastReset, resets = due.resets}
@@ -575,22 +518,13 @@ function A.handlers.decay(s, e, d)
     c.decayPolicy, c.nextDecay = A.DECAY_POLICY, due.lastReset + WEEK
 end
 
-function A.Decay(s, e)
+function A.Decay(s)
     local c = s.config and s.config.lootRules
-    if not c then return end
-    if c.decayPolicy == A.DECAY_POLICY then
-        if c.nextDecay then
-            Check((s.week.start - c.nextDecay) % WEEK == 0,
-                "The raid week must stay on the recorded fixed server reset schedule")
-        else
-            c.nextDecay = s.week.finish
-        end
-        return
-    end
-    -- Historical week entries retain their original results; new writes catch up through "decay".
-    if (c.decay or 0) > 0 then
-        e.result = {decayPercent = c.decay, decay = decayBalances(s, c.decay, 1)}
-    end
+    Check(c and c.decayPolicy == A.DECAY_POLICY, "Unsupported reset policy; update the addon")
+    if c.nextDecay then
+        Check((s.week.start - c.nextDecay) % WEEK == 0,
+            "The raid week must stay on the recorded fixed server reset schedule")
+    else c.nextDecay = s.week.finish end
 end
 
 addon.Auction = A

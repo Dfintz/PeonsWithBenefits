@@ -22,6 +22,11 @@ image, `Media\Icon.tga`, comes from the guild's own logo and is **not** covered 
 Apache-2.0 (see the 0.1.30 note below). Native Blizzard frame templates and
 textures are referenced from the installed client, not copied into the package.
 
+The 0.1.57 guild setup wizard (`GuildSetup.lua`), read-only projection
+(`MemberView.lua`) and Forever transport/UI adapter (`MemberViewUI.lua`) are
+original Apache-2.0 code. They use this addon's own ledger and wire format;
+no additional addon, library or artwork is bundled.
+
 Version 0.1.50's automatic winner announcement and commit notification wiring in
 `DistributionUI.lua` and `UI.lua` are original Apache-2.0 code. They reuse the
 addon's client boundary and resolved loot state; no third-party code, library

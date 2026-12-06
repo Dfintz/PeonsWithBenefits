@@ -25,17 +25,17 @@ function UI.New(ledger,report,openHistory,status,openForm,run)
         local value=record.membershipStatus
         if value=="full" then return "Full member" end
         if value=="trial" then
+            if not addon.Rulesets.TracksDKP(ledger.state) then return "Trial" end
             if addon.Rulesets.CapForStatus(ledger.state,"trial")==math.huge then
                 return "Trial (no cap, floor "..tostring(record.normalFloor)..")"
             end
             return "Trial (cap "..tostring(record.activeCap)..", floor "..tostring(record.normalFloor)..")"
         end
         if value=="unverified" then return "Rank not verified" end
-        if value=="legacy" then return "Legacy rules" end
         return value~="" and tostring(value) or "Unknown"
     end
     local function cellText(record,key)
-        if key=="balance" then return record.balance..(record.atCap and "  at cap" or "") end
+        if key=="balance" then return addon.Rulesets.TracksDKP(ledger.state) and (record.balance..(record.atCap and "  at cap" or "")) or "Not used" end
         if key=="weeklyNeed" then return record.weeklyNeed and "Used" or "-" end
         if key=="membershipStatus" then return statusText(record) end
         if key=="alts" then
@@ -157,11 +157,12 @@ function UI.New(ledger,report,openHistory,status,openForm,run)
                 and (ledger.state.config and (manage and "No players yet. Add them with Add people."
                     or "No players in this copy; ask a Loot Master to register them.")
                     or addon.Client.IsGuildMaster()==true and "No players yet. Set up the guild, then add people."
-                    or "No guild records on this PC. Your DKP is on the guild page; officers copy the records with sync.")
+                    or "No guild records on this PC. Join the read-only member view or check the published guild page.")
                 or groupOnly and "Nobody in your group matches. Choose Everyone to show all players."
                 or "No players match. Clear search to show all players.")
             or #ordered.." players"..(groupOnly and " in your group" or "")
-                ..". One row per player; alts share the main's DKP."))
+                ..(addon.Rulesets.TracksDKP(ledger.state) and ". One row per player; alts share the main's DKP."
+                    or ". One row per player; DKP: Not used.")))
         if selectedRow then details(selectedRow)
         else selected=nil; detail:SetText("Select a player for details. Actions (or right-click) lists what you can do.") end
         if actionsButton then addon.Gate(actionsButton,selectedRow==nil and "Select a player first" or nil) end

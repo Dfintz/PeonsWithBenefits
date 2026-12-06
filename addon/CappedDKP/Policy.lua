@@ -109,43 +109,6 @@ function P.Snapshot(s, e)
     end
 end
 
-function P.handlers.adopt(s, e, d)
-    idle(s)
-    R.RequireRole(s, e.actor, "leader")
-    Check(not P.Active(s), "Confirmed policy already adopted; migration cannot repeat")
-    Text(d.reason, "Published adoption and permanent legacy-reserve forfeiture decision")
-    Text(d.region, "Official game weekly reset region; verify recorded boundaries against the game")
-    s.config.ruleset, s.config.membershipPolicy, s.config.cap = P.version, "membership-v1", 280
-    s.config.rankMappings = s.config.rankMappings or {Trial = "trial", Newcomer = "trial"}
-    s.config.sourceOfTruth = "approved-github-ledger"
-    s.migration, s.penalties, s.pendingCredits = {}, {}, {}
-    s.weeks = s.weeks or {}
-    if s.week then
-        s.week.region = d.region
-        s.weeks[s.week.start] = addon.Copy(s.week)
-    end
-    for id, a in pairs(s.accounts) do
-        local reserve, before = a.points.reserve or 0, R.Balance(a)
-        -- Clearing the old reserve offset requires the same debit, not an active-DKP loss.
-        points(a):AddSpent(reserve)
-        a.points.reserve = 0
-        a.points.capForfeited = (a.points.capForfeited or 0) + reserve
-        s.migration[id] = {archiveForfeited = reserve, previousBalance = before, balance = R.Balance(a)}
-        local status = a.membershipRank and s.config.rankMappings[a.membershipRank]
-        if status and a.membershipCharacter then
-            a.verifiedMembership = {character = a.membershipCharacter, rank = a.membershipRank,
-                status = status, cap = a.activeCap or math.min(280, status == "full" and 280 or 100),
-                time = e.time, entry = e.id, source = "preserved readable legacy rank"}
-        end
-        a.creditWeeks = {}
-        for _, c in pairs(a.credits) do
-            c.groupBosses = c.groupBosses or {[c.group] = addon.Copy(c.bosses)}
-        end
-        if s.week then a.creditWeeks[s.week.start] = a.credits end
-    end
-    e.result = {migration = addon.Copy(s.migration), sourceOfTruth = "approved-github-ledger"}
-end
-
 function P.handlers.verifyrank(s, e, d)
     idle(s); officer(s, e.actor)
     local a = R.Account(s, d.character)
@@ -174,10 +137,15 @@ function P.Suspended(s, id, run)
     return false
 end
 
-function P.RequirePaid(s, id, run)
-    Check(P.Known(s.accounts[id]), "Membership unverified: preserve balance, hold earnings pending and pause DKP-paid awards")
-    if s.pendingOrder then settled(s, id) end
+function P.RequireLoot(s, id, run)
+    Check(P.Known(s.accounts[id]), "Membership unverified: verify the raider's guild rank before awarding loot")
     Check(not P.Suspended(s, id, run), "Account is suspended from loot for this recorded raid")
+end
+
+function P.RequirePaid(s, id, run)
+    P.RequireLoot(s,id,run)
+    Check(addon.Rulesets.TracksDKP(s),"DKP is not used by this Council")
+    if s.pendingOrder then settled(s, id) end
 end
 
 function P.Matrix(s, itemID, spec, observed)
@@ -219,25 +187,17 @@ function P.handlers.amend(s, e, d)
 end
 
 local function credit(s, e, a, id, amount, run, boss)
-    local retained, decayed, capped, steps = amount, 0, 0, nil
-    local capAware = e.data.lateCreditDecay == addon.Auction.GUILD_LATE_DECAY
-    if e.data.lateCreditDecay then
-        retained,decayed,capped,steps = addon.Auction.LateCredit(s,id,amount,e.data.killed,capAware)
-    end
+    local retained,decayed,capped,steps = addon.Auction.LateCredit(s,id,amount,e.data.killed)
     if P.Known(a) and not (s.pendingOrder and P.Pending(s, id)) then
-        local credited = points(a):Credit(capAware and retained or amount, R.Cap(s, a))
+        local credited = points(a):Credit(retained, R.Cap(s, a))
         if capped > 0 then points(a):AddBlocked(capped) end
         if decayed > 0 then
-            if capAware then points(a):AddReceived(decayed) end
+            points(a):AddReceived(decayed)
             points(a):AddSpent(decayed)
             a.points.decayed = (a.points.decayed or 0) + decayed
         end
-        if capAware then
-            return {credited=credited,forfeited=capped+retained-credited,pending=0,
-                earned=(decayed+capped)>0 and amount or nil,decayed=decayed>0 and decayed or nil}
-        end
-        return {credited = credited - decayed, forfeited = amount - credited, pending = 0,
-            earned = decayed > 0 and amount or nil, decayed = decayed > 0 and decayed or nil}
+        return {credited=credited,forfeited=capped+retained-credited,pending=0,
+            earned=(decayed+capped)>0 and amount or nil,decayed=decayed>0 and decayed or nil}
     end
     local token = e.id .. ":" .. id
     local record = s.pendingCredits[token]
@@ -266,8 +226,7 @@ function P.handlers.boss(s, e, d)
     Integer(d.killed, "Actual boss-death server timestamp", 0)
     Check(d.killed <= e.time, "Boss-death time cannot be in the future")
     local run = s.runs[d.run]
-    Check(d.lateCreditDecay == nil or d.lateCreditDecay == addon.Auction.LATE_CREDIT_DECAY
-        and run and run.profile == "pwb" or d.lateCreditDecay == addon.Auction.GUILD_LATE_DECAY
+    Check(d.lateCreditDecay == addon.Auction.GUILD_LATE_DECAY
         and run and run.guildOptions, "Unsupported late-credit decay policy")
     local week = run and s.weeks[run.week]
     Check(week and d.killed >= week.start and d.killed < week.finish,
@@ -415,34 +374,8 @@ function P.handlers.cutover(s, e, d)
     s.config.sourceOfTruth = "declared-cutover"
 end
 
--- A membership-v1 journal keeps its history, but new DKP and loot wait until the guild leader adopts the guild rules.
-function P.Paused(s)
-    return s ~= nil and s.config ~= nil and s.config.membershipPolicy ~= nil and not P.Active(s)
-end
-
-P.ADOPT_STEP = "cancel any open item, export a backup, then use Settings > Guild rules > Switch to new rules"
-P.PAUSED_MESSAGE = "New DKP and loot are paused: this journal uses Old rules. The guild leader must "
-    .. P.ADOPT_STEP .. "."
-
--- What a paused journal still records: the adoption itself, clearing an open item, the recorder handover, the due
--- reset decay that adoption waits for, and roster, role and team upkeep that never changes DKP. Everything else,
--- including kinds added later, waits for the adoption.
-P.PAUSED_KINDS = {
-    setup = true, policy = true, adopt = true, cancel = true, handover = true, decay = true,
-    roles = true, rolemap = true, rankmap = true, membership = true, guildrefresh = true,
-    account = true, rosteradd = true, alt = true, battletag = true, discord = true, discordname = true,
-    spec = true, returned = true, category = true, team = true, teamretire = true, teammember = true
-}
-
--- Names the rules in force. The ledger summary and Settings share it so they can't disagree.
 function P.RulesLine(s)
-    if P.Active(s) then return "Rules: New rules." end
-    if not s.config then return "Rules: no guild setup recorded on this PC." end
-    if s.config.membershipPolicy then
-        return "Rules: Old rules. New DKP and loot are paused"
-            .. " until the guild leader switches to the new rules: " .. P.ADOPT_STEP .. "."
-    end
-    return "Old rules: kept only to read old records. Cancel any open item, export a backup, then switch to the new rules."
+    return s.config and ("Guild rules: "..addon.Rulesets.Label(s)) or "Guild rules: not set up on this PC."
 end
 
 function P.Report(ledger)

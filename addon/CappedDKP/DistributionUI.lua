@@ -9,6 +9,31 @@ local TRADE_WINDOW=7200
 local APPROVAL_WAIT=600
 local APPROVAL_POLL=1.5
 
+local function needSummary(data)
+    local labels={"no win yet, can pay","no win yet, short on DKP","already won, can pay",
+        "already won, short on DKP","negative DKP"}
+    local counts={}
+    for i,label in ipairs(labels) do
+        if data.groups[i]>0 then counts[#counts+1]=label.." ("..data.groups[i]..")" end
+    end
+    local loot=data.loot
+    local text="Need priority this week: "..(#counts==0 and "no active Need claims" or table.concat(counts,"; ")).."."
+    if loot.ruleset=="confirmed-v2" then
+        local standard,major=false,false
+        for _,claim in pairs(loot.claims) do
+            if claim.active and claim.mode=="need" then
+                if claim.floorException then major=true else standard=true end
+            end
+        end
+        if standard and major then return text.." See each claimant's Need floor below." end
+        if standard or major then return text.." Floor for these claims: "..(major and "-200" or "-100").." DKP." end
+        return text
+    end
+    return text..(loot.rot and " ROT list: Need may go below the floor."
+        or loot.needResolution=="balance-v1" and " Order: group, then DKP, then a roll."
+        or " Old rules: group, then a roll.")
+end
+
 function UI.New(ledger,status,report,command,openForm,rollCapture,getSync,hooks)
     hooks=hooks or {}
     local self={}
@@ -112,7 +137,7 @@ function UI.New(ledger,status,report,command,openForm,rollCapture,getSync,hooks)
     end
     local MODES={need="Need",greed="Greed",disenchant="Disenchant",["progression-need"]="Progression Need",
         allocation="Progression (half price)",bid="Bid",auction="Auction"}
-    local STAGES={collect="Waiting for choices",bidding="Bidding",rolling="Rolling",ready="Winner chosen",
+    local STAGES={collect="Taking choices",bidding="Bidding",rolling="Rolling",ready="Winner chosen",
         disenchant="No claims left"}
     local SOURCES={whisper="Whisper",popup="Popup",manual="Typed",raid="Raid chat"}
     local function specName(spec) return spec=="ms" and "Main" or spec=="os" and "Off" or "-" end
@@ -169,7 +194,7 @@ function UI.New(ledger,status,report,command,openForm,rollCapture,getSync,hooks)
             report("Winner selected; RAID announcement call completed, delivery unverified.")
         end
     end
-    local MEMBERSHIP={full="Full member",trial="Trial member",unverified="Membership not checked",legacy="Old rules"}
+    local MEMBERSHIP={full="Full member",trial="Trial member",unverified="Membership not checked"}
     -- A player's choice in words: Need, Greed or Pass; a claim typed in chat and not checked yet; or still waiting.
     local function choiceText(row)
         if row.unverified then return (row.mode=="greed" and "Greed" or "Need").." (chat)" end
@@ -184,21 +209,22 @@ function UI.New(ledger,status,report,command,openForm,rollCapture,getSync,hooks)
     local function queueResult(row)
         local award=row.award and ledger.state.awards[row.award]
         if row.status=="Awarded" and award then
-            return shortName(row.recipient).."\n"..modeName(award.mode).." "..award.cost
+            return shortName(row.recipient).."\n"..modeName(award.mode)..(addon.Rulesets.TracksDKP(ledger.state) and (" "..award.cost) or "")
         elseif row.status=="Disenchanted" then return "Disenchanted\n"..shortName(row.recipient)
         elseif row.status=="Reversed" then return "Reversed"
         elseif row.status=="Unassigned" then return "Not opened"
         elseif row.status=="Voided" then return "Voided"
         elseif tostring(row.status):find("^Guild bank") then return "Guild bank"
         elseif row.status=="Resolved - not awarded" or row.status=="ready" then
-            return "Winner chosen\n"..shortName(row.recipient)
+            return "Winner chosen"
         end
         return STAGES[row.status] or tostring(row.status)
     end
     local function storyOutcome(row,story)
         local award=story and story.award
         if row.status=="Awarded" and award then
-            return "Awarded to "..row.recipient.." - "..modeName(award.mode)..", "..award.cost.." DKP"
+            return "Awarded to "..row.recipient.." - "..modeName(award.mode)
+                ..(addon.Rulesets.TracksDKP(ledger.state) and (", "..award.cost.." DKP") or "")
         elseif row.status=="Disenchanted" then return "Disenchanted by "..row.recipient.." (guild enchanter)"
         elseif row.status=="Reversed" and award then
             return "Reversed: was "..modeName(award.mode).." to "..row.recipient
@@ -210,6 +236,7 @@ function UI.New(ledger,status,report,command,openForm,rollCapture,getSync,hooks)
         return tostring(row.status).." | Recipient: "..tostring(row.recipient)
     end
     local function storyPrice(row,story)
+        if not addon.Rulesets.TracksDKP(ledger.state) then return "DKP: Not used" end
         local award=story and story.award
         if award then
             return "Need "..tostring(award.needPrice).." / Greed "..tostring(award.greedPrice).." DKP | "
@@ -255,7 +282,7 @@ function UI.New(ledger,status,report,command,openForm,rollCapture,getSync,hooks)
         return "Start call resolves the highest DKP, or calls only the tied balances."
     end
     local function tableView(x,y,width,height,columns,rowHeight)
-        local scroll=CreateFrame("ScrollFrame",nil,panel,"UIPanelScrollFrameTemplate")
+        local scroll=addon.ScrollArea(panel)
         scroll:SetPoint("TOPLEFT",x,y); scroll:SetSize(width,height)
         local child=CreateFrame("Frame",nil,scroll); child:SetSize(width-20,height); scroll:SetScrollChild(child)
         local offset,headers=0,{}
@@ -478,6 +505,15 @@ function UI.New(ledger,status,report,command,openForm,rollCapture,getSync,hooks)
         for _,control in ipairs(awardConfirm) do control:SetEnabled(ready) end
         awardOfficerChange:SetEnabled(not waiting and context.required and #context.officers>1 or false)
         if context.required then awardOfficerChange:Show() else awardOfficerChange:Hide() end
+        local function height(font,width)
+            return font.GetStringHeight and font:GetStringHeight() or addon.Overview.TextHeight(font:GetText(),width,18,18)
+        end
+        local officerY=64+height(awardReviewText,66)
+        awardOfficerText:SetPoint("TOPLEFT",25,-officerY)
+        awardOfficerChange:SetPoint("TOPLEFT",445,-officerY+3)
+        local noteY=officerY+math.max(26,height(awardOfficerText,48))+6
+        awardWaitText:SetPoint("TOPLEFT",25,-noteY)
+        awardReview:SetHeight(noteY+height(awardWaitText,66)+104)
     end
     local function reviewIntro(context)
         local officer=context.required and context.officers[context.officerIndex] or nil
@@ -492,8 +528,8 @@ function UI.New(ledger,status,report,command,openForm,rollCapture,getSync,hooks)
         elseif context.remote then
             return "Confirm sends "..officer.." a one-tap request. The award is recorded when they approve it."
         end
-        return officer.." is recorded as the second officer without being asked, because this PC isn't hosting sync. "
-            .."Confirm only if they checked this award."
+        if addon.Practice.Offline(ledger) then return "Use the fictional checker for this rehearsal. No approval request is sent." end
+        return "Ask "..officer.." to check the award before you confirm. No approval request is sent from this PC."
     end
     local function stopWaiting(context,message)
         context.frozen,context.poll=nil,nil
@@ -501,11 +537,12 @@ function UI.New(ledger,status,report,command,openForm,rollCapture,getSync,hooks)
         renderReview()
     end
     local function attemptAward(context)
-        local ok,result=pcall(addon.Console.Run,ledger,context.frozen,status.canWrite)
+        local ok,result,receipt=pcall(addon.Console.Run,ledger,context.frozen,status.canWrite)
         if ok then
             if awardReview then awardReview:Hide() end
             -- Chat gets the one-line receipt; the full ledger state behind it is a tab-separated table.
-            report(type(result)=="string" and result:match("^[^\n]+") or "Award recorded.")
+            report(receipt)
+            if hooks.awardReceipt then hooks.awardReceipt(result,receipt) end
             return
         end
         local reason=tostring(result)
@@ -586,11 +623,9 @@ function UI.New(ledger,status,report,command,openForm,rollCapture,getSync,hooks)
                 local close=CreateFrame("Button",nil,awardReview,"UIPanelCloseButton")
                 close:SetPoint("TOPRIGHT",-5,-5)
                 label(awardReview,25,-25,550,"Confirm award",addon.Font("NormalLarge"))
-                awardReviewText=label(awardReview,25,-65,550,"")
-                awardReviewText:SetHeight(130); awardReviewText:SetMaxLines(7)
-                awardOfficerText=label(awardReview,25,-205,420,"",addon.Font("Normal"))
-                awardWaitText=label(awardReview,25,-235,550,"")
-                awardWaitText:SetHeight(80); awardWaitText:SetMaxLines(5)
+                awardReviewText=label(awardReview,25,-52,550,"")
+                awardOfficerText=label(awardReview,25,-150,410,"",addon.Font("Normal"))
+                awardWaitText=label(awardReview,25,-180,550,"")
                 local function button(title,x,y,width,callback)
                     local control=CreateFrame("Button",nil,awardReview,"UIPanelButtonTemplate")
                     control:SetSize(width,27); control:SetPoint("BOTTOMLEFT",x,y)
@@ -756,8 +791,8 @@ function UI.New(ledger,status,report,command,openForm,rollCapture,getSync,hooks)
         nowText:SetText("Now: "..text)
         -- Loot steps already have their buttons below; Continue loot would only reopen this window.
         if label and action and label~="Continue loot" and not ledger.state.loot then
-            nowButton:SetText(label); nowButton.action=action; nowButton:Show()
-        else nowButton.action=nil; nowButton:Hide() end
+            nowText:SetWidth(555); nowButton:SetText(label); nowButton.action=action; nowButton:Show()
+        else nowText:SetWidth(735); nowButton.action=nil; nowButton:Hide() end
     end
     self.RefreshNow=refreshNow
     function self:Refresh()
@@ -841,8 +876,6 @@ function UI.New(ledger,status,report,command,openForm,rollCapture,getSync,hooks)
                 or "Start run when the raid begins; kills and loot then collect here.")
             icon:Hide()
         end
-        local counts={}
-        for i=1,5 do counts[i]=i..": "..data.groups[i] end
         local awarded,open=0,0
         for _,row in ipairs(data.drops) do
             if row.status=="Awarded" or row.status=="Disenchanted" or tostring(row.status):find("^Guild bank") then awarded=awarded+1
@@ -852,20 +885,14 @@ function UI.New(ledger,status,report,command,openForm,rollCapture,getSync,hooks)
         for _ in pairs(runState and runState.bosses or {}) do bosses=bosses+1 end
         groups:SetText(data.isActive and data.loot.council and ("Officer council: players answer main spec, off spec or pass. "
                 ..(data.loot.council.mainSpecFirst==false and "Both specs compete together. " or "Main spec comes first. ")
-                .."An officer sets the cost (at most the player's DKP) and a second officer checks. "
+                ..(addon.Rulesets.TracksDKP(ledger.state) and "An officer sets the cost (at most the player's DKP). " or "DKP: Not used. ")
+                .."A second officer checks. "
                 .."Nobody interested: guild bank.")
             or data.isActive and data.loot.auction and (addon.Rulesets.Label(ledger.state)..": minimum "..data.loot.auction.minimum
                 .." DKP; the winner pays "..addon.Auction.PRICE_NAMES[data.loot.auction.rule]
                 ..(data.loot.auction.mainSpecFirst==false and ". Both specs compete together; equal top bids /roll."
                     or ". Main-spec bids beat off-spec bids; equal top bids /roll."))
-            or data.isActive and "Need claims by priority group: "..table.concat(counts,", ")
-            ..(data.loot.ruleset=="confirmed-v2" and (data.loot.price and data.loot.major~=nil
-                    and (data.loot.major and ". Major upgrade: Need can go down to -200."
-                        or ". Need stops at -100.")
-                    or ". Listed major upgrades: Need comes before Greed, down to -200.")
-                or data.loot.rot and ". ROT list: Need may go below the floor."
-                or data.loot.needResolution=="balance-v1" and ". Order: group, then DKP, then a roll."
-                or ". Old rules: group, then a roll.")
+            or data.isActive and needSummary(data)
             or (runState and ("This run: "..bosses..(bosses==1 and " boss" or " bosses").." credited, "
                 ..#data.drops..(#data.drops==1 and " item, " or " items, ")..awarded.." handed out, "
                 ..open.." still open.") or ""))
@@ -873,7 +900,7 @@ function UI.New(ledger,status,report,command,openForm,rollCapture,getSync,hooks)
         local function pick(row) selectedAccount=row.account; dismissedNotice=nil; self:Refresh() end
         addon.LearnClasses(ledger)
         if data.isActive and data.loot.stage=="bidding" then
-            -- The private bid list: nothing here is recorded until Record bids.
+            -- Receipts stay private; the officer confirms the complete list after the deadline.
             local rows,s={},ledger.state
             for _,bid in ipairs(ledger.auctionBids and ledger.auctionBids:List() or {}) do
                 local a=s.accounts[bid.id]
@@ -1042,7 +1069,8 @@ function UI.New(ledger,status,report,command,openForm,rollCapture,getSync,hooks)
                     and ("Officer council. Choose who gets it ("
                         ..(loot.council.mainSpecFirst==false and "both specs compete together" or "main spec before off spec")
                         .."), then press Council award ")
-                        .."and enter the cost: whole DKP, at most their balance."
+                        ..(addon.Rulesets.TracksDKP(ledger.state) and "and enter the cost: whole DKP, at most their balance."
+                            or "and record the checked handover. DKP: Not used.")
                     or "Officer council. Announce the item; answers arrive from the popup, raid chat or whispers, "
                         .."or record one yourself. If nobody wants it, send it to the guild bank.")
                 if chosen and chosen.awardable then
@@ -1055,22 +1083,16 @@ function UI.New(ledger,status,report,command,openForm,rollCapture,getSync,hooks)
             elseif loot.auction and loot.stage=="collect" then
                 hint:SetText(addon.Rulesets.Label(ledger.state)..". Announce the item in raid, then press Open bidding. Bidding stays open "
                     ..loot.auction.window.." seconds.")
-                if loot.auction.profile=="pwb" then
-                    formAction("Open bidding","bidopen")
-                    if addon.Rulesets.Specials(ledger.state) then formAction("Special assignment","specialaward") end
-                else runAction("Open bidding","bidopen") end
+                formAction("Open bidding","bidopen")
+                if addon.Rulesets.Specials(ledger.state) then formAction("Special assignment","specialaward") end
                 sharing(true)
             elseif loot.stage=="bidding" then
                 local count=ledger.auctionBids and ledger.auctionBids:Count() or 0
                 hint:SetText((count==0 and "No bids yet." or count..(count==1 and " bid so far." or " bids so far."))
-                    ..(loot.auction.profile=="pwb"
-                        and " Private receipts are saved now. Changes lock at the deadline; an officer checks the final bids."
-                        or " Only you see them until Record bids. Add bid types one in; click a bid to change or remove it."))
+                    .." Private receipts are saved now. Changes lock at the deadline; an officer checks the final bids.")
                 recordBidsButton=add("Record bids",function()
                     guard(data,true)()
-                    if loot.auction.profile=="pwb" then
-                        openForm("confirmbids",nil,guard(data,true))
-                    else ledger.auctionBids:Record() end
+                    openForm("confirmbids",nil,guard(data,true))
                     selectedAccount=nil
                     self:Refresh()
                 end)
@@ -1217,7 +1239,7 @@ function UI.New(ledger,status,report,command,openForm,rollCapture,getSync,hooks)
         if not data or not data.isActive then timer:SetText(historyLine or ""); return end
         local loot=data.loot
         local now
-        local text=loot.council and "Officer council | Officers set the cost | "
+        local text=loot.council and (addon.Rulesets.TracksDKP(ledger.state) and "Officer council | Officers set the cost | " or "Loot Council | DKP: Not used | ")
             or loot.auction and (addon.Rulesets.Label(ledger.state).." | Minimum "..loot.auction.minimum.." DKP | Pays "
                 ..addon.Auction.PRICE_NAMES[loot.auction.rule].." | ")
             or "Need "..loot.need.." DKP, Greed "..loot.greed.." DKP | "..(loot.major and "Major upgrade | " or "")
@@ -1333,14 +1355,14 @@ function UI.New(ledger,status,report,command,openForm,rollCapture,getSync,hooks)
                 currentRun=ledger.state.loot and ledger.state.loot.run or nil
                 selection=nil; selectedAccount=nil; dismissedNotice=nil; self:Refresh()
             end)
-            nowText=label(panel,360,-56,560,"",addon.Font("Normal")); nowText:SetWordWrap(false)
+            nowText=label(panel,360,-48,735,"",addon.Font("Normal")); nowText:SetWordWrap(true)
             nowButton=button("",930,-50,165,function()
                 local action=nowButton.action
                 Check(action,"Nothing to do right now")
                 action(); self:Refresh()
             end)
             nowButton:Hide()
-            queue=tableView(20,-125,310,505,{{title="Observed item",width=185},{title="Result",width=105}},40)
+            queue=tableView(20,-125,310,505,{{title="Observed item",width=167},{title="Result",width=123}},48)
             -- Loot intake sits under the list it fills: capture or add, then the rarer auto/discard controls.
             intake.text=label(panel,20,-640,310,"",addon.Font("Highlight")); intake.text:SetHeight(30); intake.text:SetMaxLines(2)
             intake.captureButton=button("Capture loot",20,-674,150,intake.captureOrReview)
@@ -1355,29 +1377,30 @@ function UI.New(ledger,status,report,command,openForm,rollCapture,getSync,hooks)
                 intake.capture:Discard(); self:Refresh()
             end)
             intake.discardButton:SetHeight(22); intake.discardButton:Hide()
-            icon=panel:CreateTexture(nil,"ARTWORK"); icon:SetSize(42,42); icon:SetPoint("TOPLEFT",360,-100)
-            local hover=CreateFrame("Button",nil,panel); hover:SetSize(735,48); hover:SetPoint("TOPLEFT",360,-97)
+            icon=panel:CreateTexture(nil,"ARTWORK"); icon:SetSize(42,42); icon:SetPoint("TOPLEFT",360,-109)
+            local hover=CreateFrame("Button",nil,panel); hover:SetSize(735,48); hover:SetPoint("TOPLEFT",360,-109)
             hover:SetScript("OnEnter",function()
                 if self.data and self.data.selected then showTooltip(hover,self.data.selected.item) end
             end); hover:SetScript("OnLeave",hideTooltip)
-            header=label(panel,415,-100,680,nil,addon.Font("NormalLarge")); header:SetMaxLines(2)
+            header=label(panel,415,-109,680,nil,addon.Font("NormalLarge")); header:SetMaxLines(2)
             outcome=label(panel,360,-155,735,nil,addon.Font("Normal")); outcome:SetHeight(40); outcome:SetMaxLines(2)
             timer=label(panel,360,-202,735,nil,addon.Font("NormalLarge"))
-            groups=label(panel,360,-240,735); groups:SetHeight(36)
-            chatStatus=label(panel,360,-80,560); chatStatus:SetMaxLines(1)
+            groups=label(panel,360,-226,735); groups:SetHeight(50); groups:SetJustifyV("TOP")
+            chatStatus=label(panel,360,-87,560); chatStatus:SetMaxLines(1)
             candidates=tableView(360,-300,735,205,{
                 {title="Character",width=210},{title="Group",width=52},{title="Choice",width=100},
                 {title="Called",width=78},{title="Roll",width=62},{title="First roll",width=78},
                 {title="DKP",width=55},{title="Items won",width=80}
             })
-            local scroll=CreateFrame("ScrollFrame",nil,panel,"UIPanelScrollFrameTemplate")
+            local scroll=addon.ScrollArea(panel)
             -- 80px is a whole number of lines at both 16px and 20px line heights, so no line shows half cut.
             scroll:SetPoint("TOPLEFT",360,-525); scroll:SetSize(735,80)
             detail=CreateFrame("EditBox",nil,scroll); detail:SetMultiLine(true); detail:SetAutoFocus(false)
-            detail:SetMaxLetters(0); detail:SetFontObject(addon.FontObject("Highlight")); detail:SetWidth(710); detail:SetHeight(100)
+            detail:SetMaxLetters(0); detail:SetFontObject(addon.FontObject("Highlight")); detail:SetWidth(710); detail:SetHeight(20)
+            detail:SetJustifyV("TOP")
             detail:SetScript("OnEscapePressed",function() detail:ClearFocus() end)
             detail:SetScript("OnTextChanged",function()
-                detail:SetHeight(addon.Overview.TextHeight(detail:GetText(),80,24,100))
+                detail:SetHeight(addon.Overview.TextHeight(detail:GetText(),80,24,20))
             end)
             scroll:SetScrollChild(detail)
             hint=label(panel,360,-625,735); hint:SetHeight(44); hint:SetMaxLines(3)

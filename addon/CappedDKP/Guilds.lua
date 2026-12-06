@@ -6,9 +6,8 @@ local Guilds = {}
 local UI_KEYS = {"snapshotCheck", "encounterCandidates", "wipes", "raidCheck"}
 local KEY_PATTERN = "^club:[1-9]%d*$"
 local registry, attached
-local damaged, asideConflict, reloadNeeded = false, false, false
+local damaged = false
 local currentKey, currentWhy, currentStatus, currentLock
-local prompt, promptMode, promptShown = nil, nil, {}
 
 local function validKey(value)
     return type(value) == "string" and #value <= 25 and value:match(KEY_PATTERN) ~= nil
@@ -124,13 +123,25 @@ local function rawDatabase()
     if attached and attached.practice and attached.liveContext then
         return attached.liveContext.database
     end
+
     return attached and attached.database or CappedDKP_DB
+end
+
+local function oldJournal(db)
+    return type(db)=="table" and (db.version==1 or db.version==2)
+end
+
+local function olderGuildRecords(key)
+    local parked=registry and key and registry.parked[key]
+    return oldJournal(CappedDKP_DB) or oldJournal(parked and parked.db)
+        or registry and (registry.unclaimed or registry.aside or registry.claimAside)
 end
 
 local function liveEmpty(database)
     local db = database
     if db == nil then return true end
     if type(db) ~= "table" then return false end
+    if db.version~=addon.Ledger.VERSION and db.version~=addon.Ledger.PACKED_VERSION then return false end
     if type(db.events) == "table" then return next(db.events) == nil end
     if addon.Storage and type(addon.Storage.Unpack) == "function" then
         local ok, unpacked = pcall(addon.Storage.Unpack, db)
@@ -148,138 +159,13 @@ local function remember(key, actor)
     if validText(label, 64) then registry.names[key] = label end
 end
 
-local function currentSummary()
-    local database = rawDatabase()
-    local events = type(database) == "table" and type(database.events) == "table" and database.events or nil
-    local state = attached and attached.state
-    local readable = state ~= nil and events ~= nil
-    local leader = readable and state.config and state.config.leader or nil
-    local last = events and events[#events]
-    local member
-    if leader then member = addon.Client.GuildMember(leader) end
-    return {
-        readable = readable,
-        events = events and #events or 0,
-        last = last and type(last.time) == "number" and last.time or nil,
-        leader = leader,
-        leaderStatus = not leader and "unavailable" or member == true and "yes"
-            or member == false and "no" or "roster not read yet"
-    }
-end
-
-local function summaryText(summary, key)
-    local guildName = addon.Client.GuildLabel()
-        or registry and registry.names[key] or "name unavailable"
-    local lines = {"Guild: " .. guildName}
-    if not summary or summary.readable == false then
-        lines[#lines + 1] = "Journal could not be read (preserved unchanged)."
-        if summary then lines[#lines + 1] = "Entries: " .. tostring(summary.events) end
-        return table.concat(lines, "\n")
-    end
-    lines[#lines + 1] = "Journal leader: " .. tostring(summary.leader or "not recorded")
-    lines[#lines + 1] = "Entries: " .. tostring(summary.events)
-    local last = "none"
-    if type(summary.last) == "number" then
-        local ok, formatted = pcall(addon.FormatTime, summary.last)
-        last = ok and tostring(formatted) or tostring(summary.last)
-    end
-    lines[#lines + 1] = "Last entry: " .. last
-    lines[#lines + 1] = "Leader in guild roster: " .. tostring(summary.leaderStatus or "unavailable")
-    return table.concat(lines, "\n")
-end
-
-local function reporter(message)
-    if type(Guilds.report) == "function" then Guilds.report(message) end
-end
-
-local function hidePrompt()
-    promptMode = nil
-    if prompt then prompt:Hide() end
-end
-
-local function makePrompt()
-    if prompt then return end
-    prompt = CreateFrame("Frame", "CappedDKPGuildPrompt", UIParent, "BackdropTemplate")
-    prompt:Hide()
-    prompt:SetSize(470, 220)
-    prompt:SetPoint("CENTER", 0, 160)
-    prompt:SetClampedToScreen(true)
-    prompt:EnableMouse(true)
-    prompt:SetBackdrop({bgFile = "Interface\\DialogFrame\\UI-DialogBox-Background",
-        edgeFile = "Interface\\DialogFrame\\UI-DialogBox-Border", edgeSize = 32})
-    addon.SolidWindow(prompt, "FULLSCREEN_DIALOG")
-    if type(UISpecialFrames) == "table" then UISpecialFrames[#UISpecialFrames + 1] = "CappedDKPGuildPrompt" end
-    local close = CreateFrame("Button", nil, prompt, "UIPanelCloseButton")
-    close:SetPoint("TOPRIGHT", -5, -5)
-    local title = prompt:CreateFontString(nil, "OVERLAY", addon.Font("NormalLarge"))
-    title:SetPoint("TOPLEFT", 24, -22)
-    title:SetText("PwB Loot guild records")
-    local body = prompt:CreateFontString(nil, "OVERLAY", addon.Font("Highlight"))
-    body:SetPoint("TOPLEFT", 24, -54)
-    body:SetWidth(420)
-    body:SetJustifyH("LEFT")
-    body:SetWordWrap(true)
-    local function addButton(label, x, callback)
-        local button = CreateFrame("Button", nil, prompt, "UIPanelButtonTemplate")
-        button:SetSize(150, 28)
-        button:SetPoint("BOTTOMLEFT", x, 22)
-        button:SetText(label)
-        button:SetScript("OnClick", callback)
-        return button
-    end
-    prompt.body = body
-    prompt.claim = addButton("Claim for this guild", 20, function()
-        local ok, message
-        if promptMode == "claim-aside" then ok, message = Guilds.ClaimAside()
-        else ok, message = Guilds.Claim() end
-        if message then reporter(message) end
-        if ok then hidePrompt() end
-    end)
-    prompt.refuse = addButton("Not this guild", 165, function()
-        local ok, message
-        if promptMode == "claim-aside" then ok, message = Guilds.RefuseAside()
-        else ok, message = Guilds.SetAside() end
-        if message then reporter(message) end
-        if ok then hidePrompt() end
-    end)
-    prompt.later = addButton("Decide later", 310, hidePrompt)
-end
-
-local function showPrompt(mode)
-    makePrompt()
-    promptMode = mode
-    local key = currentKey
-    local saved = mode == "claim-aside" and registry.unclaimed or nil
-    local summary = saved and saved.summary or currentSummary()
-    local lines = {mode == "claim-aside"
-        and "An earlier journal is safely set aside. Claim it for this guild only if it belongs here."
-        or "This journal has no confirmed guild owner. Choose before recording or syncing guild data."}
-    lines[#lines + 1] = summaryText(summary, saved and registry.aside and registry.aside.key or key)
-    if mode == "claim-aside" then lines[#lines + 1] = "Claiming it requires /reload." end
-    prompt.body:SetText(table.concat(lines, "\n\n"))
-    prompt:Show()
-end
-
 function Guilds.Login(actor)
-    damaged, asideConflict, reloadNeeded = false, false, false
+    damaged,attached,registry=false,nil,nil
     currentKey, currentWhy, currentStatus, currentLock = nil, nil, nil, nil
-    promptShown = {}
     if not ensureRegistry() then return false end
-    if registry.aside then
-        if registry.unclaimed then
-            asideConflict = true
-            return false
-        end
-        local unclaimed = takeLive()
-        unclaimed.refused = {[registry.aside.key] = true}
-        local clockOK, keptAt = pcall(addon.Client.Clock)
-        unclaimed.keptAt = clockOK and keptAt or nil
-        unclaimed.summary = registry.aside.summary
-        registry.unclaimed = unclaimed
-        registry.aside = nil
-    end
     local key, why = addon.Client.GuildKey()
     local target = key or (validText(actor, 160) and registry.characters[actor] or nil)
+    if olderGuildRecords(target) then return false end
     if target and target ~= registry.active then
         if registry.active then
             registry.parked[registry.active] = takeLive()
@@ -292,13 +178,6 @@ function Guilds.Login(actor)
             registry.active = target
         end
     end
-    if registry.claimAside == registry.active then
-        if registry.unclaimed and liveEmpty(CappedDKP_DB) then
-            putLive(registry.unclaimed)
-            registry.unclaimed = nil
-        end
-        registry.claimAside = nil
-    end
     if key then remember(key, actor) end
     currentKey, currentWhy = key, why
     return true
@@ -306,11 +185,22 @@ end
 
 function Guilds.Attach(ledger)
     attached = ledger
+    if ledger then
+        ledger.genesisGuard=function(data)
+            local key=addon.Client.GuildKey()
+            addon.Check(key and key==ledger.guildKey and key==data.guildKey and addon.Client.IsGuildMaster()==true
+                and data.leader==ledger.actor,"Only the verified Guild Master may create this guild's ledger")
+            addon.Check(not addon.MemberView:HasJoined(key),
+                "You already joined this guild's ledger. Refresh the member view; do not create a second ledger.")
+        end
+    end
     Guilds.Refresh(true)
 end
 
 function Guilds.Refresh(silent)
-    if damaged or not registry then
+    if olderGuildRecords(addon.Client.GuildKey()) or oldJournal(rawDatabase()) then
+        currentStatus,currentLock="unsupported","Older guild journal: update the addon. Existing records are preserved; a new ledger cannot be created here."
+    elseif damaged or not registry then
         currentStatus = "damaged"
         currentLock = "Guild records damaged; restore a SavedVariables backup."
     else
@@ -318,13 +208,7 @@ function Guilds.Refresh(silent)
         local actor = attached and attached.actor
         if key then remember(key, actor) end
         currentKey, currentWhy = key, why
-        if asideConflict then
-            currentStatus = "aside-conflict"
-            currentLock = "Another journal is already set aside; both journals are preserved. Export a backup before continuing."
-        elseif reloadNeeded then
-            currentStatus = "reload"
-            currentLock = "Type /reload to finish the guild records change."
-        elseif not key then
+        if not key then
             currentStatus = why or "pending"
             currentLock = why == "none" and "Not in a guild: guild records are read-only."
                 or why == "unavailable" and "Guild identity is unavailable; guild records are read-only."
@@ -334,8 +218,17 @@ function Guilds.Refresh(silent)
             registry.active = key
             currentStatus, currentLock = "owned", nil
         elseif registry.active == nil then
-            currentStatus = "unowned"
-            currentLock = "Guild records are unclaimed; open /cdkp guild to review before recording."
+            local config=attached and not attached.practice and attached.state.config
+            if config and config.guildKey==key then
+                registry.active=key
+                currentStatus,currentLock="owned",nil
+            elseif config then
+                currentStatus,currentLock="foreign","The journal belongs to another guild. No records will be changed."
+            else
+                currentStatus,currentLock="unavailable","Cannot verify the guild that owns this journal. Preserve it; do not create a replacement."
+            end
+        elseif attached and not attached.practice and attached.state.config and attached.state.config.guildKey~=key then
+            currentStatus,currentLock="foreign","The journal belongs to another guild. No records will be changed."
         elseif registry.active == key then
             currentStatus, currentLock = "owned", nil
         else
@@ -350,63 +243,10 @@ function Guilds.Refresh(silent)
         attached.guildKey = not damaged and registry and registry.active or nil
         attached.guildLock = currentLock
     end
-    if not damaged and currentStatus == "unowned" and not promptShown.unowned then
-        promptShown.unowned = true
-        showPrompt("unowned")
-    elseif not damaged and currentStatus == "owned" and registry.unclaimed
-        and not registry.unclaimed.refused[currentKey] and not promptShown.claimAside then
-        promptShown.claimAside = true
-        showPrompt("claim-aside")
-    end
     local changed = currentStatus ~= Guilds.lastNotifiedStatus or currentLock ~= Guilds.lastNotifiedLock
     Guilds.lastNotifiedStatus, Guilds.lastNotifiedLock = currentStatus, currentLock
     if changed and not silent and type(Guilds.onChange) == "function" then Guilds.onChange() end
     return currentStatus, currentLock
-end
-
-function Guilds.Claim()
-    if damaged or currentStatus ~= "unowned" or not currentKey or not registry then
-        return false, currentLock or "There is no unclaimed journal to assign."
-    end
-    registry.active = currentKey
-    remember(currentKey, attached and attached.actor)
-    reloadNeeded = false
-    Guilds.Refresh()
-    return true, "Journal assigned to " .. (addon.Client.GuildLabel() or "this guild") .. "."
-end
-
-function Guilds.SetAside()
-    if damaged or currentStatus ~= "unowned" or not currentKey or not registry then
-        return false, currentLock or "There is no unclaimed journal to set aside."
-    end
-    if registry.unclaimed then
-        return false, "Another journal is already set aside; current records are unchanged."
-    end
-    registry.aside = {key = currentKey, summary = currentSummary()}
-    reloadNeeded = true
-    Guilds.Refresh()
-    return true, "Journal preserved aside. Type /reload to start an empty guild ledger."
-end
-
-function Guilds.ClaimAside()
-    if damaged or currentStatus ~= "owned" or not registry or not registry.unclaimed
-        or not currentKey or liveEmpty(rawDatabase()) == false then
-        return false, "The set-aside journal cannot be loaded here; current records are unchanged."
-    end
-    registry.claimAside = currentKey
-    reloadNeeded = true
-    Guilds.Refresh()
-    return true, "Set-aside journal preserved. Type /reload to load it for this guild."
-end
-
-function Guilds.RefuseAside()
-    if damaged or currentStatus ~= "owned" or not registry or not registry.unclaimed or not currentKey then
-        return false, "There is no set-aside journal to decline."
-    end
-    registry.unclaimed.refused[currentKey] = true
-    promptShown.claimAside = true
-    Guilds.Refresh()
-    return true, "Set-aside journal remains untouched."
 end
 
 function Guilds.Status()
@@ -424,15 +264,6 @@ end
 
 function Guilds.Show()
     Guilds.Refresh()
-    if currentStatus == "unowned" then
-        showPrompt("unowned")
-        return true
-    end
-    if currentStatus == "owned" and registry.unclaimed and currentKey
-        and not registry.unclaimed.refused[currentKey] then
-        showPrompt("claim-aside")
-        return true
-    end
     return currentLock or ("Guild records: " .. Guilds.Describe())
 end
 

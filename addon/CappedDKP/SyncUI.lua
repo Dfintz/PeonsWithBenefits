@@ -5,7 +5,7 @@
 local _, addon = ...
 local Network = {}
 local Check, Read = addon.Check, addon.Client.Read
-local PREFIX, TEST_PREFIX, MAX_QUEUE = "CDKPS1", "CDKPS1T", 256
+local PREFIX, TEST_PREFIX, LEGACY, MAX_QUEUE = "CDKPS2", "CDKPS2T", "CDKPS1", 256
 
 local function safe(callback, report)
     local ok, result = pcall(callback)
@@ -86,7 +86,8 @@ function Network.New(ledger, client, report)
             while self.queue[at] and self.queue[at].urgent do at = at + 1 end
         end
         for offset, packet in ipairs(packets) do
-            table.insert(self.queue, at + offset - 1, {target = target, message = packet, token = token, urgent = urgent})
+            table.insert(self.queue, at + offset - 1, {target = target, message = packet, token = token, urgent = urgent,
+                guildKey=ledger.guildKey,kind=kind})
         end
         return true
     end
@@ -94,6 +95,20 @@ function Network.New(ledger, client, report)
     local function milliseconds()
         if type(debugprofilestop) == "function" then return debugprofilestop() end
         if type(os) == "table" and type(os.clock) == "function" then return os.clock() * 1000 end
+    end
+
+    local legacyNext=0
+    local function updateQuery(target)
+        local sync=self.sync
+        if not self.enabled or self.test or ledger.practice or ledger.guildLock or not sync:HasSeed()
+            or ledger.guildKey~=addon.Client.GuildKey() or not sync:Authority(target) or sync.member(target)~=true
+            or not inGroup(target) then return end
+        local now=addon.Client.Clock()
+        if now<legacyNext then return end
+        legacyNext=now+10
+        unlocked()
+        Read("SendAddonMessage",C_ChatInfo.SendAddonMessage,LEGACY,
+            addon.Wire.Pack("query",{r=addon.Sync.RULES,gk=ledger.guildKey}),"WHISPER",target)
     end
 
     local function makeSync(store, practice, rehearsal, label)
@@ -112,7 +127,7 @@ function Network.New(ledger, client, report)
             end,
             practice = practice, rehearsal = rehearsal,
             member = not rehearsal and addon.Client.GuildMember or nil,
-            version = client.version, budget = 5
+            version = client.version, budget = 5, compatibilityProbe=updateQuery
         })
     end
     -- The saved instance; self.sync is whichever one the transport and commands currently serve.
@@ -142,14 +157,17 @@ function Network.New(ledger, client, report)
             table.insert(lines, 1, "GROUP TEST copy on its own test channel; your saved sync is paused until the test ends.")
         end
         if status.blocked then lines[#lines + 1] = "PAUSED: " .. status.blocked end
+        if sync.store.missingSeed and status.count==0 then
+            lines[#lines+1]="Missing officer journal: restore the reviewed copy; this PC cannot start another guild ledger."
+        end
         local older, newer = sync:Builds()
         if #older > 0 then
             lines[#lines + 1] = "Older PwB Loot build: " .. table.concat(older, ", ")
-                .. " (every officer must update before the next weekly reset)"
+                .. " (update the addon; private journal exchange refused)"
         end
         if #newer > 0 then
             lines[#lines + 1] = "This PC runs an older PwB Loot build than " .. table.concat(newer, ", ")
-                .. "; update before the next weekly reset"
+                .. "; update the addon; private journal exchange refused"
         end
         if status.outstanding then lines[#lines + 1] = "Pulling from: " .. status.outstanding end
         if status.offer then lines[#lines + 1] = "Handover awaiting " .. status.offer.to .. " at event " .. status.offer.n end
@@ -599,6 +617,7 @@ function Network.New(ledger, client, report)
             C_ChatInfo.RegisterAddonMessagePrefix, activePrefix())
         Check(registered, reason)
         Check(registered[1] == 0 or registered[1] == 1, "Could not register the sync prefix")
+        if not self.test then Read("RegisterAddonMessagePrefix", C_ChatInfo.RegisterAddonMessagePrefix, LEGACY) end
         Check(addon.SafeRegisterEvent(frame, "CHAT_MSG_ADDON", "ledger sync"),
             "Addon messages can't be received; copy the records file instead")
         -- Optional: lets a host tell a recorder that rejoins about a takeover before the next event.
@@ -628,6 +647,11 @@ function Network.New(ledger, client, report)
         if rest == nil then return false end
         rest = trim(rest)
         if rest:sub(1, 1) == "|" then rest = rest:sub(2) end
+        if rest == "members" then
+            Check(addon.MemberView and addon.MemberView.Show,"Member view unavailable; update the addon.")
+            addon.MemberView:Show()
+            return true
+        end
         if rest == "approvals" and nextPending() then showPrompt(); return true end
         if rest == "proposals" and nextProposal() then showProposal(); return true end
         if rest == "" or rest == "status" or rest == "approvals" or rest == "proposals" or rest == "handover" then
@@ -635,7 +659,7 @@ function Network.New(ledger, client, report)
             return true
         end
         if rest == "help" then
-            report("Sync commands: sync status; sync on; sync host; sync follow|FULL NAME; sync pull; sync off; "
+            report("Sync commands: sync members (read-only guild view); sync status; sync on; sync host; sync follow|FULL NAME; sync pull; sync off; "
                 .. "sync resume; sync query|FULL NAME; sync approvals; sync approve|ID; sync reject|ID|REASON; "
                 .. "sync handover|FULL NAME|REASON; sync accept; sync decline|REASON; "
                 .. "sync cancel; sync takeover|REASON (the guild leader, or a Loot Master when the recorder dropped); "
@@ -739,7 +763,7 @@ function Network.New(ledger, client, report)
         if event ~= "CHAT_MSG_ADDON" then return end
         safe(function()
             secret(prefix, "Incoming prefix")
-            if prefix ~= activePrefix() then return end
+            if prefix ~= activePrefix() and (prefix~=LEGACY or self.test) then return end
             secret(message, "Incoming sync message")
             secret(channel, "Incoming channel")
             secret(sender, "Incoming sender")
@@ -748,7 +772,21 @@ function Network.New(ledger, client, report)
                 "Malformed sync sender; use manual transfer")
             Check(inGroup(sender), sender .. " is not in your current group")
             Check(type(message) == "string", "Malformed sync packet; use manual transfer")
-            self.sync:Receive(addon.Client.SenderName(sender) or sender, message)
+            local from=addon.Client.SenderName(sender) or sender
+            if not self.test and (not ledger.guildKey or ledger.guildKey~=addon.Client.GuildKey()) then return end
+            if prefix==LEGACY then
+                -- Old officers understand a versioned query and display their built-in update warning.
+                -- No status, approval, batch or fragment from this prefix enters the new protocol.
+                if ledger.guildLock or not self.sync:HasSeed() or not self.sync:Authority(from)
+                    or self.sync.member(from)~=true or #message>addon.Wire.PACKET_LIMIT then return end
+                local old=addon.Wire.Unpack(message)
+                if not old or (old.t~="pull" and old.t~="query" and old.t~="tip" and old.t~="status")
+                    or old.g or old.gk and old.gk~=ledger.guildKey or old.r==addon.Sync.RULES then return end
+                self.sync:NoteBuild(from,old.r)
+                updateQuery(from)
+                return
+            end
+            self.sync:Receive(from, message)
             CappedDKP_Sync = self.live.store
         end, report)
     end)
@@ -776,6 +814,12 @@ function Network.New(ledger, client, report)
             if packet then
                 safe(function()
                     unlocked()
+                    Check(not ledger.guildLock and self.sync:HasSeed() and (self.test or
+                        packet.guildKey==ledger.guildKey and addon.Client.GuildKey()==ledger.guildKey
+                        and self.sync.member(packet.target)==true and self.sync:Known(packet.target)
+                        and ((packet.kind~="batch" and packet.kind~="dprop" and packet.kind~="areq")
+                            or self.sync:Authority(packet.target) and not self.sync.builds[packet.target])),
+                        "Guild or recipient changed; packet discarded.")
                     Check(inGroup(packet.target), packet.target .. " left the group; sync packet was not sent")
                     local values, reason = Read("SendAddonMessage", C_ChatInfo.SendAddonMessage,
                         activePrefix(), packet.message, "WHISPER", packet.target)
@@ -845,6 +889,10 @@ function Network.New(ledger, client, report)
     end
 
     function self:Test() return self.test and self.test.sync or nil end
+
+    if addon.MemberView and addon.MemberView.Attach then
+        addon.MemberView:Attach(ledger,client,self,report)
+    end
 
     -- A PC that hosted or followed before this login carries on, so its copy stays live and it hears about a
     -- takeover. /cdkp sync off stops that for good.

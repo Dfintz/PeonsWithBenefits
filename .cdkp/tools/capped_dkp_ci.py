@@ -279,6 +279,8 @@ def accounts(rows):
 
 
 def balance_lines(previous, ledger):
+    if ledger.events and not ledger.events[0]["data"]["trackDKP"]:
+        return ["DKP: Not used. See participation and loot records below."]
     before = accounts(previous.rows) if previous else {}
     after = accounts(ledger.rows)
     changes = []
@@ -507,7 +509,8 @@ def history_marker(content, label):
     try:
         document = json.loads(content.decode("utf-8"))
         last, head = document["lastEventId"], document["chainHead"]
-        if document.get("format") != publish.HISTORY_FORMAT or isinstance(last, bool) or not isinstance(last, int) \
+        if document.get("format") != publish.HISTORY_FORMAT or document.get("version") != publish.SITE_VERSION \
+                or isinstance(last, bool) or not isinstance(last, int) \
                 or last < 0 or not isinstance(head, str) or not HEX64.fullmatch(head):
             raise ValueError
     except (ValueError, KeyError, TypeError, UnicodeError, RecursionError):
@@ -530,6 +533,10 @@ def run_mirror(args, environ, opener):
     last, head = history_marker(files["history.json"], "The generated site")
     if last != ledger.count or head != ledger.heads[-1]:
         raise IntegrityError("The generated site does not match the ledger; build it again from this ledger")
+    standings, history, _ = publish.public_documents(ledger)
+    if (files["standings.json"] != store.indented(standings)
+            or files["history.json"] != (store.canonical(history) + "\n").encode("ascii")):
+        raise IntegrityError("Public data does not match the reviewed projection; rebuild the site from this ledger")
     github = gh.GitHub(token, repository, opener)
     tip = github.branch_head(branch)
     if tip is None:

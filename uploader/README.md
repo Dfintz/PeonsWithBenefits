@@ -1,14 +1,15 @@
-# PwB Loot officer uploader 0.1.55
+# PwB Loot officer uploader 0.1.57
 
-Use the ZIP and matching SHA-256 manifest from the **uploader-v0.1.55**
+Use the ZIP and matching SHA-256 manifest from the **uploader-v0.1.57**
 GitHub release. The Windows uploader replays the addon's rules locally. It
 does not change game files. Keep a separate uploader data folder for each
 guild. Update recording officers before the next weekly reset.
 
-This build includes the addon's configurable Council, Cap and Bid rules,
-historical cap/decay handling for late credits, and public rendering of recorded
-guild settings. Use it with addon 0.1.55; historical unmarked records retain
-their original results. No journal is migrated automatically.
+**Breaking change:** use this uploader with addon 0.1.57. Old ledgers and
+0.1.53–0.1.56 officer clients are refused; all participating officers must
+update. Updating does not migrate an old ledger. Keep a verified backup.
+Counts-only Council publishes attendance and loot, not zero balances. Native
+Forever behaviour and sharing between two real clients remain unverified.
 
 ## Build from this public source
 

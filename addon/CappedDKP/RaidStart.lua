@@ -14,11 +14,9 @@ end
 -- The role each recording step's rule checks, or "overview" for the raid windows. The rules still decide; this
 -- only greys a button out before a click that could only fail.
 local NEEDS={week="lootmasters",boss="lootmasters",["roster|members"]="lootmasters",run="raidleaders",
-    raidnight="raidleaders",nightend="raidleaders",raidtier="leader",adopt="leader",distribution="overview",overview="overview"}
+    raidnight="raidleaders",nightend="raidleaders",raidtier="leader",distribution="overview",overview="overview"}
 local ROLE_TEXT={lootmasters="Loot Master",raidleaders="raid leader",leader="guild leader"}
 local ADD_ROLES=". The guild leader adds roles in People > Roles & teams"
--- Recording steps a membership-v1 journal pauses until the guild leader adopts the guild rules.
-local PAUSABLE={week=true,boss=true,run=true,raidnight=true,nightend=true,raidtier=true}
 function R.ActionReason(ledger,command,status)
     local need=NEEDS[command]
     if ledger and ledger.guildLock and not ledger.practice and (command=="setup" or command=="snapshotcheck"
@@ -32,11 +30,6 @@ function R.ActionReason(ledger,command,status)
     end
     if not permitted(ledger,need) then return "Needs the "..ROLE_TEXT[need].." role"..ADD_ROLES end
     if status and not status.canWrite then return "Recording is off on this PC; see Diagnostics" end
-    -- The adoption rule needs an idle journal; the pause still allows the cancel that makes it idle.
-    if command=="adopt" and ledger.state.loot then return "Cancel item #"..tostring(ledger.state.loot.item).." in Raid night first" end
-    if PAUSABLE[command] and ledger:WritesPaused() then
-        return "Paused until the guild leader switches to the new rules (Settings > Guild rules)"
-    end
 end
 -- Manual boss credit only appears while automatic kill capture cannot be relied on. A third entry is the reason
 -- the button is disabled right now: a missing role first, then anything else.
@@ -48,11 +41,10 @@ function R.PageActions(ledger,page,status)
     end
     if page==1 then
         if not (s and s.config) then
-            if addon.Client.IsGuildMaster()~=true then return {{"Guild roster","roster"}} end
+            if addon.Client.IsGuildMaster()~=true or addon.MemberView:HasJoined(addon.Client.GuildKey()) then
+                return {{"Member view","sync members"},{"Guild roster","roster"}}
+            end
             return gated({{"Guild setup","setup"},{"Guild roster","roster"}})
-        end
-        if ledger:WritesPaused() and permitted(ledger,"leader") then
-            return gated({{"Switch to new rules","adopt"},{"Settings","settings"},{"Guild roster","roster"}})
         end
         return {{"Settings","settings"},{"Guild roster","roster"}}
     elseif page==2 then
@@ -105,36 +97,18 @@ function R.Readiness(ledger,status)
     section=1
     if not s.config then
         local master=addon.Client.IsGuildMaster()
-        if master==true then
+        if master==true and not addon.MemberView:HasJoined(addon.Client.GuildKey()) then
             item(" ","Guild setup: guild roles not recorded",
-                {text="Record guild setup; new journals start with Loot Council defaults",label="Guild setup",command="setup",page=1})
+                {text="Review guild ranks, loot method, values and roles, then publish once",label="Guild setup",command="setup",page=1})
         else
             -- Raiders never record anything; officers copy the guild's journal from the recorder with sync.
             item("x",master==nil and "Guild records: none on this PC (checking your guild rank)"
                 or "Guild records: none on this PC; raiders don't need them")
-            ready.next={text="Nothing to prepare here. Your DKP is on the guild page: "..addon.GUILD_PAGE
-                .." Officers: copy the guild's records with /cdkp sync follow| and the recorder's full name."}
+            ready.next={text="Join the recorder's read-only guild view. This does not copy the private journal.",
+                label="Member view",command="sync members",page=1}
             return ready
         end
-    elseif not s.config.membershipPolicy then
-        item(" ","Rules: legacy policy still active",
-            {text="Cancel any unfinished item, export a backup, then adopt the policy in Settings",label="Settings",command="settings",page=1})
-    else item("x","Guild setup recorded ("..(addon.Rulesets.Options(s) and addon.Rulesets.Label(s)
-        or addon.Rulesets.PWB(s) and "no balance cap" or "cap "..tostring(s.config.cap))..")") end
-    if ledger:WritesPaused() then
-        -- The guild leader gets the adoption form itself; an open item has to be cancelled first, which the pause allows.
-        local step
-        if s.loot then
-            step={text="Cancel item #"..tostring(s.loot.item).." in Raid night first; the pause refuses its award. "
-                .."Then the guild leader switches to the new rules",label="Raid night",command="distribution",page=3}
-        elseif permitted(ledger,"leader") then
-            step={text="Switch to new rules (export a backup first). The form changes nothing until you press Record",
-                label="Switch to new rules",command="adopt",page=1}
-        else
-            step={text="The guild leader must "..addon.Policy.ADOPT_STEP,label="Settings",command="settings|guild",page=1}
-        end
-        item(" ","Rules: Old rules; new DKP and loot are paused until the guild leader switches to the new rules",step)
-    end
+    else item("x","Guild setup recorded ("..addon.Rulesets.Label(s)..")") end
     if addon.Rulesets.PWB(s) then
         if not s.pwbTier then
             item(" ","Raid tier: not declared",{text="Record the real tier start and declared specs",
@@ -270,27 +244,11 @@ function R.Report(ledger,status,network,page,ready)
     local s=ledger and ledger.state
     if page==1 then
         line("\nSETUP")
-        if s and (addon.Rulesets.PWB(s) or addon.Rulesets.Options(s)) then
-            line(addon.Rulesets.Describe(s))
-        else
         if s and s.config then
-            line("Balance cap: "..s.config.cap.." | Guild leader: "..s.config.leader)
-            line(not s.config.membershipPolicy
-                and "Blocked: old rules. Cancel any open item, export a backup, then adopt the new rules in Settings."
-                or ledger:WritesPaused()
-                and "Paused: new DKP and loot wait until the guild leader switches to the new rules (Settings > Guild rules)."
-                or "Full members: cap 280, may go down to -100. Trials: cap 100, never below 0.")
-        else line("Not set up yet. The guild leader records the balance cap and who holds each role.") end
-        if s and addon.Auction.Active(s) then
-            line(addon.Auction.Describe(s))
-        elseif s and s.config then
-            line("Item prices are automatic from the item type (Need / Greed):")
-            line("  weapon 100 / 20, trinket 75 / 15, everything else 50 / 10.")
-            line("  Tier tokens are 75 / 15: the Loot Master picks Token when opening one.")
-            if s.tier then
-                line("An older price list ("..s.tier.name..") is still recorded; items opened without a price use it.")
-            end
-        end
+            line(addon.Rulesets.Describe(s))
+            if not addon.Rulesets.TracksDKP(s) then line("DKP: Not used") end
+        else
+            line("Not set up here. Only the current Guild Master can publish a new guild setup.")
         end
         if ledger then
             line("\nWHY - full rule summary (reference only; the checklist above is what to do now):")
@@ -433,7 +391,7 @@ function R.New(ledger,status,network,report,run,openForm)
                     "Records changed during the check; open it again and compare the latest snapshot")
             end)
         elseif command=="overview" or command=="diagnostics" or command=="distribution" or command=="settings"
-            or command=="settings|guild" or command=="guild"
+            or command=="settings|guild" or command=="guild" or command=="sync members" or command=="setup"
             or command=="roster" or command=="roster|members" or command=="standings" or command=="raidcheck" then
             run(command)
         else

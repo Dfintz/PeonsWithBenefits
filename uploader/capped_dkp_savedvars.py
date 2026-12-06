@@ -32,7 +32,7 @@ MAX_BYTES = snapshot.MAX_SAVED_BYTES
 MAX_DEPTH = 64
 DATABASE, GUILDS, OUTBOX = "CappedDKP_DB", "CappedDKP_Guilds", "CappedDKP_Export"
 OUTBOX_FORMAT, OUTBOX_VERSION = "CappedDKP-outbox", 1
-GUILD_KEY = re.compile(r"club:[1-9][0-9]{0,19}\Z")
+GUILD_KEY = snapshot.GUILD_KEY
 # Mirrors emptyArrayFields in CappedDKP/Ledger.lua: an empty table under these keys exports as [].
 EMPTY_ARRAY_FIELDS = frozenset({"events", "officers", "lootmasters", "raidleaders", "names", "present", "bosses",
                                 "items"})
@@ -309,7 +309,7 @@ def to_json(value, hint=None):
 
 
 def compact_event(text: str, identity: int) -> dict:
-    """Decode a version 2 saved event without evaluating Lua or changing its canonical contents."""
+    """Decode a packed event without evaluating Lua or changing its canonical contents."""
     try:
         if not text.isascii() or not 0 < len(text) <= COMPACT_BYTES:
             raise ValueError("compact event size or encoding is invalid")
@@ -357,17 +357,20 @@ def rebuild_export(saved: dict) -> dict:
     database = saved.get(DATABASE)
     if not isinstance(database, dict):
         raise IntegrityError(f"{DATABASE} is missing: log in once with CappedDKP enabled, then log out")
-    if type(database.get("version")) is int and database["version"] == 2:
+    if type(database.get("version")) is not int or database["version"] not in (
+            snapshot.DB_VERSION, snapshot.PACKED_VERSION):
+        raise IntegrityError("Unsupported saved journal version; update the addon and start a new guild ledger")
+    if database["version"] == snapshot.PACKED_VERSION:
         events = database.get("events")
         if not isinstance(events, dict) or set(events) != set(range(1, len(events) + 1)):
             raise IntegrityError("The compact saved journal has invalid or missing event indices")
         result = to_json({key: value for key, value in database.items() if key != "events"}, "database")
-        result["version"] = 1
+        result["version"] = snapshot.DB_VERSION
         result["events"] = [compact_event(events[index], index) if isinstance(events[index], str)
                             else to_json(events[index]) for index in range(1, len(events) + 1)]
     else:
         result = to_json(database, "database")
-    document = {"database": result, "exportVersion": 1, "format": "CappedDKP"}
+    document = {"database": result, "exportVersion": snapshot.EXPORT_VERSION, "format": "CappedDKP"}
     try:
         snapshot.check_export(document)
     except ValueError as error:
@@ -378,9 +381,8 @@ def rebuild_export(saved: dict) -> dict:
 def outbox_rows(saved: dict, document: dict) -> list:
     outbox = saved.get(OUTBOX)
     if not isinstance(outbox, dict) or outbox.get("format") != OUTBOX_FORMAT:
-        raise IntegrityError("No upload outbox in SavedVariables: use CappedDKP 0.1.41 or later, then log out "
-                             "or /reload")
-    if outbox.get("version") != OUTBOX_VERSION:
+        raise IntegrityError("No upload outbox in SavedVariables: update the addon, then log out or /reload")
+    if type(outbox.get("version")) is not int or outbox["version"] != OUTBOX_VERSION:
         raise IntegrityError("The upload outbox has an unsupported version; update the companion tools")
     if outbox.get("unavailable") is not None:
         reason = store.clip(utf8(str(outbox["unavailable"])), 200)
@@ -394,6 +396,8 @@ def outbox_rows(saved: dict, document: dict) -> list:
         raise IntegrityError("The upload outbox guild does not match the active guild; log out once more with "
                              "PwB Loot before uploading")
     events = document["database"]["events"]
+    if events and events[0]["data"]["guildKey"] != active:
+        raise IntegrityError("The journal setup does not match the active guild; nothing can be uploaded")
     last = events[-1] if events else {"time": 0, "kind": ""}
     count, when, kind = outbox.get("events"), outbox.get("lastEventTime"), outbox.get("lastEventKind")
     if (type(count) is not int or count != len(events) or isinstance(when, bool)
@@ -434,12 +438,12 @@ def read_bytes(path) -> bytes:
 def read_saved(path) -> Saved:
     content = read_bytes(path)
     saved = parse(content)
+    document = rebuild_export(saved)
     registry = saved.get(GUILDS)
     guild_key = registry.get("active") if isinstance(registry, dict) else None
     if not isinstance(guild_key, str) or not GUILD_KEY.fullmatch(guild_key):
         raise IntegrityError("The guild identity is missing or invalid; log out with an updated PwB Loot addon "
                              "before uploading")
-    document = rebuild_export(saved)
     rows = outbox_rows(saved, document)
     events = document["database"]["events"]
     store.check_identity(events, rows)

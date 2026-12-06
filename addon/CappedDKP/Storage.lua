@@ -1,6 +1,5 @@
 -- SPDX-License-Identifier: Apache-2.0
--- Original code. Version 2 changes only SavedVariables representation, never journal/export identity.
--- Compact events reuse the bounded sync JSON codec; unrepresentable legacy entries remain tables.
+-- Packing changes the SavedVariables envelope, never event or export identity.
 local _, addon = ...
 local Storage = {}
 
@@ -28,11 +27,11 @@ end
 
 function Storage.Pack(database)
     local count = eventCount(database)
-    addon.Check(database.version == 1, "Only a loaded version 1 journal can be packed")
-    local packed, raw = envelope(database, 2), 0
+    addon.Check(database.version == addon.Ledger.VERSION, "Unsupported saved journal; update the addon")
+    local packed, raw = envelope(database, addon.Ledger.PACKED_VERSION), 0
     for id = 1, count do
         local event = database.events[id]
-        addon.Check(type(event) == "table" and event.id == id and event.version == 1,
+        addon.Check(type(event) == "table" and event.id == id and event.version == addon.Ledger.EVENT_VERSION,
             "Invalid journal sequence/version; original database retained")
         -- Enforce decode limits while encoding, rather than parsing the entire journal again at logout.
         local ok, text = pcall(addon.Ledger.EncodeJSON, event, true, addon.Wire.LIMITS)
@@ -47,9 +46,9 @@ end
 
 function Storage.Unpack(database)
     local count = eventCount(database)
-    if database.version == 1 then return database end
-    addon.Check(database.version == 2, "Unsupported saved journal version; update PwB Loot, do not erase history")
-    local result = envelope(database, 1)
+    if database.version == addon.Ledger.VERSION then return database end
+    addon.Check(database.version == addon.Ledger.PACKED_VERSION, "Unsupported saved guild journal; update the addon. Records preserved; no new guild ledger created.")
+    local result = envelope(database, addon.Ledger.VERSION)
     for id = 1, count do
         local event = database.events[id]
         if type(event) == "string" then
@@ -58,7 +57,7 @@ function Storage.Unpack(database)
             addon.Check(event ~= nil, "Cannot decode saved event " .. id .. ": " .. tostring(reason)
                 .. ". Database preserved unchanged")
         end
-        addon.Check(type(event) == "table" and event.id == id and event.version == 1,
+        addon.Check(type(event) == "table" and event.id == id and event.version == addon.Ledger.EVENT_VERSION,
             "Invalid saved event " .. id .. "; database preserved unchanged")
         result.events[id] = event
     end
