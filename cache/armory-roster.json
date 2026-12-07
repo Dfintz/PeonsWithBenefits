@@ -259,7 +259,7 @@
     },
     {
       "class": "Shaman",
-      "level": 40,
+      "level": 41,
       "name": "Eh Eh",
       "rank": "Fresh Peon",
       "spec": "Enhancement",
@@ -502,7 +502,7 @@
     },
     {
       "class": "Paladin",
-      "level": 56,
+      "level": 57,
       "name": "Kyros Hamoil",
       "rank": "Break Room",
       "spec": "Protection",
@@ -1108,6 +1108,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zombie-git"
     }
   ],
-  "retrievedAt": "2026-12-07T05:28:57Z",
+  "retrievedAt": "2026-12-07T08:33:14Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
