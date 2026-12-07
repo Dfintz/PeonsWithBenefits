@@ -165,7 +165,7 @@
       "name": "Cool Shoeshine",
       "rank": "Peon Plus",
       "spec": "Combat",
-      "specChecked": 1796523568,
+      "specChecked": 1796610062,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/cool-shoeshine"
     },
     {
@@ -461,7 +461,7 @@
       "name": "Kelklet Cepeye",
       "rank": "Break Room",
       "spec": "Affliction",
-      "specChecked": 1796523568,
+      "specChecked": 1796610062,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/kelklet-cepeye"
     },
     {
@@ -1108,6 +1108,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zombie-git"
     }
   ],
-  "retrievedAt": "2026-12-06T22:54:37Z",
+  "retrievedAt": "2026-12-07T02:21:02Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
