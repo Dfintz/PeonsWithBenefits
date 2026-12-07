@@ -848,18 +848,18 @@ function Client.Diagnostics(status, ledger)
         "Journal: " .. (ledger and (#ledger.database.events .. " records loaded") or "unavailable"),
         ledger and Client.JournalSize(ledger) or "Journal size: unavailable",
         "Roll capture: manual confirmation required; chat hints "
-            ..(rollHints and "enabled (client-format parser unverified)" or "off"),
+            ..(rollHints and "enabled" or "off"),
         "Guild rank reader: "..((type(GetNumGuildMembers)=="function"
             and (type(GetGuildRosterInfo)=="function" or C_GuildInfo and type(C_GuildInfo.GetGuildRosterInfo)=="function"))
-            and "1-based roster read user-verified on Forever 1.60.1; role mapping and sync UNVERIFIED"
+            and "1-based roster read, role mapping and sync user-verified on Forever"
             or "unavailable; retain verified journaled rank/cap"),
-        "Player comms: opt-in addon whispers; native delivery UNVERIFIED",
+        "Player comms: opt-in addon whispers; delivery user-verified on Forever",
         "Game UI: right-click menus " .. (addon.MemberMenu and addon.MemberMenu.NativeState() or "addon")
             .. "; Options > AddOns " .. addon.NativeUI.options .. "; window frames " .. addon.NativeUI.frames
             .. " (UNVERIFIED in game)",
         "Roster update event: " .. (lastRosterUpdate and "seen this session" or "not seen yet; role sync waits for a fresh read"),
         "Guild records: " .. (addon.Guilds and addon.Guilds.Describe() or "unavailable"),
-        "Persistence: requires normal logout/reload and native verification"
+        "Persistence: saved on normal logout or /reload"
     }
     local config = ledger and ledger.state.config
     if config and config.roleRanks then

@@ -1,8 +1,14 @@
-# PwB Loot 0.1.59
+# PwB Loot 0.1.60
 
-0.1.59 shows the addon as **PwB Loot** in the addon list and makes `/pwb` the
-main command; `/cdkp` still works. Formats and officer sync rules are unchanged,
-so 0.1.57, 0.1.58 and 0.1.59 exchange data. Thanks to Zsolt Dollenstein (#8).
+0.1.60 makes `/pwb` the only command: the `/cdkp` alias has been removed, so
+change any macro that still types it. The guild runs the addon on the native
+WoW: Forever client and has confirmed windows, Test mode and Settings, the setup
+wizard and Publish, loot popups reaching other players, officer sync, the member
+read-only view and automatic `/roll` capture in game. Formats and officer sync
+rules are unchanged, so 0.1.57 to 0.1.60 exchange data.
+
+0.1.59 showed the addon as **PwB Loot** in the addon list and added `/pwb`.
+Thanks to Zsolt Dollenstein (#8).
 
 0.1.58 fixed 0.1.57 and kept its formats and officer sync rules. A restored
 member copy keeps its chosen recorder, so the Guild Master cannot create a
@@ -39,15 +45,13 @@ settled after rank verification. A late kill uses its original raid-night week.
 The public page displays the guild's last published settings.
 
 **Breaking change:** old ledgers and 0.1.53–0.1.56 officer clients are refused.
-Update officers, player popups and the uploader together to **0.1.59**
-(0.1.57 and 0.1.58 can still exchange data with it). Old
+Update officers, player popups and the uploader together to **0.1.60**
+(0.1.57 to 0.1.59 can still exchange data with it). Old
 ledgers are not migrated: keep backups; do not create a replacement simply
 because you see an update warning.
 Guild records remain separate; after a guild change, use `/reload`.
-Native Forever behaviour, real two-client sharing and automatic roll capture
-are unverified. Manual Loot Master roll entry remains available.
+Manual Loot Master roll entry remains available.
 
 The release ZIP has a single `CappedDKP` folder. Open the addon with `/pwb`.
-`/cdkp` also works with existing macros and uploader instructions.
 WoW stores the addon's data in `SavedVariables/CappedDKP.lua`.
 See `LICENSE`, `NOTICE` and `THIRD-PARTY.md` for source and artwork terms.

@@ -172,7 +172,7 @@ function RollCapture.New(ledger, report)
             end
             self.enabled = true
             if persist then addon.Preferences.SetRollSuggestions(true) end
-            report("Roll suggestions enabled. Localized chat parsing is UNVERIFIED; confirm every score manually.")
+            report("Roll suggestions enabled. Confirm every score manually.")
         else
             self.enabled = false
             local ok, reason = pcall(frame.UnregisterEvent, frame, "CHAT_MSG_SYSTEM")

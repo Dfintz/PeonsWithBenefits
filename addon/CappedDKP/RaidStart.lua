@@ -318,7 +318,7 @@ function R.Report(ledger,status,network,page,ready)
         line("Popups: "..(hosting and "hosting popups (delivery not checked)" or "not hosting popups"))
     else
         line("\nDIAGNOSTICS - this PC")
-        line("Not yet tested in WoW: Forever. The scores you enter and the items you hand over are what count.")
+        line("The scores you enter and the items you hand over are what count.")
         line("Game: "..tostring(status.version or "?").." / build "..tostring(status.build or "?")
             .." / interface "..tostring(status.interface or "?"))
         line("Startup checks: "..(status.canWrite and "passed (this is not an in-game test)" or "failed, so recording is OFF"))

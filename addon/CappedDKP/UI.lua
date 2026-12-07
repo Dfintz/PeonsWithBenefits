@@ -390,7 +390,7 @@ local function updateStatus()
             text = (loot.tie and "Tie roll" or (loot.secondCall and "Second call" or "Roll call"))
                 .. ": " .. remaining .. "s | " .. (remaining == 0 and "Press Close call to resolve"
                     or (rollCapture and rollCapture:IsEnabled()
-                        and "Manual confirmation; chat hints unverified" or "Manual rolls only"))
+                        and "Chat hints on; confirm each score" or "Manual rolls only"))
         else text = "CLOCK ERROR: " .. tostring(now) end
     elseif not guildLocked and ledger and ledger.state.loot and ledger.state.loot.winner then
         local loot=ledger.state.loot
@@ -2489,7 +2489,6 @@ local function initialize()
     -- Needs no ledger: it answers the raid leader's raid check even on a raider's client without guild records.
     raidCheck=addon.RaidCheckUI.New(clientStatus,report,{offline=function() return addon.Practice.Offline(ledger) end})
     SLASH_CAPPEDDKP1 = "/pwb"
-    SLASH_CAPPEDDKP2 = "/cdkp" -- Compatibility for existing macros and uploader commands
     SlashCmdList.CAPPEDDKP = function(command)
         if command == "minimap" then toggleMinimapButton(); return end
         if command == "setup" and guildSetup and guildSetup.panel and guildSetup.panel:IsShown() then

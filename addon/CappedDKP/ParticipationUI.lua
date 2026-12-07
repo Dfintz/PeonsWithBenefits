@@ -569,8 +569,7 @@ function Network.New(ledger, status, report)
                 (p.mainSpecFirst==false and "Loot Council. Officers consider both specs together,"
                     or "PwB Loot: Council. The officers pick from main-spec answers first, then off spec,")
                     .. (p.trackDKP and " and set a whole-DKP cost of 0 or more." or " with no DKP charge."),
-                "Council popup answers are not yet tested in WoW: Forever. If your answer isn't confirmed, type"
-                    .. " ms, os or pass in raid chat.",
+                "If your answer isn't confirmed, type ms, os or pass in raid chat.",
             }
             if testing() then
                 table.insert(popup.technical, 1, "GROUP TEST: throwaway test DKP. Nothing here is a live award.")
@@ -616,7 +615,7 @@ function Network.New(ledger, status, report)
                 "Minimum "..p.minimum..", whole DKP, never above your balance. "
                     ..(p.mainSpecFirst==false and "Both specs compete together. " or "Main spec beats off spec. ")
                     .."Tied top bids /roll and the winner pays the tied bid. No bids: guild bank.",
-                "Popup bidding is not yet tested in WoW: Forever. If your bid isn't confirmed, whisper the Loot Master.",
+                "If your bid isn't confirmed, whisper the Loot Master.",
                 "Your DKP comes from the Loot Master's client; the Loot Master still checks every bid."
             }
             if testing() then
@@ -759,7 +758,7 @@ function Network.New(ledger, status, report)
             self.sentState={}
             self.chunks,self.controlStreak={},0
             self.session:Host(ledger)
-            report("Popup host enabled. Invite verified group characters, await choices, then Start call. Native transport UNVERIFIED.")
+            report("Popup host enabled. Invite verified group characters, await choices, then Start call.")
             return true
         elseif command:sub(1,7)=="follow|" then
             local character=command:sub(8)

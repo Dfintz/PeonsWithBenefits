@@ -65,9 +65,9 @@ Scheduled runs often start late when GitHub is busy, so raid sign-up counts can 
 
 Until the private ledger first mirrors `data/`, the page says the standings are awaiting their first publication.
 
-## Guild setup and member sharing (addon and uploader 0.1.59)
+## Guild setup and member sharing (addon and uploader 0.1.60)
 
-In game, open the addon with `/pwb` (`/cdkp` still works for existing macros).
+In game, open the addon with `/pwb`, the only command (the old `/cdkp` alias has been removed).
 The Guild Master reviews ranks, method, values and roles, then publishes one
 setup entry. **Loot Council** starts with attendance, responses and item counts,
 without DKP; **DKP Cap** uses fixed prices and **DKP Bid** uses silent bids.
@@ -76,9 +76,9 @@ publish anything to this site or give members an officer journal.
 
 **Breaking change since 0.1.57:** old ledgers and officer clients running
 0.1.53–0.1.56 are refused. Update officers and the uploader together to
-0.1.59 (0.1.57 and 0.1.58 still exchange data with it); keep old backups.
-No automatic migration. Native Forever behaviour and real two-client
-sharing remain unverified. The page shows the recorded method only after
+0.1.60 (0.1.57 to 0.1.59 still exchange data with it); keep old backups.
+No automatic migration. The guild runs the addon on the native WoW: Forever
+client, including setup, popups and officer sync. The page shows the recorded method only after
 publication; until then it says **Awaiting guild setup**.
 Update the toolkit with the scaffold as well as the uploader; uploading data
 alone does not replace the page renderer.

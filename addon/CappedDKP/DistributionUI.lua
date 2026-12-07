@@ -765,8 +765,8 @@ function UI.New(ledger,status,report,command,openForm,rollCapture,getSync,hooks)
         for id in pairs(loot.offers or {}) do if not loot.claims[id] then waiting=waiting+1 end end
         return waiting
     end
-    -- Automatic roll parsing is unverified and off in test mode (a group test reads real rolls), so the control
-    -- states that before it is clicked.
+    -- Automatic roll parsing is off in test mode (a group test reads real rolls), so the control states that
+    -- before it is clicked.
     local function syncRollToggle()
         if not rollToggle then return end
         if addon.Practice.Offline(ledger) then

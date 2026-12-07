@@ -125,7 +125,7 @@ local function details(ledger,status)
     local s=ledger.state
     if addon.Preferences.DebugEnabled() then
         lines[#lines+1]="Client build/interface: "..tostring(status.version or "?").." / "..tostring(status.build or "?")
-            .." / "..tostring(status.interface or "?").." | not yet tested in game"
+            .." / "..tostring(status.interface or "?")
         lines[#lines+1]="Journal: "..#ledger.database.events.." events | actor: "..ledger.actor
     end
     if not status.canWrite then lines[#lines+1]="Recording is OFF. Support > Diagnostics explains why." end
@@ -331,7 +331,7 @@ function Settings.New(ledger,status,report,openForm,run,controls)
             and "On for this group test only; your saved setting is unchanged. Confirm every score manually."
             or ledger and ledger.practice and "Unavailable in practice mode. Enter observed rolls manually."
             or not rollAvailable and "Needs the Loot Master role and readable chat. You can always enter rolls by hand."
-            or "Optional and unverified in Forever. Confirm every suggested score; manual roll entry always remains available.")
+            or "Optional. Confirm every suggested score; manual roll entry always remains available.")
     end
     function self:Show(page)
         showGuild=page=="guild"
@@ -389,7 +389,7 @@ function Settings.New(ledger,status,report,openForm,run,controls)
                     addon.Check(controls.setMinimap,"Minimap button unavailable; setting unchanged")
                     controls.setMinimap(enabled)
                 end)
-            toggle("rolls","Suggest rolls from chat (unverified)",-210,"",function(enabled)
+            toggle("rolls","Suggest rolls from chat",-210,"",function(enabled)
                 addon.Check(ledger and status.canWrite and not ledger.practice and hasRole(ledger,"lootmasters"),
                     "Roll hints unavailable here; enter observed rolls manually")
                 addon.Check(controls.rollCapture,"Roll hints unavailable")
