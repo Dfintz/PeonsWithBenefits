@@ -2,7 +2,7 @@
 ## Game: forever
 ## AllowLoadGameType: camelot
 ## Title: PwB Loot
-## Notes: PwB Loot ledger and opt-in player loot popups. Forever native compatibility UNVERIFIED.
+## Notes: PwB Loot ledger and opt-in player loot popups.
 ## Author: PwB Loot contributors; CLM model base by Lantis and contributors
 ## Version: 0.1.58
 ## SavedVariables: CappedDKP_DB, CappedDKP_UI, CappedDKP_Sync, CappedDKP_Export, CappedDKP_Guilds
