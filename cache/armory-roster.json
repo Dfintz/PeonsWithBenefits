@@ -86,7 +86,7 @@
     },
     {
       "class": "Warrior",
-      "level": 49,
+      "level": 50,
       "name": "Bird Ironhoof",
       "rank": "Peon Plus",
       "spec": "Protection",
@@ -187,7 +187,7 @@
     },
     {
       "class": "Druid",
-      "level": 53,
+      "level": 54,
       "name": "Deadly Pastrami",
       "rank": "Peon Plus",
       "spec": "Feral",
@@ -205,7 +205,7 @@
     },
     {
       "class": "Shaman",
-      "level": 30,
+      "level": 31,
       "name": "Diavolo Noctis",
       "rank": "Side Hustle",
       "spec": "Enhancement",
@@ -245,12 +245,12 @@
       "name": "Dorlak Wayforger",
       "rank": "Break Room",
       "spec": "Affliction",
-      "specChecked": 1796590448,
+      "specChecked": 1796676887,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/dorlak-wayforger"
     },
     {
       "class": "Mage",
-      "level": 50,
+      "level": 51,
       "name": "Eerikki Winterborn",
       "rank": "Break Room",
       "spec": "Frost",
@@ -286,7 +286,7 @@
     },
     {
       "class": "Warrior",
-      "level": 51,
+      "level": 52,
       "name": "Erna Solburnt",
       "rank": "Side Hustle",
       "spec": "Arms",
@@ -358,7 +358,7 @@
     },
     {
       "class": "Warrior",
-      "level": 48,
+      "level": 49,
       "name": "Gree Malkin",
       "rank": "Peon Plus",
       "spec": "Protection",
@@ -385,7 +385,7 @@
     },
     {
       "class": "Priest",
-      "level": 54,
+      "level": 55,
       "name": "Integral Gramxi",
       "rank": "Break Room",
       "spec": "Holy",
@@ -532,7 +532,7 @@
     },
     {
       "class": "Warlock",
-      "level": 24,
+      "level": 25,
       "name": "Lar Wock",
       "rank": "Fresh Peon",
       "spec": "Affliction",
@@ -559,7 +559,7 @@
     },
     {
       "class": "Mage",
-      "level": 51,
+      "level": 52,
       "name": "Lichard Rottingham",
       "rank": "Break Room",
       "spec": "Arcane",
@@ -574,6 +574,13 @@
       "spec": "Combat",
       "specChecked": 1796669685,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/lilith-pierce"
+    },
+    {
+      "class": "Priest",
+      "level": 1,
+      "name": "Lorilath Hocabre",
+      "rank": "Fresh Peon",
+      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/lorilath-hocabre"
     },
     {
       "class": "Paladin",
@@ -784,7 +791,7 @@
     },
     {
       "class": "Mage",
-      "level": 32,
+      "level": 33,
       "name": "Prophet Nostradamous",
       "rank": "Peon Plus",
       "spec": "Arcane",
@@ -892,7 +899,7 @@
     },
     {
       "class": "Priest",
-      "level": 37,
+      "level": 38,
       "name": "Soinier Allied",
       "rank": "Break Room",
       "spec": "Discipline",
@@ -969,7 +976,7 @@
     },
     {
       "class": "Druid",
-      "level": 36,
+      "level": 37,
       "name": "Truespoon Wildmane",
       "rank": "Peon Plus",
       "spec": "Feral",
@@ -1085,7 +1092,7 @@
     },
     {
       "class": "Priest",
-      "level": 55,
+      "level": 56,
       "name": "Zakalwe Priest",
       "rank": "Peon Plus",
       "spec": "Discipline",
@@ -1120,6 +1127,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zombie-git"
     }
   ],
-  "retrievedAt": "2026-12-07T17:54:08Z",
+  "retrievedAt": "2026-12-07T20:54:47Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
