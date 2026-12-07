@@ -107,7 +107,7 @@ def read_export(path: Path) -> tuple[bytes, dict]:
 def check_export(document: dict) -> None:
     if document.get("format") != "CappedDKP" or type(document.get("exportVersion")) is not int \
             or document["exportVersion"] != EXPORT_VERSION:
-        raise ValueError("Unsupported journal export; update the addon and use its complete /cdkp export|json")
+        raise ValueError("Unsupported journal export; update the addon and use its complete /pwb export|json")
     if "testMode" in document or "scenario" in document:
         raise ValueError("Practice exports cannot identify an official snapshot")
     database = document.get("database")
@@ -254,7 +254,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Last event ID: {actual['lastEventId']}")
         print(f"SavedVariables SHA-256: {actual['savedVariablesSha256']}")
         print("Compare in game (does not import files or authenticate approval):")
-        print(f"/cdkp snapshotcheck|{actual['reviewedRevision']}|"
+        print(f"/pwb snapshotcheck|{actual['reviewedRevision']}|"
               f"{actual['lastEventId']}|{actual['journalSha256']}")
         return 0
     except (OSError, ValueError, RecursionError) as error:

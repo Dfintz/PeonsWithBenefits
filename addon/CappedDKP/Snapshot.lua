@@ -55,7 +55,7 @@ function S.Report(ledger)
             .."\nJournal unchanged. Check the approved files offline; this is NOT a readiness pass."
     end
     local lines = {
-        "LOCAL SNAPSHOT IDENTITY v1 | SHA-256 of exact /cdkp export|json bytes",
+        "LOCAL SNAPSHOT IDENTITY v1 | SHA-256 of exact /pwb export|json bytes",
         "Last event ID: " .. identity.events,
         "Journal SHA-256: " .. identity.sha256,
         "This hashes the JSON journal, NOT the SavedVariables file. No network or approval verification."

@@ -120,7 +120,7 @@ local function run(command)
         return ok
     end
     if command == "encounters" then
-        if #pendingEncounters == 0 then display("No unconfirmed known ENCOUNTER_END events. Manual /cdkp boss remains available."); return end
+        if #pendingEncounters == 0 then display("No unconfirmed known ENCOUNTER_END events. Manual /pwb boss remains available."); return end
         local lines = {"Successful kill candidates; no DKP is credited until an officer reviews attendance."
             .. " Captured group names are a proposal, not proof of who was present."}
         for index, candidate in ipairs(pendingEncounters) do
@@ -2141,9 +2141,9 @@ local function show()
     runButton:SetText("Run")
     runButton:SetScript("OnClick", function() act(function() run(input:GetText()) end) end)
     local welcome=(ledger and not ledger.state.config)
-        and ("No private guild journal on this PC. Raiders can join the read-only guild view with /cdkp sync members.\n"
-            .."Item popups: each time you log in, type /cdkp follow| and the Loot Master's full name the officers post.\n"
-            .."Officers and Loot Masters need a reviewed copy of this guild's journal before /cdkp sync follow|RECORDER can update it. "
+        and ("No private guild journal on this PC. Raiders can join the read-only guild view with /pwb sync members.\n"
+            .."Item popups: each time you log in, type /pwb follow| and the Loot Master's full name the officers post.\n"
+            .."Officers and Loot Masters need a reviewed copy of this guild's journal before /pwb sync follow|RECORDER can update it. "
             .."The in-game Guild Master sets up the guild once from the Now line.")
         or ("Use People to browse members; select one and press Actions (or right-click) for what you can do.\n"
             .."Settings contains your toggles. Drag the bottom-right corner to resize.")
@@ -2268,7 +2268,7 @@ local function createMinimapButton()
             GameTooltip:AddLine("Left-click: Raid night (officers) or the main panel", 1, 1, 1)
             GameTooltip:AddLine("Right-click: raid start checklist", 1, 1, 1)
             GameTooltip:AddLine("Drag: move around the minimap", 1, 1, 1)
-            GameTooltip:AddLine("/cdkp minimap hides or shows this button", 1, 1, 1)
+            GameTooltip:AddLine("/pwb minimap hides or shows this button", 1, 1, 1)
             GameTooltip:Show()
         end)
     end)
@@ -2282,7 +2282,7 @@ local function createMinimapButton()
 end
 
 setMinimapVisible=function(visible)
-    addon.Check(minimapButton,"Minimap button unavailable on this client; use /cdkp or the AddOns menu. Setting unchanged.")
+    addon.Check(minimapButton,"Minimap button unavailable on this client; use /pwb or the AddOns menu. Setting unchanged.")
     addon.Check(type(visible)=="boolean","Minimap setting must be on or off")
     addon.Preferences.Minimap().hide=not visible
     if visible then minimapButton:Show() else minimapButton:Hide() end
@@ -2291,7 +2291,7 @@ function toggleMinimapButton()
     local ok, reason = pcall(function()
         local prefs = addon.Preferences.Minimap()
         setMinimapVisible(prefs.hide)
-        report(prefs.hide and "Minimap button hidden; /cdkp minimap shows it again. DKP history unchanged."
+        report(prefs.hide and "Minimap button hidden; /pwb minimap shows it again. DKP history unchanged."
             or "Minimap button shown; drag it to move it around the minimap.")
     end)
     if not ok then report("ERROR: " .. tostring(reason)) end
@@ -2325,7 +2325,7 @@ local function registerOptionsCategory()
     action("Open settings", -50, "settings")
     local hint = page:CreateFontString(nil, "OVERLAY", addon.Font("Disable"))
     hint:SetPoint("TOPLEFT", about, "BOTTOMLEFT", 0, -92)
-    hint:SetText("/cdkp, the minimap button and the AddOns menu open it too.")
+    hint:SetText("/pwb, the minimap button and the AddOns menu open it too.")
     local category = Settings.RegisterCanvasLayoutCategory(page, "PwB Loot")
     addon.Check(category ~= nil, "the game returned no options category")
     Settings.RegisterAddOnCategory(category)
@@ -2488,13 +2488,14 @@ local function initialize()
     end)
     -- Needs no ledger: it answers the raid leader's raid check even on a raider's client without guild records.
     raidCheck=addon.RaidCheckUI.New(clientStatus,report,{offline=function() return addon.Practice.Offline(ledger) end})
-    SLASH_CAPPEDDKP1 = "/cdkp"
+    SLASH_CAPPEDDKP1 = "/pwb"
+    SLASH_CAPPEDDKP2 = "/cdkp" -- Compatibility for existing macros and uploader commands
     SlashCmdList.CAPPEDDKP = function(command)
         if command == "minimap" then toggleMinimapButton(); return end
         if command == "setup" and guildSetup and guildSetup.panel and guildSetup.panel:IsShown() then
             return run(command)
         end
-        -- Officers land on Raid night; everyone else (and /cdkp home) gets the console.
+        -- Officers land on Raid night; everyone else (and /pwb home) gets the console.
         if not (command and command:match("%S")) and canOverview() and run("distribution") then return end
         show()
         if command == "hide" then panel:Hide(); return end
@@ -2509,7 +2510,7 @@ local function initialize()
     if not optionsOK then
         addon.NativeUI.options = "not listed"
         addon.NoteIssue("optionsCategory", "Options > AddOns entry unavailable: " .. tostring(optionsReason)
-            .. ". Use /cdkp, the minimap button or the AddOns menu.")
+            .. ". Use /pwb, the minimap button or the AddOns menu.")
     end
     if type(hooksecurefunc)=="function" and type(ChatEdit_InsertLink)=="function" then
         pcall(hooksecurefunc,"ChatEdit_InsertLink",function(link) pcall(insertItemLink,link) end)
@@ -2518,10 +2519,10 @@ local function initialize()
     if not minimapOK then
         if minimapButton then pcall(minimapButton.Hide, minimapButton) end
         minimapButton = nil
-        report("Minimap button unavailable: " .. tostring(minimapReason) .. ". Use /cdkp or the AddOns menu.")
+        report("Minimap button unavailable: " .. tostring(minimapReason) .. ". Use /pwb or the AddOns menu.")
     end
     if addon.Preferences.DebugEnabled() then
-        report("Loaded on " .. tostring(clientStatus.version) .. ". Partly tested in game (see Diagnostics). /cdkp raidstart for guided preflight.")
+        report("Loaded on " .. tostring(clientStatus.version) .. ". Partly tested in game (see Diagnostics). /pwb raidstart for guided preflight.")
     end
 end
 

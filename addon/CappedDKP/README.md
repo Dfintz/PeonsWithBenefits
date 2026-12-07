@@ -1,6 +1,10 @@
-# PwB Loot 0.1.58
+# PwB Loot 0.1.59
 
-0.1.58 fixes 0.1.57 and keeps its formats and officer sync rules. A restored
+0.1.59 shows the addon as **PwB Loot** in the addon list and makes `/pwb` the
+main command; `/cdkp` still works. Formats and officer sync rules are unchanged,
+so 0.1.57, 0.1.58 and 0.1.59 exchange data. Thanks to Zsolt Dollenstein (#8).
+
+0.1.58 fixed 0.1.57 and kept its formats and officer sync rules. A restored
 member copy keeps its chosen recorder, so the Guild Master cannot create a
 second ledger. Another guild's old journal no longer blocks a guild's saved
 records. Setup can map vacant ranks. Late replies and recorder reloads no longer
@@ -8,9 +12,9 @@ stall officer pulls or member refreshes. Counts-only Council no longer shows DKP
 prices, and a corrected free award reads “Award corrected”.
 
 PwB Loot records raid loot for WoW: Forever (interface 16001). On a fresh
-ledger, the Guild Master opens `/cdkp`, reviews guild ranks, method, values and
+ledger, the Guild Master opens `/pwb`, reviews guild ranks, method, values and
 roles, then publishes one setup entry. Cancel writes nothing. Members use
-**Member view** (`/cdkp sync members`) to verify their recorder and explicitly
+**Member view** (`/pwb sync members`) to verify their recorder and explicitly
 join a read-only view. A guild notice is not an officer journal or a public upload.
 
 **Loot Council** starts with attendance, responses and item counts only. DKP is
@@ -35,14 +39,15 @@ settled after rank verification. A late kill uses its original raid-night week.
 The public page displays the guild's last published settings.
 
 **Breaking change:** old ledgers and 0.1.53–0.1.56 officer clients are refused.
-Update officers, player popups and the uploader together to **0.1.58**
-(0.1.57 can still exchange data with it). Old
+Update officers, player popups and the uploader together to **0.1.59**
+(0.1.57 and 0.1.58 can still exchange data with it). Old
 ledgers are not migrated: keep backups; do not create a replacement simply
 because you see an update warning.
 Guild records remain separate; after a guild change, use `/reload`.
 Native Forever behaviour, real two-client sharing and automatic roll capture
 are unverified. Manual Loot Master roll entry remains available.
 
-The release ZIP has a single `CappedDKP` folder. The folder name, `/cdkp`
-command and existing saved-variable names remain unchanged.
+The release ZIP has a single `CappedDKP` folder. Open the addon with `/pwb`.
+`/cdkp` also works with existing macros and uploader instructions.
+WoW stores the addon's data in `SavedVariables/CappedDKP.lua`.
 See `LICENSE`, `NOTICE` and `THIRD-PARTY.md` for source and artwork terms.

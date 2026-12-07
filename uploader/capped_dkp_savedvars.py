@@ -2,7 +2,7 @@
 """Original reader for the CappedDKP SavedVariables file (WTF\\Account\\<account>\\SavedVariables\\CappedDKP.lua).
 
 It parses only the Lua data WoW writes there (global assignments of tables, strings, numbers and booleans)
-and never executes the file. rebuild_export() turns CappedDKP_DB into the same document /cdkp export|json
+and never executes the file. rebuild_export() turns CappedDKP_DB into the same document /pwb export|json
 prints. outbox_rows() returns the character rows the addon copied into CappedDKP_Export at logout, after
 checking that they belong to that exact journal.
 
@@ -468,9 +468,9 @@ def main(argv=None) -> int:
     commands = parser.add_subparsers(dest="command", required=True)
     export = commands.add_parser("export", help="write journal.json and characters.json from SavedVariables")
     export.add_argument("--saved-variables", required=True, metavar="FILE", help="...\\SavedVariables\\CappedDKP.lua")
-    export.add_argument("--export", required=True, metavar="FILE", help="journal output (same as /cdkp export|json)")
+    export.add_argument("--export", required=True, metavar="FILE", help="journal output (same as /pwb export|json)")
     export.add_argument("--characters", required=True, metavar="FILE",
-                        help="character rows output (same as /cdkp characters|json)")
+                        help="character rows output (same as /pwb characters|json)")
     try:
         args = parser.parse_args(argv)
         source = Path(args.saved_variables).resolve()
@@ -485,7 +485,7 @@ def main(argv=None) -> int:
         print(f"ERROR: File operation failed: {type(error).__name__}: {error.strerror or error}", file=sys.stderr)
         return 1
     print(f"Wrote {saved.events} events and {len(saved.rows)} character rows (chain head {saved.chain_head}).")
-    print("These are the files /cdkp export|json and /cdkp characters|json print; review before ingesting.")
+    print("These are the files /pwb export|json and /pwb characters|json print; review before ingesting.")
     return 0
 
 

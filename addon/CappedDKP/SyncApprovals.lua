@@ -288,7 +288,7 @@ function Sync.handlers.areq(self, sender, m)
         n = m.n, h = m.h, e = m.e, x = m.x, at = now,
         status = "pending", summary = summary}
     self:Alert("info", sender .. " asks you to approve: " .. summary .. " (request " .. m.id
-        .. "). Review it with /cdkp sync approvals.")
+        .. "). Review it with /pwb sync approvals.")
     -- The writer usually journals something (such as the roll call) just before asking, so the request can
     -- arrive ahead of that event; fetch it now rather than make the officer pull by hand.
     if count < m.n and self.store.mode == "follow" then self:Pull() end
@@ -329,7 +329,7 @@ function Sync:Approve(id)
     Check(request.e > self.clock(), "This request has expired; ask the writer to record it again")
     local mode = self.store.mode
     Check(mode ~= "host", "Approvals are given from a replica; this client hosts the ledger")
-    Check(mode == "follow", "Follow the ledger writer first: /cdkp sync follow <character>")
+    Check(mode == "follow", "Follow the ledger writer first: /pwb sync follow <character>")
     Check(not self.blocked, "Sync is paused: " .. tostring(self.blocked and self.blocked.reason))
     Check(self:IsWriter(request.from), request.from .. " is no longer the ledger writer")
     Check(Rules.RoleSource(self.ledger.state, self.me, "officers"), "You are not an officer in this copy of the guild records")

@@ -384,7 +384,7 @@ function Settings.New(ledger,status,report,openForm,run,controls)
             end
             toggle("debug","Debug mode",-60,"Show technical status, the command box and routine messages. Errors and warnings always show.",
                 addon.Preferences.SetDebug)
-            toggle("minimap","Show minimap button",-135,"Open PwB Loot from the minimap. /cdkp settings works even when the button is hidden.",
+            toggle("minimap","Show minimap button",-135,"Open PwB Loot from the minimap. /pwb settings works even when the button is hidden.",
                 function(enabled)
                     addon.Check(controls.setMinimap,"Minimap button unavailable; setting unchanged")
                     controls.setMinimap(enabled)

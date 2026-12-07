@@ -442,7 +442,7 @@ function Sync:Host()
         local last = self.lastCurrent
         Check(ready, "Wait until the local chain has been computed")
         Check(last and last.n == count and last.h == head and self.clock() - last.at <= Sync.CURRENT_FRESH,
-            "Confirm this replica is up to date first: /cdkp sync pull")
+            "Confirm this replica is up to date first: /pwb sync pull")
     end
     self:SetMode("host")
     self:Alert("warn", "This client now hosts the ledger. Only one client may host; a second host forks the journal.")
@@ -625,10 +625,10 @@ function Sync:Takeover(reason)
     local s = self.ledger.state
     local leader = s.config and Rules.RoleSource(s, self.me, "leader")
     if leader then
-        Check(s.writer, "No writer is recorded yet; use /cdkp sync host instead")
+        Check(s.writer, "No writer is recorded yet; use /pwb sync host instead")
         Check(s.characters[self.me] ~= s.writer.account, "You are already the ledger writer")
         Check(not self.blocked, "Sync is paused: " .. tostring(self.blocked and self.blocked.reason)
-            .. ". Review it and run /cdkp sync resume before taking over.")
+            .. ". Review it and run /pwb sync resume before taking over.")
         addon.Text(reason, "Takeover reason")
         Check(not self.offer, "Cancel the pending handover offer first")
     else
@@ -655,7 +655,7 @@ function Sync:Takeover(reason)
     -- continues theirs with this takeover. The old recorder is told when it comes back (GroupChanged, Survey).
     for name in pairs(asked) do self:Register(name) end
     if leader then
-        self:Alert("warn", "You took over the ledger. Other clients must follow you with /cdkp sync follow "
+        self:Alert("warn", "You took over the ledger. Other clients must follow you with /pwb sync follow "
             .. self.me .. "; if the previous writer is still active their journal has forked.")
     else
         self:Alert("warn", "You took over recording from " .. table.concat(previous, ", ") .. ". Tell the raid. "
@@ -674,11 +674,11 @@ function Sync:WriteGuard(kind, data)
     if mode == "standalone" or self.override == kind or self.practice() then return end
     if mode == "follow" then
         error("This client is a read-only replica of " .. tostring(self.store.source)
-            .. ". Ask the ledger writer to record this, or take over with /cdkp sync host.", 0)
+            .. ". Ask the ledger writer to record this, or take over with /pwb sync host.", 0)
     end
     if self.blocked then error("Sync is paused: " .. self.blocked.reason, 0) end
     if self.offer then
-        error("A handover to " .. self.offer.to .. " is pending. Wait for it or cancel it with /cdkp sync cancel.", 0)
+        error("A handover to " .. self.offer.to .. " is pending. Wait for it or cancel it with /pwb sync cancel.", 0)
     end
     local s, writer = self.ledger.state, self.ledger.state.writer
     if writer then
@@ -709,7 +709,7 @@ function Sync:Pull(force)
     if store.mode ~= "follow" then return nil, "This client does not follow a source" end
     if self.blocked then return nil, "Sync is paused: " .. self.blocked.reason end
     local target = self:Target()
-    if not target then return nil, "No source is set; use /cdkp sync follow <character>" end
+    if not target then return nil, "No source is set; use /pwb sync follow <character>" end
     local count, head, ready = self:Position()
     if not ready then
         self.wantPull = true
@@ -868,7 +868,7 @@ function Sync:Behind(sender, n, recorder)
         local reason = sender .. " holds " .. n .. " events but this host has " .. #self.ledger.database.events
         self:Alert("error", reason .. (switch and ("; writing is paused. If " .. recorder
             .. " took over recording, this client follows them.")
-            or "; writing is paused until you review it with /cdkp sync resume."))
+            or "; writing is paused until you review it with /pwb sync resume."))
         self.blocked = {reason = reason, at = self.clock(), behind = true}
         self:Changed()
     end
@@ -999,8 +999,8 @@ function Sync:Fork(sender, n)
     local blocks = mode == "host" and not self.rehearsal or (mode == "follow" and self:IsSource(sender))
     -- Every later tip or status from the same peer reports the same divergence; one alert per pause is enough.
     if blocks and self.blocked and self.blocked.with == sender then return end
-    local text = reason .. ". Reconcile through the GitHub ledger, then run /cdkp sync resume."
-    if mode == "follow" and blocks then text = reason .. ". Reconcile through GitHub, then /cdkp sync resume. Loot Masters: /cdkp sync propose." end
+    local text = reason .. ". Reconcile through the GitHub ledger, then run /pwb sync resume."
+    if mode == "follow" and blocks then text = reason .. ". Reconcile through GitHub, then /pwb sync resume. Loot Masters: /pwb sync propose." end
     -- A group test copy is thrown away, never reconciled; Try Changes offered makes this fork on purpose.
     local level = "error"
     if self.rehearsal then
@@ -1261,7 +1261,7 @@ function Sync.handlers.batch(self, sender, m)
             self.noMigrate = {to = sender, n = count}
             return self:Alert("warn", sender .. " holds a longer journal, but this copy is missing events from before "
                 .. "their takeover, so nothing was copied. If " .. sender .. " records now, follow them in Sync status "
-                .. "(/cdkp sync follow|" .. sender .. ").")
+                .. "(/pwb sync follow|" .. sender .. ").")
         end
         self:SetMode("follow", sender)
         self.blocked = nil
@@ -1355,7 +1355,7 @@ function Sync:OnWriterChange(entry)
             self:Alert("info", "You are now the ledger writer")
         else
             self:Alert("warn", "The journal names " .. self.me .. " as the ledger writer but this client did not accept"
-                .. " that handover. Run /cdkp sync host to confirm.")
+                .. " that handover. Run /pwb sync host to confirm.")
         end
     elseif not mine and mode == "host" then
         local source = entry and entry.actor ~= self.me and entry.actor or writer.character

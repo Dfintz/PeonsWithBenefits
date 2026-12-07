@@ -396,7 +396,7 @@ function Practice.Report(ledger)
         lines[#lines + 1] = "Next: Support > Practice step opens the trade form (Alpha -> Bravo), already filled in."
         lines[#lines + 1] = "Expected: Alpha's 50 DKP refund is lost at the cap of 100 and their Need is removed; Bravo pays 50 and gets the Need."
     end
-    lines[#lines + 1] = "\nPick another scenario in the test chooser. /cdkp testreport copies these steps; Exit test brings back your real records."
+    lines[#lines + 1] = "\nPick another scenario in the test chooser. /pwb testreport copies these steps; Exit test brings back your real records."
     lines[#lines + 1] = "Practice doesn't prove the addon works in the game: sync, saving, real rolls and trades aren't tested here."
     return table.concat(lines, "\n")
 end

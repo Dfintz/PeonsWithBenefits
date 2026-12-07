@@ -204,7 +204,7 @@ def validate_rows(rows) -> list:
     """Project to the minimal public-safe columns and enforce account-level consistency."""
     if not isinstance(rows, list):
         raise IntegrityError(
-            "Character rows must be a JSON array: use /cdkp characters|json on the official ledger, "
+            "Character rows must be a JSON array: use /pwb characters|json on the official ledger, "
             "not a practice export")
     if len(rows) > MAX_ROWS:
         raise IntegrityError(f"More than {MAX_ROWS} character rows")

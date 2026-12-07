@@ -31,6 +31,12 @@ The 0.1.58 fixes (guild restore, setup rank reading, officer and member
 refresh handling, and counts-only Council wording) are original Apache-2.0
 changes to existing files. No code, library or artwork was added.
 
+0.1.59 renames the TOC title to **PwB Loot** and makes `/pwb` the main command
+(`/cdkp` remains an alias). The rename was contributed by Zsolt Dollenstein in
+PeonsWithBenefits#8 and ported here. It changes text and slash registration
+only; the CLM credit in the TOC Author line, `LICENSE`, `NOTICE` and this record
+is unchanged, and no code, library or artwork was added.
+
 Version 0.1.50's automatic winner announcement and commit notification wiring in
 `DistributionUI.lua` and `UI.lua` are original Apache-2.0 code. They reuse the
 addon's client boundary and resolved loot state; no third-party code, library

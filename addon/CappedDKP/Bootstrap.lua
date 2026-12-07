@@ -34,7 +34,7 @@ function addon.Integer(value, label, minimum)
     return value
 end
 
--- Records a client problem once for /cdkp diagnose.
+-- Records a client problem once for /pwb diagnostics.
 function addon.NoteIssue(key, message)
     if eventIssueKeys[key] then return end
     eventIssueKeys[key] = true

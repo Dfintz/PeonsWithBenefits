@@ -158,13 +158,13 @@ end
 -- Peer side: offers the last few events of a journal that forked from the writer's.
 function Sync:Propose()
     Check(not self.practice(), "Practice mode never communicates")
-    Check(self.store.mode == "follow", "Follow the ledger writer first: /cdkp sync follow| and the writer's full name")
+    Check(self.store.mode == "follow", "Follow the ledger writer first: /pwb sync follow| and the writer's full name")
     Check(self.blocked and self.blocked.fork, "Nothing to offer: this journal has not diverged from the writer's")
     local s = self.ledger.state
     Check(Rules.RoleSource(s, self.me, "lootmasters") or Rules.RoleSource(s, self.me, "leader"),
         "Only a Loot Master or the guild leader can offer changes")
     local target = self:Target()
-    Check(target, "No writer is known; use /cdkp sync follow| and the writer's full name")
+    Check(target, "No writer is known; use /pwb sync follow| and the writer's full name")
     local count, _, ready = self:Position()
     Check(ready, "Wait until the local chain has been computed")
     local events = self.ledger.database.events
@@ -250,10 +250,10 @@ function Sync.handlers.dprop(self, sender, m)
         local done, err = pcall(self.ApplyProposal, self, proposal.id, sender)
         if done then return end
         self:Alert("warn", "Could not record the identity changes offered by " .. sender .. " automatically: "
-            .. clip(err, 120) .. " Review them with /cdkp sync proposals.")
+            .. clip(err, 120) .. " Review them with /pwb sync proposals.")
     else
         self:Alert("info", sender .. " offers " .. #items .. " change" .. (#items == 1 and "" or "s")
-            .. " recorded while out of sync. Review them with /cdkp sync proposals.")
+            .. " recorded while out of sync. Review them with /pwb sync proposals.")
     end
     self:Changed()
 end
@@ -265,9 +265,9 @@ function Sync:ApplyProposal(id, from)
     local proposal = find(self.proposals or {}, id)
     Check(proposal and (from == nil or proposal.from == from), "No offer " .. tostring(id))
     Check(proposal.status == "pending", "Offer " .. proposal.id .. " was already " .. proposal.status)
-    Check(self.store.mode == "host", "Only the ledger writer can record these changes; run /cdkp sync host on the writer's client")
-    Check(not self.blocked, "Sync is paused (" .. tostring(self.blocked and self.blocked.reason) .. "); review it, then /cdkp sync resume")
-    Check(not self.offer, "A handover is pending; wait for it or cancel it with /cdkp sync cancel")
+    Check(self.store.mode == "host", "Only the ledger writer can record these changes; run /pwb sync host on the writer's client")
+    Check(not self.blocked, "Sync is paused (" .. tostring(self.blocked and self.blocked.reason) .. "); review it, then /pwb sync resume")
+    Check(not self.offer, "A handover is pending; wait for it or cancel it with /pwb sync cancel")
     Check(proposal.expires > self.clock(), "This offer has expired; ask for it again")
     local seen = recorded(self)
     for _, item in ipairs(proposal.items) do
@@ -319,7 +319,7 @@ function Sync.handlers.dres(self, sender, m)
         out.status = "applied"
         self:Alert("info", sender .. (why == "have" and " already holds every one of these records"
             or " recorded your changes") .. (self.rehearsal and ". Your group test copy re-syncs by itself."
-            or ". Reseed this journal from the writer or the GitHub ledger, then run /cdkp sync resume."))
+            or ". Reseed this journal from the writer or the GitHub ledger, then run /pwb sync resume."))
     elseif m.ok then
         if out.status == "staged" then return end
         out.status = "staged"

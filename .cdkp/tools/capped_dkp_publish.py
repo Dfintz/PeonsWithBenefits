@@ -2571,8 +2571,8 @@ def build_parser():
 
     ingest = commands.add_parser("ingest", help="copy an addon export into the ledger folder")
     ingest.add_argument("--ledger", required=True, metavar="DIR", help="private ledger folder")
-    ingest.add_argument("--export", required=True, metavar="FILE", help="output of /cdkp export|json")
-    ingest.add_argument("--characters", required=True, metavar="FILE", help="output of /cdkp characters|json")
+    ingest.add_argument("--export", required=True, metavar="FILE", help="output of /pwb export|json")
+    ingest.add_argument("--characters", required=True, metavar="FILE", help="output of /pwb characters|json")
     store.add_replay_arguments(ingest)
 
     verify = commands.add_parser("verify", help="re-check the ledger")

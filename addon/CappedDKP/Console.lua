@@ -143,8 +143,8 @@ end
 function Console.Help(ledger)
     local schemas = Console.Schemas(ledger)
     local reference = {
-        "PwB Loot / CLM-derived. " .. addon.NativeTested,
-        "Officers: /cdkp opens Raid night; everyone else gets this console. /cdkp home opens this console; /cdkp command|arg|arg also works.",
+        "PwB Loot. " .. addon.NativeTested,
+        "Officers: /pwb opens Raid night; everyone else gets this console. /pwb home opens this console; /pwb command|arg|arg also works.",
         "raidstart opens guided Setup / People / Raid / Diagnostics steps; Next never records a change.",
         "Item prices are automatic from the item type (Need/Greed): weapon 100/20, trinket 75/15, everything else 50/10; tier tokens 75/15 are picked by the Loot Master. open and opendrop take the price next to last: weapon, trinket, token or normal.",
         "For DKP Cap, Need is for the main spec of the character in the raid; off-spec is Greed. The last open/opendrop field marks a major upgrade: Need on that item may go down to -200 instead of -100. The second officer checks it with the award.",
@@ -162,7 +162,7 @@ function Console.Help(ledger)
         "Player identity is the full character name: first name and surname on WoW: Forever (no realm), Name-Realm where the client gives realms; no UnitGUID is required. Popup traffic queues at one outbound message per 1.1 seconds.",
         "Use digest for a read-only non-cryptographic journal comparison; the approved private GitHub ledger is authoritative.",
         "GitHub remains authoritative. Offline tools validate exports and can generate a public page or Discord post; nothing is uploaded or posted without the explicit send command.",
-        "Sync is opt-in: after setup, only the configured guild leader starts the first host, then hands to one Loot Master. Replicas are read-only; divergent journals never merge. Use /cdkp sync help.",
+        "Sync is opt-in: after setup, only the configured guild leader starts the first host, then hands to one Loot Master. Replicas are read-only; divergent journals never merge. Use /pwb sync help.",
         "Addon-message names and remote-approval receipts are not cryptographic proof. Compare forks through GitHub; keep one agreed writer.",
         "snapshot shows journal SHA-256; snapshotcheck|FULL_COMMIT|LAST_EVENT_ID|JOURNAL_SHA256 saves a local manual comparison, NOT remote approval.",
         "handoff uses the last checked snapshot prefix (or all history if never checked); handoff|BASE_EVENT_ID overrides the range. Add |csv for CSV. Never uploads or accepts.",
@@ -212,7 +212,7 @@ function Console.Help(ledger)
         "diagnostics copies client/build checks without account identifiers; hide closes the panel.",
         "minimap hides/shows the minimap button (left-click: Raid night for officers or this panel, right-click: raid start, drag: move).",
         "Player popups (experimental): host, follow|LOOT MASTER'S FULL NAME, invite|character|need/greed|checker-or--|evidence.",
-        "Ledger sync is opt-in: /cdkp sync help. One writer; replicas verify and replay the append-only journal. GitHub remains authoritative; no fork is merged.",
+        "Ledger sync is opt-in: /pwb sync help. One writer; replicas verify and replay the append-only journal. GitHub remains authoritative; no fork is merged.",
         "Game-reported sender names and remote-approval receipts are not cryptographic proof. Keep only one host; use a same-history handover before changing writers.",
         "publish retries current invitations/call status; networkoff disconnects popups without changing DKP.",
         "LM verifies eligibility before inviting; start opens the shared call after responses arrive.",
@@ -221,7 +221,7 @@ function Console.Help(ledger)
     }
     local lines = {
         "== QUICK START ==",
-        "Officers open Raid night with /cdkp; its Menu button or /cdkp home opens this console. The Now line shows your next step; Find action searches everything else and Support has Help, Diagnostics and test mode.",
+        "Officers open Raid night with /pwb; its Menu button or /pwb home opens this console. The Now line shows your next step; Find action searches everything else and Support has Help, Diagnostics and test mode.",
         "setup opens the Guild Master's five-step review. Only Publish records the initial setup; typed setup fields are not accepted.",
         "raidstart is the guided raid checklist; sync members opens the read-only member view. settings shows the current rules.",
         "standings and history open read-only searchable rows; state shows deadlines and the winner.",
@@ -294,7 +294,7 @@ function Console.State(ledger, now, omitPolicy)
     if not omitPolicy then lines[#lines + 1] = addon.Policy.Report(ledger) end
     lines[#lines + 1] = "Server time: " .. now .. "  Journal entries: " .. #ledger.database.events
     if not s.config then
-        lines[#lines + 1] = "Not configured. The in-game Guild Master can open /cdkp setup."
+        lines[#lines + 1] = "Not configured. The in-game Guild Master can open /pwb setup."
         return table.concat(lines, "\n")
     end
     local options=addon.Rulesets.Options(s)
@@ -426,7 +426,7 @@ end
 function Console.Run(ledger, command, canWrite)
     local parts = split(command, "|")
     local name = table.remove(parts, 1)
-    addon.Check(name~="setup","Use /cdkp setup and review the five steps. Typed setup fields are not accepted.")
+    addon.Check(name~="setup","Use /pwb setup and review the five steps. Typed setup fields are not accepted.")
     if name == "help" then return Console.Help(ledger) end
     if name == "state" then return Console.State(ledger, ledger.clock()) end
     if name == "export" then
