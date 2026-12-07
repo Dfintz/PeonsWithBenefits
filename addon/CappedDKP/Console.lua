@@ -143,7 +143,7 @@ end
 function Console.Help(ledger)
     local schemas = Console.Schemas(ledger)
     local reference = {
-        "PwB Loot / CLM-derived. " .. addon.NativeTested,
+        "PwB Loot. " .. addon.NativeTested,
         "Officers: /cdkp opens Raid night; everyone else gets this console. /cdkp home opens this console; /cdkp command|arg|arg also works.",
         "raidstart opens guided Setup / People / Raid / Diagnostics steps; Next never records a change.",
         "Item prices are automatic from the item type (Need/Greed): weapon 100/20, trinket 75/15, everything else 50/10; tier tokens 75/15 are picked by the Loot Master. open and opendrop take the price next to last: weapon, trinket, token or normal.",

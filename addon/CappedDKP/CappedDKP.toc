@@ -1,7 +1,7 @@
 ## Interface: 16001
 ## Game: forever
 ## AllowLoadGameType: camelot
-## Title: PwB Loot - CLM-derived
+## Title: PwB Loot
 ## Notes: PwB Loot ledger and opt-in player loot popups. Forever native compatibility UNVERIFIED.
 ## Author: PwB Loot contributors; CLM model base by Lantis and contributors
 ## Version: 0.1.58
