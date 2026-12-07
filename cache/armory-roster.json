@@ -50,7 +50,7 @@
     },
     {
       "class": "Hunter",
-      "level": 56,
+      "level": 57,
       "name": "Aurenia Syriani",
       "rank": "Break Room",
       "spec": "Beast Mastery",
@@ -310,6 +310,15 @@
       "spec": "Feral",
       "specChecked": 1796639998,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/gambino-ragehoof"
+    },
+    {
+      "class": "Rogue",
+      "level": 60,
+      "name": "Garth Mar\u00e9nghi",
+      "rank": "Break Room",
+      "spec": "Combat",
+      "specChecked": 1796654394,
+      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/garth-mar%C3%A9nghi"
     },
     {
       "class": "Druid",
@@ -892,7 +901,7 @@
     },
     {
       "class": "Warlock",
-      "level": 54,
+      "level": 55,
       "name": "Solarnoctis Lomeelen",
       "rank": "Peon Plus",
       "spec": "Demonology",
@@ -1031,7 +1040,7 @@
     },
     {
       "class": "Priest",
-      "level": 48,
+      "level": 49,
       "name": "Vicar Abracadaver",
       "rank": "Break Room",
       "spec": "Shadow",
@@ -1111,6 +1120,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zombie-git"
     }
   ],
-  "retrievedAt": "2026-12-07T11:34:13Z",
+  "retrievedAt": "2026-12-07T14:39:54Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
