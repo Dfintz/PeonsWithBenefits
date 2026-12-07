@@ -205,10 +205,10 @@ local function setupHint(ledger)
     if not ledger then return "Journal unavailable. Check Diagnostics; do not start a replacement." end
     if ledger.guildLock then return ledger.guildLock end
     if addon.MemberView:HasJoined(addon.Client.GuildKey()) then
-        return "You already joined a recorder. Open Member view with /cdkp sync members."
+        return "You already joined a recorder. Open Member view with /pwb sync members."
     end
     if addon.Client.IsGuildMaster() ~= true then
-        return "Only the in-game Guild Master sets up the guild. Open Member view with /cdkp sync members."
+        return "Only the in-game Guild Master sets up the guild. Open Member view with /pwb sync members."
     end
     return "Set up guild: review ranks, choose a loot method, assign roles by character name, then publish.", true
 end

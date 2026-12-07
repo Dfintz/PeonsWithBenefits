@@ -147,7 +147,7 @@ function Network.New(ledger, client, report)
             "Writer: " .. (status.writer or "not recorded; leader starts, then hands to one Loot Master"),
             "Journal: " .. status.count .. " events | " .. (status.ready and status.head or
                 ("hashing " .. status.computed .. "/" .. status.count)),
-            "Network: " .. (self.enabled and "on" or "off; no messages sent (/cdkp sync on turns it back on)"),
+            "Network: " .. (self.enabled and "on" or "off; no messages sent (/pwb sync on turns it back on)"),
             "Remote approval: " .. remoteApprovalLine(status),
             "Open approval requests: " .. sync:PendingApprovals(),
             "Incoming approval requests: " .. #sync:Approvals().incoming,
@@ -320,7 +320,7 @@ function Network.New(ledger, client, report)
         renderPrompt()
     end
 
-    -- Each new pending request opens the prompt once; Later keeps it quiet and /cdkp sync approvals reopens it.
+    -- Each new pending request opens the prompt once; Later keeps it quiet and /pwb sync approvals reopens it.
     local function announce()
         local seen, fresh = {}, false
         for _, request in ipairs(self.sync:Approvals().incoming) do
@@ -473,7 +473,7 @@ function Network.New(ledger, client, report)
         renderProposal()
     end
 
-    -- Each new offer opens the prompt once; Later keeps it quiet and /cdkp sync proposals reopens it.
+    -- Each new offer opens the prompt once; Later keeps it quiet and /pwb sync proposals reopens it.
     local function announceProposals()
         local seen, fresh = {}, false
         for _, proposal in ipairs(self.sync:Proposals().incoming) do
@@ -527,8 +527,8 @@ function Network.New(ledger, client, report)
             note:SetWidth(555)
             note:SetJustifyH("LEFT")
             note:SetWordWrap(true)
-            note:SetText("Commands: /cdkp sync help. Awards and shared rules are never merged; a forked Loot Master can "
-                .. "offer simple account changes with /cdkp sync propose. GitHub stays the official record; "
+            note:SetText("Commands: /pwb sync help. Awards and shared rules are never merged; a forked Loot Master can "
+                .. "offer simple account changes with /pwb sync propose. GitHub stays the official record; "
                 .. "game-reported names are not cryptographic proof.")
         end
         render()
@@ -676,82 +676,82 @@ function Network.New(ledger, client, report)
         end
         if action == "host" then self:Enable(); return self.sync:Host()
         elseif action == "on" then
-            Check(#args == 0, "Use /cdkp sync on")
+            Check(#args == 0, "Use /pwb sync on")
             Check(self.sync.store.mode ~= "standalone",
-                "Sync was not in use on this PC. Start with /cdkp sync follow| and the recorder's full name (or sync host for the leader).")
+                "Sync was not in use on this PC. Start with /pwb sync follow| and the recorder's full name (or sync host for the leader).")
             self:Enable()
             self.sync.wantPull = true
             self.sync:Settle()
             return true
         elseif action == "follow" then
-            Check(#args == 1, "Use /cdkp sync follow|EXACT FULL NAME")
+            Check(#args == 1, "Use /pwb sync follow|EXACT FULL NAME")
             self:Enable()
             return self.sync:Follow(named(1))
         elseif action == "pull" then
-            Check(#args == 0, "Use /cdkp sync pull")
+            Check(#args == 0, "Use /pwb sync pull")
             self:Enable()
             local ok, reason = self.sync:Pull(true)
             Check(ok, reason)
             return true
         elseif action == "off" then
-            Check(#args == 0, "Use /cdkp sync off")
+            Check(#args == 0, "Use /pwb sync off")
             self.sync:Standalone()
             self:DisableTransport()
             return true
         elseif action == "resume" then
-            Check(#args == 0, "Use /cdkp sync resume")
+            Check(#args == 0, "Use /pwb sync resume")
             return self.sync:Resume()
         elseif action == "query" then
-            Check(#args == 1, "Use /cdkp sync query|EXACT FULL NAME")
+            Check(#args == 1, "Use /pwb sync query|EXACT FULL NAME")
             self:Enable()
             local ok, reason = self.sync:Query(named(1))
             Check(ok, reason)
             return true
         elseif action == "approve" then
-            Check(#args == 1, "Use /cdkp sync approve|REQUEST_ID")
+            Check(#args == 1, "Use /pwb sync approve|REQUEST_ID")
             self:Enable()
             return self.sync:Approve(args[1])
         elseif action == "reject" then
-            Check(#args >= 1 and #args <= 2, "Use /cdkp sync reject|REQUEST_ID|REASON")
+            Check(#args >= 1 and #args <= 2, "Use /pwb sync reject|REQUEST_ID|REASON")
             self:Enable()
             return self.sync:Reject(args[1], args[2])
         elseif action == "enforce" then
             Check(false, "Remote approval is always on: the recording PC waits for the named "
                 .. "second officer, and every synced PC checks the approvals it receives.")
         elseif action == "handover" then
-            Check(#args == 2, "Use /cdkp sync handover|EXACT FULL NAME|REASON")
+            Check(#args == 2, "Use /pwb sync handover|EXACT FULL NAME|REASON")
             self:Enable()
             return self.sync:OfferHandover(named(1), args[2])
         elseif action == "accept" then
-            Check(#args == 0, "Use /cdkp sync accept")
+            Check(#args == 0, "Use /pwb sync accept")
             self:Enable()
             return self.sync:AcceptHandover()
         elseif action == "decline" then
-            Check(#args <= 1, "Use /cdkp sync decline|REASON")
+            Check(#args <= 1, "Use /pwb sync decline|REASON")
             self:Enable()
             return self.sync:DeclineHandover(args[1])
         elseif action == "cancel" then
-            Check(#args == 0, "Use /cdkp sync cancel")
+            Check(#args == 0, "Use /pwb sync cancel")
             self:Enable()
             return self.sync:CancelHandover()
         elseif action == "takeover" then
-            Check(#args == 1, "Use /cdkp sync takeover|REASON")
+            Check(#args == 1, "Use /pwb sync takeover|REASON")
             self:Enable()
             return self.sync:Takeover(args[1])
         elseif action == "propose" then
-            Check(#args == 0, "Use /cdkp sync propose")
+            Check(#args == 0, "Use /pwb sync propose")
             self:Enable()
             return self.sync:Propose()
         elseif action == "apply" then
-            Check(#args == 1, "Use /cdkp sync apply|OFFER_ID")
+            Check(#args == 1, "Use /pwb sync apply|OFFER_ID")
             pcall(self.Enable, self)
             return self.sync:ApplyProposal(args[1])
         elseif action == "dismiss" then
-            Check(#args >= 1 and #args <= 2, "Use /cdkp sync dismiss|OFFER_ID|REASON")
+            Check(#args >= 1 and #args <= 2, "Use /pwb sync dismiss|OFFER_ID|REASON")
             pcall(self.Enable, self)
             return self.sync:DismissProposal(args[1], args[2])
         end
-        Check(false, "Unknown sync command. Use /cdkp sync help.")
+        Check(false, "Unknown sync command. Use /pwb sync help.")
     end
 
     frame:SetScript("OnEvent", function(_, event, prefix, message, channel, sender)
@@ -895,12 +895,12 @@ function Network.New(ledger, client, report)
     end
 
     -- A PC that hosted or followed before this login carries on, so its copy stays live and it hears about a
-    -- takeover. /cdkp sync off stops that for good.
+    -- takeover. /pwb sync off stops that for good.
     if self.sync.store.mode ~= "standalone" and not ledger.practice then
         local ok, why = pcall(self.Enable, self)
         if not ok then
             report("Sync stays off for now: " .. tostring(why)
-                .. ". It turns on again by itself when it can, or with /cdkp sync on.")
+                .. ". It turns on again by itself when it can, or with /pwb sync on.")
         end
     end
     return self

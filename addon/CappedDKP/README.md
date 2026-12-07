@@ -8,9 +8,9 @@ stall officer pulls or member refreshes. Counts-only Council no longer shows DKP
 prices, and a corrected free award reads “Award corrected”.
 
 PwB Loot records raid loot for WoW: Forever (interface 16001). On a fresh
-ledger, the Guild Master opens `/cdkp`, reviews guild ranks, method, values and
+ledger, the Guild Master opens `/pwb`, reviews guild ranks, method, values and
 roles, then publishes one setup entry. Cancel writes nothing. Members use
-**Member view** (`/cdkp sync members`) to verify their recorder and explicitly
+**Member view** (`/pwb sync members`) to verify their recorder and explicitly
 join a read-only view. A guild notice is not an officer journal or a public upload.
 
 **Loot Council** starts with attendance, responses and item counts only. DKP is
@@ -43,6 +43,7 @@ Guild records remain separate; after a guild change, use `/reload`.
 Native Forever behaviour, real two-client sharing and automatic roll capture
 are unverified. Manual Loot Master roll entry remains available.
 
-The release ZIP has a single `CappedDKP` folder. The folder name, `/cdkp`
-command and existing saved-variable names remain unchanged.
+The release ZIP has a single `CappedDKP` folder. Open the addon with `/pwb`.
+`/cdkp` also works with existing macros and uploader instructions.
+WoW stores the addon's data in `SavedVariables/CappedDKP.lua`.
 See `LICENSE`, `NOTICE` and `THIRD-PARTY.md` for source and artwork terms.

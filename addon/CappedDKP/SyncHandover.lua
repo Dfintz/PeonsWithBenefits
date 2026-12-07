@@ -27,7 +27,7 @@ function Sync:OfferHandover(target, reason)
     Check(self.store.mode == "host", "Only the client that hosts the ledger can hand it over")
     if self.blocked then error("Sync is paused: " .. tostring(self.blocked.reason), 0) end
     if self.offer then
-        error("A handover to " .. self.offer.to .. " is already pending. Cancel it with /cdkp sync cancel first.", 0)
+        error("A handover to " .. self.offer.to .. " is already pending. Cancel it with /pwb sync cancel first.", 0)
     end
     Check(isName(target), "Name the new writer by full character name")
     Check(target ~= self.me, "Choose another character; this client already records")
@@ -54,7 +54,7 @@ function Sync:OfferHandover(target, reason)
     if self.offer == offer then
         self:Log("Offered the ledger to " .. target .. " at event " .. count)
         self:Alert("info", "Handover offered to " .. target .. ". Writing is paused until they answer;"
-            .. " cancel with /cdkp sync cancel." .. (self.online(target) == false and " (" .. target
+            .. " cancel with /pwb sync cancel." .. (self.online(target) == false and " (" .. target
             .. " appears to be offline.)" or ""))
     end
     self:Changed()
@@ -80,13 +80,13 @@ function Sync:AcceptHandover()
     local offer = self.incomingOffer
     Check(offer, "There is no handover offer to accept")
     Check(offer.expires > self.clock(), "This offer has expired; ask " .. offer.from .. " to offer it again")
-    Check(self.store.mode == "follow", "Follow the current writer before accepting: /cdkp sync follow <character>")
+    Check(self.store.mode == "follow", "Follow the current writer before accepting: /pwb sync follow <character>")
     Check(self:IsSource(offer.from), offer.from .. " is not the ledger writer this client follows")
     if self.blocked then error("Sync is paused: " .. tostring(self.blocked.reason), 0) end
     local count, head, ready = self:Position()
     Check(ready and head, "Wait until the local chain has been computed")
     Check(count >= offer.n, "This replica is behind the writer (" .. count .. " of " .. offer.n
-        .. " events). Pull first: /cdkp sync pull")
+        .. " events). Pull first: /pwb sync pull")
     Check(self.chain:HeadAt(offer.n) == offer.h, "This replica's journal differs from the writer's at event "
         .. offer.n .. ". Do not accept; ask the leader to review")
     Check(count == offer.n, "The writer recorded more events since this offer; ask them to offer it again")
@@ -157,7 +157,7 @@ function Sync.handlers.hoffer(self, sender, m)
     self.incomingOffer = {id = m.id, from = sender, n = m.n, h = m.h, expires = m.e, reason = reason, at = now}
     self:Log(sender .. " offered the ledger at event " .. m.n)
     self:Alert("info", sender .. " offers to hand the ledger over to you at event " .. m.n .. " (" .. reason
-        .. "). Review it with /cdkp sync handover, then accept or decline.")
+        .. "). Review it with /pwb sync handover, then accept or decline.")
     self:Changed()
 end
 

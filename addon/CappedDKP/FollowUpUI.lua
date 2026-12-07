@@ -85,7 +85,7 @@ function UI.New(ledger, status, report, command, form, openHistory, currentSync)
                     function() command("raidstart") end)
             else
                 push(result, "No guild records on this PC",
-                    "Raiders need none. Officers copy them with /cdkp sync follow| and the recorder's full name.", nil)
+                    "Raiders need none. Officers copy them with /pwb sync follow| and the recorder's full name.", nil)
             end
         end
         local sync = not ledger.practice and currentSync and currentSync()

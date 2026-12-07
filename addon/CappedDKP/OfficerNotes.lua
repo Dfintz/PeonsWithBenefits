@@ -221,7 +221,7 @@ function OfficerNotes.Preview(ledger, client)
         if #blockers > 0 then
             lines[#lines + 1] = "Apply blocked: " .. table.concat(blockers, "; ") .. "."
         else
-            lines[#lines + 1] = "To write up to " .. OfficerNotes.RUN_LIMIT .. " of them: /cdkp notes|apply|" .. plan.code
+            lines[#lines + 1] = "To write up to " .. OfficerNotes.RUN_LIMIT .. " of them: /pwb notes|apply|" .. plan.code
         end
     end
     return table.concat(lines, "\n")
@@ -230,7 +230,7 @@ end
 function OfficerNotes.Apply(ledger, code, canWrite, client)
     client = client or addon.Client
     addon.Check(type(code) == "string" and code:match("^%x+$") and #code == 8,
-        "Syntax: notes|apply|CODE (the code shown by /cdkp notes)")
+        "Syntax: notes|apply|CODE (the code shown by /pwb notes)")
     addon.Check(canWrite ~= false, "Officer-note writes are disabled until the client checks pass; see diagnostics")
     addon.Check(ledger and (pcall(addon.Rules.RequireRole, ledger.state, ledger.actor, "officers")
         or pcall(addon.Rules.RequireRole, ledger.state, ledger.actor, "leader")),
@@ -238,7 +238,7 @@ function OfficerNotes.Apply(ledger, code, canWrite, client)
     local access, snapshot, plan = gather(ledger, client)
     addon.Check(access.canEdit, "This character cannot edit officer notes")
     addon.Check(snapshot.fresh, "Roster not fresh; wait a few seconds, preview again and use the new code")
-    addon.Check(plan.code == code:lower(), "The notes changed since that preview; run /cdkp notes again")
+    addon.Check(plan.code == code:lower(), "The notes changed since that preview; run /pwb notes again")
     addon.Check(#plan.updates > 0, "Nothing to update")
     local written, changed, failed = {}, {}, {}
     for position = 1, math.min(#plan.updates, OfficerNotes.RUN_LIMIT) do
@@ -258,7 +258,7 @@ function OfficerNotes.Apply(ledger, code, canWrite, client)
     if #failed > 0 then lines[#lines + 1] = "Write failed: " .. table.concat(failed, "; ") end
     local remaining = #plan.updates - #written - #changed - #failed
     if remaining > 0 then lines[#lines + 1] = remaining .. " more after this run's limit of " .. OfficerNotes.RUN_LIMIT .. "." end
-    lines[#lines + 1] = "The game confirms nothing here; run /cdkp notes after the roster refreshes to check the result."
+    lines[#lines + 1] = "The game confirms nothing here; run /pwb notes after the roster refreshes to check the result."
     return table.concat(lines, "\n")
 end
 
