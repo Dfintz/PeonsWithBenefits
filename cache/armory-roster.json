@@ -250,7 +250,7 @@
     },
     {
       "class": "Mage",
-      "level": 49,
+      "level": 50,
       "name": "Eerikki Winterborn",
       "rank": "Break Room",
       "spec": "Frost",
@@ -295,7 +295,7 @@
     },
     {
       "class": "Hunter",
-      "level": 58,
+      "level": 59,
       "name": "Fintzgar Trapstampler",
       "rank": "Benefits Admin",
       "spec": "Beast Mastery",
@@ -668,7 +668,7 @@
     },
     {
       "class": "Druid",
-      "level": 59,
+      "level": 60,
       "name": "No Fears",
       "rank": "Break Room",
       "signupRole": "Healer",
@@ -1049,7 +1049,7 @@
     },
     {
       "class": "Rogue",
-      "level": 45,
+      "level": 46,
       "name": "Wheres Thetank",
       "rank": "Fresh Peon",
       "spec": "Subtlety",
@@ -1111,6 +1111,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zombie-git"
     }
   ],
-  "retrievedAt": "2026-12-07T08:33:14Z",
+  "retrievedAt": "2026-12-07T11:34:13Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
