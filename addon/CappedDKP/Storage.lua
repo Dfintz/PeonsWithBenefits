@@ -64,4 +64,18 @@ function Storage.Unpack(database)
     return result
 end
 
+-- A journal in a format this version can't read that never recorded anything. Only this case may be replaced
+-- (by the Guild Master, after confirming); any journal with entries or extra fields stays preserved as it is.
+function Storage.EmptyUnsupported(database)
+    if type(database) ~= "table" then return false end
+    local version = database.version
+    if type(version) ~= "number" or version < 1 or version ~= math.floor(version)
+        or version == addon.Ledger.VERSION or version == addon.Ledger.PACKED_VERSION then return false end
+    if type(database.events) ~= "table" or next(database.events) ~= nil then return false end
+    for key in pairs(database) do
+        if key ~= "version" and key ~= "events" then return false end
+    end
+    return true
+end
+
 addon.Storage = Storage

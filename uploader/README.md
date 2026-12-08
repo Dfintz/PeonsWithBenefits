@@ -1,6 +1,6 @@
-# PwB Loot officer uploader 0.1.60
+# PwB Loot officer uploader 0.1.61
 
-Use the ZIP and matching SHA-256 manifest from the **uploader-v0.1.60**
+Use the ZIP and matching SHA-256 manifest from the **uploader-v0.1.61**
 GitHub release. The Windows uploader replays the addon's rules locally. It
 does not change game files. Keep a separate uploader data folder for each
 guild. Update recording officers before the next weekly reset.
@@ -8,7 +8,7 @@ guild. Update recording officers before the next weekly reset.
 In game, the addon's only command is `/pwb`; the old `/cdkp` alias has been
 removed, so type `/pwb` wherever an older step names `/cdkp`.
 
-**Breaking change since 0.1.57:** use this uploader with addon 0.1.60. Old ledgers and
+**Breaking change since 0.1.57:** use this uploader with addon 0.1.61. Old ledgers and
 0.1.53–0.1.56 officer clients are refused; all participating officers must
 update. Updating does not migrate an old ledger. Keep a verified backup.
 Counts-only Council publishes attendance and loot, not zero balances; a

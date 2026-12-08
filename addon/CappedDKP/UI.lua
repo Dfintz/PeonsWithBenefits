@@ -10,6 +10,7 @@ local pendingEncounters = {}
 local toggleMinimapButton,setMinimapVisible
 local refreshHome, homeSignature, lastHomeSignature
 local refreshPresentation,refreshSupport
+local journalChecksPassed, pendingGuildSetup, clearDialog
 
 local lastError
 
@@ -100,6 +101,66 @@ local function resetContext()
     if input then input:SetText("") end
 end
 
+-- Only the replay refused this PC's journal: every other client check passed and the character is known.
+local function clearableJournal()
+    return not ledger and journalChecksPassed == true and clientStatus ~= nil and clientStatus.actor ~= nil
+        and addon.Guilds.ClearableOldJournal() == true
+end
+
+local function showClearDialog()
+    if not clearDialog then
+        clearDialog = CreateFrame("Frame", "CappedDKPClearJournal", UIParent, "BackdropTemplate")
+        clearDialog:Hide(); clearDialog:SetSize(520, 270); clearDialog:SetPoint("CENTER")
+        clearDialog:SetClampedToScreen(true); clearDialog:SetFrameStrata("FULLSCREEN_DIALOG")
+        clearDialog:EnableMouse(true)
+        clearDialog:SetBackdrop({bgFile="Interface\\DialogFrame\\UI-DialogBox-Background",
+            edgeFile="Interface\\DialogFrame\\UI-DialogBox-Border",edgeSize=32})
+        addon.SolidWindow(clearDialog, "FULLSCREEN_DIALOG")
+        if type(UISpecialFrames) == "table" then UISpecialFrames[#UISpecialFrames + 1] = "CappedDKPClearJournal" end
+        local close = CreateFrame("Button", nil, clearDialog, "UIPanelCloseButton")
+        close:SetPoint("TOPRIGHT", -5, -5)
+        clearDialog.title = clearDialog:CreateFontString(nil, "OVERLAY", addon.Font("NormalLarge"))
+        clearDialog.title:SetPoint("TOPLEFT", 25, -25)
+        clearDialog.body = clearDialog:CreateFontString(nil, "OVERLAY", addon.Font("Highlight"))
+        clearDialog.body:SetPoint("TOPLEFT", 25, -58); clearDialog.body:SetWidth(470)
+        clearDialog.body:SetJustifyH("LEFT")
+        clearDialog.confirm = CreateFrame("Button", nil, clearDialog, "UIPanelButtonTemplate")
+        clearDialog.confirm:SetSize(200, 27); clearDialog.confirm:SetPoint("BOTTOMLEFT", 25, 22)
+        clearDialog.confirm:SetText("Clear and reload")
+        clearDialog.cancel = CreateFrame("Button", nil, clearDialog, "UIPanelButtonTemplate")
+        clearDialog.cancel:SetSize(110, 27); clearDialog.cancel:SetPoint("BOTTOMLEFT", 240, 22)
+        clearDialog.cancel:SetText("Cancel")
+        clearDialog.cancel:SetScript("OnClick", function() clearDialog:Hide() end)
+        clearDialog.confirm:SetScript("OnClick", function()
+            local ok, reason = pcall(function()
+                addon.Check(clearableJournal(), "Clearing is no longer offered; nothing was changed")
+                addon.Guilds.ClearOldJournal()
+                CappedDKP_UI.openGuildSetup = true
+            end)
+            clearDialog:Hide()
+            if not ok then
+                report("ERROR: " .. tostring(reason)); display("ERROR: " .. tostring(reason))
+                return
+            end
+            report("Empty old journal cleared. Reloading the interface to open Guild Setup.")
+            if type(ReloadUI) ~= "function" or not pcall(ReloadUI) then
+                report("Journal cleared. Type /reload to finish and open Guild Setup.")
+            end
+        end)
+        -- Hooked last: a later SetScript would drop the dimmer's OnShow/OnHide hooks.
+        addon.Dimmed(clearDialog)
+    end
+    local label, age = addon.Guilds.ClearJournalWords()
+    clearDialog.title:SetText(label)
+    clearDialog.body:SetText("This PC holds an empty journal saved by " .. age .. " PwB Loot (format "
+        .. tostring(CappedDKP_DB.version) .. ", no entries). This version can't read it.\n\n"
+        .. "Clearing replaces it with an empty journal in the current format, so you can set up the guild. "
+        .. "Window settings, the guild list and sync settings are kept.\n\n"
+        .. "The interface then reloads and Guild Setup opens.")
+    clearDialog:Show()
+    if type(clearDialog.Raise) == "function" then clearDialog:Raise() end
+end
+
 local function run(command)
     syncPendingEncounters()
     if command=="setup" then
@@ -118,6 +179,16 @@ local function run(command)
         end)
         if not ok then report("ERROR: "..tostring(reason)); display("ERROR: "..tostring(reason)) end
         return ok
+    end
+    if command=="clearjournal" then
+        if not clearableJournal() then
+            local reason="ERROR: Clearing is only offered to the Guild Master, for an empty journal this version "
+                .."can't read; nothing was changed"
+            report(reason); display(reason)
+            return false
+        end
+        showClearDialog()
+        return true
     end
     if command == "encounters" then
         if #pendingEncounters == 0 then display("No unconfirmed known ENCOUNTER_END events. Manual /pwb boss remains available."); return end
@@ -1558,6 +1629,11 @@ local function nowState(context)
     if ledger and ledger.guildLock and not ledger.practice then
         return ledger.guildLock, "Guild records", function() run("guild") end
     end
+    if clearableJournal() then
+        local label, age = addon.Guilds.ClearJournalWords()
+        return "This PC has an empty journal from " .. age .. " PwB Loot. As Guild Master you can clear it and set up"
+            .. " the guild.", label, function() run("clearjournal") end
+    end
     if not ledger or not canWrite then
         return "Read-only: writes are off.", "Why writes are off", function() run("diagnostics") end
     end
@@ -1696,6 +1772,8 @@ homeSignature = function()
         if sync and sync.store.mode == "follow" then
             parts[#parts + 1] = "follow:" .. tostring(syncNetwork.enabled) .. ":" .. tostring(sync:RecorderAway() == true)
         end
+    else
+        parts[#parts + 1] = tostring(clearableJournal())
     end
     local ok, now = pcall(addon.Client.Clock)
     if ok and type(now) == "number" and now == now then
@@ -2336,12 +2414,16 @@ end
 local function initialize()
     clientStatus = addon.Client.Inspect()
     canWrite = clientStatus.canWrite
+    journalChecksPassed = clientStatus.canWrite == true
     if not canWrite then
         disabledReason = "Writes disabled: " .. table.concat(clientStatus.issues, "; ")
         report(disabledReason)
     end
     addon.Guilds.Login(clientStatus.actor)
     addon.Preferences.Initialize(report)
+    -- Set by Clear old journal just before its reload; acted on once, then forgotten.
+    pendingGuildSetup = CappedDKP_UI.openGuildSetup == true or nil
+    CappedDKP_UI.openGuildSetup = nil
     addon.ApplyFrameStyle()
     addon.EncounterReview.Initialize(report)
     addon.WipeLog.Initialize(report)
@@ -2554,6 +2636,15 @@ frame:SetScript("OnUpdate", function(_, elapsed)
     if decayElapsed < 1 then return end
     decayElapsed = 0
     addon.Guilds.Refresh()
+    if pendingGuildSetup then
+        local master = addon.Client.IsGuildMaster()
+        if not ledger or ledger.practice or ledger.state.config or master == false then
+            pendingGuildSetup = nil
+        elseif master == true and not ledger.guildLock then
+            pendingGuildSetup = nil
+            run("setup")
+        end
+    end
     applyResetDecay()
 end)
 frame:RegisterEvent("ADDON_LOADED")

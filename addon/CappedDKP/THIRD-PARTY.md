@@ -41,6 +41,10 @@ is unchanged, and no code, library or artwork was added.
 guild-confirmed Forever paths untested. It changes text and slash registration
 only; no code, library or artwork was added.
 
+0.1.61's Guild Master action for clearing an empty unreadable journal
+(`Storage.lua`, `Guilds.lua`, `UI.lua`, `RaidStart.lua`) is original Apache-2.0
+code. No third-party code, library or artwork was added.
+
 Version 0.1.50's automatic winner announcement and commit notification wiring in
 `DistributionUI.lua` and `UI.lua` are original Apache-2.0 code. They reuse the
 addon's client boundary and resolved loot state; no third-party code, library

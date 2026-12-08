@@ -282,5 +282,32 @@ function Guilds.Show()
     return currentLock or ("Guild records: " .. Guilds.Describe())
 end
 
+-- The Guild Master may discard an empty journal this version can't read, but only on this guild's own copy: no other
+-- guild's records waiting to be claimed or set aside, and not while Test mode is on.
+function Guilds.ClearableOldJournal()
+    if damaged or not registry or not addon.Storage.EmptyUnsupported(CappedDKP_DB) then return false end
+    if registry.unclaimed or registry.aside or registry.claimAside then return false end
+    if attached and attached.practice then return false end
+    local key = addon.Client.GuildKey()
+    if not key or (registry.active ~= nil and registry.active ~= key) or registry.parked[key] ~= nil then
+        return false
+    end
+    return addon.Client.IsGuildMaster() == true
+end
+
+-- Replaces only CappedDKP_DB. The guild registry, sync state and UI settings are left exactly as they are.
+function Guilds.ClearOldJournal()
+    addon.Check(Guilds.ClearableOldJournal(),
+        "Only the Guild Master can clear an empty journal this version can't read; nothing was changed")
+    CappedDKP_DB = {version = addon.Ledger.VERSION, events = {}}
+end
+
+-- Button label and wording: an empty unreadable journal is usually older, but a downgrade leaves a newer one.
+function Guilds.ClearJournalWords()
+    local version = type(CappedDKP_DB) == "table" and CappedDKP_DB.version
+    local newer = type(version) == "number" and version > addon.Ledger.VERSION
+    return newer and "Clear empty journal" or "Clear old journal", newer and "a newer" or "an older"
+end
+
 addon.Client.OnRosterUpdate(Guilds.Refresh)
 addon.Guilds = Guilds

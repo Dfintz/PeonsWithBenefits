@@ -1,6 +1,14 @@
-# PwB Loot 0.1.60
+# PwB Loot 0.1.61
 
-0.1.60 makes `/pwb` the only command: the `/cdkp` alias has been removed, so
+0.1.61 lets the Guild Master clear an empty journal that this version can't
+read, such as one saved empty by 0.1.56 or earlier. Home, the first Raid start
+page and `/pwb clearjournal` offer **Clear old journal**; after confirmation
+it writes a fresh empty journal, reloads and opens Guild Setup. A journal with
+entries is still refused and kept; only the in-game Guild Master of the matching
+guild sees the action. If the interface does not reload, type `/reload`.
+Formats are unchanged, so 0.1.57 to 0.1.61 exchange data.
+
+0.1.60 made `/pwb` the only command: the `/cdkp` alias has been removed, so
 change any macro that still types it. The guild runs the addon on the native
 WoW: Forever client and has confirmed windows, Test mode and Settings, the setup
 wizard and Publish, loot popups reaching other players, officer sync, the member
@@ -45,8 +53,8 @@ settled after rank verification. A late kill uses its original raid-night week.
 The public page displays the guild's last published settings.
 
 **Breaking change:** old ledgers and 0.1.53–0.1.56 officer clients are refused.
-Update officers, player popups and the uploader together to **0.1.60**
-(0.1.57 to 0.1.59 can still exchange data with it). Old
+Update officers, player popups and the uploader together to **0.1.61**
+(0.1.57 to 0.1.60 can still exchange data with it). Old
 ledgers are not migrated: keep backups; do not create a replacement simply
 because you see an update warning.
 Guild records remain separate; after a guild change, use `/reload`.

@@ -40,6 +40,9 @@ function R.PageActions(ledger,page,status)
         return list
     end
     if page==1 then
+        if not s and addon.Guilds.ClearableOldJournal() then
+            return {{(addon.Guilds.ClearJournalWords()),"clearjournal"},{"Guild roster","roster"}}
+        end
         if not (s and s.config) then
             if addon.Client.IsGuildMaster()~=true or addon.MemberView:HasJoined(addon.Client.GuildKey()) then
                 return {{"Member view","sync members"},{"Guild roster","roster"}}
@@ -93,7 +96,15 @@ function R.Readiness(ledger,status)
             {text="Open Diagnostics to see why this PC can't record changes",label="Diagnostics",command="diagnostics",page=4})
     end
     local s=ledger and ledger.state
-    if not s then item(" ","Journal unavailable; database preserved unchanged"); return ready end
+    if not s then
+        if addon.Guilds.ClearableOldJournal() then
+            local label,age=addon.Guilds.ClearJournalWords()
+            item(" ","Empty journal from "..age.." version: the Guild Master can clear it")
+            ready.next={text="Clear the empty journal, then set up the guild",label=label,
+                command="clearjournal",page=1}
+        end
+        item(" ","Journal unavailable; database preserved unchanged"); return ready
+    end
     section=1
     if not s.config then
         local master=addon.Client.IsGuildMaster()
@@ -392,7 +403,8 @@ function R.New(ledger,status,network,report,run,openForm)
             end)
         elseif command=="overview" or command=="diagnostics" or command=="distribution" or command=="settings"
             or command=="settings|guild" or command=="guild" or command=="sync members" or command=="setup"
-            or command=="roster" or command=="roster|members" or command=="standings" or command=="raidcheck" then
+            or command=="roster" or command=="roster|members" or command=="standings" or command=="raidcheck"
+            or command=="clearjournal" then
             run(command)
         else
             addon.Check(status.canWrite and ledger,"Writes disabled; check diagnostics")
