@@ -58,6 +58,15 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/aurenia-syriani"
     },
     {
+      "class": "Mage",
+      "level": 37,
+      "name": "Azurewrath Lightsbane",
+      "rank": "Break Room",
+      "spec": "Frost",
+      "specChecked": 1796701175,
+      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/azurewrath-lightsbane"
+    },
+    {
       "class": "Druid",
       "level": 60,
       "name": "Bamba Forever",
@@ -86,7 +95,7 @@
     },
     {
       "class": "Warrior",
-      "level": 50,
+      "level": 51,
       "name": "Bird Ironhoof",
       "rank": "Peon Plus",
       "spec": "Protection",
@@ -295,7 +304,7 @@
     },
     {
       "class": "Hunter",
-      "level": 59,
+      "level": 60,
       "name": "Fintzgar Trapstampler",
       "rank": "Benefits Admin",
       "spec": "Beast Mastery",
@@ -385,7 +394,7 @@
     },
     {
       "class": "Priest",
-      "level": 55,
+      "level": 56,
       "name": "Integral Gramxi",
       "rank": "Break Room",
       "spec": "Holy",
@@ -442,7 +451,7 @@
     },
     {
       "class": "Hunter",
-      "level": 38,
+      "level": 39,
       "name": "Joseyybear Lovey",
       "rank": "Break Room",
       "spec": "Beast Mastery",
@@ -523,7 +532,7 @@
     },
     {
       "class": "Warlock",
-      "level": 56,
+      "level": 57,
       "name": "Lam Ram",
       "rank": "Break Room",
       "spec": "Affliction",
@@ -568,7 +577,7 @@
     },
     {
       "class": "Rogue",
-      "level": 53,
+      "level": 54,
       "name": "Lilith Pierce",
       "rank": "Break Room",
       "spec": "Combat",
@@ -636,7 +645,7 @@
     },
     {
       "class": "Shaman",
-      "level": 38,
+      "level": 39,
       "name": "Micol Jordan",
       "rank": "Break Room",
       "spec": "Elemental",
@@ -763,7 +772,7 @@
     },
     {
       "class": "Shaman",
-      "level": 33,
+      "level": 34,
       "name": "Pepis Tatis",
       "rank": "Side Hustle",
       "spec": "Enhancement",
@@ -917,7 +926,7 @@
     },
     {
       "class": "Rogue",
-      "level": 47,
+      "level": 48,
       "name": "Sukuba Sinstitched",
       "rank": "Peon Plus",
       "spec": "Subtlety",
@@ -976,7 +985,7 @@
     },
     {
       "class": "Druid",
-      "level": 37,
+      "level": 38,
       "name": "Truespoon Wildmane",
       "rank": "Peon Plus",
       "spec": "Feral",
@@ -994,7 +1003,7 @@
     },
     {
       "class": "Hunter",
-      "level": 40,
+      "level": 41,
       "name": "Turok Nergash",
       "rank": "Break Room",
       "spec": "Marksmanship",
@@ -1127,6 +1136,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zombie-git"
     }
   ],
-  "retrievedAt": "2026-12-08T00:33:54Z",
+  "retrievedAt": "2026-12-08T03:39:35Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
