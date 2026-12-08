@@ -340,7 +340,7 @@
     },
     {
       "class": "Druid",
-      "level": 30,
+      "level": 31,
       "name": "Gizu Lepwn",
       "rank": "Fresh Peon",
       "spec": "Feral",
@@ -609,7 +609,7 @@
     },
     {
       "class": "Priest",
-      "level": 27,
+      "level": 28,
       "name": "Lymster Orel",
       "rank": "Side Hustle",
       "spec": "Discipline",
@@ -675,7 +675,7 @@
     },
     {
       "class": "Warrior",
-      "level": 44,
+      "level": 45,
       "name": "Morgruul Strife",
       "rank": "Peon Plus",
       "spec": "Fury",
@@ -877,6 +877,15 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/scurrius-theratking"
     },
     {
+      "class": "Warlock",
+      "level": 60,
+      "name": "Sir Dailysmoker",
+      "rank": "Break Room",
+      "spec": "Affliction",
+      "specChecked": 1796734462,
+      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/sir-dailysmoker"
+    },
+    {
       "class": "Priest",
       "level": 22,
       "name": "Sir Montana",
@@ -908,7 +917,7 @@
     },
     {
       "class": "Priest",
-      "level": 38,
+      "level": 39,
       "name": "Soinier Allied",
       "rank": "Break Room",
       "spec": "Discipline",
@@ -1056,7 +1065,7 @@
     },
     {
       "class": "Priest",
-      "level": 49,
+      "level": 50,
       "name": "Vicar Abracadaver",
       "rank": "Break Room",
       "spec": "Shadow",
@@ -1134,8 +1143,15 @@
       "spec": "Combat",
       "specChecked": 1796712336,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zombie-git"
+    },
+    {
+      "class": "Hunter",
+      "level": 13,
+      "name": "Zooka Windwalker",
+      "rank": "Side Hustle",
+      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-08T09:54:08Z",
+  "retrievedAt": "2026-12-08T12:54:22Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
