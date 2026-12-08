@@ -20,7 +20,7 @@
     },
     {
       "class": "Warrior",
-      "level": 54,
+      "level": 55,
       "name": "Ancient Spawn",
       "rank": "Break Room",
       "spec": "Fury",
@@ -113,7 +113,7 @@
     },
     {
       "class": "Priest",
-      "level": 39,
+      "level": 40,
       "name": "Blairy Witch",
       "rank": "Break Room",
       "spec": "Shadow",
@@ -330,6 +330,15 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/garth-mar%C3%A9nghi"
     },
     {
+      "class": "Priest",
+      "level": 60,
+      "name": "Gillio Psyclone",
+      "rank": "Break Room",
+      "spec": "Shadow",
+      "specChecked": 1796757132,
+      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/gillio-psyclone"
+    },
+    {
       "class": "Druid",
       "level": 60,
       "name": "Ginko Mushimaster",
@@ -367,7 +376,7 @@
     },
     {
       "class": "Warrior",
-      "level": 49,
+      "level": 50,
       "name": "Gree Malkin",
       "rank": "Peon Plus",
       "spec": "Protection",
@@ -523,7 +532,7 @@
     },
     {
       "class": "Paladin",
-      "level": 58,
+      "level": 59,
       "name": "Kyros Hamoil",
       "rank": "Break Room",
       "spec": "Protection",
@@ -581,7 +590,7 @@
       "name": "Lilith Pierce",
       "rank": "Break Room",
       "spec": "Combat",
-      "specChecked": 1796669685,
+      "specChecked": 1796757132,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/lilith-pierce"
     },
     {
@@ -772,7 +781,7 @@
     },
     {
       "class": "Shaman",
-      "level": 34,
+      "level": 35,
       "name": "Pepis Tatis",
       "rank": "Side Hustle",
       "spec": "Enhancement",
@@ -800,7 +809,7 @@
     },
     {
       "class": "Mage",
-      "level": 33,
+      "level": 34,
       "name": "Prophet Nostradamous",
       "rank": "Peon Plus",
       "spec": "Arcane",
@@ -848,7 +857,7 @@
     },
     {
       "class": "Warlock",
-      "level": 35,
+      "level": 36,
       "name": "River Pixies",
       "rank": "Peon Plus",
       "spec": "Affliction",
@@ -1110,7 +1119,7 @@
     },
     {
       "class": "Priest",
-      "level": 57,
+      "level": 58,
       "name": "Zakalwe Priest",
       "rank": "Peon Plus",
       "spec": "Shadow",
@@ -1146,12 +1155,12 @@
     },
     {
       "class": "Hunter",
-      "level": 13,
+      "level": 14,
       "name": "Zooka Windwalker",
       "rank": "Side Hustle",
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-08T15:54:43Z",
+  "retrievedAt": "2026-12-08T19:12:12Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
