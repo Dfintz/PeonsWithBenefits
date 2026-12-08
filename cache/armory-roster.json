@@ -196,7 +196,7 @@
     },
     {
       "class": "Druid",
-      "level": 54,
+      "level": 55,
       "name": "Deadly Pastrami",
       "rank": "Peon Plus",
       "spec": "Feral",
@@ -532,7 +532,7 @@
     },
     {
       "class": "Warlock",
-      "level": 57,
+      "level": 58,
       "name": "Lam Ram",
       "rank": "Break Room",
       "spec": "Affliction",
@@ -559,7 +559,7 @@
     },
     {
       "class": "Shaman",
-      "level": 54,
+      "level": 55,
       "name": "Lex Lightcaster",
       "rank": "Break Room",
       "spec": "Enhancement",
@@ -827,7 +827,7 @@
     },
     {
       "class": "Warrior",
-      "level": 59,
+      "level": 60,
       "name": "Retail Enjoyers",
       "rank": "Peon Plus",
       "signupRole": "Tank",
@@ -926,7 +926,7 @@
     },
     {
       "class": "Warlock",
-      "level": 55,
+      "level": 56,
       "name": "Solarnoctis Lomeelen",
       "rank": "Peon Plus",
       "spec": "Demonology",
@@ -935,7 +935,7 @@
     },
     {
       "class": "Rogue",
-      "level": 48,
+      "level": 49,
       "name": "Sukuba Sinstitched",
       "rank": "Peon Plus",
       "spec": "Subtlety",
@@ -1152,6 +1152,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-08T12:54:22Z",
+  "retrievedAt": "2026-12-08T15:54:43Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
