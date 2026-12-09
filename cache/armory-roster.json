@@ -196,7 +196,7 @@
     },
     {
       "class": "Druid",
-      "level": 55,
+      "level": 56,
       "name": "Deadly Pastrami",
       "rank": "Peon Plus",
       "spec": "Feral",
@@ -367,7 +367,7 @@
     },
     {
       "class": "Warrior",
-      "level": 50,
+      "level": 51,
       "name": "Gree Malkin",
       "rank": "Peon Plus",
       "spec": "Protection",
@@ -558,7 +558,7 @@
     },
     {
       "class": "Warrior",
-      "level": 57,
+      "level": 58,
       "name": "Lena Ben",
       "rank": "Break Room",
       "spec": "Protection",
@@ -617,7 +617,7 @@
     },
     {
       "class": "Priest",
-      "level": 29,
+      "level": 30,
       "name": "Lymster Orel",
       "rank": "Side Hustle",
       "spec": "Discipline",
@@ -692,7 +692,7 @@
     },
     {
       "class": "Warrior",
-      "level": 40,
+      "level": 41,
       "name": "Mystoklin Teknoklin",
       "rank": "Break Room",
       "spec": "Arms",
@@ -780,7 +780,7 @@
     },
     {
       "class": "Shaman",
-      "level": 36,
+      "level": 37,
       "name": "Pepis Tatis",
       "rank": "Side Hustle",
       "spec": "Enhancement",
@@ -934,7 +934,7 @@
     },
     {
       "class": "Warlock",
-      "level": 58,
+      "level": 59,
       "name": "Solarnoctis Lomeelen",
       "rank": "Peon Plus",
       "spec": "Demonology",
@@ -1176,6 +1176,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/%D1%8D%D0%BA%D1%81%D0%BC%D0%B0%D1%85%D0%B8%D0%BD%D0%B0-%D1%8D%D0%BF%D1%81%D0%B8%D0%BB%D0%BE%D0%BD"
     }
   ],
-  "retrievedAt": "2026-12-09T20:28:59Z",
+  "retrievedAt": "2026-12-09T23:40:39Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
