@@ -50,7 +50,7 @@
     },
     {
       "class": "Hunter",
-      "level": 57,
+      "level": 58,
       "name": "Aurenia Syriani",
       "rank": "Break Room",
       "spec": "Beast Mastery",
@@ -205,7 +205,7 @@
     },
     {
       "class": "Priest",
-      "level": 36,
+      "level": 37,
       "name": "Detroit Ishorde",
       "rank": "Peon Plus",
       "spec": "Discipline",
@@ -223,7 +223,7 @@
     },
     {
       "class": "Warrior",
-      "level": 43,
+      "level": 44,
       "name": "Dimitron Anton",
       "rank": "Break Room",
       "spec": "Protection",
@@ -403,6 +403,14 @@
     },
     {
       "class": "Priest",
+      "level": 60,
+      "name": "Iam Deadinside",
+      "rank": "Break Room",
+      "specChecked": 1796780455,
+      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/iam-deadinside"
+    },
+    {
+      "class": "Priest",
       "level": 56,
       "name": "Integral Gramxi",
       "rank": "Break Room",
@@ -541,7 +549,7 @@
     },
     {
       "class": "Warlock",
-      "level": 58,
+      "level": 59,
       "name": "Lam Ram",
       "rank": "Break Room",
       "spec": "Affliction",
@@ -559,7 +567,7 @@
     },
     {
       "class": "Paladin",
-      "level": 30,
+      "level": 31,
       "name": "Lemons Cakes",
       "rank": "Break Room",
       "spec": "Retribution",
@@ -693,7 +701,7 @@
     },
     {
       "class": "Warrior",
-      "level": 39,
+      "level": 40,
       "name": "Mystoklin Teknoklin",
       "rank": "Break Room",
       "spec": "Arms",
@@ -781,7 +789,7 @@
     },
     {
       "class": "Shaman",
-      "level": 35,
+      "level": 36,
       "name": "Pepis Tatis",
       "rank": "Side Hustle",
       "spec": "Enhancement",
@@ -827,7 +835,7 @@
     },
     {
       "class": "Paladin",
-      "level": 41,
+      "level": 42,
       "name": "Ravenheart Sorrowlight",
       "rank": "Peon Plus",
       "spec": "Protection",
@@ -944,7 +952,7 @@
     },
     {
       "class": "Rogue",
-      "level": 49,
+      "level": 50,
       "name": "Sukuba Sinstitched",
       "rank": "Peon Plus",
       "spec": "Subtlety",
@@ -1161,6 +1169,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-08T22:24:47Z",
+  "retrievedAt": "2026-12-09T01:40:55Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
