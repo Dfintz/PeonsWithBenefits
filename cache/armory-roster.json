@@ -138,7 +138,7 @@
       "signupSeen": 1796601600,
       "signupSpec": "Holy",
       "spec": "Holy",
-      "specChecked": 1796704774,
+      "specChecked": 1796791557,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/bruce-martin"
     },
     {
@@ -775,7 +775,7 @@
       "name": "Pater Patapios",
       "rank": "Break Room",
       "spec": "Shadow",
-      "specChecked": 1796704774,
+      "specChecked": 1796791557,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/pater-patapios"
     },
     {
@@ -1169,6 +1169,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-09T01:40:55Z",
+  "retrievedAt": "2026-12-09T04:45:57Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
