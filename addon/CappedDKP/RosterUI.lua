@@ -7,7 +7,8 @@ local roleOrder = {"officers", "lootmasters", "raidleaders"}
 local roleNames = {officers = "Officers", lootmasters = "Loot Masters", raidleaders = "Raid leaders"}
 -- Every row of a page fits the list without scrolling inside it.
 local pageSize = 11
-local maxProposal = 25
+-- One reviewed batch: about a raid roster plus a few spare, still one reviewable page of lines.
+local maxProposal = 40
 local specsByClass = {
     warrior = {"Arms", "Fury", "Protection"},
     paladin = {"Holy", "Protection", "Retribution"},
@@ -23,6 +24,31 @@ local specsByClass = {
     demonhunter = {"Havoc", "Vengeance"},
     evoker = {"Devastation", "Preservation", "Augmentation"}
 }
+
+-- What can stop a chosen member from being recorded: a short flag for the review list and a sentence for the member pane.
+local problemFlag = {
+    gone = "NOT IN THE GUILD LIST", class = "CLASS UNREADABLE", spec = "NEEDS SPEC",
+    exists = "ACCOUNT EXISTS - USE ADD AS ALT", account = "NEEDS ACCOUNT ID", unknown = "UNKNOWN ACCOUNT ID"
+}
+-- What the member is missing, in the words of the "Fix first" line of the review.
+local problemNeeds = {
+    gone = "guild list", class = "class", spec = "spec", exists = "account ID", account = "account ID", unknown = "account ID"
+}
+local maxFixList = 8
+-- Lines of the review the scroll area shows without scrolling.
+local reviewLines = 15
+local problemHelp = {
+    gone = "This member is no longer in the guild list.",
+    class = "The class can't be read, so no spec can be chosen. Nothing is guessed.",
+    spec = "Choose the spec this character plays.",
+    exists = "This account ID already exists. A returning player is added as an alt of the original account.",
+    account = "Type the existing account ID this alt joins.",
+    unknown = "That account ID doesn't exist or has left. Type an active account ID exactly."
+}
+
+local function isChosen(decision)
+    return decision ~= nil and (decision.action == "new" or decision.action == "alt")
+end
 
 local function hasRole(ledger, name)
     return ledger ~= nil and pcall(addon.Rules.RequireRole, ledger.state, ledger.actor, name)
@@ -128,7 +154,7 @@ function RosterUI.BuildProposal(ledger, roster, decisions, checker, reason)
     for character, choice in pairs(decisions or {}) do
         local action = choice.action or "skip"
         if action ~= "skip" then
-            addon.Check(action == "new" or action == "alt", "Choose New, Alt-of or Skip")
+            addon.Check(action == "new" or action == "alt", "Choose Add as player, Add as alt or Skip")
             local member = observed[character]
             addon.Check(member, "Selected character is no longer in the roster")
             addon.Check(not ledger.state.characters[character], "Selected character is already registered")
@@ -140,11 +166,11 @@ function RosterUI.BuildProposal(ledger, roster, decisions, checker, reason)
             local account
             if action == "new" then
                 account = character
-                addon.Check(not ledger.state.accounts[account], "Returning players must link to the original account")
+                addon.Check(not ledger.state.accounts[account], "Returning players must be added as an alt of the original account")
             else
                 addon.Text(choice.account, "Existing shared account")
                 local target = ledger.state.accounts[choice.account]
-                addon.Check(target and not target.departed, "Alt-of must name an active existing account")
+                addon.Check(target and not target.departed, "Add as alt must name an active existing account ID")
                 account = choice.account
             end
             local entry = {
@@ -159,7 +185,7 @@ function RosterUI.BuildProposal(ledger, roster, decisions, checker, reason)
         end
     end
     table.sort(proposal, function(a, b) return a.character < b.character end)
-    addon.Check(#proposal > 0, "Choose New or Alt-of for at least one member; Skip is the default")
+    addon.Check(#proposal > 0, "Choose Add as player or Add as alt for at least one member; Skip is the default")
     addon.Check(#proposal <= maxProposal, "Review at most " .. maxProposal .. " members at a time")
     return proposal
 end
@@ -308,7 +334,7 @@ function RosterUI.Report(ledger, roster)
     if #unregistered > 0 then
         lines[#lines + 1] = ""
         lines[#lines + 1] = "Not in the ledger (" .. #unregistered .. ")"
-        lines[#lines + 1] = "  A Loot Master can add a player or link an alt. Everyone else stays off the DKP list."
+        lines[#lines + 1] = "  A Loot Master can add a player or add an alt. Everyone else stays off the DKP list."
         lines[#lines + 1] = "  Accounts, alts and specs are never guessed."
         for index, member in ipairs(unregistered) do
             if index > 25 then
@@ -324,13 +350,16 @@ end
 function RosterUI.New(ledger, status, report, openForm, openHistory)
     local self = {}
     local panel, title, summaryScroll, summaryText, search, rankFilter, pageLabel
-    local memberScroll, memberChild, detail, detailName, detailInfo, actionButton
+    local memberScroll, memberChild, detail, detailName, detailInfo
+    local skipButton, playerButton, altButton, problemLine, summaryLabel, clearButton
     local specButton, accountInput, accountHint, setUpButton, syncButton, membersTab, rolesTab
     local addByNameButton, menuButton, reviewButton, singleAddButton, singleAltButton
     local roleView, roleSelect, roleSave, typeRanks, roleRows, roleChild, memberRows
     local proposalScroll, proposalContent, proposalText, checkerInput, reasonInput, confirmButton, backButton
-    local summaryContent, reasonLabel, checkerLabel, hint, panelTitle
+    local summaryContent, reasonLabel, checkerLabel, hint, panelTitle, gateConfirm
     local view = "members"
+    -- The guild list as last read, by character name, and whether that read is fresh and complete.
+    local memberIndex, rosterUsable, proposalProblems = {}, false, 0
     local roster = {members = {}, ranks = {}, issue = "Roster has not been read"}
     local signature, selectedCharacter, rankFilterIndex, page = "", nil, 1, 1
     local decisions, roleDraft = {}, {}
@@ -366,14 +395,107 @@ function RosterUI.New(ledger, status, report, openForm, openHistory)
         result:SetScript("OnEscapePressed", function() result:ClearFocus() end)
         return result
     end
+    -- The label always names the member's current choice; every member starts as Skip.
     local function actionText(decision)
-        if not decision or not decision.action or decision.action == "skip" then return "Don't add" end
-        return decision.action == "new" and "Add new" or "Add alt"
+        local action = decision and decision.action
+        if action == "new" then return "Add as player" end
+        if action == "alt" then return "Add as alt" end
+        return "Skip"
     end
     local function getDecision(character)
         local decision = decisions[character]
         if not decision then decision = {action = "skip"}; decisions[character] = decision end
         return decision
+    end
+    -- Skip forgets the spec and account; switching between player and alt keeps the spec.
+    local function setChoice(character, action)
+        local decision = getDecision(character)
+        if action == "skip" then
+            decision.action, decision.account, decision.spec = "skip", nil, nil
+        else
+            decision.action = action
+            if action == "new" then decision.account = nil end
+        end
+    end
+    -- Everything that would stop this chosen member being recorded, as codes for problemFlag/problemHelp.
+    -- `index` is the guild list by name; a member missing from an unreadable list is not called gone.
+    local function choiceProblems(character, decision, index, isUsable)
+        local found = {}
+        local member = index[character]
+        if not member then
+            if isUsable then found[1] = "gone" end
+            return found
+        end
+        local choices = RosterUI.Specs(member.class)
+        if not choices then
+            found[#found + 1] = "class"
+        else
+            local valid = false
+            for _, value in ipairs(choices) do if value == decision.spec then valid = true; break end end
+            if not valid then found[#found + 1] = "spec" end
+        end
+        local accounts = ledger and ledger.state.accounts or {}
+        if decision.action == "new" then
+            if accounts[character] then found[#found + 1] = "exists" end
+        else
+            local account = decision.account
+            if type(account) ~= "string" or not account:find("%S") then
+                found[#found + 1] = "account"
+            elseif not accounts[account] or accounts[account].departed then
+                found[#found + 1] = "unknown"
+            end
+        end
+        return found
+    end
+    -- Counts over every chosen member, not only the visible page: what the summary and Review button show.
+    local function tally()
+        local result = {total = 0, players = 0, alts = 0, flagged = 0, needSpec = 0, needAccount = 0, other = 0}
+        for character, decision in pairs(decisions) do
+            if isChosen(decision) then
+                result.total = result.total + 1
+                if decision.action == "new" then result.players = result.players + 1
+                else result.alts = result.alts + 1 end
+                local found = choiceProblems(character, decision, memberIndex, rosterUsable)
+                if #found > 0 then
+                    result.flagged = result.flagged + 1
+                    local spec, account, other = false, false, false
+                    for _, code in ipairs(found) do
+                        if code == "spec" then spec = true
+                        elseif code == "account" or code == "unknown" then account = true
+                        else other = true end
+                    end
+                    if spec then result.needSpec = result.needSpec + 1 end
+                    if account then result.needAccount = result.needAccount + 1 end
+                    if other then result.other = result.other + 1 end
+                end
+            end
+        end
+        return result
+    end
+    local function summaryLine(counts)
+        if counts.total == 0 then return "Nothing chosen yet. Every member starts as Skip and is not added." end
+        local parts = {}
+        if counts.players > 0 then parts[#parts + 1] = counts.players .. " as player" end
+        if counts.alts > 0 then parts[#parts + 1] = counts.alts .. " as alt" end
+        local text = "Chosen: " .. table.concat(parts, ", ") .. "."
+        local problems = {}
+        if counts.needSpec > 0 then
+            problems[#problems + 1] = counts.needSpec == 1 and "1 needs a spec" or (counts.needSpec .. " need a spec")
+        end
+        if counts.needAccount > 0 then
+            problems[#problems + 1] = counts.needAccount == 1 and "1 needs an account ID"
+                or (counts.needAccount .. " need an account ID")
+        end
+        if counts.other > 0 then
+            problems[#problems + 1] = counts.other == 1 and "1 has another problem"
+                or (counts.other .. " have other problems")
+        end
+        if #problems > 0 then text = text .. " " .. table.concat(problems, ", ") .. "." end
+        text = text .. " Press Review " .. counts.total .. " to add to check them; nothing is written until you confirm."
+        if counts.total > maxProposal then
+            text = text .. " At most " .. maxProposal .. " can be reviewed at once; set some back to Skip."
+        end
+        return text
     end
     local function currentSelected()
         for _, member in ipairs(roster.members or {}) do
@@ -401,13 +523,29 @@ function RosterUI.New(ledger, status, report, openForm, openHistory)
                 or "A Loot Master adds players or links alts."
         end
     end
+    -- The one-sentence reason a chosen member can't be recorded yet, under the choice controls.
+    local function paintProblem(member, decision)
+        local text
+        if isChosen(decision) and not (ledger and ledger.state.characters[member.name]) then
+            local parts = {}
+            for _, code in ipairs(choiceProblems(member.name, decision, memberIndex, rosterUsable)) do
+                parts[#parts + 1] = problemHelp[code]
+            end
+            if #parts > 0 then text = table.concat(parts, " ") end
+        end
+        if text then problemLine:SetText("|cffff6060" .. text .. "|r"); problemLine:Show() else problemLine:Hide() end
+    end
     local function refreshDetails()
         local member = currentSelected()
+        local function hideChoice()
+            skipButton:Hide(); playerButton:Hide(); altButton:Hide(); specButton:Hide()
+            accountInput:Hide(); accountHint:Hide(); problemLine:Hide()
+        end
         if not member then
             detailName:SetText("Select a guild member")
-            detailInfo:SetText(editReason("lootmasters") or "Each member starts as Don't add. Choose Add new or Add alt only after checking the exact person.")
-            actionButton:Hide(); specButton:Hide(); accountInput:Hide(); accountHint:Hide()
-            singleAddButton:Hide(); singleAltButton:Hide(); menuButton:Hide()
+            detailInfo:SetText(editReason("lootmasters")
+                or "Every member starts as Skip and is not added. Pick a member, then choose Add as player or Add as alt only after checking the exact person.")
+            hideChoice(); menuButton:Hide()
             return
         end
         local decision = getDecision(member.name)
@@ -417,8 +555,7 @@ function RosterUI.New(ledger, status, report, openForm, openHistory)
             detailInfo:SetText("Guild rank: " .. tostring(member.rank) .. " | Class: " .. tostring(member.class or "unavailable")
                 .. "\nIn ledger: account " .. tostring(registered)
                 .. "\nAlready registered. Actions (or right-click the row) lists what you can do.")
-            actionButton:Hide(); specButton:Hide(); accountInput:Hide(); accountHint:Hide()
-            menuButton:Show()
+            hideChoice(); menuButton:Show()
             return
         end
         menuButton:Hide()
@@ -426,28 +563,28 @@ function RosterUI.New(ledger, status, report, openForm, openHistory)
         if reason then
             detailInfo:SetText("Guild rank: " .. tostring(member.rank) .. " | Class: " .. tostring(member.class or "unavailable")
                 .. "\nNot on the DKP list. " .. reason)
-            actionButton:Hide(); specButton:Hide(); accountInput:Hide(); accountHint:Hide()
-            singleAddButton:Hide(); singleAltButton:Hide()
+            hideChoice()
             return
         end
         detailInfo:SetText("Guild rank: " .. tostring(member.rank) .. " | Class: " .. tostring(member.class or "unavailable")
-            .. (decision.action == "new" and ("\nNew account ID: " .. member.name)
-                or decision.action == "alt" and "\nAdd alt uses the exact existing account ID you enter below."
-                or "\nChoose Add new or Add alt, or leave Don't add. Nothing is guessed."))
-        actionButton:SetText(actionText(decision)); actionButton:Show()
-        singleAddButton:Show(); singleAltButton:Show()
-        if decision.action == "skip" then
+            .. (decision.action == "new" and ("\nAdd as player: new account ID " .. member.name)
+                or decision.action == "alt" and "\nAdd as alt: joins the exact existing account ID you enter below."
+                or "\nSkip: not added. Choose Add as player or Add as alt. Nothing is guessed."))
+        local action = decision.action or "skip"
+        addon.MarkTab(skipButton, action == "skip")
+        addon.MarkTab(playerButton, action == "new")
+        addon.MarkTab(altButton, action == "alt")
+        skipButton:Show(); playerButton:Show(); altButton:Show()
+        if action == "skip" then
             specButton:Hide(); accountInput:Hide(); accountHint:Hide()
         else
-            local choices = RosterUI.Specs(member.class)
-            if choices then
+            if RosterUI.Specs(member.class) then
                 specButton:SetText(decision.spec and ("Spec: " .. decision.spec .. " (next)") or "Choose class spec")
-                specButton:Show()
             else
                 specButton:SetText("Class specs unavailable")
-                specButton:Show()
             end
-            if decision.action == "alt" then
+            specButton:Show()
+            if action == "alt" then
                 refreshingAccount = true
                 accountInput:SetText(decision.account or "")
                 refreshingAccount = false
@@ -456,6 +593,7 @@ function RosterUI.New(ledger, status, report, openForm, openHistory)
                 accountInput:Hide(); accountHint:Hide()
             end
         end
+        paintProblem(member, decision)
     end
     local function setRoleDraft()
         roleDraft = {}
@@ -490,12 +628,15 @@ function RosterUI.New(ledger, status, report, openForm, openHistory)
             and editable and config ~= nil
         setShown(singleAddButton, canManualAdd == true and view == "members")
         setShown(singleAltButton, canManualAdd == true and view == "members")
-        local selectedCount = 0
-        for _, decision in pairs(decisions) do
-            if decision.action == "new" or decision.action == "alt" then selectedCount = selectedCount + 1 end
-        end
-        reviewButton:SetText("Review selected (" .. selectedCount .. ")")
-        setShown(reviewButton, selectedCount > 0 and canManualAdd == true and view == "members")
+        local counts = tally()
+        local members = view == "members"
+        reviewButton:SetText("Review " .. counts.total .. " to add")
+        setShown(reviewButton, members and config ~= nil and editable and rosterUsable and counts.total > 0)
+        addon.Gate(reviewButton, counts.total > maxProposal
+            and ("Review at most " .. maxProposal .. " members at a time; set some back to Skip.") or nil)
+        setShown(clearButton, members and counts.total > 0)
+        summaryLabel:SetText(summaryLine(counts))
+        setShown(summaryLabel, members)
     end
     local function renderMemberRows()
         local list = filteredMembers()
@@ -503,6 +644,8 @@ function RosterUI.New(ledger, status, report, openForm, openHistory)
         page = math.max(1, math.min(page, pages))
         pageLabel:SetText(page .. "/" .. pages .. ", " .. #list .. " shown")
         memberChild:SetHeight(pageSize * 32)
+        local readOnly = editReason("lootmasters")
+        local dim = addon.FontObject("Disable")
         for i = 1, pageSize do
             local row = memberRows[i]
             local member = list[(page - 1) * pageSize + i]
@@ -514,17 +657,33 @@ function RosterUI.New(ledger, status, report, openForm, openHistory)
                 row.rank:SetText(tostring(member.rank))
                 row.class:SetText(tostring(member.class or "Class unavailable"))
                 local registered = ledger and ledger.state.characters[member.name]
-                -- Unregistered rows show the decision on the action button; the status column only marks
-                -- registration so it never runs under the action or Details buttons.
+                local decision = decisions[member.name]
+                local chosen = not registered and isChosen(decision)
+                local flagged = chosen and #choiceProblems(member.name, decision, memberIndex, rosterUsable) > 0
+                -- Registered members show a status; everyone else shows their current choice on one button.
                 row.status:SetText(registered and "Registered" or "")
-                row.action:SetText(registered and "Registered" or actionText(decisions[member.name]))
-                setShown(row.action,not registered and not editReason("lootmasters"))
+                row.action:SetText(actionText(decision))
+                addon.MarkTab(row.action, chosen)
+                row.action.dimmed = (not chosen) or nil
+                if not chosen and dim and type(row.action.SetNormalFontObject) == "function" then
+                    row.action:SetNormalFontObject(dim)
+                end
+                setShown(row.action, not registered and not readOnly)
+                setShown(row.flag, flagged == true)
+                addon.MarkRow(row, chosen and not flagged)
                 row:Show()
             else
-                row.member = nil; addon.SelectRow(row, false); row:Hide()
+                row.member = nil; addon.SelectRow(row, false); addon.MarkRow(row, false)
+                row.flag:Hide(); row:Hide()
             end
         end
-        refreshDetails()
+    end
+    -- Typing an account ID repaints the rows, flags and totals without rebuilding the box being typed in.
+    local function lightUpdate()
+        renderMemberRows()
+        updateBottom()
+        local member = currentSelected()
+        if member then paintProblem(member, getDecision(member.name)) end
     end
     local function renderRoleRows()
         local ranks = roster.ranks or {}
@@ -557,40 +716,98 @@ function RosterUI.New(ledger, status, report, openForm, openHistory)
     panelTitle = function(value)
         title:SetText((ledger and ledger.practice and "TEST MODE | " or "") .. value)
     end
-    local function showProposal()
-        local memberCount = 0
-        for _, choice in pairs(decisions) do
-            if choice.action == "new" or choice.action == "alt" then memberCount = memberCount + 1 end
-        end
-        addon.Check(memberCount > 0, "Choose New or Alt-of for at least one roster member")
-        addon.Check(memberCount <= maxProposal, "Review at most " .. maxProposal .. " members at a time")
-        proposalContext = {revision = ledger.contextRevision, events = #ledger.database.events, signature = signature}
-        local lines = {
-            "Roster proposal | " .. memberCount .. " member entries",
-            "Nothing has been written. Skip rows are excluded. Review each account link and spec below.",
-            "New creates an account named exactly after that character. Alt-of uses the account ID you entered.",
-            "One confirmation records one entry per member."
-        }
+    -- The chosen members as review lines, in name order, with a red flag on each one that can't be recorded yet.
+    local function renderProposal()
         local rows = {}
-        for character, choice in pairs(decisions) do
-            if choice.action == "new" or choice.action == "alt" then rows[#rows + 1] = {character = character, choice = choice} end
+        for character, decision in pairs(decisions) do
+            if isChosen(decision) then rows[#rows + 1] = {character = character, decision = decision} end
         end
         table.sort(rows, function(a, b) return a.character < b.character end)
+        local players, alts, problems, fixes = {}, {}, 0, {}
         for _, entry in ipairs(rows) do
-            local member
-            for _, candidate in ipairs(roster.members) do if candidate.name == entry.character then member = candidate; break end end
-            local account = entry.choice.action == "new" and entry.character or (entry.choice.account or "(enter account ID)")
-            lines[#lines + 1] = entry.character .. " | " .. entry.choice.action .. " | account " .. account
-                .. " | " .. tostring(entry.choice.spec or "spec required")
-                .. " | " .. tostring(member and member.rank or "rank unreadable")
+            local decision = entry.decision
+            local member = memberIndex[entry.character]
+            local text = "  " .. entry.character .. " - " .. (decision.spec or "(no spec)")
+                .. " - rank " .. tostring(member and member.rank or "unreadable")
+                .. " - " .. tostring(member and member.class or "class unreadable")
+            if decision.action == "alt" and type(decision.account) == "string" and decision.account:find("%S") then
+                text = text .. " - joins account " .. decision.account
+            end
+            local found = choiceProblems(entry.character, decision, memberIndex, rosterUsable)
+            if #found > 0 then
+                problems = problems + 1
+                local flags, needs, seen = {}, {}, {}
+                for _, code in ipairs(found) do
+                    flags[#flags + 1] = problemFlag[code]
+                    if not seen[problemNeeds[code]] then
+                        seen[problemNeeds[code]] = true
+                        needs[#needs + 1] = problemNeeds[code]
+                    end
+                end
+                text = text .. "   |cffff6060" .. table.concat(flags, ", ") .. "|r"
+                fixes[#fixes + 1] = entry.character .. " (" .. table.concat(needs, ", ") .. ")"
+            end
+            local list = decision.action == "new" and players or alts
+            list[#list + 1] = text
         end
+        local counts = {}
+        if #players > 0 then counts[#counts + 1] = #players .. " as player" end
+        if #alts > 0 then counts[#counts + 1] = #alts .. " as alt" end
+        local lines = {"Review " .. #rows .. " to add: " .. table.concat(counts, ", ")
+            .. ". Nothing is written until you confirm."}
+        if problems > 0 then
+            lines[#lines + 1] = "|cffff6060" .. problems .. (problems == 1 and " member needs" or " members need")
+                .. " attention before you can confirm. Press Back, finish them, then review again.|r"
+            -- The long list below is scrolled, so the members to fix are named here where they can't be missed.
+            local shown = {}
+            for index = 1, math.min(#fixes, maxFixList) do shown[index] = fixes[index] end
+            local more = #fixes > maxFixList and (" and " .. (#fixes - maxFixList) .. " more") or ""
+            lines[#lines + 1] = "|cffff6060Fix first: " .. table.concat(shown, ", ") .. more .. "|r"
+        end
+        local height = #rows + 1 + (problems > 0 and 2 or 0) + (#players > 0 and 2 or 0) + (#alts > 0 and 2 or 0)
+        if height > reviewLines then
+            lines[#lines + 1] = "Scroll down to read every line."
+        end
+        if #players > 0 then
+            lines[#lines + 1] = ""
+            lines[#lines + 1] = "ADD AS PLAYER (" .. #players .. ")"
+            for _, text in ipairs(players) do lines[#lines + 1] = text end
+        end
+        if #alts > 0 then
+            lines[#lines + 1] = ""
+            lines[#lines + 1] = "ADD AS ALT (" .. #alts .. ")"
+            for _, text in ipairs(alts) do lines[#lines + 1] = text end
+        end
+        proposalProblems = problems
         proposalText:SetText(table.concat(lines, "\n"))
         proposalContent:SetHeight(addon.Overview.TextHeight(proposalText:GetText(), 85, 20, 320))
+    end
+    gateConfirm = function()
+        if not confirmButton then return end
+        local reason
+        if not (proposalContext and ledger and proposalContext.revision == ledger.contextRevision
+            and proposalContext.events == #ledger.database.events) then
+            reason = "The roster or ledger changed. Press Back and review again."
+        elseif proposalProblems > 0 then
+            reason = proposalProblems .. (proposalProblems == 1 and " member still needs" or " members still need")
+                .. " attention (a spec, an account ID or the guild list). Press Back and finish them."
+        elseif not reasonInput:GetText():find("%S") then
+            reason = "Type a review note before confirming."
+        elseif ledger and addon.Policy.Active(ledger.state) and not checkerInput:GetText():find("%S") then
+            reason = "Type the independent second officer before confirming."
+        end
+        addon.Gate(confirmButton, reason)
+    end
+    local function showProposal()
+        local counts = tally()
+        addon.Check(counts.total > 0, "Choose Add as player or Add as alt for at least one member; Skip is the default")
+        addon.Check(counts.total <= maxProposal, "Review at most " .. maxProposal .. " members at a time")
+        proposalContext = {revision = ledger.contextRevision, events = #ledger.database.events, signature = signature}
         checkerInput:SetText("")
         reasonInput:SetText("")
         view = "proposal"
-        panelTitle("Review roster additions")
         self:Refresh()
+        proposalScroll:SetVerticalScroll(0)
     end
     local function writeProposal()
         addon.Check(ledger and status.canWrite, "Writes are disabled; check Diagnostics")
@@ -601,6 +818,14 @@ function RosterUI.New(ledger, status, report, openForm, openHistory)
         addon.Check(RosterUI.Usable(current), "Roster read is incomplete or stale; no members were added")
         addon.Check(RosterUI.Signature(current) == proposalContext.signature,
             "Guild roster changed during review; refresh and review the proposal again")
+        -- The review already flags these; this stops a direct click before anything is built or written.
+        local index, flagged = {}, 0
+        for _, member in ipairs(current.members) do index[member.name] = member end
+        for character, decision in pairs(decisions) do
+            if isChosen(decision) and #choiceProblems(character, decision, index, true) > 0 then flagged = flagged + 1 end
+        end
+        addon.Check(flagged == 0, flagged .. (flagged == 1 and " member still needs" or " members still need")
+            .. " attention (a spec, an account ID or the guild list); press Back and finish them. Nothing was written.")
         local checker = checkerInput:GetText():match("^%s*(.-)%s*$")
         local reason = reasonInput:GetText():match("^%s*(.-)%s*$")
         local proposal = RosterUI.BuildProposal(ledger, current, decisions, checker, reason)
@@ -618,16 +843,19 @@ function RosterUI.New(ledger, status, report, openForm, openHistory)
         committing = false
         if not ok then
             local written = #ledger.database.events - firstEvent
+            -- Entries are recorded in name order; forget exactly those so a retry can't add them twice.
+            for i = 1, math.min(written, #proposal) do decisions[proposal[i].character] = nil end
             proposalContext = nil
             view = "members"
             self:Refresh()
             error("Roster batch stopped after " .. written .. " entries. Recorded entries can't be undone; check them before you try again. " .. tostring(failure), 0)
         end
         for character, decision in pairs(decisions) do
-            if decision.action == "new" or decision.action == "alt" then decisions[character] = nil end
+            if isChosen(decision) then decisions[character] = nil end
         end
         proposalContext = nil
         view = "members"
+        proposalText:SetText("")
         report("Recorded " .. #proposal .. " roster member event(s). No balance or loot record was created.")
         self:Refresh()
     end
@@ -642,14 +870,31 @@ function RosterUI.New(ledger, status, report, openForm, openHistory)
         local nextSignature = RosterUI.Signature(current)
         if signature ~= "" and nextSignature ~= signature then proposalContext = nil end
         signature, roster = nextSignature, current
+        rosterUsable = RosterUI.Usable(roster)
+        memberIndex = {}
+        for _, member in ipairs(roster.members or {}) do
+            if type(member.name) == "string" then memberIndex[member.name] = member end
+        end
+        -- Choices for members who are now registered (or, on a complete read, gone from the guild list) can't be recorded.
+        local dropped = 0
+        for character, decision in pairs(decisions) do
+            if (ledger and ledger.state.characters[character]) or (rosterUsable and not memberIndex[character]) then
+                if isChosen(decision) then dropped = dropped + 1 end
+                decisions[character] = nil
+            end
+        end
+        if dropped > 0 then
+            report("Removed " .. dropped .. " chosen member(s) who are now registered or no longer in the guild list.")
+        end
+        if view == "proposal" and tally().total == 0 then view = "members"; proposalContext = nil end
         if not selectedCharacter then
             local unregistered = RosterUI.Unregistered(ledger, roster)
             if unregistered[1] then selectedCharacter = unregistered[1].name end
         end
         summaryText:SetText(RosterUI.Report(ledger, roster))
         summaryContent:SetHeight(addon.Overview.TextHeight(summaryText:GetText(), 85, 20, 84))
-        title:SetText((ledger and ledger.practice and "TEST MODE | " or "") .. "Guild roster")
-        local usable = RosterUI.Usable(roster)
+        panelTitle(view == "proposal" and "Review roster additions" or "Guild roster")
+        local usable = rosterUsable
         local config = ledger and ledger.state.config
         addon.MarkTab(membersTab, view == "members")
         addon.MarkTab(rolesTab, view == "roles", not (config and config.membershipPolicy)
@@ -661,12 +906,12 @@ function RosterUI.New(ledger, status, report, openForm, openHistory)
             confirmButton:Hide(); backButton:Hide()
             search:Show(); rankFilter:Show(); pageLabel:Show()
             renderMemberRows()
+            refreshDetails()
             updateBottom()
-            if not usable then reviewButton:Hide() end
             hint:SetText((not ledger or not ledger.state.config)
                 and setupHint(ledger)
                 or editReason("lootmasters") and ("Read-only. "..editReason("lootmasters"))
-                or "Search or filter the guild list. Press Add as player or Link as alt; members you don't touch are not added.")
+                or "Click a row's button to choose Add as player or Add as alt. Skipped members are not added.")
         elseif view == "roles" then
             summaryScroll:Show(); memberScroll:Hide(); detail:Hide()
             roleView:Show(); proposalScroll:Hide(); checkerInput:Hide(); reasonInput:Hide()
@@ -679,6 +924,7 @@ function RosterUI.New(ledger, status, report, openForm, openHistory)
                 or "The guild roster isn't fresh and complete, so ranks can't be ticked here. Use Type rank names instead.")
         else
             summaryScroll:Hide(); memberScroll:Hide(); detail:Hide(); roleView:Hide()
+            renderProposal()
             proposalScroll:Show(); checkerInput:Show(); reasonInput:Show()
             reasonLabel:Show()
             confirmButton:Show(); backButton:Show()
@@ -686,9 +932,12 @@ function RosterUI.New(ledger, status, report, openForm, openHistory)
             local active = ledger and addon.Policy.Active(ledger.state)
             setShown(checkerInput, active == true)
             setShown(checkerLabel, active == true)
-            hint:SetText(active and "Enter an independent registered officer and a short review note, then confirm."
-                or "Review the proposal and enter a brief note, then confirm. Skip rows remain untouched.")
+            hint:SetText(proposalProblems > 0
+                and "Some members still need attention. Press Back, finish them, then review again."
+                or active and "Enter an independent registered officer and a short review note, then confirm."
+                or "Check each line, type a short review note, then confirm. Members left as Skip are not added.")
             updateBottom()
+            gateConfirm()
         end
     end
     local function createShell()
@@ -750,44 +999,45 @@ function RosterUI.New(ledger, status, report, openForm, openHistory)
                 selectedCharacter=row.member.name; self:Refresh()
                 if mouseButton=="RightButton" then memberMenu:Show(row,selectedCharacter) end
             end) end)
-            row.name = label(row, addon.TICK_INSET, -8, 188, "")
-            row.rank = label(row, 214, -8, 128, "")
-            row.class = label(row, 345, -8, 82, "")
-            row.status = label(row, 430, -8, 66, "")
-            row.action = button(row, "Skip", 430, -3, 70, 23, function()
+            row.name = label(row, addon.TICK_INSET, -8, 170, ""); row.name:SetWordWrap(false)
+            row.rank = label(row, 198, -8, 100, ""); row.rank:SetWordWrap(false)
+            row.class = label(row, 300, -8, 92, ""); row.class:SetWordWrap(false)
+            -- Registered members show a status here; everyone else shows their current choice on this button.
+            row.status = label(row, 398, -8, 140, ""); row.status:SetWordWrap(false)
+            row.action = button(row, "Skip", 398, -3, 140, 23, function()
                 if not row.member or ledger.state.characters[row.member.name] then return end
-                local choice = getDecision(row.member.name)
-                if choice.action == "skip" then choice.action = "new"
-                elseif choice.action == "new" then choice.action = "alt"
-                else choice.action, choice.account, choice.spec = "skip", nil, nil end
+                local current = getDecision(row.member.name).action
+                setChoice(row.member.name, current == "new" and "alt" or current == "alt" and "skip" or "new")
                 selectedCharacter = row.member.name
                 self:Refresh()
             end)
-            row.select = button(row, "Details", 500, -3, 62, 23, function()
-                if row.member then selectedCharacter = row.member.name; self:Refresh() end
-            end)
-            row.select:RegisterForClicks("LeftButtonUp","RightButtonUp")
-            row.select:SetScript("OnClick",function(_,mouseButton) row:GetScript("OnClick")(row,mouseButton) end)
+            -- A chosen row that can't be recorded yet is tinted red; the member pane says why.
+            row.flag = row:CreateTexture(nil, "BORDER", nil, 3)
+            row.flag:SetAllPoints(row)
+            row.flag:SetColorTexture(0.9, 0.2, 0.2, 0.2)
+            row.flag:Hide()
             memberRows[i] = row
         end
         detail = CreateFrame("Frame", nil, panel); detail:SetSize(350, 363); detail:SetPoint("TOPLEFT", 610, -197)
         detailName = label(detail, 0, 0, 340, "", addon.Font("Normal"))
         detailInfo = label(detail, 0, -30, 340, "", addon.Font("Highlight"))
         detailInfo:SetJustifyV("TOP")
-        actionButton = button(detail, "Skip", 0, -110, 100, 24, function()
-            local member = currentSelected(); if not member then return end
-            local choice = getDecision(member.name)
-            if choice.action == "skip" then choice.action = "new"
-            elseif choice.action == "new" then choice.action = "alt"
-            else choice.action, choice.account, choice.spec = "skip", nil, nil end
+        -- One button per choice; the selected one is highlighted, so the row of buttons shows the state.
+        local function choose(action)
+            local member = currentSelected(); addon.Check(member, "Select a guild member first")
+            addon.Check(not (ledger and ledger.state.characters[member.name]), "Already registered")
+            setChoice(member.name, action)
             self:Refresh()
-        end)
+        end
+        skipButton = button(detail, "Skip", 0, -122, 70, 24, function() choose("skip") end)
+        playerButton = button(detail, "Add as player", 75, -122, 120, 24, function() choose("new") end)
+        altButton = button(detail, "Add as alt", 200, -122, 105, 24, function() choose("alt") end)
         -- Registered members get the same role-aware Actions as People; it replaces the add buttons.
-        menuButton = button(detail, "Actions", 0, -110, 100, 24, function()
+        menuButton = button(detail, "Actions", 0, -122, 100, 24, function()
             local member = currentSelected(); addon.Check(member, "Select a guild member first")
             memberMenu:Show(menuButton, member.name)
         end)
-        specButton = button(detail, "Choose class spec", 0, -145, 180, 24, function()
+        specButton = button(detail, "Choose class spec", 0, -157, 180, 24, function()
             local member = currentSelected(); addon.Check(member, "Select a guild member first")
             local choices = RosterUI.Specs(member.class)
             addon.Check(choices, "Class is unavailable or unrecognized; do not guess a spec")
@@ -797,14 +1047,19 @@ function RosterUI.New(ledger, status, report, openForm, openHistory)
             decision.spec = choices[index % #choices + 1]
             self:Refresh()
         end)
-        accountHint = label(detail, 0, -180, 340, "Type an existing account ID exactly.")
-        accountInput = edit(detail, 0, -202, 320)
+        accountHint = label(detail, 0, -192, 340, "Type an existing account ID exactly.")
+        accountInput = edit(detail, 0, -214, 320)
         accountInput:SetScript("OnTextChanged", function()
             if view == "members" and not refreshingAccount then
                 local member = currentSelected()
-                if member then getDecision(member.name).account = accountInput:GetText() end
+                if member then
+                    getDecision(member.name).account = accountInput:GetText()
+                    safe(lightUpdate)
+                end
             end
         end)
+        problemLine = label(detail, 0, -245, 340, "")
+        problemLine:SetJustifyV("TOP")
     end
     local function createRoleControls()
         roleView = CreateFrame("Frame", nil, panel); roleView:SetSize(950, 363); roleView:SetPoint("TOPLEFT", 25, -197)
@@ -847,18 +1102,25 @@ function RosterUI.New(ledger, status, report, openForm, openHistory)
         reasonLabel = label(panel, 350, 145, 600, "Review note")
         reasonInput = edit(panel, 350, 120, 600)
         hint = label(panel, 25, 90, 950, "", addon.Font("Highlight"))
+        -- Running total of the choices made so far (members view only).
+        summaryLabel = label(panel, 25, 112, 950, "", addon.Font("Highlight"))
     end
     local function createActions()
         setUpButton = button(panel, "Set up guild", 25, 25, 120, 25, function() openForm("setup") end)
         addByNameButton = button(panel, "Add by name", 155, 25, 140, 25, function() openForm("account") end)
         syncButton = button(panel, "Sync roles now", 305, 25, 130, 25, function() openForm("guildrefresh") end)
-        reviewButton = button(panel, "Review selected (0)", 585, 25, 155, 25, showProposal)
+        reviewButton = button(panel, "Review 0 to add", 585, 25, 155, 25, showProposal)
+        clearButton = button(panel, "Clear choices", 750, 25, 120, 25, function()
+            decisions = {}
+            self:Refresh()
+        end)
+        clearButton:Hide()
         -- Single adds sit in the member pane, next to the person they record.
-        singleAddButton = button(detail, "Add as player", 0, -245, 150, 25, function()
+        singleAddButton = button(detail, "Add player now", 0, -300, 150, 25, function()
             local member = currentSelected(); addon.Check(member, "Select a guild member first")
             openForm("account", {nil, member.name})
         end)
-        singleAltButton = button(detail, "Link as alt", 160, -245, 150, 25, function()
+        singleAltButton = button(detail, "Add alt now", 160, -300, 150, 25, function()
             local member = currentSelected(); addon.Check(member, "Select a guild member first")
             openForm("alt", {nil, member.name})
         end)
@@ -877,8 +1139,15 @@ function RosterUI.New(ledger, status, report, openForm, openHistory)
             openForm("rolemap", {currentRole, #selected > 0 and table.concat(selected, ",") or "-",
                 "Leader reviewed these exact guild ranks"})
         end)
-        backButton = button(panel, "Back", 25, 25, 100, 25, function() view = "members"; proposalContext = nil; self:Refresh() end)
+        backButton = button(panel, "Back", 25, 25, 100, 25, function()
+            view = "members"; proposalContext = nil; proposalText:SetText("")
+            self:Refresh()
+        end)
         confirmButton = button(panel, "Confirm additions", 140, 25, 180, 25, function() safe(writeProposal) end)
+        -- The Confirm button's reason follows what is typed in the review fields.
+        local function typed() if view == "proposal" then gateConfirm() end end
+        reasonInput:SetScript("OnTextChanged", typed)
+        checkerInput:SetScript("OnTextChanged", typed)
         checkerLabel:Hide(); checkerInput:Hide(); reasonLabel:Hide(); reasonInput:Hide()
     end
     local function subscribeUpdates()

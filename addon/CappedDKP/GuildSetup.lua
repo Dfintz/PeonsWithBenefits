@@ -70,8 +70,27 @@ local function names(text,members)
     return result
 end
 
+local LOADING="Loading guild ranks...\n\nAsked the game for the guild roster; the list fills in when it arrives. "
+    .."If it doesn't, open your guild roster, then press Refresh ranks."
+
+-- Ranks that have members, in guild order (Guild Master first) where the client reports it, else by name.
+local function rankOrder(members)
+    local indices,counts,list=C.GuildRankIndices(),{},{}
+    for _,rank in pairs(members) do
+        if not counts[rank] then counts[rank]=0; list[#list+1]=rank end
+        counts[rank]=counts[rank]+1
+    end
+    table.sort(list,function(a,b)
+        local x,y=indices[a],indices[b]
+        if x and y and x~=y then return x<y end
+        if (x==nil)~=(y==nil) then return x~=nil end
+        return a<b
+    end)
+    return list,counts
+end
+
 function W.New(ledger,status,onPublished)
-    local self,p,d={},nil,nil
+    local self,p,d,pick={},nil,nil,nil
     local pages,rankRows,head,caption,notice,scroll,review,identity,tracking,refreshRanks
     local draw
     local function guarded(fn)
@@ -121,6 +140,118 @@ function W.New(ledger,status,onPublished)
         end
         return members
     end
+    -- Guild roles picker state lives beside d, never in it: d is what the setup entry records.
+    local function freshPick()
+        local result={role="officers",roles={}}
+        for _,k in ipairs(roles) do result.roles[k]={ranks={},off={},extra={}} end
+        return result
+    end
+    local function listed(k,members)
+        local state,seen,result=pick.roles[k],{},{}
+        for name,rank in pairs(members) do
+            if state.ranks[rank] then seen[name]=true; result[#result+1]=name end
+        end
+        for _,name in ipairs(state.extra) do
+            if not seen[name] then seen[name]=true; result[#result+1]=name end
+        end
+        table.sort(result)
+        return result
+    end
+    local function chosen(k,members)
+        local result={}
+        for _,name in ipairs(listed(k,members)) do
+            if not pick.roles[k].off[name] then result[#result+1]=name end
+        end
+        return result
+    end
+    local function addNames(k,members)
+        local field=p.roles[k]
+        if field:GetText():match("^%s*$") then field:SetText(""); return end
+        addon.Check(members,"Waiting for guild ranks. Press Refresh ranks.")
+        local state=pick.roles[k]
+        for _,name in ipairs(names(field:GetText(),members)) do
+            state.off[name]=nil
+            local known=false
+            for _,extra in ipairs(state.extra) do known=known or extra==name end
+            if not known then state.extra[#state.extra+1]=name end
+        end
+        field:SetText("")
+    end
+    local function readPicker()
+        local ok,r=pcall(C.GuildRanks)
+        if not ok then return {issue=tostring(r)} end
+        if r and r.fresh and not r.issue and r.ranks[ledger.actor] then pick.roster=addon.Copy(r.ranks) end
+        return r or {}
+    end
+    local function place(frame,x,y) frame:ClearAllPoints(); frame:SetPoint("TOPLEFT",x,-y) end
+    local function checkbox(pool,n,width,onClick)
+        local box=pool[n]
+        if box then return box end
+        box=CreateFrame("CheckButton",nil,pages[4],"UICheckButtonTemplate")
+        box:SetSize(28,28)
+        box.label=box:CreateFontString(nil,"OVERLAY",addon.Font("Highlight"))
+        box.label:SetPoint("LEFT",box,"RIGHT",4,0); box.label:SetWidth(width-34); box.label:SetJustifyH("LEFT")
+        box.label:SetWordWrap(false)
+        if type(box.SetHitRectInsets)=="function" then box:SetHitRectInsets(0,-(width-34),0,0) end
+        box:SetScript("OnClick",guarded(function() onClick(box,box:GetChecked()==true) end))
+        pool[n]=box
+        return box
+    end
+    local function drawRoles()
+        local r,members=readPicker(),pick.roster
+        for _,k in ipairs(roles) do
+            local tab,field=p.roleTabs[k],p.roles[k]
+            if members then
+                tab:SetText(roleNames[k].." ("..#chosen(k,members)..")"); addon.MarkTab(tab,k==pick.role); tab:Show()
+            else tab:Hide() end
+            if members and k==pick.role then field:Show() else field:Hide() end
+        end
+        for _,box in ipairs(p.rankChecks) do box:Hide() end
+        for _,box in ipairs(p.memberChecks) do box:Hide() end
+        local parts={p.rankHead,p.addLabel,p.roleAdd,p.memberHead,p.memberEmpty}
+        for _,part in ipairs(parts) do part:Hide() end
+        if not members then
+            p.rolesStatus:SetText(r.issue and ("Guild ranks can't be read yet: "..tostring(r.issue)
+                ..". Open your guild roster, then press Refresh ranks.") or LOADING)
+            p.rolesStatus:Show()
+            return 220
+        end
+        p.rolesStatus:Hide()
+        for _,part in ipairs(parts) do if part~=p.memberEmpty then part:Show() end end
+        local state=pick.roles[pick.role]
+        local ranks,counts=rankOrder(members)
+        for n,rank in ipairs(ranks) do
+            local box=checkbox(p.rankChecks,n,214,function(b,checked)
+                local current=pick.roles[pick.role]
+                if checked then
+                    current.ranks[b.rank]=true
+                    for name,value in pairs(pick.roster) do if value==b.rank then current.off[name]=nil end end
+                else current.ranks[b.rank]=nil end
+                draw()
+            end)
+            box.rank=rank; box.label:SetText(rank.."  |cffb4b4b4("..counts[rank]..")|r")
+            box:SetChecked(state.ranks[rank]==true)
+            place(box,((n-1)%3)*218,128+math.floor((n-1)/3)*30); box:Show()
+        end
+        local y=128+math.ceil(#ranks/3)*30+8
+        place(p.addLabel,0,y+6); place(p.roles[pick.role],120,y+1); place(p.roleAdd,515,y)
+        y=y+44
+        place(p.memberHead,0,y); y=y+24
+        local people=listed(pick.role,members)
+        for n,name in ipairs(people) do
+            local box=checkbox(p.memberChecks,n,323,function(b,checked)
+                pick.roles[pick.role].off[b.character]=(not checked) or nil
+                draw()
+            end)
+            local rank=members[name]
+            local note=not rank and "not in guild roster" or state.ranks[rank] and rank or (rank.."  (added)")
+            box.character=name; box.label:SetText(name.."  |cffb4b4b4"..note.."|r"); addon.PaintName(box.label,name)
+            box:SetChecked(not state.off[name])
+            place(box,((n-1)%2)*327,y+math.floor((n-1)/2)*30); box:Show()
+        end
+        if #people==0 then place(p.memberEmpty,0,y+4); p.memberEmpty:Show() end
+        return y+math.max(1,math.ceil(#people/2))*30+6
+    end
     local function reviewLines()
         local lines={C.GuildLabel() or "Guild",d.guildKey.."   |   Guild Master: "..ledger.actor,
             "\nRANK MAPPINGS"}
@@ -147,7 +278,24 @@ function W.New(ledger,status,onPublished)
             end
         elseif p.step==4 then
             local members=checkRanks()
-            for _,k in ipairs(roles) do d[k]=names(p.roles[k]:GetText(),members) end
+            pick.roster=addon.Copy(members)
+            for _,k in ipairs(roles) do
+                local ok,why=pcall(addNames,k,members)
+                if not ok then pick.role=k; draw(); error(why,0) end
+            end
+            for _,k in ipairs(roles) do
+                local state,ok,why=pick.roles[k],true,nil
+                for _,name in ipairs(state.extra) do
+                    if ok and not state.off[name] and not members[name] then
+                        ok,why=false,"Role name not found in the current roster: "..name
+                    end
+                end
+                d[k]=chosen(k,members)
+                if ok and #d[k]==0 then
+                    ok,why=false,"Assign at least one current guild member to each role. "..roleNames[k].." has none."
+                end
+                if not ok then pick.role=k; draw(); error(why,0) end
+            end
         elseif p.step==5 then
             local members=checkRanks()
             for _,k in ipairs(roles) do for _,name in ipairs(d[k]) do
@@ -207,6 +355,8 @@ function W.New(ledger,status,onPublished)
                 else row:Hide() end
             end
             height=y+4
+        elseif i==4 then
+            height=drawRoles()
         elseif i==5 then
             local text=reviewLines(); review:SetText(text)
             height=60+math.max(review.GetStringHeight and review:GetStringHeight() or 0,
@@ -250,11 +400,35 @@ function W.New(ledger,status,onPublished)
             else row.toggle=button(row,410,0,110,"",function() d.options[key]=not d.options[key]; draw() end) end
             p.values[k]=row
         end
-        label(pages[4],"Highlight",0,0,650,"Assign at least one member per role. Use exact guild character names, separated by commas. The same person may hold several roles. These permissions belong to the addon.")
+        label(pages[4],"Highlight",0,0,650,"Tick ranks to list their members, untick anyone who shouldn't have the role, or add a name. "
+            .."Setup saves the names as listed; later rank changes don't alter them. One person may hold several roles. "
+            .."These are addon permissions only.")
+        p.roleTabs,p.rankChecks,p.memberChecks={},{},{}
         for n,k in ipairs(roles) do
-            label(pages[4],"Normal",0,60+(n-1)*57,180,roleNames[k])
-            p.roles[k]=input(pages[4],165,55+(n-1)*57,440,2048)
+            local role=k
+            p.roleTabs[k]=button(pages[4],(n-1)*170,62,160,roleNames[k],function()
+                if role~=pick.role then addNames(pick.role,pick.roster); pick.role=role end
+                draw()
+            end)
+            local field=input(pages[4],120,0,380,2048)
+            field:SetScript("OnEnterPressed",guarded(function()
+                addNames(role,pick.roster); field:ClearFocus(); draw()
+            end))
+            p.roles[k]=field
         end
+        p.refreshRoles=button(pages[4],515,62,145,"Refresh ranks",function() draw() end)
+        p.rolesStatus=label(pages[4],"Highlight",0,106,650)
+        p.rankHead=label(pages[4],"Normal",0,106,650,"Ranks: tick one to list its current members")
+        p.addLabel=label(pages[4],"Normal",0,0,115,"Add a name")
+        p.roleAdd=button(pages[4],515,0,145,"Add",function() addNames(pick.role,pick.roster); draw() end)
+        p.memberHead=label(pages[4],"Normal",0,0,650,"People with this role: untick anyone to leave them out")
+        p.memberEmpty=label(pages[4],"Highlight",0,0,650,"No one yet. Tick a rank or add a name.")
+        C.OnRosterUpdate(function()
+            if not (d and p:IsShown() and p.step==4) then return end
+            local had,text=pick.roster~=nil,notice:GetText()
+            draw()
+            if had then notice:SetText(text) end
+        end)
         label(pages[5],"Normal",0,0,640,"Publish saves this setup once and tries to announce your recorder to the guild. If messaging is unavailable, retry the notice from Member view.")
         review=label(pages[5],"Highlight",0,43,630)
         notice=label(p,"Highlight",30,430,690)
@@ -276,6 +450,7 @@ function W.New(ledger,status,onPublished)
         if not d then
             d={leader=ledger.actor,guildKey=key,rankMappings={}}
             selectMethod("council",false)
+            pick=freshPick()
             for _,k in ipairs(roles) do p.roles[k]:SetText("") end
             p.step=1; pcall(readRanks)
         end

@@ -101,10 +101,30 @@ local function resetContext()
     if input then input:SetText("") end
 end
 
--- Only the replay refused this PC's journal: every other client check passed and the character is known.
+-- Only the replay refused this PC's journal: every other client check passed and the character is known. Otherwise
+-- false and what is missing.
 local function clearableJournal()
-    return not ledger and journalChecksPassed == true and clientStatus ~= nil and clientStatus.actor ~= nil
-        and addon.Guilds.ClearableOldJournal() == true
+    if ledger then return false, "the journal on this PC can be read" end
+    if journalChecksPassed ~= true or clientStatus == nil or clientStatus.actor == nil then
+        return false, "other startup checks failed; see Diagnostics"
+    end
+    return addon.Guilds.ClearableOldJournal()
+end
+
+local REPLAY_FAILED = "Journal replay failed; database preserved unchanged"
+local RELOAD_TO_FINISH = "Journal cleared; type /reload to finish"
+local RELOAD_TEXT = "Type /reload in chat to finish; Guild Setup opens after the reload."
+
+-- The cleared journal is only in memory until the game saves it at /reload or logout. Forever blocks an addon's own
+-- ReloadUI call (the protected Reload()) without a Lua error, so the player types /reload instead.
+local function journalCleared()
+    for index, issue in ipairs(clientStatus and clientStatus.issues or {}) do
+        if issue == REPLAY_FAILED then clientStatus.issues[index] = RELOAD_TO_FINISH end
+    end
+    local text = "Empty old journal cleared. " .. RELOAD_TEXT
+    report(text); display(text)
+    if refreshHome then pcall(refreshHome) end
+    if raidStart then pcall(raidStart.Refresh, raidStart) end
 end
 
 local function showClearDialog()
@@ -126,14 +146,15 @@ local function showClearDialog()
         clearDialog.body:SetJustifyH("LEFT")
         clearDialog.confirm = CreateFrame("Button", nil, clearDialog, "UIPanelButtonTemplate")
         clearDialog.confirm:SetSize(200, 27); clearDialog.confirm:SetPoint("BOTTOMLEFT", 25, 22)
-        clearDialog.confirm:SetText("Clear and reload")
+        clearDialog.confirm:SetText("Clear journal")
         clearDialog.cancel = CreateFrame("Button", nil, clearDialog, "UIPanelButtonTemplate")
         clearDialog.cancel:SetSize(110, 27); clearDialog.cancel:SetPoint("BOTTOMLEFT", 240, 22)
         clearDialog.cancel:SetText("Cancel")
         clearDialog.cancel:SetScript("OnClick", function() clearDialog:Hide() end)
         clearDialog.confirm:SetScript("OnClick", function()
             local ok, reason = pcall(function()
-                addon.Check(clearableJournal(), "Clearing is no longer offered; nothing was changed")
+                local clearable, why = clearableJournal()
+                addon.Check(clearable, "Clearing is no longer offered (" .. tostring(why) .. "); nothing was changed")
                 addon.Guilds.ClearOldJournal()
                 CappedDKP_UI.openGuildSetup = true
             end)
@@ -142,10 +163,7 @@ local function showClearDialog()
                 report("ERROR: " .. tostring(reason)); display("ERROR: " .. tostring(reason))
                 return
             end
-            report("Empty old journal cleared. Reloading the interface to open Guild Setup.")
-            if type(ReloadUI) ~= "function" or not pcall(ReloadUI) then
-                report("Journal cleared. Type /reload to finish and open Guild Setup.")
-            end
+            journalCleared()
         end)
         -- Hooked last: a later SetScript would drop the dimmer's OnShow/OnHide hooks.
         addon.Dimmed(clearDialog)
@@ -156,7 +174,7 @@ local function showClearDialog()
         .. tostring(CappedDKP_DB.version) .. ", no entries). This version can't read it.\n\n"
         .. "Clearing replaces it with an empty journal in the current format, so you can set up the guild. "
         .. "Window settings, the guild list and sync settings are kept.\n\n"
-        .. "The interface then reloads and Guild Setup opens.")
+        .. "Then type /reload in chat: the game saves the cleared journal and Guild Setup opens.")
     clearDialog:Show()
     if type(clearDialog.Raise) == "function" then clearDialog:Raise() end
 end
@@ -181,9 +199,15 @@ local function run(command)
         return ok
     end
     if command=="clearjournal" then
-        if not clearableJournal() then
+        if not ledger and addon.Guilds.ReloadPending() then
+            local text="Journal already cleared. "..RELOAD_TEXT
+            report(text); display(text)
+            return true
+        end
+        local clearable,why=clearableJournal()
+        if not clearable then
             local reason="ERROR: Clearing is only offered to the Guild Master, for an empty journal this version "
-                .."can't read; nothing was changed"
+                .."can't read; nothing was changed ("..tostring(why)..")"
             report(reason); display(reason)
             return false
         end
@@ -1629,6 +1653,9 @@ local function nowState(context)
     if ledger and ledger.guildLock and not ledger.practice then
         return ledger.guildLock, "Guild records", function() run("guild") end
     end
+    if not ledger and addon.Guilds.ReloadPending() then
+        return "Journal cleared. " .. RELOAD_TEXT, nil
+    end
     if clearableJournal() then
         local label, age = addon.Guilds.ClearJournalWords()
         return "This PC has an empty journal from " .. age .. " PwB Loot. As Guild Master you can clear it and set up"
@@ -1774,6 +1801,7 @@ homeSignature = function()
         end
     else
         parts[#parts + 1] = tostring(clearableJournal())
+        parts[#parts + 1] = tostring(addon.Guilds.ReloadPending())
     end
     local ok, now = pcall(addon.Client.Clock)
     if ok and type(now) == "number" and now == now then
@@ -2468,7 +2496,7 @@ local function initialize()
             syncNetwork = addon.SyncUI.New(ledger, clientStatus, report)
         else
             canWrite, clientStatus.canWrite = false, false
-            clientStatus.issues[#clientStatus.issues + 1] = "Journal replay failed; database preserved unchanged"
+            clientStatus.issues[#clientStatus.issues + 1] = REPLAY_FAILED
             report("ERROR replaying database (preserved unchanged): " .. tostring(result))
         end
         network = addon.ParticipationUI.New(ledger,clientStatus,report)
@@ -2675,8 +2703,17 @@ frame:SetScript("OnEvent", function(_, event, ...)
         addon.Client.RosterUpdated()
         -- The Guild Master check waits for the guild roster, so a fresh client re-reads it here.
         if ledger and not ledger.state.config and refreshHome then pcall(refreshHome) end
+        -- An unreadable journal's clear also waits for the rank, so Home and Raid start re-read it.
+        if not ledger then
+            if refreshHome then pcall(refreshHome) end
+            if raidStart then pcall(raidStart.Refresh, raidStart) end
+        end
     elseif event == "INITIAL_CLUBS_LOADED" or event == "PLAYER_GUILD_UPDATE" then
         addon.Guilds.Refresh()
+        if not ledger then
+            if refreshHome then pcall(refreshHome) end
+            if raidStart then pcall(raidStart.Refresh, raidStart) end
+        end
     elseif event == "ENCOUNTER_END" then
         local id,name,difficulty,groupSize,success=...
         local values={id,name,difficulty,groupSize,success}

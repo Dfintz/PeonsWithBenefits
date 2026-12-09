@@ -420,9 +420,8 @@ def login_of(item):
     return login if isinstance(login, str) and LOGIN.fullmatch(login) else None
 
 
-def gate_commit(git, github, sha, branch):
-    """Require that sha is the merge of exactly one pull request into branch, approved per officers.json."""
-    required, officers = officers_at(git, git.first_parent(sha))
+def merged_pull(github, sha, branch):
+    """The one merged pull request behind sha on branch: (number, author login, head commit)."""
     pulls = [pull for pull in github.paginate(f"commits/{sha}/pulls")
              if isinstance(pull, dict) and pull.get("merge_commit_sha") == sha and pull.get("merged_at")
              and isinstance(pull.get("base"), dict) and pull["base"].get("ref") == branch]
@@ -436,6 +435,11 @@ def gate_commit(git, github, sha, branch):
     if isinstance(number, bool) or not isinstance(number, int) or author is None \
             or not isinstance(head, str) or not gh.SHA_PATTERN.fullmatch(head):
         raise RemoteError("GitHub returned a pull request without a number, author or head commit")
+    return number, author, head
+
+
+def final_reviews(github, number):
+    """Each reviewer's latest decisive review, refusing a pull request merged over requested changes."""
     latest = {}
     for review in github.paginate(f"pulls/{number}/reviews"):
         login = login_of(review)
@@ -445,6 +449,25 @@ def gate_commit(git, github, sha, branch):
     if blocking:
         raise IntegrityError(f"Pull request #{number} was merged while {', '.join(blocking)} still requested "
                              "changes; nothing was published")
+    return latest
+
+
+def gate_merge(github, sha, branch):
+    """The Guild Master policy's check: sha must be the merge of one pull request that nobody blocked.
+
+    No GitHub approval is required and no officer list is read; the Guild Master's explicit review of the
+    resulting public batch replaces it, and the caller records who gave it.
+    """
+    number, author, _ = merged_pull(github, sha, branch)
+    final_reviews(github, number)
+    return number, author
+
+
+def gate_commit(git, github, sha, branch):
+    """Require that sha is the merge of exactly one pull request into branch, approved per officers.json."""
+    required, officers = officers_at(git, git.first_parent(sha))
+    number, author, head = merged_pull(github, sha, branch)
+    latest = final_reviews(github, number)
     approvers = sorted(login for key, (login, state, commit) in latest.items()
                        if state == "APPROVED" and key in officers and key != author.lower() and commit == head)
     if len(approvers) < required:

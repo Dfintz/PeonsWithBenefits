@@ -1,12 +1,23 @@
-# PwB Loot 0.1.61
+# PwB Loot 0.1.62
 
-0.1.61 lets the Guild Master clear an empty journal that this version can't
+0.1.62 changes three things in game. The **Guild roster** gives every
+unregistered member one button that steps through **Skip**, **Add as player**
+and **Add as alt**; chosen rows are highlighted, and **Review N to add** checks
+the whole batch (a missing spec or alt target is flagged) before **Confirm
+additions** records it. **Guild Setup** step 4 picks Officers, Raid leaders and
+Loot Masters by guild rank: tick a rank, untick anyone it should not include,
+add extra names if needed; the setup still records explicit character names.
+**Clear old journal** now ends by asking you to type `/reload`: 0.1.61 cleared
+the journal only in memory, so the real client never saved it; the guild has
+confirmed the `/reload` finish in game. The roster review and the rank picker
+have not yet been tried in the native client. Formats are unchanged, so 0.1.57
+to 0.1.62 exchange data.
+
+0.1.61 let the Guild Master clear an empty journal that this version can't
 read, such as one saved empty by 0.1.56 or earlier. Home, the first Raid start
-page and `/pwb clearjournal` offer **Clear old journal**; after confirmation
-it writes a fresh empty journal, reloads and opens Guild Setup. A journal with
+page and `/pwb clearjournal` offer **Clear old journal**. A journal with
 entries is still refused and kept; only the in-game Guild Master of the matching
-guild sees the action. If the interface does not reload, type `/reload`.
-Formats are unchanged, so 0.1.57 to 0.1.61 exchange data.
+guild sees the action.
 
 0.1.60 made `/pwb` the only command: the `/cdkp` alias has been removed, so
 change any macro that still types it. The guild runs the addon on the native
@@ -53,8 +64,8 @@ settled after rank verification. A late kill uses its original raid-night week.
 The public page displays the guild's last published settings.
 
 **Breaking change:** old ledgers and 0.1.53–0.1.56 officer clients are refused.
-Update officers, player popups and the uploader together to **0.1.61**
-(0.1.57 to 0.1.60 can still exchange data with it). Old
+Update officers, player popups and the uploader together to **0.1.62**
+(0.1.57 to 0.1.61 can still exchange data with it). Old
 ledgers are not migrated: keep backups; do not create a replacement simply
 because you see an update warning.
 Guild records remain separate; after a guild change, use `/reload`.

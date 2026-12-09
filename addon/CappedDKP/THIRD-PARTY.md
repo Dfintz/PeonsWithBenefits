@@ -45,6 +45,12 @@ only; no code, library or artwork was added.
 (`Storage.lua`, `Guilds.lua`, `UI.lua`, `RaidStart.lua`) is original Apache-2.0
 code. No third-party code, library or artwork was added.
 
+0.1.62's typed-`/reload` finish for that clear, the Guild Setup rank-based role
+picker (`GuildSetup.lua`), the Guild roster bulk review (`RosterUI.lua`,
+`MemberMenu.lua`, `RaidStart.lua`) and the uploader's opt-in Guild Master-only
+publishing policy (`tools/`) are original Apache-2.0 code. No third-party code,
+library or artwork was added.
+
 Version 0.1.50's automatic winner announcement and commit notification wiring in
 `DistributionUI.lua` and `UI.lua` are original Apache-2.0 code. They reuse the
 addon's client boundary and resolved loot state; no third-party code, library

@@ -15,8 +15,8 @@ end
 local entries={
     {label="View details",action="details"},
     {label="View history",action="history",registered=true,overview=true},
-    {label="Add player",command="account",role="lootmasters",registered=false},
-    {label="Link as alt",command="alt",role="lootmasters",registered=false},
+    {label="Add as player",command="account",role="lootmasters",registered=false},
+    {label="Add as alt",command="alt",role="lootmasters",registered=false},
     {label="Make main",command="membership",role="lootmasters",registered=true,membership=true},
     {label="Change spec",command="spec",role="lootmasters",registered=true},
     {label="Edit Discord ID",command="discord",role="lootmasters",registered=true},

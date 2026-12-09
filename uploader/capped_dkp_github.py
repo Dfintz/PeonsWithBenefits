@@ -306,6 +306,14 @@ class GitHub:
     def repo(self, suffix: str) -> str:
         return f"/repos/{self.repository}/{suffix}"
 
+    def login(self):
+        """The GitHub account this token authenticates as; a token that cannot say fails closed."""
+        document = self.request("GET", "/user")[1]
+        login = document.get("login") if isinstance(document, dict) else None
+        if not isinstance(login, str) or not login.strip():
+            raise RemoteError("GitHub did not say which account this token belongs to; nothing was published")
+        return login.strip()
+
     def get(self, suffix, allow=()):
         return self.request("GET", self.repo(suffix), allow=allow)[1]
 

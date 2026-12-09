@@ -65,7 +65,7 @@ Scheduled runs often start late when GitHub is busy, so raid sign-up counts can 
 
 Until the private ledger first mirrors `data/`, the page says the standings are awaiting their first publication.
 
-## Guild setup and member sharing (addon and uploader 0.1.61)
+## Guild setup and member sharing (addon and uploader 0.1.62)
 
 In game, open the addon with `/pwb`, the only command (the old `/cdkp` alias has been removed).
 The Guild Master reviews ranks, method, values and roles, then publishes one
@@ -76,12 +76,16 @@ publish anything to this site or give members an officer journal.
 
 **Breaking change since 0.1.57:** old ledgers and officer clients running
 0.1.53–0.1.56 are refused. Update officers and the uploader together to
-0.1.61 (0.1.57 to 0.1.60 still exchange data with it); keep old backups.
+0.1.62 (0.1.57 to 0.1.61 still exchange data with it); keep old backups.
 No automatic migration. The guild runs the addon on the native WoW: Forever
 client, including setup, popups and officer sync. The page shows the recorded method only after
 publication; until then it says **Awaiting guild setup**.
-If the Guild Master's PC holds an unreadable journal with no entries, 0.1.61
-offers **Clear old journal** in game; a journal with entries is never cleared.
+If the Guild Master's PC holds an unreadable journal with no entries, the addon
+offers **Clear old journal** in game; after confirmation type `/reload` to save it.
+A journal with entries is never cleared.
+Uploader 0.1.62 adds an opt-in **Guild Master-only** publishing policy for guilds
+whose other officers have no GitHub accounts (see `uploader/README.md`); the
+default, independent-approval policy is unchanged.
 Update the toolkit with the scaffold as well as the uploader; uploading data
 alone does not replace the page renderer.
 

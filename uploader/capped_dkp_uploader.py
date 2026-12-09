@@ -142,10 +142,19 @@ def describe_status(config, state, has_token, automatic) -> Status:
     # merged even while the remembered pull request status still says the review is open.
     delivered = bool(config.get("publicRepository") and published
                      and (not submitted_head or published_head == submitted_head))
+    master = config.get("publicationPolicy") == "guild-master"
+    pending = state.get("publicationPending")
+    if master and config.get("publicRepository") and isinstance(pending, dict) \
+            and type(pending.get("events")) is int and type(pending.get("first")) is int and not delivered:
+        return Status("ready", "Review needed",
+                      f"Merged events {pending['first']}-{pending['events']} are waiting for the Guild Master's "
+                      "review before they go public. Nothing is published until the Guild Master reviews "
+                      "and authorizes this exact batch.", "review_publication")
     if last.startswith(("Opened", "Updated")) and not delivered:
         when = core.utc(state.get("lastSubmittedAt"))
         title = f"Waiting for approval of pull request #{number}" if type(number) is int else "Waiting for approval"
-        detail = f"{last} ({when}). A second officer reviews and merges it. {habit}"
+        reviewer = "The Guild Master reviews and merges it" if master else "A second officer reviews and merges it"
+        detail = f"{last} ({when}). {reviewer}. {habit}"
         if state.get("publicationError"):
             detail += " Public publishing is available after the review is merged."
         return Status("waiting", title, detail, "review")
@@ -267,6 +276,7 @@ class Controller:
         self.home_override = home_override
         self.portable = Path(portable) if portable else None
         self.watcher = None
+        self.last_review = None
         prefs = self.read_prefs()
         self.automatic, self.auto_update = prefs["autoUpload"], prefs["autoUpdate"]
         self.updater, self.update = updater, None
@@ -438,7 +448,32 @@ class Controller:
         return self.attempt(lambda tool: tool.status(argparse.Namespace(remote=True)))
 
     def publish(self) -> bool:
-        return self.attempt(lambda tool: tool.publish(argparse.Namespace(force=True, dry_run=False)))
+        def run(tool):
+            try:
+                tool.publish(argparse.Namespace(force=True, dry_run=False))
+            except core.publication.ReviewPending as error:
+                tool.say(str(error))
+        return self.attempt(run)
+
+    def guild_master_policy(self) -> bool:
+        try:
+            config = self.config() or {}
+            return core.publication.resolve_policy(config)[0] == core.publication.GUILD_MASTER
+        except ToolError:
+            return False
+
+    def review(self) -> bool:
+        """Read-only: prints the review and remembers it for the confirmation dialog; publishes nothing."""
+        self.last_review = None
+
+        def run(tool):
+            self.last_review = tool.publish(argparse.Namespace(review=True))
+        return self.attempt(run)
+
+    def authorize(self, events, chain_head) -> bool:
+        """Publish exactly the batch that review() showed; refused if the ledger changed since."""
+        return self.attempt(lambda tool: tool.publish(argparse.Namespace(
+            force=False, dry_run=False, authorize=True, events=events, chain_head=chain_head)))
 
     def forget_token(self) -> bool:
         return self.attempt(lambda tool: tool.forget_token())
@@ -879,7 +914,8 @@ class Window:
         entry(github, 7, self.public_repository)
         caption(github, 8, "For PWB: Dfintz/PeonsWithBenefits. Leave blank to disable local publishing. "
                            "Only approved public standings/history are sent; private Actions can remain off. "
-                           "Configure it on the designated publishing PC.")
+                           "Configure it on the designated publishing PC. A Guild Master-only policy is turned on "
+                           "there with setup --publication-policy guild-master (see the uploader guide).")
         caption(github, 9, "The token needs Contents read/write on both repositories and Pull requests read/write "
                            "on the private one. No private-repository Actions secret is needed.")
 
@@ -912,7 +948,8 @@ class Window:
         self.switch_row(preferences, 0, "Keep ledger and approved public data up to date",
                         "After logout or /reload, submit new private ledger records for a second officer to review. "
                         "Configure the public repository on the designated publishing PC; it publishes only "
-                        "approved standings and history every minute. This never approves or merges a private "
+                        "approved standings and history every minute (with the Guild Master-only policy, only after "
+                        "the Guild Master reviews each batch). This never approves or merges a private "
                         "pull request.",
                         self.automatic, self.on_automatic)
         ttk.Frame(preferences, style="Divider.TFrame", height=self.theme.line).grid(
@@ -1224,6 +1261,7 @@ class Window:
             "retry_submission": ("Retry submission", self.on_upload),
             "review": ("Open review", self.on_open_pull),
             "publish": ("Publish approved data", self.on_publish),
+            "review_publication": ("Review and publish\u2026", self.on_publish),
             "retry_publication": ("Retry publication", self.on_publish),
         }
         action = status.action
@@ -1246,7 +1284,8 @@ class Window:
         self.actions_menu.entryconfigure("Open review", state="normal" if idle and pull_url else "disabled")
         self.actions_menu.entryconfigure(
             "Publish approved data",
-            state="normal" if idle and status.action in ("publish", "retry_publication") else "disabled")
+            state="normal" if idle and status.action in ("publish", "retry_publication", "review_publication")
+            else "disabled")
         self.troubleshooting_menu.entryconfigure("Check GitHub", state="normal" if idle and configured else "disabled")
         self.troubleshooting_menu.entryconfigure("Check local file",
                                                  state="normal" if idle and configured else "disabled")
@@ -1336,7 +1375,24 @@ class Window:
         self.run("check file", self.controller.check_file)
 
     def on_publish(self):
-        self.run("publish page", self.controller.publish)
+        if not self.controller.guild_master_policy():
+            self.run("publish page", self.controller.publish)
+            return
+        from tkinter import messagebox
+
+        def reviewed(ok):
+            result = self.controller.last_review
+            if not ok or result is None:
+                return
+            if not result.publishable:
+                messagebox.showinfo(APP_NAME, "\n".join(result.lines), parent=self.root)
+                return
+            text = "\n".join(line for line in result.lines if not line.lstrip().startswith("publish --authorize"))
+            if messagebox.askokcancel(
+                    APP_NAME, f"{text}\n\nPublish exactly this batch to the public page? Only you, the Guild "
+                              "Master, can authorize this.", parent=self.root):
+                self.run("publish page", lambda: self.controller.authorize(result.events, result.chain_head))
+        self.run("review page", self.controller.review, after=reviewed)
 
     def on_save(self):
         form = {"location": self.location.get(), "account": self.account.get(), "repository": self.repository.get(),

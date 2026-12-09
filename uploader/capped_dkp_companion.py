@@ -7,12 +7,15 @@ already on the base branch, and keeps ONE pull request in the private ledger rep
 merges: a second officer approves and merges. Optional local public publication replaces private Actions.
 
   setup   remember the SavedVariables file and repository; --store-token saves a GitHub token in Windows
-          Credential Manager (typed at a hidden prompt, never on the command line)
+          Credential Manager (typed at a hidden prompt, never on the command line);
+          --publication-policy guild-master --guild-master LOGIN opts in to Guild Master-only publication
   status  show the configuration and the last submission; --remote also checks repository access
   check   read and validate SavedVariables locally (no network)
   submit  upload new events as the pull request (--dry-run compares with GitHub but writes nothing)
   watch   submit automatically whenever the SavedVariables file changes; leave it running
-  publish validate the merged ledger and push only public standings/history (opt-in destination)
+  publish validate the merged ledger and push only public standings/history (opt-in destination);
+          under the Guild Master policy, --review prints what would go public (writes nothing) and
+          --authorize --events N --chain-head HASH publishes exactly that reviewed batch
 
 The token comes from CAPPED_DKP_GITHUB_TOKEN or Credential Manager. Use a fine-grained token limited to the
 ledger repository with Contents and Pull requests read/write only.
@@ -51,6 +54,7 @@ LEDGER_FILES = (store.JOURNAL, store.ROWS, store.MANIFEST)
 DEFAULT_BRANCH = "cdkp/submission"
 RETRY_FIRST, RETRY_LIMIT, RATE_LIMIT_LIMIT = 60, 900, 3600
 PUBLISH_INTERVAL = 60
+PUBLICATION_STATE = ("publication", "publicationError", "publicationPending", "publicationReview")
 
 
 def utc(seconds) -> str:
@@ -333,16 +337,20 @@ class Companion:
             config[key] = previous.get(key, default) if value is None else value.strip()
         if config["publicRepository"]:
             publication.destination(config)
+        config.update(publication.choose_policy(previous, getattr(args, "publication_policy", None),
+                                                getattr(args, "guild_master", None)))
         if config["branch"] == config["base"]:
             raise ToolError("The submission branch must differ from the base branch")
         if config["replayAddon"]:
             store.find_lua(config["lua"])
-        publication_keys = ("repository", "base", "ledgerPath", "publicRepository", "publicBranch", "publicPath")
+        publication_keys = ("repository", "base", "ledgerPath", "publicRepository", "publicBranch", "publicPath",
+                            "publicationPolicy", "guildMaster")
         if any(config.get(key) != previous.get(key) for key in publication_keys):
             state = self.state()
-            if "publication" in state or "publicationError" in state:
-                state.pop("publication", None)
-                state.pop("publicationError", None)
+            receipts = [key for key in PUBLICATION_STATE if key in state]
+            if receipts:
+                for key in receipts:
+                    del state[key]
                 self.save(STATE, state)
         if args.store_token:
             token = gh.check_token(self.prompt("Paste the GitHub token (input is hidden): "))
@@ -367,8 +375,18 @@ class Companion:
         has_token = bool(self.environ.get(TOKEN_VARIABLE, "").strip()) or bool(self.credentials.read())
         self.say("Token: " + ("available" if has_token else "missing (run setup --store-token)"))
         self.say("Local public publishing: " + (config.get("publicRepository") or "off"))
+        try:
+            policy, master = publication.resolve_policy(config)
+            self.say("Publication policy: " + (f"Guild Master only (GitHub account {master})"
+                                               if master else "independent officer approval (officers.json)"))
+        except ToolError as error:
+            self.say(f"Publication policy needs attention: {error}")
         if state.get("publicationError"):
             self.say("Public publishing needs attention: " + state["publicationError"])
+        elif isinstance(state.get("publicationPending"), dict):
+            pending = state["publicationPending"]
+            self.say(f"Public publishing is waiting for the Guild Master's review of events "
+                     f"{pending.get('first')}-{pending.get('events')} (run publish --review).")
         elif state.get("publication"):
             self.say(f"Last public data: event {state['publication']['events']} (not a Pages deployment check).")
         if state.get("lastSubmittedHead"):
@@ -423,10 +441,32 @@ class Companion:
         config = self.config()
         if not config.get("publicRepository"):
             raise ToolError("Set the public repository in Settings or setup --public-repository owner/name first")
+        review, authorize = getattr(args, "review", False), getattr(args, "authorize", False)
+        if review and authorize:
+            raise ToolError("Use either --review or --authorize, not both")
+        if not authorize and (getattr(args, "events", None) is not None or getattr(args, "chain_head", None)):
+            raise ToolError("--events and --chain-head belong to --authorize")
+        approval = None
+        if review or authorize:
+            if publication.resolve_policy(config)[0] != publication.GUILD_MASTER:
+                raise ToolError(publication.NEEDS_POLICY)
+        if authorize:
+            events, chain_head = getattr(args, "events", None), getattr(args, "chain_head", None)
+            if type(events) is not int or events < 1 or not isinstance(chain_head, str) \
+                    or not publication.ci.HEX64.fullmatch(chain_head):
+                raise ToolError("--authorize needs --events N and --chain-head HEX from publish --review")
+            approval = (events, chain_head)
         with self.exclusive():
+            if review:
+                result = publication.review(self, config)
+                for line in result.lines:
+                    self.say(line)
+                return result
             try:
                 return publication.publish(self, config, self.state(), force=getattr(args, "force", False),
-                                           dry_run=getattr(args, "dry_run", False))
+                                           dry_run=getattr(args, "dry_run", False), authorize=approval)
+            except publication.ReviewPending:
+                raise
             except (ToolError, OSError) as error:
                 state = self.state()
                 state["publicationError"] = store.clip(gh.mask(str(error)), 300)
@@ -598,6 +638,7 @@ class Watcher:
         self.stable_since = self.retry_at = 0.0
         self.delay = 0
         self.publish_at, self.publish_delay = 0.0, 0
+        self.waiting_for = None
 
     def poll(self) -> bool:
         uploaded = self.poll_upload()
@@ -610,8 +651,15 @@ class Watcher:
         self.publish_at = now + PUBLISH_INTERVAL
         try:
             changed = self.companion.publish(argparse.Namespace(force=False, dry_run=False))
-            self.publish_delay = 0
+            self.publish_delay, self.waiting_for = 0, None
             return changed
+        except publication.ReviewPending as error:
+            # Waiting for the Guild Master is not a failure: say it once per batch and check again later.
+            if error.chain_head == self.waiting_for:
+                return False
+            self.waiting_for = error.chain_head
+            self.companion.say(str(error))
+            return True
         except (ToolError, OSError) as error:
             self.publish_delay = min(max(RETRY_FIRST, self.publish_delay * 2), RETRY_LIMIT)
             wait = max(self.publish_delay, min(int(getattr(error, "retry_after", 0) or 0), RATE_LIMIT_LIMIT))
@@ -736,6 +784,13 @@ def build_parser():
                        help="opt in to local public publishing; empty string disables it")
     setup.add_argument("--public-branch", metavar="BRANCH", help="public branch (default main)")
     setup.add_argument("--public-path", metavar="DIR", help="public data folder (default data)")
+    setup.add_argument("--publication-policy", choices=publication.POLICIES, metavar="POLICY",
+                       help="who authorizes public data: independent (default; officers.json and an approving "
+                            "GitHub review) or guild-master (only the Guild Master's GitHub account, "
+                            "via publish --review and --authorize)")
+    setup.add_argument("--guild-master", metavar="GITHUB_USERNAME",
+                       help="the Guild Master's GitHub account; required with --publication-policy guild-master "
+                            "(a WoW character name is not accepted)")
     setup.add_argument("--replay-addon", metavar="DIR", help="optional CappedDKP addon folder for a local replay")
     setup.add_argument("--lua", metavar="PATH", help="Lua 5.1 for the local replay (default: lua on PATH)")
     setup.add_argument("--store-token", action="store_true", help="prompt for the token and store it")
@@ -750,6 +805,13 @@ def build_parser():
     publish = commands.add_parser("publish", help="validate and publish approved public data from this PC")
     publish.add_argument("--dry-run", action="store_true", help="validate and compare without public writes")
     publish.add_argument("--force", action="store_true", help="revalidate even when neither repository changed")
+    publish.add_argument("--review", action="store_true",
+                         help="Guild Master policy: show exactly what would become public; writes nothing")
+    publish.add_argument("--authorize", action="store_true",
+                         help="Guild Master policy: publish the batch shown by --review (needs --events and "
+                              "--chain-head)")
+    publish.add_argument("--events", type=int, metavar="N", help="with --authorize: the event count shown by --review")
+    publish.add_argument("--chain-head", metavar="HEX", help="with --authorize: the chain head shown by --review")
     watch = commands.add_parser("watch", help="submit automatically after each logout or /reload")
     watch.add_argument("--interval", type=positive(2, 3600), default=15, metavar="SECONDS")
     watch.add_argument("--settle", type=positive(0, 600), default=10, metavar="SECONDS",

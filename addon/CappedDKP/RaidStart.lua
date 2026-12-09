@@ -40,6 +40,7 @@ function R.PageActions(ledger,page,status)
         return list
     end
     if page==1 then
+        if not s and addon.Guilds.ReloadPending() then return {{"Guild roster","roster"}} end
         if not s and addon.Guilds.ClearableOldJournal() then
             return {{(addon.Guilds.ClearJournalWords()),"clearjournal"},{"Guild roster","roster"}}
         end
@@ -97,11 +98,20 @@ function R.Readiness(ledger,status)
     end
     local s=ledger and ledger.state
     if not s then
-        if addon.Guilds.ClearableOldJournal() then
+        if addon.Guilds.ReloadPending() then
+            item(" ","Journal cleared; type /reload to finish")
+            ready.next={text="Type /reload in chat to finish clearing; Guild Setup opens after it"}
+            return ready
+        end
+        local clearable,why=addon.Guilds.ClearableOldJournal()
+        if clearable then
             local label,age=addon.Guilds.ClearJournalWords()
             item(" ","Empty journal from "..age.." version: the Guild Master can clear it")
             ready.next={text="Clear the empty journal, then set up the guild",label=label,
                 command="clearjournal",page=1}
+        elseif addon.Storage.EmptyUnsupported(CappedDKP_DB) then
+            local _,age=addon.Guilds.ClearJournalWords()
+            item(" ","Empty journal from "..age.." version: can't be cleared here: "..tostring(why))
         end
         item(" ","Journal unavailable; database preserved unchanged"); return ready
     end
@@ -292,7 +302,7 @@ function R.Report(ledger,status,network,page,ready)
                 line("Held players get no paid loot until an officer verifies their rank and releases the earnings.")
             end
         end
-        line("\nAdd people registers each person once from the guild list; Link as alt adds their other characters.")
+        line("\nAdd people registers each person once from the guild list; Add as alt adds their other characters.")
         line("In People, select a player and press Actions to link another character or pick the main,")
         line("whose guild rank decides Full or Trial. Alts share one DKP balance, so never add their rows together.")
     elseif page==3 then
@@ -333,7 +343,9 @@ function R.Report(ledger,status,network,page,ready)
         line("Game: "..tostring(status.version or "?").." / build "..tostring(status.build or "?")
             .." / interface "..tostring(status.interface or "?"))
         line("Startup checks: "..(status.canWrite and "passed (this is not an in-game test)" or "failed, so recording is OFF"))
-        line(ledger and ("Records loaded: "..#ledger.database.events) or "Records: can't be read; saved data is kept as it is")
+        line(ledger and ("Records loaded: "..#ledger.database.events)
+            or addon.Guilds.ReloadPending() and "Records: journal cleared this session; type /reload to load it"
+            or "Records: can't be read; saved data is kept as it is")
         line(ledger and ledger.practice and ("Test mode name: "..ledger.actor)
             or "You are recorded as: "..(status.actor or "unknown"))
         if ledger then line("\n"..addon.Snapshot.Report(ledger)) end

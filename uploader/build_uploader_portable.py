@@ -595,6 +595,15 @@ Keep this uploader running until the public data is pushed. The public workflow 
 Publication errors never undo a private upload; a retry cannot add DKP again. A reference bonus manifest is not
 a recorded journal: it must be applied through the addon after guild setup and account verification.
 
+Guild Master-only publishing (opt-in)
+-------------------------------------
+Only for guilds whose other officers have no GitHub accounts, and only on the Guild Master's PC. It is off unless
+set with: setup --publication-policy guild-master --guild-master <GitHub username> (not a WoW character name).
+Merged events then show "Review needed" and are never published automatically. The Guild Master uses
+"Review and publish..." (or publish --review, then publish --authorize --events N --chain-head HASH) and the token
+on that PC must authenticate as the Guild Master. The ledger checks and the sanitized public data are unchanged.
+See README.md in the repository's tools folder, including how to publish an already-merged batch.
+
 Addon compatibility and upgrades
 --------------------------------
 This uploader reads both legacy SavedVariables tables and the compact storage introduced in addon 0.1.43.

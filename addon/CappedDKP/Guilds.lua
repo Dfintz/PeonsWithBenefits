@@ -8,6 +8,7 @@ local KEY_PATTERN = "^club:[1-9]%d*$"
 local registry, attached
 local damaged = false
 local currentKey, currentWhy, currentStatus, currentLock
+local reloadPending = false
 
 local function validKey(value)
     return type(value) == "string" and #value <= 25 and value:match(KEY_PATTERN) ~= nil
@@ -283,23 +284,45 @@ function Guilds.Show()
 end
 
 -- The Guild Master may discard an empty journal this version can't read, but only on this guild's own copy: no other
--- guild's records waiting to be claimed or set aside, and not while Test mode is on.
+-- guild's records waiting to be claimed or set aside, and not while Test mode is on. Otherwise false and what is
+-- missing, so a refused clear can name it.
 function Guilds.ClearableOldJournal()
-    if damaged or not registry or not addon.Storage.EmptyUnsupported(CappedDKP_DB) then return false end
-    if registry.unclaimed or registry.aside or registry.claimAside then return false end
-    if attached and attached.practice then return false end
-    local key = addon.Client.GuildKey()
-    if not key or (registry.active ~= nil and registry.active ~= key) or registry.parked[key] ~= nil then
-        return false
+    if reloadPending then return false, "the journal was already cleared; type /reload to finish" end
+    if damaged or not registry then return false, "the guild list on this PC can't be read" end
+    if not addon.Storage.EmptyUnsupported(CappedDKP_DB) then
+        return false, "the journal on this PC isn't an empty one from another version"
     end
-    return addon.Client.IsGuildMaster() == true
+    if registry.unclaimed or registry.aside or registry.claimAside then
+        return false, "another guild's records on this PC are waiting to be claimed or set aside (see Guild records)"
+    end
+    if attached and attached.practice then return false, "Test mode is on" end
+    local key, why = addon.Client.GuildKey()
+    if not key then
+        return false, why == "none" and "you aren't in a guild"
+            or ("the game hasn't reported your guild yet (" .. tostring(why) .. ")")
+    end
+    if registry.active ~= nil and registry.active ~= key then
+        return false, "the records on this PC belong to another guild"
+    end
+    if registry.parked[key] ~= nil then return false, "this guild's records are set aside on this PC" end
+    local master = addon.Client.IsGuildMaster()
+    if master == nil then return false, "your guild rank hasn't loaded yet; open the guild roster, then try again" end
+    if master ~= true then return false, "you aren't the Guild Master" end
+    return true
 end
 
--- Replaces only CappedDKP_DB. The guild registry, sync state and UI settings are left exactly as they are.
+-- Replaces only CappedDKP_DB. The guild registry, sync state and UI settings are left exactly as they are. The game
+-- saves the cleared journal at the next /reload or logout; Forever blocks an addon from reloading the interface itself.
 function Guilds.ClearOldJournal()
-    addon.Check(Guilds.ClearableOldJournal(),
-        "Only the Guild Master can clear an empty journal this version can't read; nothing was changed")
+    local ok, why = Guilds.ClearableOldJournal()
+    addon.Check(ok, "Can't clear the journal: " .. tostring(why) .. "; nothing was changed")
     CappedDKP_DB = {version = addon.Ledger.VERSION, events = {}}
+    reloadPending = true
+end
+
+-- True after this session cleared the journal: nothing reads it until the player types /reload.
+function Guilds.ReloadPending()
+    return reloadPending
 end
 
 -- Button label and wording: an empty unreadable journal is usually older, but a downgrade leaves a newer one.
