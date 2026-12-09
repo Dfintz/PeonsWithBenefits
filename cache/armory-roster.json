@@ -20,7 +20,7 @@
     },
     {
       "class": "Warrior",
-      "level": 55,
+      "level": 56,
       "name": "Ancient Spawn",
       "rank": "Break Room",
       "spec": "Fury",
@@ -330,15 +330,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/garth-mar%C3%A9nghi"
     },
     {
-      "class": "Priest",
-      "level": 60,
-      "name": "Gillio Psyclone",
-      "rank": "Break Room",
-      "spec": "Shadow",
-      "specChecked": 1796843621,
-      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/gillio-psyclone"
-    },
-    {
       "class": "Druid",
       "level": 60,
       "name": "Ginko Mushimaster",
@@ -594,7 +585,7 @@
     },
     {
       "class": "Rogue",
-      "level": 54,
+      "level": 55,
       "name": "Lilith Pierce",
       "rank": "Break Room",
       "spec": "Combat",
@@ -943,7 +934,7 @@
     },
     {
       "class": "Warlock",
-      "level": 57,
+      "level": 58,
       "name": "Solarnoctis Lomeelen",
       "rank": "Peon Plus",
       "spec": "Demonology",
@@ -1055,6 +1046,13 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/unwell-frank"
     },
     {
+      "class": "Mage",
+      "level": 7,
+      "name": "Valerian Vercceti",
+      "rank": "Fresh Peon",
+      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/valerian-vercceti"
+    },
+    {
       "class": "Rogue",
       "level": 60,
       "name": "Vasz Swiftstrike",
@@ -1082,7 +1080,7 @@
     },
     {
       "class": "Priest",
-      "level": 50,
+      "level": 51,
       "name": "Vicar Abracadaver",
       "rank": "Break Room",
       "spec": "Shadow",
@@ -1127,7 +1125,7 @@
     },
     {
       "class": "Priest",
-      "level": 58,
+      "level": 59,
       "name": "Zakalwe Priest",
       "rank": "Peon Plus",
       "spec": "Shadow",
@@ -1163,12 +1161,21 @@
     },
     {
       "class": "Hunter",
-      "level": 15,
+      "level": 16,
       "name": "Zooka Windwalker",
       "rank": "Side Hustle",
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
+    },
+    {
+      "class": "Warrior",
+      "level": 60,
+      "name": "\u042d\u043a\u0441\u043c\u0430\u0445\u0438\u043d\u0430 \u042d\u043f\u0441\u0438\u043b\u043e\u043d",
+      "rank": "Break Room",
+      "spec": "Fury",
+      "specChecked": 1796848139,
+      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/%D1%8D%D0%BA%D1%81%D0%BC%D0%B0%D1%85%D0%B8%D0%BD%D0%B0-%D1%8D%D0%BF%D1%81%D0%B8%D0%BB%D0%BE%D0%BD"
     }
   ],
-  "retrievedAt": "2026-12-09T17:27:36Z",
+  "retrievedAt": "2026-12-09T20:28:59Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
