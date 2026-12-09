@@ -268,7 +268,7 @@
     },
     {
       "class": "Shaman",
-      "level": 41,
+      "level": 43,
       "name": "Eh Eh",
       "rank": "Fresh Peon",
       "spec": "Enhancement",
@@ -566,6 +566,15 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/lemons-cakes"
     },
     {
+      "class": "Warrior",
+      "level": 57,
+      "name": "Lena Ben",
+      "rank": "Break Room",
+      "spec": "Protection",
+      "specChecked": 1796837256,
+      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/lena-ben"
+    },
+    {
       "class": "Shaman",
       "level": 55,
       "name": "Lex Lightcaster",
@@ -580,7 +589,7 @@
       "name": "Lichard Rottingham",
       "rank": "Break Room",
       "spec": "Arcane",
-      "specChecked": 1796750708,
+      "specChecked": 1796837256,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/lichard-rottingham"
     },
     {
@@ -925,7 +934,7 @@
     },
     {
       "class": "Priest",
-      "level": 39,
+      "level": 40,
       "name": "Soinier Allied",
       "rank": "Break Room",
       "spec": "Discipline",
@@ -943,7 +952,7 @@
     },
     {
       "class": "Rogue",
-      "level": 50,
+      "level": 51,
       "name": "Sukuba Sinstitched",
       "rank": "Peon Plus",
       "spec": "Subtlety",
@@ -1020,7 +1029,7 @@
     },
     {
       "class": "Hunter",
-      "level": 41,
+      "level": 42,
       "name": "Turok Nergash",
       "rank": "Break Room",
       "spec": "Marksmanship",
@@ -1160,6 +1169,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-09T14:18:35Z",
+  "retrievedAt": "2026-12-09T17:27:36Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
