@@ -59,7 +59,7 @@
     },
     {
       "class": "Mage",
-      "level": 37,
+      "level": 38,
       "name": "Azurewrath Lightsbane",
       "rank": "Break Room",
       "spec": "Frost",
@@ -95,7 +95,7 @@
     },
     {
       "class": "Warrior",
-      "level": 51,
+      "level": 52,
       "name": "Bird Ironhoof",
       "rank": "Peon Plus",
       "spec": "Protection",
@@ -214,7 +214,7 @@
     },
     {
       "class": "Shaman",
-      "level": 31,
+      "level": 32,
       "name": "Diavolo Noctis",
       "rank": "Side Hustle",
       "spec": "Enhancement",
@@ -250,7 +250,7 @@
     },
     {
       "class": "Warlock",
-      "level": 42,
+      "level": 43,
       "name": "Dorlak Wayforger",
       "rank": "Break Room",
       "spec": "Affliction",
@@ -440,15 +440,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/ji-mbo"
     },
     {
-      "class": "Shaman",
-      "level": 60,
-      "name": "Jjs Jjs",
-      "rank": "Peon Plus",
-      "spec": "Elemental",
-      "specChecked": 1796783450,
-      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/jjs-jjs"
-    },
-    {
       "class": "Warrior",
       "level": 22,
       "name": "Jjs Xd",
@@ -522,7 +513,7 @@
     },
     {
       "class": "Shaman",
-      "level": 32,
+      "level": 33,
       "name": "Kraft Angel",
       "rank": "Break Room",
       "spec": "Enhancement",
@@ -540,7 +531,7 @@
     },
     {
       "class": "Paladin",
-      "level": 59,
+      "level": 60,
       "name": "Kyros Hamoil",
       "rank": "Break Room",
       "spec": "Protection",
@@ -549,7 +540,7 @@
     },
     {
       "class": "Warlock",
-      "level": 59,
+      "level": 60,
       "name": "Lam Ram",
       "rank": "Break Room",
       "spec": "Affliction",
@@ -626,7 +617,7 @@
     },
     {
       "class": "Priest",
-      "level": 28,
+      "level": 29,
       "name": "Lymster Orel",
       "rank": "Side Hustle",
       "spec": "Discipline",
@@ -943,7 +934,7 @@
     },
     {
       "class": "Warlock",
-      "level": 56,
+      "level": 57,
       "name": "Solarnoctis Lomeelen",
       "rank": "Peon Plus",
       "spec": "Demonology",
@@ -1100,7 +1091,7 @@
     },
     {
       "class": "Rogue",
-      "level": 46,
+      "level": 47,
       "name": "Wheres Thetank",
       "rank": "Fresh Peon",
       "spec": "Subtlety",
@@ -1163,12 +1154,12 @@
     },
     {
       "class": "Hunter",
-      "level": 14,
+      "level": 15,
       "name": "Zooka Windwalker",
       "rank": "Side Hustle",
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-09T04:45:57Z",
+  "retrievedAt": "2026-12-09T07:55:02Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
