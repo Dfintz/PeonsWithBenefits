@@ -259,7 +259,7 @@
     },
     {
       "class": "Mage",
-      "level": 52,
+      "level": 53,
       "name": "Eerikki Winterborn",
       "rank": "Break Room",
       "spec": "Frost",
@@ -403,7 +403,7 @@
     },
     {
       "class": "Priest",
-      "level": 58,
+      "level": 59,
       "name": "Integral Gramxi",
       "rank": "Break Room",
       "spec": "Shadow",
@@ -559,7 +559,7 @@
     },
     {
       "class": "Warrior",
-      "level": 58,
+      "level": 59,
       "name": "Lena Ben",
       "rank": "Break Room",
       "spec": "Protection",
@@ -568,7 +568,7 @@
     },
     {
       "class": "Shaman",
-      "level": 55,
+      "level": 56,
       "name": "Lex Lightcaster",
       "rank": "Break Room",
       "spec": "Enhancement",
@@ -790,7 +790,7 @@
     },
     {
       "class": "Rogue",
-      "level": 8,
+      "level": 9,
       "name": "Pickpocket Jenkins",
       "rank": "Fresh Peon",
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/pickpocket-jenkins"
@@ -917,7 +917,7 @@
     },
     {
       "class": "Priest",
-      "level": 11,
+      "level": 12,
       "name": "Sira Levilaz",
       "rank": "Fresh Peon",
       "spec": "Discipline",
@@ -1048,9 +1048,11 @@
     },
     {
       "class": "Mage",
-      "level": 8,
+      "level": 10,
       "name": "Valerian Vercceti",
       "rank": "Fresh Peon",
+      "spec": "Frost",
+      "specChecked": 1796927777,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/valerian-vercceti"
     },
     {
@@ -1177,6 +1179,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/%D1%8D%D0%BA%D1%81%D0%BC%D0%B0%D1%85%D0%B8%D0%BD%D0%B0-%D1%8D%D0%BF%D1%81%D0%B8%D0%BB%D0%BE%D0%BD"
     }
   ],
-  "retrievedAt": "2026-12-10T15:27:10Z",
+  "retrievedAt": "2026-12-10T18:36:17Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
