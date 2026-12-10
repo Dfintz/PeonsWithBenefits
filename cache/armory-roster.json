@@ -95,7 +95,7 @@
     },
     {
       "class": "Warrior",
-      "level": 52,
+      "level": 53,
       "name": "Bird Ironhoof",
       "rank": "Peon Plus",
       "spec": "Fury",
@@ -173,8 +173,8 @@
       "level": 60,
       "name": "Cool Shoeshine",
       "rank": "Peon Plus",
-      "spec": "Combat",
-      "specChecked": 1796784145,
+      "spec": "Subtlety",
+      "specChecked": 1796870728,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/cool-shoeshine"
     },
     {
@@ -214,7 +214,7 @@
     },
     {
       "class": "Shaman",
-      "level": 32,
+      "level": 33,
       "name": "Diavolo Noctis",
       "rank": "Side Hustle",
       "spec": "Enhancement",
@@ -403,11 +403,11 @@
     },
     {
       "class": "Priest",
-      "level": 57,
+      "level": 58,
       "name": "Integral Gramxi",
       "rank": "Break Room",
       "spec": "Shadow",
-      "specChecked": 1796783450,
+      "specChecked": 1796870728,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/integral-gramxi"
     },
     {
@@ -482,7 +482,7 @@
       "name": "Kelklet Cepeye",
       "rank": "Break Room",
       "spec": "Affliction",
-      "specChecked": 1796784145,
+      "specChecked": 1796870728,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/kelklet-cepeye"
     },
     {
@@ -509,7 +509,7 @@
       "name": "Kraft Angel",
       "rank": "Break Room",
       "spec": "Enhancement",
-      "specChecked": 1796783450,
+      "specChecked": 1796870728,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/kraft-angel"
     },
     {
@@ -550,11 +550,11 @@
     },
     {
       "class": "Paladin",
-      "level": 31,
+      "level": 32,
       "name": "Lemons Cakes",
       "rank": "Break Room",
       "spec": "Retribution",
-      "specChecked": 1796783450,
+      "specChecked": 1796870728,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/lemons-cakes"
     },
     {
@@ -572,7 +572,7 @@
       "name": "Lex Lightcaster",
       "rank": "Break Room",
       "spec": "Enhancement",
-      "specChecked": 1796783450,
+      "specChecked": 1796870728,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/lex-lightcaster"
     },
     {
@@ -1003,7 +1003,7 @@
     },
     {
       "class": "Druid",
-      "level": 38,
+      "level": 39,
       "name": "Truespoon Wildmane",
       "rank": "Peon Plus",
       "spec": "Feral",
@@ -1099,7 +1099,7 @@
     },
     {
       "class": "Rogue",
-      "level": 47,
+      "level": 48,
       "name": "Wheres Thetank",
       "rank": "Fresh Peon",
       "spec": "Subtlety",
@@ -1162,7 +1162,7 @@
     },
     {
       "class": "Hunter",
-      "level": 16,
+      "level": 17,
       "name": "Zooka Windwalker",
       "rank": "Side Hustle",
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
@@ -1177,6 +1177,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/%D1%8D%D0%BA%D1%81%D0%BC%D0%B0%D1%85%D0%B8%D0%BD%D0%B0-%D1%8D%D0%BF%D1%81%D0%B8%D0%BB%D0%BE%D0%BD"
     }
   ],
-  "retrievedAt": "2026-12-09T23:40:39Z",
+  "retrievedAt": "2026-12-10T02:45:28Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
