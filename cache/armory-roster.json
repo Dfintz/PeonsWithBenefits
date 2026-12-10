@@ -50,7 +50,7 @@
     },
     {
       "class": "Hunter",
-      "level": 58,
+      "level": 59,
       "name": "Aurenia Syriani",
       "rank": "Break Room",
       "spec": "Beast Mastery",
@@ -196,7 +196,7 @@
     },
     {
       "class": "Druid",
-      "level": 56,
+      "level": 57,
       "name": "Deadly Pastrami",
       "rank": "Peon Plus",
       "spec": "Feral",
@@ -250,7 +250,7 @@
     },
     {
       "class": "Warlock",
-      "level": 43,
+      "level": 44,
       "name": "Dorlak Wayforger",
       "rank": "Break Room",
       "spec": "Affliction",
@@ -268,7 +268,7 @@
     },
     {
       "class": "Shaman",
-      "level": 44,
+      "level": 45,
       "name": "Eh Eh",
       "rank": "Fresh Peon",
       "spec": "Enhancement",
@@ -367,7 +367,7 @@
     },
     {
       "class": "Warrior",
-      "level": 51,
+      "level": 52,
       "name": "Gree Malkin",
       "rank": "Peon Plus",
       "spec": "Protection",
@@ -577,7 +577,7 @@
     },
     {
       "class": "Mage",
-      "level": 52,
+      "level": 53,
       "name": "Lichard Rottingham",
       "rank": "Break Room",
       "spec": "Arcane",
@@ -693,7 +693,7 @@
     },
     {
       "class": "Warrior",
-      "level": 41,
+      "level": 42,
       "name": "Mystoklin Teknoklin",
       "rank": "Break Room",
       "spec": "Arms",
@@ -763,7 +763,7 @@
     },
     {
       "class": "Priest",
-      "level": 51,
+      "level": 52,
       "name": "Pater Patapios",
       "rank": "Break Room",
       "spec": "Shadow",
@@ -781,7 +781,7 @@
     },
     {
       "class": "Shaman",
-      "level": 37,
+      "level": 38,
       "name": "Pepis Tatis",
       "rank": "Side Hustle",
       "spec": "Enhancement",
@@ -827,7 +827,7 @@
     },
     {
       "class": "Paladin",
-      "level": 42,
+      "level": 43,
       "name": "Ravenheart Sorrowlight",
       "rank": "Peon Plus",
       "spec": "Protection",
@@ -917,7 +917,7 @@
     },
     {
       "class": "Priest",
-      "level": 12,
+      "level": 13,
       "name": "Sira Levilaz",
       "rank": "Fresh Peon",
       "spec": "Shadow",
@@ -944,21 +944,12 @@
     },
     {
       "class": "Rogue",
-      "level": 51,
+      "level": 52,
       "name": "Sukuba Sinstitched",
       "rank": "Peon Plus",
       "spec": "Combat",
       "specChecked": 1796905481,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/sukuba-sinstitched"
-    },
-    {
-      "class": "Druid",
-      "level": 60,
-      "name": "Sylphina Elysia",
-      "rank": "Break Room",
-      "spec": "Feral",
-      "specChecked": 1796900125,
-      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/sylphina-elysia"
     },
     {
       "class": "Hunter",
@@ -1048,7 +1039,7 @@
     },
     {
       "class": "Mage",
-      "level": 10,
+      "level": 11,
       "name": "Valerian Vercceti",
       "rank": "Fresh Peon",
       "spec": "Frost",
@@ -1164,21 +1155,12 @@
     },
     {
       "class": "Hunter",
-      "level": 17,
+      "level": 18,
       "name": "Zooka Windwalker",
       "rank": "Side Hustle",
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
-    },
-    {
-      "class": "Warrior",
-      "level": 60,
-      "name": "\u042d\u043a\u0441\u043c\u0430\u0445\u0438\u043d\u0430 \u042d\u043f\u0441\u0438\u043b\u043e\u043d",
-      "rank": "Break Room",
-      "spec": "Fury",
-      "specChecked": 1796935262,
-      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/%D1%8D%D0%BA%D1%81%D0%BC%D0%B0%D1%85%D0%B8%D0%BD%D0%B0-%D1%8D%D0%BF%D1%81%D0%B8%D0%BB%D0%BE%D0%BD"
     }
   ],
-  "retrievedAt": "2026-12-10T18:36:17Z",
+  "retrievedAt": "2026-12-10T21:40:54Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
