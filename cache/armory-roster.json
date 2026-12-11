@@ -20,7 +20,7 @@
     },
     {
       "class": "Warrior",
-      "level": 56,
+      "level": 57,
       "name": "Ancient Spawn",
       "rank": "Break Room",
       "spec": "Fury",
@@ -50,7 +50,7 @@
     },
     {
       "class": "Hunter",
-      "level": 59,
+      "level": 60,
       "name": "Aurenia Syriani",
       "rank": "Break Room",
       "spec": "Beast Mastery",
@@ -74,15 +74,6 @@
       "spec": "Feral",
       "specChecked": 1796987771,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/bamba-forever"
-    },
-    {
-      "class": "Warrior",
-      "level": 60,
-      "name": "Bexleybeef Themoogeezer",
-      "rank": "Break Room",
-      "spec": "Protection",
-      "specChecked": 1796973573,
-      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/bexleybeef-themoogeezer"
     },
     {
       "class": "Druid",
@@ -174,15 +165,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/corax-felraven"
     },
     {
-      "class": "Shaman",
-      "level": 60,
-      "name": "Dark Tuga",
-      "rank": "Peon Plus",
-      "spec": "Restoration",
-      "specChecked": 1796989240,
-      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/dark-tuga"
-    },
-    {
       "class": "Druid",
       "level": 58,
       "name": "Deadly Pastrami",
@@ -202,7 +184,7 @@
     },
     {
       "class": "Shaman",
-      "level": 33,
+      "level": 34,
       "name": "Diavolo Noctis",
       "rank": "Side Hustle",
       "spec": "Enhancement",
@@ -355,7 +337,7 @@
     },
     {
       "class": "Warrior",
-      "level": 52,
+      "level": 53,
       "name": "Gree Malkin",
       "rank": "Peon Plus",
       "spec": "Protection",
@@ -547,7 +529,7 @@
     },
     {
       "class": "Paladin",
-      "level": 32,
+      "level": 33,
       "name": "Lemons Cakes",
       "rank": "Break Room",
       "spec": "Retribution",
@@ -805,7 +787,7 @@
     },
     {
       "class": "Mage",
-      "level": 34,
+      "level": 35,
       "name": "Prophet Nostradamous",
       "rank": "Peon Plus",
       "spec": "Arcane",
@@ -1157,6 +1139,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-11T16:55:08Z",
+  "retrievedAt": "2026-12-11T20:16:59Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
