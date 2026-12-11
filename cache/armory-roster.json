@@ -781,7 +781,7 @@
     },
     {
       "class": "Druid",
-      "level": 14,
+      "level": 15,
       "name": "Paws Jenkins",
       "rank": "Fresh Peon",
       "spec": "Balance",
@@ -1048,7 +1048,7 @@
     },
     {
       "class": "Mage",
-      "level": 11,
+      "level": 12,
       "name": "Valerian Vercceti",
       "rank": "Fresh Peon",
       "spec": "Frost",
@@ -1170,6 +1170,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-11T01:05:07Z",
+  "retrievedAt": "2026-12-11T04:20:05Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
