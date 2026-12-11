@@ -130,18 +130,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/bonkmaster-flex"
     },
     {
-      "class": "Priest",
-      "level": 60,
-      "name": "Bruce Martin",
-      "rank": "Peon Plus",
-      "signupRole": "Healer",
-      "signupSeen": 1796601600,
-      "signupSpec": "Holy",
-      "spec": "Holy",
-      "specChecked": 1796964916,
-      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/bruce-martin"
-    },
-    {
       "class": "Druid",
       "level": 60,
       "name": "Bully Thorne",
@@ -874,7 +862,7 @@
     },
     {
       "class": "Mage",
-      "level": 47,
+      "level": 48,
       "name": "Rufus Thornbury",
       "rank": "Peon Plus",
       "spec": "Frost",
@@ -1163,12 +1151,12 @@
     },
     {
       "class": "Hunter",
-      "level": 18,
+      "level": 19,
       "name": "Zooka Windwalker",
       "rank": "Side Hustle",
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-11T07:32:21Z",
+  "retrievedAt": "2026-12-11T10:42:05Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
