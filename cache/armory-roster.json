@@ -113,7 +113,7 @@
     },
     {
       "class": "Priest",
-      "level": 40,
+      "level": 41,
       "name": "Blairy Witch",
       "rank": "Break Room",
       "spec": "Shadow",
@@ -184,7 +184,7 @@
     },
     {
       "class": "Druid",
-      "level": 57,
+      "level": 58,
       "name": "Deadly Pastrami",
       "rank": "Peon Plus",
       "spec": "Feral",
@@ -211,7 +211,7 @@
     },
     {
       "class": "Warrior",
-      "level": 44,
+      "level": 45,
       "name": "Dimitron Anton",
       "rank": "Break Room",
       "spec": "Protection",
@@ -524,7 +524,7 @@
       "name": "Kyros Hamoil",
       "rank": "Break Room",
       "spec": "Protection",
-      "specChecked": 1796921705,
+      "specChecked": 1797008108,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/kyros-hamoil"
     },
     {
@@ -533,7 +533,7 @@
       "name": "Lam Ram",
       "rank": "Break Room",
       "spec": "Affliction",
-      "specChecked": 1796921705,
+      "specChecked": 1797008108,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/lam-ram"
     },
     {
@@ -760,7 +760,7 @@
     },
     {
       "class": "Priest",
-      "level": 52,
+      "level": 53,
       "name": "Pater Patapios",
       "rank": "Break Room",
       "spec": "Shadow",
@@ -1157,6 +1157,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-11T13:55:08Z",
+  "retrievedAt": "2026-12-11T16:55:08Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
