@@ -59,7 +59,7 @@
     },
     {
       "class": "Mage",
-      "level": 40,
+      "level": 41,
       "name": "Azurewrath Lightsbane",
       "rank": "Break Room",
       "spec": "Frost",
@@ -247,7 +247,7 @@
     },
     {
       "class": "Mage",
-      "level": 53,
+      "level": 54,
       "name": "Eerikki Winterborn",
       "rank": "Break Room",
       "spec": "Frost",
@@ -800,7 +800,7 @@
       "signupSeen": 1796601600,
       "signupSpec": "Combat",
       "spec": "Combat",
-      "specChecked": 1796910149,
+      "specChecked": 1796997308,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/pille-fjong"
     },
     {
@@ -931,7 +931,7 @@
     },
     {
       "class": "Warlock",
-      "level": 59,
+      "level": 60,
       "name": "Solarnoctis Lomeelen",
       "rank": "Peon Plus",
       "spec": "Demonology",
@@ -1035,7 +1035,7 @@
     },
     {
       "class": "Mage",
-      "level": 12,
+      "level": 13,
       "name": "Valerian Vercceti",
       "rank": "Fresh Peon",
       "spec": "Frost",
@@ -1088,7 +1088,7 @@
     },
     {
       "class": "Rogue",
-      "level": 49,
+      "level": 50,
       "name": "Wheres Thetank",
       "rank": "Fresh Peon",
       "spec": "Subtlety",
@@ -1151,12 +1151,12 @@
     },
     {
       "class": "Hunter",
-      "level": 19,
+      "level": 20,
       "name": "Zooka Windwalker",
       "rank": "Side Hustle",
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-11T10:42:05Z",
+  "retrievedAt": "2026-12-11T13:55:08Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
