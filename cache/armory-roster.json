@@ -20,7 +20,7 @@
     },
     {
       "class": "Warrior",
-      "level": 57,
+      "level": 58,
       "name": "Ancient Spawn",
       "rank": "Break Room",
       "spec": "Fury",
@@ -283,7 +283,7 @@
     },
     {
       "class": "Druid",
-      "level": 42,
+      "level": 43,
       "name": "Gambino Ragehoof",
       "rank": "Break Room",
       "spec": "Feral",
@@ -337,7 +337,7 @@
     },
     {
       "class": "Warrior",
-      "level": 53,
+      "level": 54,
       "name": "Gree Malkin",
       "rank": "Peon Plus",
       "spec": "Protection",
@@ -597,7 +597,7 @@
     },
     {
       "class": "Priest",
-      "level": 32,
+      "level": 33,
       "name": "Lymster Orel",
       "rank": "Side Hustle",
       "spec": "Discipline",
@@ -742,7 +742,7 @@
     },
     {
       "class": "Priest",
-      "level": 54,
+      "level": 55,
       "name": "Pater Patapios",
       "rank": "Break Room",
       "spec": "Shadow",
@@ -844,7 +844,7 @@
     },
     {
       "class": "Mage",
-      "level": 48,
+      "level": 49,
       "name": "Rufus Thornbury",
       "rank": "Peon Plus",
       "spec": "Frost",
@@ -1052,7 +1052,7 @@
     },
     {
       "class": "Priest",
-      "level": 52,
+      "level": 53,
       "name": "Vicar Abracadaver",
       "rank": "Break Room",
       "spec": "Holy",
@@ -1139,6 +1139,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-12T15:26:43Z",
+  "retrievedAt": "2026-12-12T18:32:46Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
