@@ -59,7 +59,7 @@
     },
     {
       "class": "Mage",
-      "level": 41,
+      "level": 42,
       "name": "Azurewrath Lightsbane",
       "rank": "Break Room",
       "spec": "Frost",
@@ -1017,7 +1017,7 @@
     },
     {
       "class": "Mage",
-      "level": 13,
+      "level": 14,
       "name": "Valerian Vercceti",
       "rank": "Fresh Peon",
       "spec": "Frost",
@@ -1133,12 +1133,12 @@
     },
     {
       "class": "Hunter",
-      "level": 22,
+      "level": 23,
       "name": "Zooka Windwalker",
       "rank": "Side Hustle",
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-12T09:16:59Z",
+  "retrievedAt": "2026-12-12T12:21:38Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
