@@ -20,7 +20,7 @@
     },
     {
       "class": "Warrior",
-      "level": 58,
+      "level": 59,
       "name": "Ancient Spawn",
       "rank": "Break Room",
       "spec": "Fury",
@@ -59,7 +59,7 @@
     },
     {
       "class": "Mage",
-      "level": 42,
+      "level": 43,
       "name": "Azurewrath Lightsbane",
       "rank": "Break Room",
       "spec": "Frost",
@@ -104,7 +104,7 @@
     },
     {
       "class": "Priest",
-      "level": 41,
+      "level": 42,
       "name": "Blairy Witch",
       "rank": "Break Room",
       "spec": "Shadow",
@@ -520,7 +520,7 @@
     },
     {
       "class": "Warlock",
-      "level": 26,
+      "level": 27,
       "name": "Lar Wock",
       "rank": "Fresh Peon",
       "spec": "Affliction",
@@ -565,7 +565,7 @@
     },
     {
       "class": "Rogue",
-      "level": 56,
+      "level": 57,
       "name": "Lilith Pierce",
       "rank": "Break Room",
       "spec": "Subtlety",
@@ -597,7 +597,7 @@
     },
     {
       "class": "Priest",
-      "level": 33,
+      "level": 34,
       "name": "Lymster Orel",
       "rank": "Side Hustle",
       "spec": "Discipline",
@@ -787,7 +787,7 @@
     },
     {
       "class": "Mage",
-      "level": 35,
+      "level": 36,
       "name": "Prophet Nostradamous",
       "rank": "Peon Plus",
       "spec": "Arcane",
@@ -1052,7 +1052,7 @@
     },
     {
       "class": "Priest",
-      "level": 53,
+      "level": 54,
       "name": "Vicar Abracadaver",
       "rank": "Break Room",
       "spec": "Holy",
@@ -1097,7 +1097,7 @@
     },
     {
       "class": "Priest",
-      "level": 59,
+      "level": 60,
       "name": "Zakalwe Priest",
       "rank": "Peon Plus",
       "spec": "Discipline",
@@ -1139,6 +1139,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-12T18:32:46Z",
+  "retrievedAt": "2026-12-12T21:39:50Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
