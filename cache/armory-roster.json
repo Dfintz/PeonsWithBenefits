@@ -184,7 +184,7 @@
     },
     {
       "class": "Shaman",
-      "level": 34,
+      "level": 35,
       "name": "Diavolo Noctis",
       "rank": "Side Hustle",
       "spec": "Enhancement",
@@ -238,7 +238,7 @@
     },
     {
       "class": "Shaman",
-      "level": 45,
+      "level": 46,
       "name": "Eh Eh",
       "rank": "Fresh Peon",
       "spec": "Enhancement",
@@ -247,7 +247,7 @@
     },
     {
       "class": "Paladin",
-      "level": 25,
+      "level": 26,
       "name": "Eizala Northborn",
       "rank": "Break Room",
       "spec": "Protection",
@@ -493,7 +493,7 @@
     },
     {
       "class": "Shaman",
-      "level": 59,
+      "level": 60,
       "name": "Kwt Segamsa",
       "rank": "Break Room",
       "spec": "Enhancement",
@@ -597,7 +597,7 @@
     },
     {
       "class": "Priest",
-      "level": 31,
+      "level": 32,
       "name": "Lymster Orel",
       "rank": "Side Hustle",
       "spec": "Discipline",
@@ -663,7 +663,7 @@
     },
     {
       "class": "Warrior",
-      "level": 47,
+      "level": 48,
       "name": "Morgruul Strife",
       "rank": "Peon Plus",
       "spec": "Fury",
@@ -742,7 +742,7 @@
     },
     {
       "class": "Priest",
-      "level": 53,
+      "level": 54,
       "name": "Pater Patapios",
       "rank": "Break Room",
       "spec": "Shadow",
@@ -922,7 +922,7 @@
     },
     {
       "class": "Rogue",
-      "level": 52,
+      "level": 53,
       "name": "Sukuba Sinstitched",
       "rank": "Peon Plus",
       "spec": "Combat",
@@ -1133,12 +1133,12 @@
     },
     {
       "class": "Hunter",
-      "level": 20,
+      "level": 21,
       "name": "Zooka Windwalker",
       "rank": "Side Hustle",
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-11T23:27:51Z",
+  "retrievedAt": "2026-12-12T02:43:56Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
