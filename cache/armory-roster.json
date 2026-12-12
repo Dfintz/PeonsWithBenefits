@@ -193,7 +193,7 @@
     },
     {
       "class": "Warrior",
-      "level": 45,
+      "level": 46,
       "name": "Dimitron Anton",
       "rank": "Break Room",
       "spec": "Protection",
@@ -238,7 +238,7 @@
     },
     {
       "class": "Shaman",
-      "level": 46,
+      "level": 47,
       "name": "Eh Eh",
       "rank": "Fresh Peon",
       "spec": "Enhancement",
@@ -384,7 +384,7 @@
       "class": "Paladin",
       "level": 60,
       "name": "Ittoryu Kokoro",
-      "rank": "Break Room",
+      "rank": "Peon Plus",
       "signupRole": "Tank",
       "signupSeen": 1797033600,
       "signupSpec": "Protection",
@@ -459,7 +459,7 @@
       "class": "Warlock",
       "level": 60,
       "name": "Kelklet Cepeye",
-      "rank": "Break Room",
+      "rank": "Peon Plus",
       "spec": "Affliction",
       "specChecked": 1797044091,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/kelklet-cepeye"
@@ -484,7 +484,7 @@
     },
     {
       "class": "Shaman",
-      "level": 33,
+      "level": 34,
       "name": "Kraft Angel",
       "rank": "Break Room",
       "spec": "Enhancement",
@@ -520,7 +520,7 @@
     },
     {
       "class": "Warlock",
-      "level": 25,
+      "level": 26,
       "name": "Lar Wock",
       "rank": "Fresh Peon",
       "spec": "Affliction",
@@ -529,7 +529,7 @@
     },
     {
       "class": "Paladin",
-      "level": 33,
+      "level": 34,
       "name": "Lemons Cakes",
       "rank": "Break Room",
       "spec": "Retribution",
@@ -653,7 +653,7 @@
       "class": "Druid",
       "level": 60,
       "name": "Moolaree Moonwhisper",
-      "rank": "Break Room",
+      "rank": "Peon Plus",
       "signupRole": "Healer",
       "signupSeen": 1796601600,
       "signupSpec": "Restoration",
@@ -1139,6 +1139,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-12T02:43:56Z",
+  "retrievedAt": "2026-12-12T05:54:37Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
