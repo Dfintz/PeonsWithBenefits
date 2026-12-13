@@ -166,7 +166,7 @@
     },
     {
       "class": "Druid",
-      "level": 58,
+      "level": 59,
       "name": "Deadly Pastrami",
       "rank": "Peon Plus",
       "spec": "Feral",
@@ -238,7 +238,7 @@
     },
     {
       "class": "Shaman",
-      "level": 48,
+      "level": 49,
       "name": "Eh Eh",
       "rank": "Fresh Peon",
       "spec": "Enhancement",
@@ -520,7 +520,7 @@
     },
     {
       "class": "Warlock",
-      "level": 27,
+      "level": 28,
       "name": "Lar Wock",
       "rank": "Fresh Peon",
       "spec": "Affliction",
@@ -1133,12 +1133,12 @@
     },
     {
       "class": "Hunter",
-      "level": 23,
+      "level": 24,
       "name": "Zooka Windwalker",
       "rank": "Side Hustle",
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-13T03:49:13Z",
+  "retrievedAt": "2026-12-13T06:50:40Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
