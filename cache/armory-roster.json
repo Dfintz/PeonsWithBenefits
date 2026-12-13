@@ -184,7 +184,7 @@
     },
     {
       "class": "Shaman",
-      "level": 36,
+      "level": 37,
       "name": "Diavolo Noctis",
       "rank": "Side Hustle",
       "spec": "Enhancement",
@@ -193,7 +193,7 @@
     },
     {
       "class": "Warrior",
-      "level": 46,
+      "level": 47,
       "name": "Dimitron Anton",
       "rank": "Break Room",
       "spec": "Protection",
@@ -597,7 +597,7 @@
     },
     {
       "class": "Priest",
-      "level": 35,
+      "level": 36,
       "name": "Lymster Orel",
       "rank": "Side Hustle",
       "spec": "Discipline",
@@ -805,7 +805,7 @@
     },
     {
       "class": "Paladin",
-      "level": 43,
+      "level": 44,
       "name": "Ravenheart Sorrowlight",
       "rank": "Peon Plus",
       "spec": "Protection",
@@ -835,7 +835,7 @@
     },
     {
       "class": "Warlock",
-      "level": 37,
+      "level": 38,
       "name": "River Pixies",
       "rank": "Peon Plus",
       "spec": "Affliction",
@@ -1052,7 +1052,7 @@
     },
     {
       "class": "Priest",
-      "level": 54,
+      "level": 55,
       "name": "Vicar Abracadaver",
       "rank": "Break Room",
       "spec": "Shadow",
@@ -1119,7 +1119,7 @@
       "name": "Zephyr Windscar",
       "rank": "Peon Plus",
       "spec": "Enhancement",
-      "specChecked": 1797090860,
+      "specChecked": 1797178625,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zephyr-windscar"
     },
     {
@@ -1133,12 +1133,12 @@
     },
     {
       "class": "Hunter",
-      "level": 24,
+      "level": 26,
       "name": "Zooka Windwalker",
       "rank": "Side Hustle",
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-13T12:55:14Z",
+  "retrievedAt": "2026-12-13T16:17:05Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
