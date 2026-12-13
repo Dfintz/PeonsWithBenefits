@@ -116,6 +116,9 @@
       "level": 60,
       "name": "Bonkmaster Flex",
       "rank": "Peon Plus",
+      "signupRole": "Melee",
+      "signupSeen": 1797120000,
+      "signupSpec": "Enhancement",
       "spec": "Enhancement",
       "specChecked": 1797162878,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/bonkmaster-flex"
@@ -887,7 +890,7 @@
       "name": "Sira Levila",
       "rank": "Peon Plus",
       "signupRole": "Melee",
-      "signupSeen": 1796601600,
+      "signupSeen": 1797120000,
       "signupSpec": "Subtlety",
       "spec": "Subtlety",
       "specChecked": 1797166514,
