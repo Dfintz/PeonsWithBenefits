@@ -59,7 +59,7 @@
     },
     {
       "class": "Mage",
-      "level": 43,
+      "level": 44,
       "name": "Azurewrath Lightsbane",
       "rank": "Break Room",
       "spec": "Frost",
@@ -184,7 +184,7 @@
     },
     {
       "class": "Shaman",
-      "level": 35,
+      "level": 36,
       "name": "Diavolo Noctis",
       "rank": "Side Hustle",
       "spec": "Enhancement",
@@ -229,7 +229,7 @@
     },
     {
       "class": "Mage",
-      "level": 54,
+      "level": 55,
       "name": "Eerikki Winterborn",
       "rank": "Break Room",
       "spec": "Frost",
@@ -238,7 +238,7 @@
     },
     {
       "class": "Shaman",
-      "level": 47,
+      "level": 48,
       "name": "Eh Eh",
       "rank": "Fresh Peon",
       "spec": "Enhancement",
@@ -283,7 +283,7 @@
     },
     {
       "class": "Druid",
-      "level": 43,
+      "level": 44,
       "name": "Gambino Ragehoof",
       "rank": "Break Room",
       "spec": "Feral",
@@ -337,7 +337,7 @@
     },
     {
       "class": "Warrior",
-      "level": 54,
+      "level": 55,
       "name": "Gree Malkin",
       "rank": "Peon Plus",
       "spec": "Protection",
@@ -388,8 +388,8 @@
       "signupRole": "Tank",
       "signupSeen": 1797033600,
       "signupSpec": "Protection",
-      "spec": "Protection",
-      "specChecked": 1797035981,
+      "spec": "Holy",
+      "specChecked": 1797122609,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/ittoryu-kokoro"
     },
     {
@@ -597,7 +597,7 @@
     },
     {
       "class": "Priest",
-      "level": 34,
+      "level": 35,
       "name": "Lymster Orel",
       "rank": "Side Hustle",
       "spec": "Discipline",
@@ -633,7 +633,7 @@
     },
     {
       "class": "Shaman",
-      "level": 39,
+      "level": 40,
       "name": "Micol Jordan",
       "rank": "Break Room",
       "spec": "Enhancement",
@@ -672,7 +672,7 @@
     },
     {
       "class": "Warrior",
-      "level": 42,
+      "level": 43,
       "name": "Mystoklin Teknoklin",
       "rank": "Break Room",
       "spec": "Arms",
@@ -759,7 +759,7 @@
     },
     {
       "class": "Shaman",
-      "level": 38,
+      "level": 39,
       "name": "Pepis Tatis",
       "rank": "Side Hustle",
       "spec": "Enhancement",
@@ -990,7 +990,7 @@
     },
     {
       "class": "Hunter",
-      "level": 43,
+      "level": 44,
       "name": "Turok Nergash",
       "rank": "Break Room",
       "spec": "Marksmanship",
@@ -1008,7 +1008,7 @@
     },
     {
       "class": "Warlock",
-      "level": 33,
+      "level": 34,
       "name": "Unwell Frank",
       "rank": "Peon Plus",
       "spec": "Affliction",
@@ -1070,7 +1070,7 @@
     },
     {
       "class": "Rogue",
-      "level": 50,
+      "level": 51,
       "name": "Wheres Thetank",
       "rank": "Fresh Peon",
       "spec": "Subtlety",
@@ -1101,7 +1101,7 @@
       "name": "Zakalwe Priest",
       "rank": "Peon Plus",
       "spec": "Discipline",
-      "specChecked": 1797035981,
+      "specChecked": 1797122609,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zakalwe-priest"
     },
     {
@@ -1139,6 +1139,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-12T21:39:50Z",
+  "retrievedAt": "2026-12-13T00:43:29Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
