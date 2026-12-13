@@ -59,7 +59,7 @@
     },
     {
       "class": "Mage",
-      "level": 44,
+      "level": 45,
       "name": "Azurewrath Lightsbane",
       "rank": "Break Room",
       "spec": "Frost",
@@ -922,7 +922,7 @@
     },
     {
       "class": "Rogue",
-      "level": 54,
+      "level": 55,
       "name": "Sukuba Sinstitched",
       "rank": "Peon Plus",
       "spec": "Combat",
@@ -1139,6 +1139,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-13T06:50:40Z",
+  "retrievedAt": "2026-12-13T09:54:44Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
