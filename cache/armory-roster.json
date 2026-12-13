@@ -20,7 +20,7 @@
     },
     {
       "class": "Warrior",
-      "level": 59,
+      "level": 60,
       "name": "Ancient Spawn",
       "rank": "Break Room",
       "spec": "Fury",
@@ -184,7 +184,7 @@
     },
     {
       "class": "Shaman",
-      "level": 37,
+      "level": 38,
       "name": "Diavolo Noctis",
       "rank": "Side Hustle",
       "spec": "Enhancement",
@@ -597,7 +597,7 @@
     },
     {
       "class": "Priest",
-      "level": 36,
+      "level": 37,
       "name": "Lymster Orel",
       "rank": "Side Hustle",
       "spec": "Discipline",
@@ -633,7 +633,7 @@
     },
     {
       "class": "Shaman",
-      "level": 40,
+      "level": 41,
       "name": "Micol Jordan",
       "rank": "Break Room",
       "spec": "Enhancement",
@@ -805,7 +805,7 @@
     },
     {
       "class": "Paladin",
-      "level": 44,
+      "level": 45,
       "name": "Ravenheart Sorrowlight",
       "rank": "Peon Plus",
       "spec": "Protection",
@@ -844,7 +844,7 @@
     },
     {
       "class": "Mage",
-      "level": 49,
+      "level": 50,
       "name": "Rufus Thornbury",
       "rank": "Peon Plus",
       "spec": "Frost",
@@ -1139,6 +1139,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-13T16:17:05Z",
+  "retrievedAt": "2026-12-13T19:25:35Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
