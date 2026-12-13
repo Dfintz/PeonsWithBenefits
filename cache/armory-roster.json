@@ -187,7 +187,7 @@
     },
     {
       "class": "Shaman",
-      "level": 38,
+      "level": 39,
       "name": "Diavolo Noctis",
       "rank": "Side Hustle",
       "spec": "Enhancement",
@@ -196,7 +196,7 @@
     },
     {
       "class": "Warrior",
-      "level": 47,
+      "level": 48,
       "name": "Dimitron Anton",
       "rank": "Break Room",
       "spec": "Protection",
@@ -286,7 +286,7 @@
     },
     {
       "class": "Druid",
-      "level": 44,
+      "level": 45,
       "name": "Gambino Ragehoof",
       "rank": "Break Room",
       "spec": "Restoration",
@@ -424,7 +424,7 @@
     },
     {
       "class": "Hunter",
-      "level": 39,
+      "level": 40,
       "name": "Joseyybear Lovey",
       "rank": "Break Room",
       "spec": "Beast Mastery",
@@ -487,7 +487,7 @@
     },
     {
       "class": "Shaman",
-      "level": 34,
+      "level": 35,
       "name": "Kraft Angel",
       "rank": "Break Room",
       "spec": "Enhancement",
@@ -523,7 +523,7 @@
     },
     {
       "class": "Warlock",
-      "level": 28,
+      "level": 29,
       "name": "Lar Wock",
       "rank": "Fresh Peon",
       "spec": "Affliction",
@@ -568,7 +568,7 @@
     },
     {
       "class": "Rogue",
-      "level": 57,
+      "level": 58,
       "name": "Lilith Pierce",
       "rank": "Break Room",
       "spec": "Subtlety",
@@ -618,7 +618,7 @@
     },
     {
       "class": "Warrior",
-      "level": 44,
+      "level": 45,
       "name": "Mauri Kreth",
       "rank": "Break Room",
       "spec": "Protection",
@@ -636,7 +636,7 @@
     },
     {
       "class": "Shaman",
-      "level": 41,
+      "level": 43,
       "name": "Micol Jordan",
       "rank": "Break Room",
       "spec": "Enhancement",
@@ -762,7 +762,7 @@
     },
     {
       "class": "Shaman",
-      "level": 39,
+      "level": 40,
       "name": "Pepis Tatis",
       "rank": "Side Hustle",
       "spec": "Enhancement",
@@ -1011,7 +1011,7 @@
     },
     {
       "class": "Warlock",
-      "level": 34,
+      "level": 35,
       "name": "Unwell Frank",
       "rank": "Peon Plus",
       "spec": "Affliction",
@@ -1109,7 +1109,7 @@
     },
     {
       "class": "Rogue",
-      "level": 35,
+      "level": 36,
       "name": "Zarkos Vsall",
       "rank": "Peon Plus",
       "spec": "Assassination",
@@ -1142,6 +1142,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-13T19:25:35Z",
+  "retrievedAt": "2026-12-13T22:27:08Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
