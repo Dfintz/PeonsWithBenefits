@@ -112,6 +112,15 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/blairy-witch"
     },
     {
+      "class": "Priest",
+      "level": 50,
+      "name": "Blet Sian",
+      "rank": "Break Room",
+      "spec": "Shadow",
+      "specChecked": 1797290861,
+      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/blet-sian"
+    },
+    {
       "class": "Shaman",
       "level": 60,
       "name": "Bonkmaster Flex",
@@ -817,7 +826,7 @@
     },
     {
       "class": "Paladin",
-      "level": 45,
+      "level": 46,
       "name": "Ravenheart Sorrowlight",
       "rank": "Peon Plus",
       "spec": "Protection",
@@ -847,7 +856,7 @@
     },
     {
       "class": "Warlock",
-      "level": 38,
+      "level": 39,
       "name": "River Pixies",
       "rank": "Peon Plus",
       "spec": "Affliction",
@@ -934,7 +943,7 @@
     },
     {
       "class": "Rogue",
-      "level": 56,
+      "level": 57,
       "name": "Sukuba Sinstitched",
       "rank": "Peon Plus",
       "spec": "Subtlety",
@@ -1160,6 +1169,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-14T20:16:47Z",
+  "retrievedAt": "2026-12-14T23:27:41Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
