@@ -187,7 +187,7 @@
     },
     {
       "class": "Shaman",
-      "level": 39,
+      "level": 40,
       "name": "Diavolo Noctis",
       "rank": "Side Hustle",
       "spec": "Enhancement",
@@ -241,7 +241,7 @@
     },
     {
       "class": "Shaman",
-      "level": 49,
+      "level": 51,
       "name": "Eh Eh",
       "rank": "Fresh Peon",
       "spec": "Enhancement",
@@ -757,7 +757,7 @@
       "level": 15,
       "name": "Paws Jenkins",
       "rank": "Fresh Peon",
-      "specChecked": 1797146943,
+      "specChecked": 1797234047,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/paws-jenkins"
     },
     {
@@ -1131,7 +1131,7 @@
       "name": "Zombie Git",
       "rank": "Break Room",
       "spec": "Combat",
-      "specChecked": 1797146943,
+      "specChecked": 1797234047,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zombie-git"
     },
     {
@@ -1142,6 +1142,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-14T04:38:43Z",
+  "retrievedAt": "2026-12-14T07:40:47Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
