@@ -187,7 +187,7 @@
     },
     {
       "class": "Shaman",
-      "level": 41,
+      "level": 42,
       "name": "Diavolo Noctis",
       "rank": "Side Hustle",
       "spec": "Enhancement",
@@ -232,7 +232,7 @@
     },
     {
       "class": "Mage",
-      "level": 56,
+      "level": 57,
       "name": "Eerikki Winterborn",
       "rank": "Break Room",
       "spec": "Frost",
@@ -250,7 +250,7 @@
     },
     {
       "class": "Paladin",
-      "level": 26,
+      "level": 27,
       "name": "Eizala Northborn",
       "rank": "Break Room",
       "spec": "Protection",
@@ -274,6 +274,15 @@
       "spec": "Arms",
       "specChecked": 1796173885,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/erna-solburnt"
+    },
+    {
+      "class": "Shaman",
+      "level": 60,
+      "name": "Faydrok Primebolt",
+      "rank": "Break Room",
+      "spec": "Enhancement",
+      "specChecked": 1797279407,
+      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/faydrok-primebolt"
     },
     {
       "class": "Hunter",
@@ -340,7 +349,7 @@
     },
     {
       "class": "Warrior",
-      "level": 56,
+      "level": 57,
       "name": "Gree Malkin",
       "rank": "Peon Plus",
       "spec": "Protection",
@@ -523,7 +532,7 @@
     },
     {
       "class": "Warlock",
-      "level": 30,
+      "level": 32,
       "name": "Lar Wock",
       "rank": "Fresh Peon",
       "spec": "Affliction",
@@ -636,7 +645,7 @@
     },
     {
       "class": "Shaman",
-      "level": 43,
+      "level": 44,
       "name": "Micol Jordan",
       "rank": "Break Room",
       "spec": "Enhancement",
@@ -790,7 +799,7 @@
     },
     {
       "class": "Mage",
-      "level": 36,
+      "level": 37,
       "name": "Prophet Nostradamous",
       "rank": "Peon Plus",
       "spec": "Arcane",
@@ -966,6 +975,15 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/tick-tock"
     },
     {
+      "class": "Priest",
+      "level": 60,
+      "name": "Tiny Hralz",
+      "rank": "Break Room",
+      "spec": "Shadow",
+      "specChecked": 1797279407,
+      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/tiny-hralz"
+    },
+    {
       "class": "Warlock",
       "level": 10,
       "name": "Truespoon Deadlock",
@@ -1020,7 +1038,7 @@
     },
     {
       "class": "Mage",
-      "level": 15,
+      "level": 16,
       "name": "Valerian Vercceti",
       "rank": "Fresh Peon",
       "spec": "Frost",
@@ -1142,6 +1160,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-14T16:54:22Z",
+  "retrievedAt": "2026-12-14T20:16:47Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
