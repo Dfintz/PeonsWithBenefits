@@ -169,7 +169,7 @@
     },
     {
       "class": "Druid",
-      "level": 59,
+      "level": 60,
       "name": "Deadly Pastrami",
       "rank": "Peon Plus",
       "spec": "Feral",
@@ -187,7 +187,7 @@
     },
     {
       "class": "Shaman",
-      "level": 40,
+      "level": 41,
       "name": "Diavolo Noctis",
       "rank": "Side Hustle",
       "spec": "Enhancement",
@@ -196,7 +196,7 @@
     },
     {
       "class": "Warrior",
-      "level": 48,
+      "level": 49,
       "name": "Dimitron Anton",
       "rank": "Break Room",
       "spec": "Protection",
@@ -268,7 +268,7 @@
     },
     {
       "class": "Warrior",
-      "level": 52,
+      "level": 54,
       "name": "Erna Solburnt",
       "rank": "Side Hustle",
       "spec": "Arms",
@@ -762,7 +762,7 @@
     },
     {
       "class": "Shaman",
-      "level": 40,
+      "level": 41,
       "name": "Pepis Tatis",
       "rank": "Side Hustle",
       "spec": "Enhancement",
@@ -872,7 +872,7 @@
       "name": "Sir Dailysmoker",
       "rank": "Break Room",
       "spec": "Affliction",
-      "specChecked": 1797169175,
+      "specChecked": 1797255800,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/sir-dailysmoker"
     },
     {
@@ -907,7 +907,7 @@
     },
     {
       "class": "Priest",
-      "level": 40,
+      "level": 41,
       "name": "Soinier Allied",
       "rank": "Break Room",
       "spec": "Discipline",
@@ -1020,7 +1020,7 @@
     },
     {
       "class": "Mage",
-      "level": 14,
+      "level": 15,
       "name": "Valerian Vercceti",
       "rank": "Fresh Peon",
       "spec": "Frost",
@@ -1055,7 +1055,7 @@
     },
     {
       "class": "Priest",
-      "level": 55,
+      "level": 56,
       "name": "Vicar Abracadaver",
       "rank": "Break Room",
       "spec": "Shadow",
@@ -1142,6 +1142,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-14T10:42:06Z",
+  "retrievedAt": "2026-12-14T13:43:20Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
