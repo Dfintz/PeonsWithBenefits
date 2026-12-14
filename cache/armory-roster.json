@@ -59,7 +59,7 @@
     },
     {
       "class": "Mage",
-      "level": 45,
+      "level": 46,
       "name": "Azurewrath Lightsbane",
       "rank": "Break Room",
       "spec": "Frost",
@@ -104,7 +104,7 @@
     },
     {
       "class": "Priest",
-      "level": 42,
+      "level": 43,
       "name": "Blairy Witch",
       "rank": "Break Room",
       "spec": "Shadow",
@@ -232,7 +232,7 @@
     },
     {
       "class": "Mage",
-      "level": 55,
+      "level": 56,
       "name": "Eerikki Winterborn",
       "rank": "Break Room",
       "spec": "Frost",
@@ -340,7 +340,7 @@
     },
     {
       "class": "Warrior",
-      "level": 55,
+      "level": 56,
       "name": "Gree Malkin",
       "rank": "Peon Plus",
       "spec": "Protection",
@@ -424,7 +424,7 @@
     },
     {
       "class": "Hunter",
-      "level": 40,
+      "level": 41,
       "name": "Joseyybear Lovey",
       "rank": "Break Room",
       "spec": "Beast Mastery",
@@ -455,7 +455,7 @@
       "name": "Kaylie Oria",
       "rank": "Fresh Peon",
       "spec": "Restoration",
-      "specChecked": 1797125054,
+      "specChecked": 1797212079,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/kaylie-oria"
     },
     {
@@ -523,7 +523,7 @@
     },
     {
       "class": "Warlock",
-      "level": 29,
+      "level": 30,
       "name": "Lar Wock",
       "rank": "Fresh Peon",
       "spec": "Affliction",
@@ -532,7 +532,7 @@
     },
     {
       "class": "Paladin",
-      "level": 34,
+      "level": 35,
       "name": "Lemons Cakes",
       "rank": "Break Room",
       "spec": "Retribution",
@@ -550,7 +550,7 @@
     },
     {
       "class": "Shaman",
-      "level": 56,
+      "level": 57,
       "name": "Lex Lightcaster",
       "rank": "Break Room",
       "spec": "Enhancement",
@@ -666,7 +666,7 @@
     },
     {
       "class": "Warrior",
-      "level": 48,
+      "level": 49,
       "name": "Morgruul Strife",
       "rank": "Peon Plus",
       "spec": "Fury",
@@ -925,7 +925,7 @@
     },
     {
       "class": "Rogue",
-      "level": 55,
+      "level": 56,
       "name": "Sukuba Sinstitched",
       "rank": "Peon Plus",
       "spec": "Combat",
@@ -975,7 +975,7 @@
     },
     {
       "class": "Druid",
-      "level": 40,
+      "level": 41,
       "name": "Truespoon Wildmane",
       "rank": "Peon Plus",
       "spec": "Feral",
@@ -993,7 +993,7 @@
     },
     {
       "class": "Hunter",
-      "level": 44,
+      "level": 45,
       "name": "Turok Nergash",
       "rank": "Break Room",
       "spec": "Marksmanship",
@@ -1073,7 +1073,7 @@
     },
     {
       "class": "Rogue",
-      "level": 51,
+      "level": 52,
       "name": "Wheres Thetank",
       "rank": "Fresh Peon",
       "spec": "Subtlety",
@@ -1109,7 +1109,7 @@
     },
     {
       "class": "Rogue",
-      "level": 36,
+      "level": 37,
       "name": "Zarkos Vsall",
       "rank": "Peon Plus",
       "spec": "Assassination",
@@ -1142,6 +1142,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-13T22:27:08Z",
+  "retrievedAt": "2026-12-14T01:34:39Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
