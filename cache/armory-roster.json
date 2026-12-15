@@ -196,7 +196,7 @@
     },
     {
       "class": "Shaman",
-      "level": 43,
+      "level": 44,
       "name": "Diavolo Noctis",
       "rank": "Side Hustle",
       "spec": "Enhancement",
@@ -227,7 +227,7 @@
       "name": "Dispelvis Decaysley",
       "rank": "Break Room",
       "spec": "Shadow",
-      "specChecked": 1797261483,
+      "specChecked": 1797348585,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/dispelvis-decaysley"
     },
     {
@@ -361,7 +361,7 @@
     },
     {
       "class": "Warrior",
-      "level": 58,
+      "level": 59,
       "name": "Gree Malkin",
       "rank": "Peon Plus",
       "spec": "Protection",
@@ -418,7 +418,7 @@
     },
     {
       "class": "Paladin",
-      "level": 41,
+      "level": 42,
       "name": "Ji Mbo",
       "rank": "Peon Plus",
       "spec": "Retribution",
@@ -571,7 +571,7 @@
     },
     {
       "class": "Shaman",
-      "level": 57,
+      "level": 58,
       "name": "Lex Lightcaster",
       "rank": "Break Room",
       "spec": "Enhancement",
@@ -657,7 +657,7 @@
     },
     {
       "class": "Shaman",
-      "level": 44,
+      "level": 45,
       "name": "Micol Jordan",
       "rank": "Break Room",
       "spec": "Enhancement",
@@ -687,7 +687,7 @@
     },
     {
       "class": "Warrior",
-      "level": 49,
+      "level": 50,
       "name": "Morgruul Strife",
       "rank": "Peon Plus",
       "spec": "Fury",
@@ -783,7 +783,7 @@
     },
     {
       "class": "Shaman",
-      "level": 41,
+      "level": 42,
       "name": "Pepis Tatis",
       "rank": "Side Hustle",
       "spec": "Enhancement",
@@ -1050,7 +1050,7 @@
     },
     {
       "class": "Mage",
-      "level": 16,
+      "level": 17,
       "name": "Valerian Vercceti",
       "rank": "Fresh Peon",
       "spec": "Frost",
@@ -1139,7 +1139,7 @@
     },
     {
       "class": "Rogue",
-      "level": 37,
+      "level": 38,
       "name": "Zarkos Vsall",
       "rank": "Peon Plus",
       "spec": "Assassination",
@@ -1172,6 +1172,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-15T12:24:33Z",
+  "retrievedAt": "2026-12-15T15:29:45Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
