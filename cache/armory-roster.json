@@ -95,7 +95,7 @@
     },
     {
       "class": "Warrior",
-      "level": 18,
+      "level": 19,
       "name": "Black Cleaver",
       "rank": "Fresh Peon",
       "spec": "Arms",
@@ -104,7 +104,7 @@
     },
     {
       "class": "Priest",
-      "level": 43,
+      "level": 44,
       "name": "Blairy Witch",
       "rank": "Break Room",
       "spec": "Shadow",
@@ -113,7 +113,7 @@
     },
     {
       "class": "Priest",
-      "level": 50,
+      "level": 51,
       "name": "Blet Sian",
       "rank": "Break Room",
       "spec": "Shadow",
@@ -196,7 +196,7 @@
     },
     {
       "class": "Shaman",
-      "level": 42,
+      "level": 43,
       "name": "Diavolo Noctis",
       "rank": "Side Hustle",
       "spec": "Enhancement",
@@ -304,7 +304,7 @@
     },
     {
       "class": "Druid",
-      "level": 45,
+      "level": 46,
       "name": "Gambino Ragehoof",
       "rank": "Break Room",
       "spec": "Restoration",
@@ -358,7 +358,7 @@
     },
     {
       "class": "Warrior",
-      "level": 57,
+      "level": 58,
       "name": "Gree Malkin",
       "rank": "Peon Plus",
       "spec": "Protection",
@@ -389,7 +389,7 @@
       "name": "Iam Deadinside",
       "rank": "Break Room",
       "spec": "Shadow",
-      "specChecked": 1797215091,
+      "specChecked": 1797302742,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/iam-deadinside"
     },
     {
@@ -550,7 +550,7 @@
     },
     {
       "class": "Paladin",
-      "level": 35,
+      "level": 36,
       "name": "Lemons Cakes",
       "rank": "Break Room",
       "spec": "Retribution",
@@ -577,7 +577,7 @@
     },
     {
       "class": "Mage",
-      "level": 54,
+      "level": 55,
       "name": "Lichard Rottingham",
       "rank": "Break Room",
       "spec": "Arcane",
@@ -586,7 +586,7 @@
     },
     {
       "class": "Rogue",
-      "level": 58,
+      "level": 59,
       "name": "Lilith Pierce",
       "rank": "Break Room",
       "spec": "Subtlety",
@@ -763,7 +763,7 @@
     },
     {
       "class": "Priest",
-      "level": 55,
+      "level": 56,
       "name": "Pater Patapios",
       "rank": "Break Room",
       "spec": "Shadow",
@@ -1169,6 +1169,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-14T23:27:41Z",
+  "retrievedAt": "2026-12-15T02:45:42Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
