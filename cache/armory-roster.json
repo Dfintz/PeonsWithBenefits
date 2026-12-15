@@ -86,7 +86,7 @@
     },
     {
       "class": "Warrior",
-      "level": 54,
+      "level": 55,
       "name": "Bird Ironhoof",
       "rank": "Peon Plus",
       "spec": "Fury",
@@ -113,7 +113,7 @@
     },
     {
       "class": "Priest",
-      "level": 51,
+      "level": 52,
       "name": "Blet Sian",
       "rank": "Break Room",
       "spec": "Shadow",
@@ -196,7 +196,7 @@
     },
     {
       "class": "Shaman",
-      "level": 44,
+      "level": 45,
       "name": "Diavolo Noctis",
       "rank": "Side Hustle",
       "spec": "Enhancement",
@@ -361,7 +361,7 @@
     },
     {
       "class": "Warrior",
-      "level": 59,
+      "level": 60,
       "name": "Gree Malkin",
       "rank": "Peon Plus",
       "spec": "Protection",
@@ -472,7 +472,7 @@
     },
     {
       "class": "Druid",
-      "level": 21,
+      "level": 22,
       "name": "Kaylie Oria",
       "rank": "Fresh Peon",
       "spec": "Restoration",
@@ -544,7 +544,7 @@
     },
     {
       "class": "Warlock",
-      "level": 32,
+      "level": 33,
       "name": "Lar Wock",
       "rank": "Fresh Peon",
       "spec": "Affliction",
@@ -645,6 +645,15 @@
       "spec": "Protection",
       "specChecked": 1797340708,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/mauri-kreth"
+    },
+    {
+      "class": "Priest",
+      "level": 17,
+      "name": "Medically Insane",
+      "rank": "Fresh Peon",
+      "spec": "Shadow",
+      "specChecked": 1797359820,
+      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/medically-insane"
     },
     {
       "class": "Druid",
@@ -1172,6 +1181,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-15T15:29:45Z",
+  "retrievedAt": "2026-12-15T18:37:00Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
