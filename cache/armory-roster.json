@@ -277,7 +277,7 @@
     },
     {
       "class": "Warrior",
-      "level": 54,
+      "level": 55,
       "name": "Erna Solburnt",
       "rank": "Side Hustle",
       "spec": "Arms",
@@ -505,7 +505,7 @@
     },
     {
       "class": "Shaman",
-      "level": 35,
+      "level": 36,
       "name": "Kraft Angel",
       "rank": "Break Room",
       "spec": "Enhancement",
@@ -1169,6 +1169,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-15T02:45:42Z",
+  "retrievedAt": "2026-12-15T05:54:58Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
