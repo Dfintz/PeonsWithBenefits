@@ -19,6 +19,15 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/alexbeav-scourgelight"
     },
     {
+      "class": "Warlock",
+      "level": 15,
+      "name": "Alhun Northborn",
+      "rank": "Fresh Peon",
+      "spec": "Affliction",
+      "specChecked": 1797370863,
+      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/alhun-northborn"
+    },
+    {
       "class": "Warrior",
       "level": 60,
       "name": "Ancient Spawn",
@@ -104,7 +113,7 @@
     },
     {
       "class": "Priest",
-      "level": 44,
+      "level": 45,
       "name": "Blairy Witch",
       "rank": "Break Room",
       "spec": "Shadow",
@@ -113,7 +122,7 @@
     },
     {
       "class": "Priest",
-      "level": 52,
+      "level": 53,
       "name": "Blet Sian",
       "rank": "Break Room",
       "spec": "Shadow",
@@ -205,7 +214,7 @@
     },
     {
       "class": "Warrior",
-      "level": 49,
+      "level": 50,
       "name": "Dimitron Anton",
       "rank": "Break Room",
       "spec": "Protection",
@@ -223,20 +232,20 @@
     },
     {
       "class": "Priest",
-      "level": 14,
+      "level": 15,
       "name": "Dispelvis Decaysley",
-      "rank": "Break Room",
+      "rank": "Fresh Peon",
       "spec": "Shadow",
       "specChecked": 1797348585,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/dispelvis-decaysley"
     },
     {
       "class": "Warlock",
-      "level": 44,
+      "level": 45,
       "name": "Dorlak Wayforger",
       "rank": "Break Room",
       "spec": "Affliction",
-      "specChecked": 1797284426,
+      "specChecked": 1797370863,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/dorlak-wayforger"
     },
     {
@@ -277,7 +286,7 @@
     },
     {
       "class": "Warrior",
-      "level": 55,
+      "level": 56,
       "name": "Erna Solburnt",
       "rank": "Side Hustle",
       "spec": "Arms",
@@ -301,6 +310,14 @@
       "spec": "Marksmanship",
       "specChecked": 1797334877,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/fintzgar-trapstampler"
+    },
+    {
+      "class": "Mage",
+      "level": 13,
+      "name": "Frostbane Trask",
+      "rank": "Fresh Peon",
+      "specChecked": 1797370863,
+      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/frostbane-trask"
     },
     {
       "class": "Druid",
@@ -424,15 +441,6 @@
       "spec": "Retribution",
       "specChecked": 1797337473,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/ji-mbo"
-    },
-    {
-      "class": "Warrior",
-      "level": 22,
-      "name": "Jjs Xd",
-      "rank": "Fresh Peon",
-      "spec": "Protection",
-      "specChecked": 1797291638,
-      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/jjs-xd"
     },
     {
       "class": "Druid",
@@ -696,7 +704,7 @@
     },
     {
       "class": "Warrior",
-      "level": 50,
+      "level": 51,
       "name": "Morgruul Strife",
       "rank": "Peon Plus",
       "spec": "Fury",
@@ -705,7 +713,7 @@
     },
     {
       "class": "Warrior",
-      "level": 43,
+      "level": 44,
       "name": "Mystoklin Teknoklin",
       "rank": "Break Room",
       "spec": "Arms",
@@ -1050,7 +1058,7 @@
     },
     {
       "class": "Warlock",
-      "level": 35,
+      "level": 36,
       "name": "Unwell Frank",
       "rank": "Peon Plus",
       "spec": "Affliction",
@@ -1059,7 +1067,7 @@
     },
     {
       "class": "Mage",
-      "level": 17,
+      "level": 18,
       "name": "Valerian Vercceti",
       "rank": "Fresh Peon",
       "specChecked": 1797361029,
@@ -1147,7 +1155,7 @@
     },
     {
       "class": "Rogue",
-      "level": 38,
+      "level": 39,
       "name": "Zarkos Vsall",
       "rank": "Peon Plus",
       "spec": "Assassination",
@@ -1164,15 +1172,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zephyr-windscar"
     },
     {
-      "class": "Rogue",
-      "level": 60,
-      "name": "Zombie Git",
-      "rank": "Break Room",
-      "spec": "Combat",
-      "specChecked": 1797320692,
-      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zombie-git"
-    },
-    {
       "class": "Hunter",
       "level": 27,
       "name": "Zooka Windwalker",
@@ -1180,6 +1179,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-15T18:37:00Z",
+  "retrievedAt": "2026-12-15T21:41:03Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
