@@ -561,7 +561,7 @@
     },
     {
       "class": "Paladin",
-      "level": 36,
+      "level": 37,
       "name": "Lemons Cakes",
       "rank": "Break Room",
       "spec": "Retribution",
@@ -885,7 +885,7 @@
     },
     {
       "class": "Mage",
-      "level": 50,
+      "level": 51,
       "name": "Rufus Thornbury",
       "rank": "Peon Plus",
       "spec": "Frost",
@@ -1179,6 +1179,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-16T07:13:59Z",
+  "retrievedAt": "2026-12-16T10:24:27Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
