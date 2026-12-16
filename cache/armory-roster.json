@@ -67,6 +67,13 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/aurenia-syriani"
     },
     {
+      "class": "Paladin",
+      "level": 9,
+      "name": "Axel Mograine",
+      "rank": "Fresh Peon",
+      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/axel-mograine"
+    },
+    {
       "class": "Mage",
       "level": 46,
       "name": "Azurewrath Lightsbane",
@@ -286,7 +293,7 @@
     },
     {
       "class": "Warrior",
-      "level": 57,
+      "level": 58,
       "name": "Erna Solburnt",
       "rank": "Side Hustle",
       "spec": "Arms",
@@ -516,7 +523,7 @@
     },
     {
       "class": "Shaman",
-      "level": 36,
+      "level": 37,
       "name": "Kraft Angel",
       "rank": "Break Room",
       "spec": "Enhancement",
@@ -923,6 +930,13 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/sir-montana"
     },
     {
+      "class": "Mage",
+      "level": 5,
+      "name": "Sir Zezima",
+      "rank": "Fresh Peon",
+      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/sir-zezima"
+    },
+    {
       "class": "Rogue",
       "level": 60,
       "name": "Sira Levila",
@@ -1102,7 +1116,7 @@
     },
     {
       "class": "Priest",
-      "level": 57,
+      "level": 58,
       "name": "Vicar Abracadaver",
       "rank": "Break Room",
       "spec": "Shadow",
@@ -1180,6 +1194,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-16T19:39:21Z",
+  "retrievedAt": "2026-12-16T22:54:12Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
