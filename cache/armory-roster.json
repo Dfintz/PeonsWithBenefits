@@ -20,7 +20,7 @@
     },
     {
       "class": "Warlock",
-      "level": 16,
+      "level": 17,
       "name": "Alhun Northborn",
       "rank": "Fresh Peon",
       "spec": "Affliction",
@@ -122,7 +122,7 @@
     },
     {
       "class": "Priest",
-      "level": 54,
+      "level": 55,
       "name": "Blet Sian",
       "rank": "Break Room",
       "spec": "Shadow",
@@ -588,7 +588,7 @@
     },
     {
       "class": "Mage",
-      "level": 55,
+      "level": 56,
       "name": "Lichard Rottingham",
       "rank": "Break Room",
       "spec": "Arcane",
@@ -828,7 +828,7 @@
     },
     {
       "class": "Mage",
-      "level": 37,
+      "level": 38,
       "name": "Prophet Nostradamous",
       "rank": "Peon Plus",
       "spec": "Arcane",
@@ -1101,7 +1101,7 @@
     },
     {
       "class": "Priest",
-      "level": 56,
+      "level": 57,
       "name": "Vicar Abracadaver",
       "rank": "Break Room",
       "spec": "Shadow",
@@ -1168,7 +1168,7 @@
       "name": "Zephyr Windscar",
       "rank": "Peon Plus",
       "spec": "Enhancement",
-      "specChecked": 1797351575,
+      "specChecked": 1797438382,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zephyr-windscar"
     },
     {
@@ -1179,6 +1179,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-16T13:24:35Z",
+  "retrievedAt": "2026-12-16T16:26:22Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
