@@ -20,7 +20,7 @@
     },
     {
       "class": "Warlock",
-      "level": 15,
+      "level": 16,
       "name": "Alhun Northborn",
       "rank": "Fresh Peon",
       "spec": "Affliction",
@@ -95,7 +95,7 @@
     },
     {
       "class": "Warrior",
-      "level": 55,
+      "level": 56,
       "name": "Bird Ironhoof",
       "rank": "Peon Plus",
       "spec": "Fury",
@@ -250,7 +250,7 @@
     },
     {
       "class": "Mage",
-      "level": 57,
+      "level": 58,
       "name": "Eerikki Winterborn",
       "rank": "Break Room",
       "spec": "Frost",
@@ -453,7 +453,7 @@
     },
     {
       "class": "Hunter",
-      "level": 41,
+      "level": 42,
       "name": "Joseyybear Lovey",
       "rank": "Break Room",
       "spec": "Beast Mastery",
@@ -552,7 +552,7 @@
     },
     {
       "class": "Warlock",
-      "level": 33,
+      "level": 34,
       "name": "Lar Wock",
       "rank": "Fresh Peon",
       "spec": "Affliction",
@@ -629,7 +629,7 @@
     },
     {
       "class": "Priest",
-      "level": 38,
+      "level": 39,
       "name": "Lymster Orel",
       "rank": "Side Hustle",
       "spec": "Discipline",
@@ -713,7 +713,7 @@
     },
     {
       "class": "Warrior",
-      "level": 44,
+      "level": 45,
       "name": "Mystoklin Teknoklin",
       "rank": "Break Room",
       "spec": "Arms",
@@ -800,7 +800,7 @@
     },
     {
       "class": "Shaman",
-      "level": 42,
+      "level": 43,
       "name": "Pepis Tatis",
       "rank": "Side Hustle",
       "spec": "Enhancement",
@@ -876,7 +876,7 @@
     },
     {
       "class": "Warlock",
-      "level": 39,
+      "level": 40,
       "name": "River Pixies",
       "rank": "Peon Plus",
       "spec": "Affliction",
@@ -963,7 +963,7 @@
     },
     {
       "class": "Rogue",
-      "level": 57,
+      "level": 58,
       "name": "Sukuba Sinstitched",
       "rank": "Peon Plus",
       "spec": "Subtlety",
@@ -1040,7 +1040,7 @@
     },
     {
       "class": "Hunter",
-      "level": 45,
+      "level": 46,
       "name": "Turok Nergash",
       "rank": "Break Room",
       "spec": "Marksmanship",
@@ -1067,7 +1067,7 @@
     },
     {
       "class": "Mage",
-      "level": 18,
+      "level": 19,
       "name": "Valerian Vercceti",
       "rank": "Fresh Peon",
       "specChecked": 1797361029,
@@ -1119,7 +1119,7 @@
     },
     {
       "class": "Rogue",
-      "level": 52,
+      "level": 53,
       "name": "Wheres Thetank",
       "rank": "Fresh Peon",
       "spec": "Subtlety",
@@ -1179,6 +1179,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-16T00:50:06Z",
+  "retrievedAt": "2026-12-16T03:54:26Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
