@@ -20,7 +20,7 @@
     },
     {
       "class": "Warlock",
-      "level": 17,
+      "level": 18,
       "name": "Alhun Northborn",
       "rank": "Fresh Peon",
       "spec": "Affliction",
@@ -130,11 +130,11 @@
     },
     {
       "class": "Priest",
-      "level": 58,
+      "level": 59,
       "name": "Blet Sian",
       "rank": "Break Room",
       "spec": "Shadow",
-      "specChecked": 1797464349,
+      "specChecked": 1797551652,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/blet-sian"
     },
     {
@@ -258,7 +258,7 @@
     },
     {
       "class": "Mage",
-      "level": 58,
+      "level": 59,
       "name": "Eerikki Winterborn",
       "rank": "Break Room",
       "spec": "Frost",
@@ -414,15 +414,6 @@
     {
       "class": "Priest",
       "level": 60,
-      "name": "Iam Deadinside",
-      "rank": "Break Room",
-      "spec": "Shadow",
-      "specChecked": 1797477271,
-      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/iam-deadinside"
-    },
-    {
-      "class": "Priest",
-      "level": 60,
       "name": "Integral Gramxi",
       "rank": "Break Room",
       "spec": "Shadow",
@@ -569,7 +560,7 @@
     },
     {
       "class": "Paladin",
-      "level": 38,
+      "level": 39,
       "name": "Lemons Cakes",
       "rank": "Break Room",
       "spec": "Retribution",
@@ -711,6 +702,15 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/morgruul-strife"
     },
     {
+      "class": "Priest",
+      "level": 30,
+      "name": "Mournwell Lightsbane",
+      "rank": "Break Room",
+      "spec": "Discipline",
+      "specChecked": 1797551652,
+      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/mournwell-lightsbane"
+    },
+    {
       "class": "Warrior",
       "level": 45,
       "name": "Mystoklin Teknoklin",
@@ -833,7 +833,7 @@
     },
     {
       "class": "Paladin",
-      "level": 46,
+      "level": 47,
       "name": "Ravenheart Sorrowlight",
       "rank": "Peon Plus",
       "spec": "Protection",
@@ -911,7 +911,7 @@
     },
     {
       "class": "Mage",
-      "level": 6,
+      "level": 8,
       "name": "Sir Zezima",
       "rank": "Fresh Peon",
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/sir-zezima"
@@ -957,7 +957,7 @@
     },
     {
       "class": "Rogue",
-      "level": 59,
+      "level": 60,
       "name": "Sukuba Sinstitched",
       "rank": "Peon Plus",
       "spec": "Combat",
@@ -1096,7 +1096,7 @@
     },
     {
       "class": "Priest",
-      "level": 59,
+      "level": 60,
       "name": "Vicar Abracadaver",
       "rank": "Break Room",
       "spec": "Shadow",
@@ -1174,6 +1174,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-17T20:54:08Z",
+  "retrievedAt": "2026-12-17T23:54:12Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
