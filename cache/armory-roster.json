@@ -130,7 +130,7 @@
     },
     {
       "class": "Priest",
-      "level": 57,
+      "level": 58,
       "name": "Blet Sian",
       "rank": "Break Room",
       "spec": "Shadow",
@@ -267,7 +267,7 @@
     },
     {
       "class": "Shaman",
-      "level": 51,
+      "level": 52,
       "name": "Eh Eh",
       "rank": "Fresh Peon",
       "spec": "Enhancement",
@@ -294,7 +294,7 @@
     },
     {
       "class": "Warrior",
-      "level": 59,
+      "level": 60,
       "name": "Erna Solburnt",
       "rank": "Side Hustle",
       "spec": "Arms",
@@ -307,7 +307,7 @@
       "name": "Faydrok Primebolt",
       "rank": "Break Room",
       "spec": "Enhancement",
-      "specChecked": 1797453566,
+      "specChecked": 1797540848,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/faydrok-primebolt"
     },
     {
@@ -359,7 +359,7 @@
     },
     {
       "class": "Druid",
-      "level": 31,
+      "level": 32,
       "name": "Gizu Lepwn",
       "rank": "Fresh Peon",
       "spec": "Feral",
@@ -587,7 +587,7 @@
     },
     {
       "class": "Shaman",
-      "level": 59,
+      "level": 60,
       "name": "Lex Lightcaster",
       "rank": "Break Room",
       "spec": "Enhancement",
@@ -596,7 +596,7 @@
     },
     {
       "class": "Mage",
-      "level": 57,
+      "level": 58,
       "name": "Lichard Rottingham",
       "rank": "Break Room",
       "spec": "Arcane",
@@ -637,21 +637,12 @@
     },
     {
       "class": "Priest",
-      "level": 39,
+      "level": 40,
       "name": "Lymster Orel",
       "rank": "Side Hustle",
       "spec": "Discipline",
       "specChecked": 1795775148,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/lymster-orel"
-    },
-    {
-      "class": "Druid",
-      "level": 60,
-      "name": "Madcow Trask",
-      "rank": "Break Room",
-      "spec": "Feral",
-      "specChecked": 1797509791,
-      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/madcow-trask"
     },
     {
       "class": "Warrior",
@@ -769,18 +760,6 @@
       "spec": "Holy",
       "specChecked": 1797514035,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/old-ubay"
-    },
-    {
-      "class": "Hunter",
-      "level": 60,
-      "name": "Ox Milk",
-      "rank": "Peon Plus",
-      "signupRole": "Ranged",
-      "signupSeen": 1797379200,
-      "signupSpec": "Marksmanship",
-      "spec": "Marksmanship",
-      "specChecked": 1797509791,
-      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/ox-milk"
     },
     {
       "class": "Priest",
@@ -1024,7 +1003,7 @@
       "name": "Tiny Hralz",
       "rank": "Break Room",
       "spec": "Shadow",
-      "specChecked": 1797453566,
+      "specChecked": 1797540848,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/tiny-hralz"
     },
     {
@@ -1117,7 +1096,7 @@
     },
     {
       "class": "Priest",
-      "level": 58,
+      "level": 59,
       "name": "Vicar Abracadaver",
       "rank": "Break Room",
       "spec": "Shadow",
@@ -1135,7 +1114,7 @@
     },
     {
       "class": "Rogue",
-      "level": 54,
+      "level": 55,
       "name": "Wheres Thetank",
       "rank": "Fresh Peon",
       "spec": "Subtlety",
@@ -1195,6 +1174,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-17T17:39:47Z",
+  "retrievedAt": "2026-12-17T20:54:08Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
