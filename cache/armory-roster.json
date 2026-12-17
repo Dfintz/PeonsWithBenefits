@@ -68,7 +68,7 @@
     },
     {
       "class": "Paladin",
-      "level": 12,
+      "level": 15,
       "name": "Axel Mograine",
       "rank": "Fresh Peon",
       "specChecked": 1797472468,
@@ -130,7 +130,7 @@
     },
     {
       "class": "Priest",
-      "level": 56,
+      "level": 57,
       "name": "Blet Sian",
       "rank": "Break Room",
       "spec": "Shadow",
@@ -213,7 +213,7 @@
     },
     {
       "class": "Shaman",
-      "level": 45,
+      "level": 46,
       "name": "Diavolo Noctis",
       "rank": "Side Hustle",
       "spec": "Enhancement",
@@ -294,7 +294,7 @@
     },
     {
       "class": "Warrior",
-      "level": 58,
+      "level": 59,
       "name": "Erna Solburnt",
       "rank": "Side Hustle",
       "spec": "Arms",
@@ -524,7 +524,7 @@
     },
     {
       "class": "Shaman",
-      "level": 37,
+      "level": 38,
       "name": "Kraft Angel",
       "rank": "Break Room",
       "spec": "Enhancement",
@@ -569,7 +569,7 @@
     },
     {
       "class": "Paladin",
-      "level": 37,
+      "level": 38,
       "name": "Lemons Cakes",
       "rank": "Break Room",
       "spec": "Retribution",
@@ -682,7 +682,7 @@
     },
     {
       "class": "Shaman",
-      "level": 45,
+      "level": 46,
       "name": "Micol Jordan",
       "rank": "Break Room",
       "spec": "Enhancement",
@@ -791,7 +791,7 @@
     },
     {
       "class": "Priest",
-      "level": 56,
+      "level": 57,
       "name": "Pater Patapios",
       "rank": "Break Room",
       "spec": "Shadow",
@@ -932,7 +932,7 @@
     },
     {
       "class": "Mage",
-      "level": 5,
+      "level": 6,
       "name": "Sir Zezima",
       "rank": "Fresh Peon",
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/sir-zezima"
@@ -1195,6 +1195,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-17T01:54:28Z",
+  "retrievedAt": "2026-12-17T05:13:11Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
