@@ -125,7 +125,7 @@
       "name": "Blairy Witch",
       "rank": "Break Room",
       "spec": "Shadow",
-      "specChecked": 1797442746,
+      "specChecked": 1797529187,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/blairy-witch"
     },
     {
@@ -213,7 +213,7 @@
     },
     {
       "class": "Shaman",
-      "level": 46,
+      "level": 47,
       "name": "Diavolo Noctis",
       "rank": "Side Hustle",
       "spec": "Enhancement",
@@ -222,7 +222,7 @@
     },
     {
       "class": "Warrior",
-      "level": 51,
+      "level": 52,
       "name": "Dimitron Anton",
       "rank": "Break Room",
       "spec": "Protection",
@@ -443,7 +443,7 @@
     },
     {
       "class": "Paladin",
-      "level": 42,
+      "level": 43,
       "name": "Ji Mbo",
       "rank": "Peon Plus",
       "spec": "Retribution",
@@ -546,7 +546,7 @@
       "name": "Kyros Hamoil",
       "rank": "Break Room",
       "spec": "Protection",
-      "specChecked": 1797442746,
+      "specChecked": 1797529187,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/kyros-hamoil"
     },
     {
@@ -555,7 +555,7 @@
       "name": "Lam Ram",
       "rank": "Break Room",
       "spec": "Affliction",
-      "specChecked": 1797442746,
+      "specChecked": 1797529187,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/lam-ram"
     },
     {
@@ -1195,6 +1195,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-17T14:24:50Z",
+  "retrievedAt": "2026-12-17T17:39:47Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
