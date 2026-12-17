@@ -68,9 +68,10 @@
     },
     {
       "class": "Paladin",
-      "level": 9,
+      "level": 12,
       "name": "Axel Mograine",
       "rank": "Fresh Peon",
+      "specChecked": 1797472468,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/axel-mograine"
     },
     {
@@ -129,7 +130,7 @@
     },
     {
       "class": "Priest",
-      "level": 55,
+      "level": 56,
       "name": "Blet Sian",
       "rank": "Break Room",
       "spec": "Shadow",
@@ -221,7 +222,7 @@
     },
     {
       "class": "Warrior",
-      "level": 50,
+      "level": 51,
       "name": "Dimitron Anton",
       "rank": "Break Room",
       "spec": "Protection",
@@ -460,7 +461,7 @@
     },
     {
       "class": "Hunter",
-      "level": 42,
+      "level": 43,
       "name": "Joseyybear Lovey",
       "rank": "Break Room",
       "spec": "Beast Mastery",
@@ -491,7 +492,7 @@
       "name": "Kaylie Oria",
       "rank": "Fresh Peon",
       "spec": "Restoration",
-      "specChecked": 1797386055,
+      "specChecked": 1797472468,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/kaylie-oria"
     },
     {
@@ -595,7 +596,7 @@
     },
     {
       "class": "Mage",
-      "level": 56,
+      "level": 57,
       "name": "Lichard Rottingham",
       "rank": "Break Room",
       "spec": "Arcane",
@@ -604,7 +605,7 @@
     },
     {
       "class": "Rogue",
-      "level": 59,
+      "level": 60,
       "name": "Lilith Pierce",
       "rank": "Break Room",
       "spec": "Subtlety",
@@ -663,7 +664,7 @@
     },
     {
       "class": "Priest",
-      "level": 18,
+      "level": 19,
       "name": "Medically Insane",
       "rank": "Fresh Peon",
       "spec": "Shadow",
@@ -807,7 +808,7 @@
     },
     {
       "class": "Shaman",
-      "level": 43,
+      "level": 44,
       "name": "Pepis Tatis",
       "rank": "Side Hustle",
       "spec": "Enhancement",
@@ -977,7 +978,7 @@
     },
     {
       "class": "Rogue",
-      "level": 58,
+      "level": 59,
       "name": "Sukuba Sinstitched",
       "rank": "Peon Plus",
       "spec": "Subtlety",
@@ -1170,7 +1171,7 @@
     },
     {
       "class": "Rogue",
-      "level": 39,
+      "level": 40,
       "name": "Zarkos Vsall",
       "rank": "Peon Plus",
       "spec": "Assassination",
@@ -1194,6 +1195,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-16T22:54:12Z",
+  "retrievedAt": "2026-12-17T01:54:28Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
