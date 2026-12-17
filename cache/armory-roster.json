@@ -587,7 +587,7 @@
     },
     {
       "class": "Shaman",
-      "level": 58,
+      "level": 59,
       "name": "Lex Lightcaster",
       "rank": "Break Room",
       "spec": "Enhancement",
@@ -712,7 +712,7 @@
     },
     {
       "class": "Warrior",
-      "level": 51,
+      "level": 52,
       "name": "Morgruul Strife",
       "rank": "Peon Plus",
       "spec": "Fury",
@@ -918,7 +918,7 @@
       "name": "Sir Dailysmoker",
       "rank": "Break Room",
       "spec": "Affliction",
-      "specChecked": 1797430448,
+      "specChecked": 1797517490,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/sir-dailysmoker"
     },
     {
@@ -1055,7 +1055,7 @@
     },
     {
       "class": "Hunter",
-      "level": 46,
+      "level": 47,
       "name": "Turok Nergash",
       "rank": "Break Room",
       "spec": "Marksmanship",
@@ -1082,7 +1082,7 @@
     },
     {
       "class": "Mage",
-      "level": 20,
+      "level": 21,
       "name": "Valerian Vercceti",
       "rank": "Fresh Peon",
       "spec": "Frost",
@@ -1135,7 +1135,7 @@
     },
     {
       "class": "Rogue",
-      "level": 53,
+      "level": 54,
       "name": "Wheres Thetank",
       "rank": "Fresh Peon",
       "spec": "Subtlety",
@@ -1195,6 +1195,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-17T11:24:10Z",
+  "retrievedAt": "2026-12-17T14:24:50Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
