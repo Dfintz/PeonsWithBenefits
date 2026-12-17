@@ -249,7 +249,7 @@
     },
     {
       "class": "Warlock",
-      "level": 45,
+      "level": 46,
       "name": "Dorlak Wayforger",
       "rank": "Break Room",
       "spec": "Affliction",
@@ -1195,6 +1195,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-17T05:13:11Z",
+  "retrievedAt": "2026-12-17T08:17:11Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
