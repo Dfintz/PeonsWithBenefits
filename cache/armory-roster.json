@@ -20,7 +20,7 @@
     },
     {
       "class": "Warlock",
-      "level": 18,
+      "level": 20,
       "name": "Alhun Northborn",
       "rank": "Fresh Peon",
       "spec": "Affliction",
@@ -68,7 +68,7 @@
     },
     {
       "class": "Paladin",
-      "level": 15,
+      "level": 19,
       "name": "Axel Mograine",
       "rank": "Fresh Peon",
       "spec": "Retribution",
@@ -131,7 +131,7 @@
     },
     {
       "class": "Priest",
-      "level": 59,
+      "level": 60,
       "name": "Blet Sian",
       "rank": "Break Room",
       "spec": "Shadow",
@@ -214,7 +214,7 @@
     },
     {
       "class": "Shaman",
-      "level": 47,
+      "level": 48,
       "name": "Diavolo Noctis",
       "rank": "Side Hustle",
       "spec": "Enhancement",
@@ -223,7 +223,7 @@
     },
     {
       "class": "Warrior",
-      "level": 52,
+      "level": 53,
       "name": "Dimitron Anton",
       "rank": "Break Room",
       "spec": "Protection",
@@ -322,7 +322,7 @@
     },
     {
       "class": "Mage",
-      "level": 13,
+      "level": 18,
       "name": "Frostbane Trask",
       "rank": "Fresh Peon",
       "specChecked": 1797545469,
@@ -435,7 +435,7 @@
     },
     {
       "class": "Paladin",
-      "level": 43,
+      "level": 44,
       "name": "Ji Mbo",
       "rank": "Peon Plus",
       "spec": "Retribution",
@@ -647,7 +647,7 @@
     },
     {
       "class": "Priest",
-      "level": 20,
+      "level": 22,
       "name": "Medically Insane",
       "rank": "Fresh Peon",
       "spec": "Discipline",
@@ -704,7 +704,7 @@
     },
     {
       "class": "Priest",
-      "level": 31,
+      "level": 33,
       "name": "Mournwell Lightsbane",
       "rank": "Break Room",
       "spec": "Discipline",
@@ -834,7 +834,7 @@
     },
     {
       "class": "Paladin",
-      "level": 48,
+      "level": 49,
       "name": "Ravenheart Sorrowlight",
       "rank": "Peon Plus",
       "spec": "Protection",
@@ -1064,7 +1064,7 @@
     },
     {
       "class": "Mage",
-      "level": 22,
+      "level": 23,
       "name": "Valerian Vercceti",
       "rank": "Fresh Peon",
       "spec": "Frost",
@@ -1177,6 +1177,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-18T15:39:15Z",
+  "retrievedAt": "2026-12-18T18:39:24Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
