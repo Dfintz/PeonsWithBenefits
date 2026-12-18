@@ -104,7 +104,7 @@
     },
     {
       "class": "Warrior",
-      "level": 56,
+      "level": 57,
       "name": "Bird Ironhoof",
       "rank": "Peon Plus",
       "spec": "Fury",
@@ -516,7 +516,7 @@
     },
     {
       "class": "Shaman",
-      "level": 38,
+      "level": 39,
       "name": "Kraft Angel",
       "rank": "Break Room",
       "spec": "Enhancement",
@@ -704,7 +704,7 @@
     },
     {
       "class": "Priest",
-      "level": 30,
+      "level": 31,
       "name": "Mournwell Lightsbane",
       "rank": "Break Room",
       "spec": "Discipline",
@@ -775,7 +775,7 @@
       "name": "Pater Patapios",
       "rank": "Break Room",
       "spec": "Shadow",
-      "specChecked": 1797486873,
+      "specChecked": 1797574818,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/pater-patapios"
     },
     {
@@ -912,9 +912,11 @@
     },
     {
       "class": "Mage",
-      "level": 8,
+      "level": 12,
       "name": "Sir Zezima",
       "rank": "Fresh Peon",
+      "spec": "Arcane",
+      "specChecked": 1797574818,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/sir-zezima"
     },
     {
@@ -1175,6 +1177,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-18T02:54:30Z",
+  "retrievedAt": "2026-12-18T06:20:18Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
