@@ -241,7 +241,7 @@
     },
     {
       "class": "Priest",
-      "level": 15,
+      "level": 16,
       "name": "Dispelvis Decaysley",
       "rank": "Fresh Peon",
       "spec": "Shadow",
@@ -259,7 +259,7 @@
     },
     {
       "class": "Mage",
-      "level": 59,
+      "level": 60,
       "name": "Eerikki Winterborn",
       "rank": "Break Room",
       "spec": "Frost",
@@ -647,7 +647,7 @@
     },
     {
       "class": "Priest",
-      "level": 19,
+      "level": 20,
       "name": "Medically Insane",
       "rank": "Fresh Peon",
       "spec": "Discipline",
@@ -834,7 +834,7 @@
     },
     {
       "class": "Paladin",
-      "level": 47,
+      "level": 48,
       "name": "Ravenheart Sorrowlight",
       "rank": "Peon Plus",
       "spec": "Protection",
@@ -912,7 +912,7 @@
     },
     {
       "class": "Mage",
-      "level": 12,
+      "level": 13,
       "name": "Sir Zezima",
       "rank": "Fresh Peon",
       "spec": "Arcane",
@@ -1064,7 +1064,7 @@
     },
     {
       "class": "Mage",
-      "level": 21,
+      "level": 22,
       "name": "Valerian Vercceti",
       "rank": "Fresh Peon",
       "spec": "Frost",
@@ -1117,7 +1117,7 @@
     },
     {
       "class": "Rogue",
-      "level": 55,
+      "level": 56,
       "name": "Wheres Thetank",
       "rank": "Fresh Peon",
       "spec": "Subtlety",
@@ -1177,6 +1177,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-18T09:25:50Z",
+  "retrievedAt": "2026-12-18T12:29:33Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
