@@ -117,7 +117,7 @@
       "name": "Black Cleaver",
       "rank": "Fresh Peon",
       "spec": "Arms",
-      "specChecked": 1797499550,
+      "specChecked": 1797585950,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/black-cleaver"
     },
     {
@@ -561,7 +561,7 @@
     },
     {
       "class": "Paladin",
-      "level": 39,
+      "level": 40,
       "name": "Lemons Cakes",
       "rank": "Break Room",
       "spec": "Retribution",
@@ -873,7 +873,7 @@
     },
     {
       "class": "Mage",
-      "level": 51,
+      "level": 52,
       "name": "Rufus Thornbury",
       "rank": "Peon Plus",
       "spec": "Frost",
@@ -1177,6 +1177,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-18T06:20:18Z",
+  "retrievedAt": "2026-12-18T09:25:50Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
