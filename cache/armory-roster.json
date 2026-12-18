@@ -68,7 +68,7 @@
     },
     {
       "class": "Paladin",
-      "level": 19,
+      "level": 20,
       "name": "Axel Mograine",
       "rank": "Fresh Peon",
       "spec": "Retribution",
@@ -241,7 +241,7 @@
     },
     {
       "class": "Priest",
-      "level": 16,
+      "level": 17,
       "name": "Dispelvis Decaysley",
       "rank": "Fresh Peon",
       "spec": "Shadow",
@@ -322,7 +322,7 @@
     },
     {
       "class": "Mage",
-      "level": 18,
+      "level": 21,
       "name": "Frostbane Trask",
       "rank": "Fresh Peon",
       "specChecked": 1797545469,
@@ -647,7 +647,7 @@
     },
     {
       "class": "Priest",
-      "level": 22,
+      "level": 24,
       "name": "Medically Insane",
       "rank": "Fresh Peon",
       "spec": "Discipline",
@@ -1177,6 +1177,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-18T18:39:24Z",
+  "retrievedAt": "2026-12-18T21:54:27Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
