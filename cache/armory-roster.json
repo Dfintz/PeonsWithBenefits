@@ -24,7 +24,7 @@
       "name": "Alhun Northborn",
       "rank": "Fresh Peon",
       "spec": "Affliction",
-      "specChecked": 1797545469,
+      "specChecked": 1797632642,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/alhun-northborn"
     },
     {
@@ -254,7 +254,7 @@
       "name": "Dorlak Wayforger",
       "rank": "Break Room",
       "spec": "Affliction",
-      "specChecked": 1797545469,
+      "specChecked": 1797632642,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/dorlak-wayforger"
     },
     {
@@ -325,7 +325,8 @@
       "level": 21,
       "name": "Frostbane Trask",
       "rank": "Fresh Peon",
-      "specChecked": 1797545469,
+      "spec": "Frost",
+      "specChecked": 1797632642,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/frostbane-trask"
     },
     {
