@@ -67,15 +67,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/aurenia-syriani"
     },
     {
-      "class": "Paladin",
-      "level": 24,
-      "name": "Axel Mograine",
-      "rank": "Fresh Peon",
-      "spec": "Retribution",
-      "specChecked": 1797647168,
-      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/axel-mograine"
-    },
-    {
       "class": "Mage",
       "level": 46,
       "name": "Azurewrath Lightsbane",
@@ -214,7 +205,7 @@
     },
     {
       "class": "Shaman",
-      "level": 49,
+      "level": 50,
       "name": "Diavolo Noctis",
       "rank": "Side Hustle",
       "spec": "Enhancement",
@@ -322,7 +313,7 @@
     },
     {
       "class": "Mage",
-      "level": 24,
+      "level": 25,
       "name": "Frostbane Trask",
       "rank": "Fresh Peon",
       "spec": "Frost",
@@ -817,7 +808,7 @@
     },
     {
       "class": "Mage",
-      "level": 38,
+      "level": 39,
       "name": "Prophet Nostradamous",
       "rank": "Peon Plus",
       "spec": "Arcane",
@@ -910,15 +901,6 @@
       "spec": "Shadow",
       "specChecked": 1796122548,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/sir-montana"
-    },
-    {
-      "class": "Mage",
-      "level": 13,
-      "name": "Sir Zezima",
-      "rank": "Fresh Peon",
-      "spec": "Arcane",
-      "specChecked": 1797661894,
-      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/sir-zezima"
     },
     {
       "class": "Rogue",
@@ -1118,7 +1100,7 @@
     },
     {
       "class": "Rogue",
-      "level": 56,
+      "level": 57,
       "name": "Wheres Thetank",
       "rank": "Fresh Peon",
       "spec": "Subtlety",
@@ -1178,6 +1160,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-19T13:54:17Z",
+  "retrievedAt": "2026-12-19T17:09:47Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
