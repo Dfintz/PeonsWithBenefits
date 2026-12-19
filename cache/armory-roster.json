@@ -113,7 +113,7 @@
     },
     {
       "class": "Priest",
-      "level": 45,
+      "level": 46,
       "name": "Blairy Witch",
       "rank": "Break Room",
       "spec": "Shadow",
@@ -780,7 +780,7 @@
     },
     {
       "class": "Shaman",
-      "level": 45,
+      "level": 46,
       "name": "Pepis Tatis",
       "rank": "Side Hustle",
       "spec": "Enhancement",
@@ -808,7 +808,7 @@
     },
     {
       "class": "Mage",
-      "level": 39,
+      "level": 40,
       "name": "Prophet Nostradamous",
       "rank": "Peon Plus",
       "spec": "Arcane",
@@ -865,7 +865,7 @@
     },
     {
       "class": "Mage",
-      "level": 52,
+      "level": 53,
       "name": "Rufus Thornbury",
       "rank": "Peon Plus",
       "spec": "Frost",
@@ -1038,7 +1038,7 @@
     },
     {
       "class": "Warlock",
-      "level": 37,
+      "level": 38,
       "name": "Unwell Frank",
       "rank": "Peon Plus",
       "spec": "Affliction",
@@ -1160,6 +1160,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-19T17:09:47Z",
+  "retrievedAt": "2026-12-19T20:11:34Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
