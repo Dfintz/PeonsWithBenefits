@@ -68,7 +68,7 @@
     },
     {
       "class": "Paladin",
-      "level": 20,
+      "level": 23,
       "name": "Axel Mograine",
       "rank": "Fresh Peon",
       "spec": "Retribution",
@@ -214,7 +214,7 @@
     },
     {
       "class": "Shaman",
-      "level": 48,
+      "level": 49,
       "name": "Diavolo Noctis",
       "rank": "Side Hustle",
       "spec": "Enhancement",
@@ -241,7 +241,7 @@
     },
     {
       "class": "Priest",
-      "level": 17,
+      "level": 18,
       "name": "Dispelvis Decaysley",
       "rank": "Fresh Peon",
       "spec": "Shadow",
@@ -322,7 +322,7 @@
     },
     {
       "class": "Mage",
-      "level": 21,
+      "level": 23,
       "name": "Frostbane Trask",
       "rank": "Fresh Peon",
       "spec": "Frost",
@@ -630,7 +630,7 @@
     },
     {
       "class": "Priest",
-      "level": 40,
+      "level": 41,
       "name": "Lymster Orel",
       "rank": "Side Hustle",
       "spec": "Discipline",
@@ -648,7 +648,7 @@
     },
     {
       "class": "Priest",
-      "level": 24,
+      "level": 26,
       "name": "Medically Insane",
       "rank": "Fresh Peon",
       "spec": "Discipline",
@@ -705,7 +705,7 @@
     },
     {
       "class": "Priest",
-      "level": 33,
+      "level": 34,
       "name": "Mournwell Lightsbane",
       "rank": "Break Room",
       "spec": "Discipline",
@@ -789,7 +789,7 @@
     },
     {
       "class": "Shaman",
-      "level": 44,
+      "level": 45,
       "name": "Pepis Tatis",
       "rank": "Side Hustle",
       "spec": "Enhancement",
@@ -1020,7 +1020,7 @@
     },
     {
       "class": "Druid",
-      "level": 41,
+      "level": 42,
       "name": "Truespoon Wildmane",
       "rank": "Peon Plus",
       "spec": "Feral",
@@ -1038,7 +1038,7 @@
     },
     {
       "class": "Hunter",
-      "level": 47,
+      "level": 48,
       "name": "Turok Nergash",
       "rank": "Break Room",
       "spec": "Marksmanship",
@@ -1178,6 +1178,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-18T21:54:27Z",
+  "retrievedAt": "2026-12-19T01:13:59Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
