@@ -113,7 +113,7 @@
     },
     {
       "class": "Priest",
-      "level": 46,
+      "level": 47,
       "name": "Blairy Witch",
       "rank": "Break Room",
       "spec": "Shadow",
@@ -232,7 +232,7 @@
     },
     {
       "class": "Priest",
-      "level": 18,
+      "level": 19,
       "name": "Dispelvis Decaysley",
       "rank": "Fresh Peon",
       "spec": "Shadow",
@@ -241,7 +241,7 @@
     },
     {
       "class": "Warlock",
-      "level": 46,
+      "level": 47,
       "name": "Dorlak Wayforger",
       "rank": "Break Room",
       "spec": "Affliction",
@@ -342,6 +342,15 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/garth-mar%C3%A9nghi"
     },
     {
+      "class": "Warrior",
+      "level": 28,
+      "name": "Giannakhs Rambos",
+      "rank": "Break Room",
+      "spec": "Fury",
+      "specChecked": 1797733547,
+      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/giannakhs-rambos"
+    },
+    {
       "class": "Druid",
       "level": 60,
       "name": "Ginko Mushimaster",
@@ -422,7 +431,7 @@
       "signupSeen": 1797206400,
       "signupSpec": "Protection",
       "spec": "Protection",
-      "specChecked": 1797646557,
+      "specChecked": 1797733547,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/ittoryu-kokoro"
     },
     {
@@ -780,7 +789,7 @@
     },
     {
       "class": "Shaman",
-      "level": 46,
+      "level": 47,
       "name": "Pepis Tatis",
       "rank": "Side Hustle",
       "spec": "Enhancement",
@@ -1131,7 +1140,7 @@
       "name": "Zakalwe Priest",
       "rank": "Peon Plus",
       "spec": "Discipline",
-      "specChecked": 1797646557,
+      "specChecked": 1797733547,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zakalwe-priest"
     },
     {
@@ -1142,6 +1151,15 @@
       "spec": "Assassination",
       "specChecked": 1797688457,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zarkos-vsall"
+    },
+    {
+      "class": "Mage",
+      "level": 28,
+      "name": "Zas Kala",
+      "rank": "Break Room",
+      "spec": "Arcane",
+      "specChecked": 1797733547,
+      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zas-kala"
     },
     {
       "class": "Shaman",
@@ -1160,6 +1178,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-19T23:24:31Z",
+  "retrievedAt": "2026-12-20T02:25:47Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
