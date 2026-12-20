@@ -232,7 +232,7 @@
     },
     {
       "class": "Priest",
-      "level": 23,
+      "level": 24,
       "name": "Dispelvis Decaysley",
       "rank": "Fresh Peon",
       "spec": "Shadow",
@@ -714,7 +714,7 @@
     },
     {
       "class": "Priest",
-      "level": 36,
+      "level": 37,
       "name": "Mournwell Lightsbane",
       "rank": "Break Room",
       "spec": "Discipline",
@@ -798,7 +798,7 @@
     },
     {
       "class": "Shaman",
-      "level": 47,
+      "level": 48,
       "name": "Pepis Tatis",
       "rank": "Side Hustle",
       "spec": "Enhancement",
@@ -1002,15 +1002,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/tick-tock"
     },
     {
-      "class": "Priest",
-      "level": 60,
-      "name": "Tiny Hralz",
-      "rank": "Break Room",
-      "spec": "Shadow",
-      "specChecked": 1797801240,
-      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/tiny-hralz"
-    },
-    {
       "class": "Warlock",
       "level": 10,
       "name": "Truespoon Deadlock",
@@ -1118,7 +1109,7 @@
     },
     {
       "class": "Rogue",
-      "level": 57,
+      "level": 58,
       "name": "Wheres Thetank",
       "rank": "Fresh Peon",
       "spec": "Subtlety",
@@ -1163,7 +1154,7 @@
     },
     {
       "class": "Mage",
-      "level": 33,
+      "level": 35,
       "name": "Zas Kala",
       "rank": "Break Room",
       "spec": "Arcane",
@@ -1187,6 +1178,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-20T20:42:33Z",
+  "retrievedAt": "2026-12-20T23:55:06Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
