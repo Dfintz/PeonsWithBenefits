@@ -205,7 +205,7 @@
     },
     {
       "class": "Shaman",
-      "level": 50,
+      "level": 51,
       "name": "Diavolo Noctis",
       "rank": "Side Hustle",
       "spec": "Enhancement",
@@ -562,7 +562,7 @@
     },
     {
       "class": "Paladin",
-      "level": 40,
+      "level": 41,
       "name": "Lemons Cakes",
       "rank": "Break Room",
       "spec": "Retribution",
@@ -705,7 +705,7 @@
     },
     {
       "class": "Priest",
-      "level": 34,
+      "level": 35,
       "name": "Mournwell Lightsbane",
       "rank": "Break Room",
       "spec": "Discipline",
@@ -1178,6 +1178,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-20T02:25:47Z",
+  "retrievedAt": "2026-12-20T05:39:00Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
