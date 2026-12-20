@@ -835,7 +835,7 @@
     },
     {
       "class": "Paladin",
-      "level": 49,
+      "level": 50,
       "name": "Ravenheart Sorrowlight",
       "rank": "Peon Plus",
       "spec": "Holy",
@@ -1154,7 +1154,7 @@
     },
     {
       "class": "Mage",
-      "level": 28,
+      "level": 29,
       "name": "Zas Kala",
       "rank": "Break Room",
       "spec": "Arcane",
@@ -1178,6 +1178,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-20T05:39:00Z",
+  "retrievedAt": "2026-12-20T08:39:01Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
