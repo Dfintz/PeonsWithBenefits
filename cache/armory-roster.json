@@ -232,7 +232,7 @@
     },
     {
       "class": "Priest",
-      "level": 21,
+      "level": 23,
       "name": "Dispelvis Decaysley",
       "rank": "Fresh Peon",
       "spec": "Shadow",
@@ -611,7 +611,7 @@
       "name": "Lilith Pierce",
       "rank": "Break Room",
       "spec": "Subtlety",
-      "specChecked": 1797712773,
+      "specChecked": 1797799353,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/lilith-pierce"
     },
     {
@@ -714,7 +714,7 @@
     },
     {
       "class": "Priest",
-      "level": 35,
+      "level": 36,
       "name": "Mournwell Lightsbane",
       "rank": "Break Room",
       "spec": "Discipline",
@@ -826,7 +826,7 @@
     },
     {
       "class": "Mage",
-      "level": 40,
+      "level": 41,
       "name": "Prophet Nostradamous",
       "rank": "Peon Plus",
       "spec": "Arcane",
@@ -1187,6 +1187,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-20T17:42:02Z",
+  "retrievedAt": "2026-12-20T20:42:33Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
