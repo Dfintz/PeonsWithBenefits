@@ -416,6 +416,15 @@
     {
       "class": "Priest",
       "level": 60,
+      "name": "Iam Deadinside",
+      "rank": "Break Room",
+      "spec": "Shadow",
+      "specChecked": 1797777577,
+      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/iam-deadinside"
+    },
+    {
+      "class": "Priest",
+      "level": 60,
       "name": "Integral Gramxi",
       "rank": "Break Room",
       "spec": "Holy",
@@ -874,7 +883,7 @@
     },
     {
       "class": "Mage",
-      "level": 53,
+      "level": 54,
       "name": "Rufus Thornbury",
       "rank": "Peon Plus",
       "spec": "Frost",
@@ -899,7 +908,7 @@
       "name": "Sir Dailysmoker",
       "rank": "Break Room",
       "spec": "Affliction",
-      "specChecked": 1797691161,
+      "specChecked": 1797777577,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/sir-dailysmoker"
     },
     {
@@ -1154,7 +1163,7 @@
     },
     {
       "class": "Mage",
-      "level": 29,
+      "level": 31,
       "name": "Zas Kala",
       "rank": "Break Room",
       "spec": "Arcane",
@@ -1178,6 +1187,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-20T11:39:26Z",
+  "retrievedAt": "2026-12-20T14:39:37Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
