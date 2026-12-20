@@ -205,7 +205,7 @@
     },
     {
       "class": "Shaman",
-      "level": 51,
+      "level": 52,
       "name": "Diavolo Noctis",
       "rank": "Side Hustle",
       "spec": "Enhancement",
@@ -214,7 +214,7 @@
     },
     {
       "class": "Warrior",
-      "level": 53,
+      "level": 54,
       "name": "Dimitron Anton",
       "rank": "Break Room",
       "spec": "Protection",
@@ -232,7 +232,7 @@
     },
     {
       "class": "Priest",
-      "level": 19,
+      "level": 21,
       "name": "Dispelvis Decaysley",
       "rank": "Fresh Peon",
       "spec": "Shadow",
@@ -844,7 +844,7 @@
     },
     {
       "class": "Paladin",
-      "level": 50,
+      "level": 51,
       "name": "Ravenheart Sorrowlight",
       "rank": "Peon Plus",
       "spec": "Protection",
@@ -874,7 +874,7 @@
     },
     {
       "class": "Warlock",
-      "level": 40,
+      "level": 42,
       "name": "River Pixies",
       "rank": "Peon Plus",
       "spec": "Affliction",
@@ -1163,7 +1163,7 @@
     },
     {
       "class": "Mage",
-      "level": 31,
+      "level": 33,
       "name": "Zas Kala",
       "rank": "Break Room",
       "spec": "Arcane",
@@ -1187,6 +1187,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-20T14:39:37Z",
+  "retrievedAt": "2026-12-20T17:42:02Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
