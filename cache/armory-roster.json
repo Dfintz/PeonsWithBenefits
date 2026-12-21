@@ -208,7 +208,7 @@
     },
     {
       "class": "Shaman",
-      "level": 53,
+      "level": 54,
       "name": "Diavolo Noctis",
       "rank": "Side Hustle",
       "spec": "Enhancement",
@@ -235,7 +235,7 @@
     },
     {
       "class": "Priest",
-      "level": 24,
+      "level": 25,
       "name": "Dispelvis Decaysley",
       "rank": "Fresh Peon",
       "spec": "Discipline",
@@ -448,7 +448,7 @@
     },
     {
       "class": "Paladin",
-      "level": 44,
+      "level": 45,
       "name": "Ji Mbo",
       "rank": "Peon Plus",
       "spec": "Retribution",
@@ -586,8 +586,8 @@
       "level": 60,
       "name": "Lena Ben",
       "rank": "Break Room",
-      "spec": "Fury",
-      "specChecked": 1797791970,
+      "spec": "Protection",
+      "specChecked": 1797879239,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/lena-ben"
     },
     {
@@ -605,7 +605,7 @@
       "name": "Lichard Rottingham",
       "rank": "Break Room",
       "spec": "Arcane",
-      "specChecked": 1797791970,
+      "specChecked": 1797879239,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/lichard-rottingham"
     },
     {
@@ -660,7 +660,7 @@
     },
     {
       "class": "Priest",
-      "level": 26,
+      "level": 28,
       "name": "Medically Insane",
       "rank": "Fresh Peon",
       "spec": "Discipline",
@@ -784,7 +784,7 @@
     },
     {
       "class": "Priest",
-      "level": 57,
+      "level": 58,
       "name": "Pater Patapios",
       "rank": "Break Room",
       "spec": "Shadow",
@@ -877,7 +877,7 @@
     },
     {
       "class": "Warlock",
-      "level": 42,
+      "level": 43,
       "name": "River Pixies",
       "rank": "Peon Plus",
       "spec": "Affliction",
@@ -1014,7 +1014,7 @@
     },
     {
       "class": "Druid",
-      "level": 42,
+      "level": 43,
       "name": "Truespoon Wildmane",
       "rank": "Peon Plus",
       "spec": "Feral",
@@ -1181,6 +1181,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-21T15:39:35Z",
+  "retrievedAt": "2026-12-21T18:53:59Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
