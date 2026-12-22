@@ -98,7 +98,7 @@
     },
     {
       "class": "Warrior",
-      "level": 58,
+      "level": 59,
       "name": "Bird Ironhoof",
       "rank": "Peon Plus",
       "spec": "Fury",
@@ -208,7 +208,7 @@
     },
     {
       "class": "Shaman",
-      "level": 54,
+      "level": 55,
       "name": "Diavolo Noctis",
       "rank": "Side Hustle",
       "spec": "Enhancement",
@@ -574,7 +574,7 @@
     },
     {
       "class": "Paladin",
-      "level": 41,
+      "level": 42,
       "name": "Lemons Cakes",
       "rank": "Break Room",
       "spec": "Retribution",
@@ -601,7 +601,7 @@
     },
     {
       "class": "Mage",
-      "level": 58,
+      "level": 59,
       "name": "Lichard Rottingham",
       "rank": "Break Room",
       "spec": "Arcane",
@@ -660,7 +660,7 @@
     },
     {
       "class": "Priest",
-      "level": 28,
+      "level": 29,
       "name": "Medically Insane",
       "rank": "Fresh Peon",
       "spec": "Discipline",
@@ -755,6 +755,15 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/nomak-kamon"
     },
     {
+      "class": "Priest",
+      "level": 51,
+      "name": "Noname Pri\u00e9st",
+      "rank": "Break Room",
+      "spec": "Holy",
+      "specChecked": 1797900912,
+      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/noname-pri%C3%A9st"
+    },
+    {
       "class": "Hunter",
       "level": 60,
       "name": "N\u00edco Rob\u00ecn",
@@ -801,7 +810,7 @@
     },
     {
       "class": "Shaman",
-      "level": 49,
+      "level": 50,
       "name": "Pepis Tatis",
       "rank": "Side Hustle",
       "spec": "Enhancement",
@@ -877,7 +886,7 @@
     },
     {
       "class": "Warlock",
-      "level": 43,
+      "level": 44,
       "name": "River Pixies",
       "rank": "Peon Plus",
       "spec": "Affliction",
@@ -886,7 +895,7 @@
     },
     {
       "class": "Mage",
-      "level": 54,
+      "level": 55,
       "name": "Rufus Thornbury",
       "rank": "Peon Plus",
       "spec": "Frost",
@@ -1181,6 +1190,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-21T21:54:12Z",
+  "retrievedAt": "2026-12-22T00:55:12Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
