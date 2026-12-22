@@ -235,7 +235,7 @@
     },
     {
       "class": "Priest",
-      "level": 26,
+      "level": 27,
       "name": "Dispelvis Decaysley",
       "rank": "Fresh Peon",
       "spec": "Discipline",
@@ -341,7 +341,7 @@
       "signupSeen": 1797811200,
       "signupSpec": "Combat",
       "spec": "Combat",
-      "specChecked": 1797871191,
+      "specChecked": 1797958441,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/garth-mar%C3%A9nghi"
     },
     {
@@ -448,7 +448,7 @@
     },
     {
       "class": "Paladin",
-      "level": 45,
+      "level": 46,
       "name": "Ji Mbo",
       "rank": "Peon Plus",
       "spec": "Retribution",
@@ -564,15 +564,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/lam-ram"
     },
     {
-      "class": "Warlock",
-      "level": 35,
-      "name": "Lar Wock",
-      "rank": "Fresh Peon",
-      "spec": "Affliction",
-      "specChecked": 1797938682,
-      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/lar-wock"
-    },
-    {
       "class": "Paladin",
       "level": 42,
       "name": "Lemons Cakes",
@@ -660,7 +651,7 @@
     },
     {
       "class": "Priest",
-      "level": 29,
+      "level": 30,
       "name": "Medically Insane",
       "rank": "Fresh Peon",
       "spec": "Discipline",
@@ -886,7 +877,7 @@
     },
     {
       "class": "Warlock",
-      "level": 44,
+      "level": 45,
       "name": "River Pixies",
       "rank": "Peon Plus",
       "spec": "Affliction",
@@ -1190,6 +1181,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-22T13:39:07Z",
+  "retrievedAt": "2026-12-22T16:54:01Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
