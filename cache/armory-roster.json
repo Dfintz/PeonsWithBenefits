@@ -717,7 +717,7 @@
     },
     {
       "class": "Priest",
-      "level": 39,
+      "level": 40,
       "name": "Mournwell Lightsbane",
       "rank": "Break Room",
       "spec": "Discipline",
@@ -856,7 +856,7 @@
     },
     {
       "class": "Paladin",
-      "level": 52,
+      "level": 53,
       "name": "Ravenheart Sorrowlight",
       "rank": "Peon Plus",
       "spec": "Protection",
@@ -1023,7 +1023,7 @@
     },
     {
       "class": "Druid",
-      "level": 43,
+      "level": 44,
       "name": "Truespoon Wildmane",
       "rank": "Peon Plus",
       "spec": "Feral",
@@ -1190,6 +1190,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-22T00:55:12Z",
+  "retrievedAt": "2026-12-22T04:15:19Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
