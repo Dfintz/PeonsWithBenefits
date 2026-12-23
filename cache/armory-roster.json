@@ -235,7 +235,7 @@
     },
     {
       "class": "Priest",
-      "level": 27,
+      "level": 28,
       "name": "Dispelvis Decaysley",
       "rank": "Fresh Peon",
       "spec": "Discipline",
@@ -709,7 +709,7 @@
     },
     {
       "class": "Priest",
-      "level": 43,
+      "level": 44,
       "name": "Mournwell Lightsbane",
       "rank": "Break Room",
       "spec": "Shadow",
@@ -718,7 +718,7 @@
     },
     {
       "class": "Warrior",
-      "level": 46,
+      "level": 47,
       "name": "Mystoklin Teknoklin",
       "rank": "Break Room",
       "spec": "Arms",
@@ -785,7 +785,7 @@
     },
     {
       "class": "Priest",
-      "level": 59,
+      "level": 60,
       "name": "Pater Patapios",
       "rank": "Break Room",
       "spec": "Holy",
@@ -830,7 +830,7 @@
     },
     {
       "class": "Mage",
-      "level": 42,
+      "level": 43,
       "name": "Prophet Nostradamous",
       "rank": "Peon Plus",
       "spec": "Arcane",
@@ -1182,6 +1182,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-23T14:54:11Z",
+  "retrievedAt": "2026-12-23T17:54:31Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
