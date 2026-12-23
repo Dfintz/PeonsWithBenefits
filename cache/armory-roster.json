@@ -529,7 +529,7 @@
     },
     {
       "class": "Shaman",
-      "level": 41,
+      "level": 42,
       "name": "Kraft Angel",
       "rank": "Break Room",
       "spec": "Enhancement",
@@ -709,7 +709,7 @@
     },
     {
       "class": "Priest",
-      "level": 41,
+      "level": 42,
       "name": "Mournwell Lightsbane",
       "rank": "Break Room",
       "spec": "Shadow",
@@ -887,7 +887,7 @@
     },
     {
       "class": "Mage",
-      "level": 56,
+      "level": 57,
       "name": "Rufus Thornbury",
       "rank": "Peon Plus",
       "spec": "Frost",
@@ -1158,7 +1158,7 @@
     },
     {
       "class": "Mage",
-      "level": 36,
+      "level": 37,
       "name": "Zas Kala",
       "rank": "Break Room",
       "spec": "Arcane",
@@ -1182,6 +1182,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-23T05:25:03Z",
+  "retrievedAt": "2026-12-23T08:27:34Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
