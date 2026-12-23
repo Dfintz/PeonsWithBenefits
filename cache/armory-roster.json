@@ -116,7 +116,7 @@
     },
     {
       "class": "Priest",
-      "level": 49,
+      "level": 50,
       "name": "Blairy Witch",
       "rank": "Break Room",
       "spec": "Shadow",
@@ -208,7 +208,7 @@
     },
     {
       "class": "Shaman",
-      "level": 58,
+      "level": 59,
       "name": "Diavolo Noctis",
       "rank": "Side Hustle",
       "spec": "Enhancement",
@@ -605,12 +605,12 @@
       "name": "Lilith Pierce",
       "rank": "Break Room",
       "spec": "Subtlety",
-      "specChecked": 1797973872,
+      "specChecked": 1798060289,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/lilith-pierce"
     },
     {
       "class": "Priest",
-      "level": 12,
+      "level": 14,
       "name": "Lorilath Hocabre",
       "rank": "Fresh Peon",
       "spec": "Shadow",
@@ -795,7 +795,7 @@
     },
     {
       "class": "Druid",
-      "level": 15,
+      "level": 16,
       "name": "Paws Jenkins",
       "rank": "Fresh Peon",
       "specChecked": 1798015161,
@@ -803,7 +803,7 @@
     },
     {
       "class": "Shaman",
-      "level": 50,
+      "level": 51,
       "name": "Pepis Tatis",
       "rank": "Side Hustle",
       "spec": "Enhancement",
@@ -1183,6 +1183,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-23T17:54:31Z",
+  "retrievedAt": "2026-12-23T21:11:29Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
