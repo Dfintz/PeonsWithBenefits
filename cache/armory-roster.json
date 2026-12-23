@@ -116,7 +116,7 @@
     },
     {
       "class": "Priest",
-      "level": 48,
+      "level": 49,
       "name": "Blairy Witch",
       "rank": "Break Room",
       "spec": "Shadow",
@@ -148,7 +148,7 @@
       "class": "Druid",
       "level": 60,
       "name": "Bully Thorne",
-      "rank": "Break Room",
+      "rank": "Peon Plus",
       "spec": "Feral",
       "specChecked": 1797943208,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/bully-thorne"
@@ -336,7 +336,7 @@
       "class": "Rogue",
       "level": 60,
       "name": "Garth Mar\u00e9nghi",
-      "rank": "Break Room",
+      "rank": "Peon Plus",
       "signupRole": "Melee",
       "signupSeen": 1797811200,
       "signupSpec": "Combat",
@@ -357,7 +357,7 @@
       "class": "Druid",
       "level": 60,
       "name": "Ginko Mushimaster",
-      "rank": "Break Room",
+      "rank": "Peon Plus",
       "spec": "Feral",
       "specChecked": 1797943208,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/ginko-mushimaster"
@@ -459,7 +459,7 @@
       "class": "Druid",
       "level": 60,
       "name": "Johnny Oak",
-      "rank": "Break Room",
+      "rank": "Peon Plus",
       "spec": "Restoration",
       "specChecked": 1797943208,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/johnny-oak"
@@ -652,7 +652,7 @@
     },
     {
       "class": "Priest",
-      "level": 31,
+      "level": 32,
       "name": "Medically Insane",
       "rank": "Fresh Peon",
       "spec": "Discipline",
@@ -709,7 +709,7 @@
     },
     {
       "class": "Priest",
-      "level": 40,
+      "level": 41,
       "name": "Mournwell Lightsbane",
       "rank": "Break Room",
       "spec": "Shadow",
@@ -1124,7 +1124,7 @@
       "class": "Warlock",
       "level": 60,
       "name": "Xave Shadowflame",
-      "rank": "Break Room",
+      "rank": "Peon Plus",
       "spec": "Affliction",
       "specChecked": 1797969272,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/xave-shadowflame"
@@ -1158,7 +1158,7 @@
     },
     {
       "class": "Mage",
-      "level": 35,
+      "level": 36,
       "name": "Zas Kala",
       "rank": "Break Room",
       "spec": "Arcane",
@@ -1182,6 +1182,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-22T23:12:20Z",
+  "retrievedAt": "2026-12-23T02:17:15Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
