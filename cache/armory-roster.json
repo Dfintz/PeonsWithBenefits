@@ -6,7 +6,7 @@
       "name": "Aldren Vercceti",
       "rank": "Fresh Peon",
       "spec": "Retribution",
-      "specChecked": 1797951237,
+      "specChecked": 1798037651,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/aldren-vercceti"
     },
     {
@@ -208,7 +208,7 @@
     },
     {
       "class": "Shaman",
-      "level": 57,
+      "level": 58,
       "name": "Diavolo Noctis",
       "rank": "Side Hustle",
       "spec": "Enhancement",
@@ -262,7 +262,7 @@
     },
     {
       "class": "Shaman",
-      "level": 52,
+      "level": 53,
       "name": "Eh Eh",
       "rank": "Fresh Peon",
       "spec": "Enhancement",
@@ -448,7 +448,7 @@
     },
     {
       "class": "Paladin",
-      "level": 46,
+      "level": 47,
       "name": "Ji Mbo",
       "rank": "Peon Plus",
       "spec": "Retribution",
@@ -542,7 +542,7 @@
       "name": "Kwt Segamsa",
       "rank": "Break Room",
       "spec": "Elemental",
-      "specChecked": 1797951237,
+      "specChecked": 1798037651,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/kwt-segamsa"
     },
     {
@@ -709,7 +709,7 @@
     },
     {
       "class": "Priest",
-      "level": 42,
+      "level": 43,
       "name": "Mournwell Lightsbane",
       "rank": "Break Room",
       "spec": "Shadow",
@@ -1182,6 +1182,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-23T11:39:07Z",
+  "retrievedAt": "2026-12-23T14:54:11Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
