@@ -235,7 +235,7 @@
     },
     {
       "class": "Priest",
-      "level": 30,
+      "level": 31,
       "name": "Dispelvis Decaysley",
       "rank": "Fresh Peon",
       "spec": "Discipline",
@@ -262,7 +262,7 @@
     },
     {
       "class": "Shaman",
-      "level": 53,
+      "level": 55,
       "name": "Eh Eh",
       "rank": "Fresh Peon",
       "spec": "Enhancement",
@@ -619,7 +619,7 @@
     },
     {
       "class": "Priest",
-      "level": 15,
+      "level": 16,
       "name": "Lorilath Hocabre",
       "rank": "Fresh Peon",
       "spec": "Shadow",
@@ -662,12 +662,21 @@
     },
     {
       "class": "Priest",
-      "level": 33,
+      "level": 34,
       "name": "Medically Insane",
       "rank": "Fresh Peon",
       "spec": "Discipline",
       "specChecked": 1798143889,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/medically-insane"
+    },
+    {
+      "class": "Priest",
+      "level": 18,
+      "name": "Meliora Dranaelyn",
+      "rank": "Fresh Peon",
+      "spec": "Shadow",
+      "specChecked": 1798152062,
+      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/meliora-dranaelyn"
     },
     {
       "class": "Druid",
@@ -804,7 +813,7 @@
     },
     {
       "class": "Druid",
-      "level": 18,
+      "level": 19,
       "name": "Paws Jenkins",
       "rank": "Fresh Peon",
       "specChecked": 1798102446,
@@ -1191,6 +1200,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-24T19:24:35Z",
+  "retrievedAt": "2026-12-24T22:41:02Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
