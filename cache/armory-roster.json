@@ -457,7 +457,7 @@
     },
     {
       "class": "Mage",
-      "level": 18,
+      "level": 19,
       "name": "John Grimming",
       "rank": "Break Room",
       "spec": "Arcane",
@@ -1192,6 +1192,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-24T03:39:05Z",
+  "retrievedAt": "2026-12-24T06:46:10Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
