@@ -98,7 +98,7 @@
     },
     {
       "class": "Warrior",
-      "level": 59,
+      "level": 60,
       "name": "Bird Ironhoof",
       "rank": "Peon Plus",
       "spec": "Fury",
@@ -456,6 +456,15 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/ji-mbo"
     },
     {
+      "class": "Mage",
+      "level": 18,
+      "name": "John Grimming",
+      "rank": "Break Room",
+      "spec": "Arcane",
+      "specChecked": 1798072238,
+      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/john-grimming"
+    },
+    {
       "class": "Druid",
       "level": 60,
       "name": "Johnny Oak",
@@ -592,7 +601,7 @@
     },
     {
       "class": "Mage",
-      "level": 59,
+      "level": 60,
       "name": "Lichard Rottingham",
       "rank": "Break Room",
       "spec": "Arcane",
@@ -719,7 +728,7 @@
     },
     {
       "class": "Warrior",
-      "level": 47,
+      "level": 48,
       "name": "Mystoklin Teknoklin",
       "rank": "Break Room",
       "spec": "Arms",
@@ -749,7 +758,7 @@
     },
     {
       "class": "Priest",
-      "level": 52,
+      "level": 53,
       "name": "Noname Pri\u00e9st",
       "rank": "Break Room",
       "spec": "Holy",
@@ -795,7 +804,7 @@
     },
     {
       "class": "Druid",
-      "level": 16,
+      "level": 17,
       "name": "Paws Jenkins",
       "rank": "Fresh Peon",
       "specChecked": 1798015161,
@@ -803,7 +812,7 @@
     },
     {
       "class": "Shaman",
-      "level": 51,
+      "level": 52,
       "name": "Pepis Tatis",
       "rank": "Side Hustle",
       "spec": "Enhancement",
@@ -831,7 +840,7 @@
     },
     {
       "class": "Mage",
-      "level": 43,
+      "level": 44,
       "name": "Prophet Nostradamous",
       "rank": "Peon Plus",
       "spec": "Arcane",
@@ -849,7 +858,7 @@
     },
     {
       "class": "Paladin",
-      "level": 54,
+      "level": 55,
       "name": "Ravenheart Sorrowlight",
       "rank": "Peon Plus",
       "spec": "Protection",
@@ -1034,7 +1043,7 @@
     },
     {
       "class": "Hunter",
-      "level": 48,
+      "level": 49,
       "name": "Turok Nergash",
       "rank": "Break Room",
       "spec": "Marksmanship",
@@ -1183,6 +1192,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-23T21:11:29Z",
+  "retrievedAt": "2026-12-24T00:30:38Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
