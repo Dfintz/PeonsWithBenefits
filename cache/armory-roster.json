@@ -116,7 +116,7 @@
     },
     {
       "class": "Priest",
-      "level": 50,
+      "level": 51,
       "name": "Blairy Witch",
       "rank": "Break Room",
       "spec": "Shadow",
@@ -235,7 +235,7 @@
     },
     {
       "class": "Priest",
-      "level": 29,
+      "level": 30,
       "name": "Dispelvis Decaysley",
       "rank": "Fresh Peon",
       "spec": "Discipline",
@@ -316,7 +316,7 @@
     },
     {
       "class": "Mage",
-      "level": 25,
+      "level": 26,
       "name": "Frostbane Trask",
       "rank": "Fresh Peon",
       "spec": "Frost",
@@ -574,7 +574,7 @@
     },
     {
       "class": "Paladin",
-      "level": 43,
+      "level": 44,
       "name": "Lemons Cakes",
       "rank": "Break Room",
       "spec": "Retribution",
@@ -719,7 +719,7 @@
     },
     {
       "class": "Priest",
-      "level": 45,
+      "level": 46,
       "name": "Mournwell Lightsbane",
       "rank": "Break Room",
       "spec": "Shadow",
@@ -804,7 +804,7 @@
     },
     {
       "class": "Druid",
-      "level": 17,
+      "level": 18,
       "name": "Paws Jenkins",
       "rank": "Fresh Peon",
       "specChecked": 1798102446,
@@ -812,7 +812,7 @@
     },
     {
       "class": "Shaman",
-      "level": 52,
+      "level": 53,
       "name": "Pepis Tatis",
       "rank": "Side Hustle",
       "spec": "Enhancement",
@@ -1191,6 +1191,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-24T12:54:08Z",
+  "retrievedAt": "2026-12-24T16:14:10Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
