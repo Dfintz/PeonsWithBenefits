@@ -226,7 +226,7 @@
     },
     {
       "class": "Shaman",
-      "level": 37,
+      "level": 38,
       "name": "Dingy Bingy",
       "rank": "Side Hustle",
       "spec": "Enhancement",
@@ -235,7 +235,7 @@
     },
     {
       "class": "Priest",
-      "level": 32,
+      "level": 34,
       "name": "Dispelvis Decaysley",
       "rank": "Fresh Peon",
       "spec": "Discipline",
@@ -316,7 +316,7 @@
     },
     {
       "class": "Mage",
-      "level": 26,
+      "level": 27,
       "name": "Frostbane Trask",
       "rank": "Fresh Peon",
       "spec": "Frost",
@@ -457,7 +457,7 @@
     },
     {
       "class": "Mage",
-      "level": 19,
+      "level": 20,
       "name": "John Grimming",
       "rank": "Break Room",
       "spec": "Arcane",
@@ -502,7 +502,7 @@
     },
     {
       "class": "Druid",
-      "level": 22,
+      "level": 23,
       "name": "Kaylie Oria",
       "rank": "Fresh Peon",
       "spec": "Restoration",
@@ -662,7 +662,7 @@
     },
     {
       "class": "Priest",
-      "level": 36,
+      "level": 37,
       "name": "Medically Insane",
       "rank": "Fresh Peon",
       "spec": "Discipline",
@@ -1202,6 +1202,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-25T14:13:12Z",
+  "retrievedAt": "2026-12-25T17:24:26Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
