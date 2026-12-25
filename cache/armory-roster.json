@@ -662,7 +662,7 @@
     },
     {
       "class": "Priest",
-      "level": 35,
+      "level": 36,
       "name": "Medically Insane",
       "rank": "Fresh Peon",
       "spec": "Discipline",
@@ -728,7 +728,7 @@
     },
     {
       "class": "Priest",
-      "level": 46,
+      "level": 47,
       "name": "Mournwell Lightsbane",
       "rank": "Break Room",
       "spec": "Shadow",
@@ -813,7 +813,7 @@
     },
     {
       "class": "Druid",
-      "level": 21,
+      "level": 22,
       "name": "Paws Jenkins",
       "rank": "Fresh Peon",
       "spec": "Feral",
@@ -850,7 +850,7 @@
     },
     {
       "class": "Mage",
-      "level": 44,
+      "level": 45,
       "name": "Prophet Nostradamous",
       "rank": "Peon Plus",
       "specChecked": 1798122287,
@@ -867,7 +867,7 @@
     },
     {
       "class": "Paladin",
-      "level": 56,
+      "level": 57,
       "name": "Ravenheart Sorrowlight",
       "rank": "Peon Plus",
       "spec": "Protection",
@@ -1177,7 +1177,7 @@
     },
     {
       "class": "Mage",
-      "level": 38,
+      "level": 39,
       "name": "Zas Kala",
       "rank": "Break Room",
       "spec": "Arcane",
@@ -1201,6 +1201,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-25T11:11:41Z",
+  "retrievedAt": "2026-12-25T14:13:12Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
