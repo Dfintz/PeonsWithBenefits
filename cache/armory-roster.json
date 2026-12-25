@@ -813,7 +813,7 @@
     },
     {
       "class": "Druid",
-      "level": 20,
+      "level": 21,
       "name": "Paws Jenkins",
       "rank": "Fresh Peon",
       "specChecked": 1798102446,
@@ -1200,6 +1200,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-25T01:54:25Z",
+  "retrievedAt": "2026-12-25T04:54:26Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
