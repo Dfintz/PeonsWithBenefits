@@ -906,7 +906,7 @@
     },
     {
       "class": "Mage",
-      "level": 57,
+      "level": 58,
       "name": "Rufus Thornbury",
       "rank": "Peon Plus",
       "spec": "Frost",
@@ -1177,7 +1177,7 @@
     },
     {
       "class": "Mage",
-      "level": 37,
+      "level": 38,
       "name": "Zas Kala",
       "rank": "Break Room",
       "spec": "Arcane",
@@ -1201,6 +1201,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-25T07:54:34Z",
+  "retrievedAt": "2026-12-25T11:11:41Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
