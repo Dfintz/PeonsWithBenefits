@@ -24,7 +24,7 @@
       "name": "Alhun Northborn",
       "rank": "Fresh Peon",
       "spec": "Affliction",
-      "specChecked": 1798154671,
+      "specChecked": 1798241964,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/alhun-northborn"
     },
     {
@@ -248,7 +248,7 @@
       "name": "Dorlak Wayforger",
       "rank": "Break Room",
       "spec": "Affliction",
-      "specChecked": 1798154671,
+      "specChecked": 1798241964,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/dorlak-wayforger"
     },
     {
@@ -316,11 +316,11 @@
     },
     {
       "class": "Mage",
-      "level": 27,
+      "level": 29,
       "name": "Frostbane Trask",
       "rank": "Fresh Peon",
       "spec": "Frost",
-      "specChecked": 1798154671,
+      "specChecked": 1798241964,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/frostbane-trask"
     },
     {
@@ -457,7 +457,7 @@
     },
     {
       "class": "Mage",
-      "level": 20,
+      "level": 21,
       "name": "John Grimming",
       "rank": "Break Room",
       "spec": "Arcane",
@@ -497,7 +497,7 @@
       "name": "Kaylie Forever",
       "rank": "Break Room",
       "spec": "Protection",
-      "specChecked": 1798154671,
+      "specChecked": 1798241964,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/kaylie-forever"
     },
     {
@@ -538,7 +538,7 @@
     },
     {
       "class": "Shaman",
-      "level": 42,
+      "level": 43,
       "name": "Kraft Angel",
       "rank": "Break Room",
       "spec": "Enhancement",
@@ -662,7 +662,7 @@
     },
     {
       "class": "Priest",
-      "level": 37,
+      "level": 39,
       "name": "Medically Insane",
       "rank": "Fresh Peon",
       "spec": "Shadow",
@@ -962,7 +962,7 @@
       "name": "Sira Levilaz",
       "rank": "Fresh Peon",
       "spec": "Shadow",
-      "specChecked": 1798154671,
+      "specChecked": 1798241964,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/sira-levilaz"
     },
     {
@@ -1178,7 +1178,7 @@
     },
     {
       "class": "Mage",
-      "level": 39,
+      "level": 40,
       "name": "Zas Kala",
       "rank": "Break Room",
       "spec": "Arcane",
@@ -1202,6 +1202,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-25T20:24:46Z",
+  "retrievedAt": "2026-12-25T23:39:24Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
