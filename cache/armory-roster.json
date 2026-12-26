@@ -6,7 +6,7 @@
       "name": "Aldren Vercceti",
       "rank": "Fresh Peon",
       "spec": "Retribution",
-      "specChecked": 1798210465,
+      "specChecked": 1798297877,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/aldren-vercceti"
     },
     {
@@ -227,7 +227,7 @@
     },
     {
       "class": "Shaman",
-      "level": 38,
+      "level": 39,
       "name": "Dingy Bingy",
       "rank": "Side Hustle",
       "spec": "Enhancement",
@@ -236,7 +236,7 @@
     },
     {
       "class": "Priest",
-      "level": 35,
+      "level": 36,
       "name": "Dispelvis Decaysley",
       "rank": "Fresh Peon",
       "spec": "Discipline",
@@ -466,15 +466,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/john-grimming"
     },
     {
-      "class": "Druid",
-      "level": 60,
-      "name": "Johnny Oak",
-      "rank": "Peon Plus",
-      "spec": "Restoration",
-      "specChecked": 1798291466,
-      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/johnny-oak"
-    },
-    {
       "class": "Hunter",
       "level": 44,
       "name": "Joseyybear Lovey",
@@ -545,15 +536,6 @@
       "spec": "Enhancement",
       "specChecked": 1798259950,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/kraft-angel"
-    },
-    {
-      "class": "Shaman",
-      "level": 60,
-      "name": "Kwt Segamsa",
-      "rank": "Break Room",
-      "spec": "Elemental",
-      "specChecked": 1798210465,
-      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/kwt-segamsa"
     },
     {
       "class": "Paladin",
@@ -672,7 +654,7 @@
     },
     {
       "class": "Priest",
-      "level": 18,
+      "level": 19,
       "name": "Meliora Dranaelyn",
       "rank": "Fresh Peon",
       "spec": "Shadow",
@@ -908,7 +890,7 @@
     },
     {
       "class": "Mage",
-      "level": 59,
+      "level": 60,
       "name": "Rufus Thornbury",
       "rank": "Peon Plus",
       "spec": "Frost",
@@ -1203,6 +1185,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-26T11:54:28Z",
+  "retrievedAt": "2026-12-26T15:11:17Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
