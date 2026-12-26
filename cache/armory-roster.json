@@ -75,7 +75,7 @@
       "name": "Azurewrath Lightsbane",
       "rank": "Break Room",
       "spec": "Frost",
-      "specChecked": 1798177165,
+      "specChecked": 1798264462,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/azurewrath-lightsbane"
     },
     {
@@ -729,7 +729,7 @@
     },
     {
       "class": "Priest",
-      "level": 47,
+      "level": 48,
       "name": "Mournwell Lightsbane",
       "rank": "Break Room",
       "spec": "Shadow",
@@ -869,7 +869,7 @@
     },
     {
       "class": "Paladin",
-      "level": 57,
+      "level": 58,
       "name": "Ravenheart Sorrowlight",
       "rank": "Peon Plus",
       "spec": "Protection",
@@ -1179,7 +1179,7 @@
     },
     {
       "class": "Mage",
-      "level": 40,
+      "level": 41,
       "name": "Zas Kala",
       "rank": "Break Room",
       "spec": "Arcane",
@@ -1203,6 +1203,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-26T02:54:22Z",
+  "retrievedAt": "2026-12-26T05:54:22Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
