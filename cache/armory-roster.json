@@ -2,7 +2,7 @@
   "members": [
     {
       "class": "Paladin",
-      "level": 13,
+      "level": 15,
       "name": "Aldren Vercceti",
       "rank": "Fresh Peon",
       "spec": "Retribution",
@@ -467,7 +467,7 @@
     },
     {
       "class": "Mage",
-      "level": 24,
+      "level": 25,
       "name": "John Grimming",
       "rank": "Break Room",
       "spec": "Frost",
@@ -654,7 +654,7 @@
     },
     {
       "class": "Priest",
-      "level": 44,
+      "level": 45,
       "name": "Medically Insane",
       "rank": "Fresh Peon",
       "spec": "Shadow",
@@ -1090,7 +1090,7 @@
     },
     {
       "class": "Paladin",
-      "level": 31,
+      "level": 32,
       "name": "Tzioukina Lights",
       "rank": "Side Hustle",
       "spec": "Protection",
@@ -1221,6 +1221,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-27T15:54:28Z",
+  "retrievedAt": "2026-12-27T19:10:15Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
