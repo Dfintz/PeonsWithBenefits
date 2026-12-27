@@ -2,7 +2,7 @@
   "members": [
     {
       "class": "Paladin",
-      "level": 12,
+      "level": 13,
       "name": "Aldren Vercceti",
       "rank": "Fresh Peon",
       "spec": "Retribution",
@@ -116,7 +116,7 @@
     },
     {
       "class": "Priest",
-      "level": 52,
+      "level": 53,
       "name": "Blairy Witch",
       "rank": "Break Room",
       "spec": "Shadow",
@@ -245,7 +245,7 @@
     },
     {
       "class": "Priest",
-      "level": 38,
+      "level": 39,
       "name": "Dispelvis Decaysley",
       "rank": "Fresh Peon",
       "spec": "Shadow",
@@ -326,7 +326,7 @@
     },
     {
       "class": "Mage",
-      "level": 29,
+      "level": 31,
       "name": "Frostbane Trask",
       "rank": "Fresh Peon",
       "spec": "Frost",
@@ -467,7 +467,7 @@
     },
     {
       "class": "Mage",
-      "level": 22,
+      "level": 24,
       "name": "John Grimming",
       "rank": "Break Room",
       "spec": "Frost",
@@ -476,7 +476,7 @@
     },
     {
       "class": "Hunter",
-      "level": 44,
+      "level": 45,
       "name": "Joseyybear Lovey",
       "rank": "Break Room",
       "spec": "Beast Mastery",
@@ -507,7 +507,7 @@
       "name": "Kaylie Oria",
       "rank": "Fresh Peon",
       "spec": "Restoration",
-      "specChecked": 1798256345,
+      "specChecked": 1798342767,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/kaylie-oria"
     },
     {
@@ -654,7 +654,7 @@
     },
     {
       "class": "Priest",
-      "level": 42,
+      "level": 43,
       "name": "Medically Insane",
       "rank": "Fresh Peon",
       "spec": "Shadow",
@@ -759,7 +759,7 @@
     },
     {
       "class": "Priest",
-      "level": 55,
+      "level": 56,
       "name": "Noname Pri\u00e9st",
       "rank": "Break Room",
       "spec": "Holy",
@@ -887,7 +887,7 @@
     },
     {
       "class": "Paladin",
-      "level": 58,
+      "level": 59,
       "name": "Ravenheart Sorrowlight",
       "rank": "Peon Plus",
       "spec": "Protection",
@@ -896,7 +896,7 @@
     },
     {
       "class": "Hunter",
-      "level": 59,
+      "level": 60,
       "name": "Rec Eagleclaw",
       "rank": "Break Room",
       "spec": "Beast Mastery",
@@ -1090,7 +1090,7 @@
     },
     {
       "class": "Paladin",
-      "level": 30,
+      "level": 31,
       "name": "Tzioukina Lights",
       "rank": "Side Hustle",
       "spec": "Protection",
@@ -1221,6 +1221,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-27T00:33:20Z",
+  "retrievedAt": "2026-12-27T03:39:27Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
