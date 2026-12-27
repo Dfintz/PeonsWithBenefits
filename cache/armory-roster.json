@@ -245,7 +245,7 @@
     },
     {
       "class": "Priest",
-      "level": 39,
+      "level": 40,
       "name": "Dispelvis Decaysley",
       "rank": "Fresh Peon",
       "spec": "Shadow",
@@ -254,7 +254,7 @@
     },
     {
       "class": "Warlock",
-      "level": 47,
+      "level": 48,
       "name": "Dorlak Wayforger",
       "rank": "Break Room",
       "spec": "Affliction",
@@ -312,7 +312,7 @@
       "name": "Faydrok Primebolt",
       "rank": "Break Room",
       "spec": "Enhancement",
-      "specChecked": 1798323070,
+      "specChecked": 1798409490,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/faydrok-primebolt"
     },
     {
@@ -326,7 +326,7 @@
     },
     {
       "class": "Mage",
-      "level": 32,
+      "level": 33,
       "name": "Frostbane Trask",
       "rank": "Fresh Peon",
       "spec": "Frost",
@@ -335,7 +335,7 @@
     },
     {
       "class": "Druid",
-      "level": 47,
+      "level": 48,
       "name": "Gambino Ragehoof",
       "rank": "Break Room",
       "spec": "Restoration",
@@ -389,6 +389,15 @@
       "spec": "Frost",
       "specChecked": 1798380691,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/goozmo-magickus"
+    },
+    {
+      "class": "Warrior",
+      "level": 53,
+      "name": "Gorgrim Ashmorg",
+      "rank": "Break Room",
+      "spec": "Fury",
+      "specChecked": 1798409490,
+      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/gorgrim-ashmorg"
     },
     {
       "class": "Warrior",
@@ -663,7 +672,7 @@
     },
     {
       "class": "Priest",
-      "level": 19,
+      "level": 21,
       "name": "Meliora Dranaelyn",
       "rank": "Fresh Peon",
       "spec": "Discipline",
@@ -720,7 +729,7 @@
     },
     {
       "class": "Priest",
-      "level": 49,
+      "level": 50,
       "name": "Mournwell Lightsbane",
       "rank": "Break Room",
       "spec": "Holy",
@@ -832,7 +841,7 @@
     },
     {
       "class": "Druid",
-      "level": 26,
+      "level": 27,
       "name": "Paws Jenkins",
       "rank": "Fresh Peon",
       "spec": "Feral",
@@ -1090,7 +1099,7 @@
     },
     {
       "class": "Paladin",
-      "level": 32,
+      "level": 33,
       "name": "Tzioukina Lights",
       "rank": "Side Hustle",
       "spec": "Protection",
@@ -1105,6 +1114,15 @@
       "spec": "Affliction",
       "specChecked": 1798382370,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/unwell-frank"
+    },
+    {
+      "class": "Warlock",
+      "level": 51,
+      "name": "Vagabond Dz",
+      "rank": "Break Room",
+      "spec": "Affliction",
+      "specChecked": 1798409490,
+      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/vagabond-dz"
     },
     {
       "class": "Mage",
@@ -1221,6 +1239,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-27T19:10:15Z",
+  "retrievedAt": "2026-12-27T22:11:30Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
