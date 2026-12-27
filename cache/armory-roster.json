@@ -326,7 +326,7 @@
     },
     {
       "class": "Mage",
-      "level": 31,
+      "level": 32,
       "name": "Frostbane Trask",
       "rank": "Fresh Peon",
       "spec": "Frost",
@@ -432,7 +432,7 @@
       "name": "Iam Deadinside",
       "rank": "Break Room",
       "spec": "Shadow",
-      "specChecked": 1798300443,
+      "specChecked": 1798386868,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/iam-deadinside"
     },
     {
@@ -654,7 +654,7 @@
     },
     {
       "class": "Priest",
-      "level": 43,
+      "level": 44,
       "name": "Medically Insane",
       "rank": "Fresh Peon",
       "spec": "Shadow",
@@ -759,7 +759,7 @@
     },
     {
       "class": "Priest",
-      "level": 56,
+      "level": 57,
       "name": "Noname Pri\u00e9st",
       "rank": "Break Room",
       "spec": "Holy",
@@ -832,7 +832,7 @@
     },
     {
       "class": "Druid",
-      "level": 25,
+      "level": 26,
       "name": "Paws Jenkins",
       "rank": "Fresh Peon",
       "spec": "Feral",
@@ -869,7 +869,7 @@
     },
     {
       "class": "Mage",
-      "level": 46,
+      "level": 47,
       "name": "Prophet Nostradamous",
       "rank": "Peon Plus",
       "spec": "Arcane",
@@ -887,7 +887,7 @@
     },
     {
       "class": "Paladin",
-      "level": 59,
+      "level": 60,
       "name": "Ravenheart Sorrowlight",
       "rank": "Peon Plus",
       "spec": "Protection",
@@ -959,8 +959,8 @@
       "level": 60,
       "name": "Sir Dailysmoker",
       "rank": "Break Room",
-      "spec": "Destruction",
-      "specChecked": 1798300443,
+      "spec": "Affliction",
+      "specChecked": 1798386868,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/sir-dailysmoker"
     },
     {
@@ -1221,6 +1221,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-27T12:54:16Z",
+  "retrievedAt": "2026-12-27T15:54:28Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
