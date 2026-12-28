@@ -116,7 +116,7 @@
     },
     {
       "class": "Priest",
-      "level": 53,
+      "level": 54,
       "name": "Blairy Witch",
       "rank": "Break Room",
       "spec": "Shadow",
@@ -326,7 +326,7 @@
     },
     {
       "class": "Mage",
-      "level": 34,
+      "level": 35,
       "name": "Frostbane Trask",
       "rank": "Fresh Peon",
       "spec": "Frost",
@@ -666,7 +666,7 @@
     },
     {
       "class": "Priest",
-      "level": 47,
+      "level": 48,
       "name": "Medically Insane",
       "rank": "Fresh Peon",
       "spec": "Shadow",
@@ -693,12 +693,21 @@
     },
     {
       "class": "Shaman",
-      "level": 47,
+      "level": 48,
       "name": "Micol Jordan",
       "rank": "Break Room",
       "spec": "Elemental",
       "specChecked": 1798468789,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/micol-jordan"
+    },
+    {
+      "class": "Shaman",
+      "level": 57,
+      "name": "Mighty Krigon",
+      "rank": "Break Room",
+      "spec": "Elemental",
+      "specChecked": 1798497619,
+      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/mighty-krigon"
     },
     {
       "class": "Druid",
@@ -771,7 +780,7 @@
     },
     {
       "class": "Priest",
-      "level": 59,
+      "level": 60,
       "name": "Noname Pri\u00e9st",
       "rank": "Break Room",
       "spec": "Shadow",
@@ -853,7 +862,7 @@
     },
     {
       "class": "Shaman",
-      "level": 56,
+      "level": 57,
       "name": "Pepis Tatis",
       "rank": "Side Hustle",
       "spec": "Enhancement",
@@ -938,7 +947,7 @@
     },
     {
       "class": "Warlock",
-      "level": 46,
+      "level": 47,
       "name": "River Pixies",
       "rank": "Peon Plus",
       "spec": "Affliction",
@@ -979,7 +988,7 @@
       "class": "Rogue",
       "level": 60,
       "name": "Sira Levila",
-      "rank": "Peon Plus",
+      "rank": "Peon Lead",
       "signupRole": "Melee",
       "signupSeen": 1797465600,
       "signupSpec": "Subtlety",
@@ -1233,6 +1242,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-28T19:39:32Z",
+  "retrievedAt": "2026-12-28T22:40:19Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
