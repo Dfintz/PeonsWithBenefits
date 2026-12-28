@@ -729,7 +729,7 @@
     },
     {
       "class": "Priest",
-      "level": 50,
+      "level": 51,
       "name": "Mournwell Lightsbane",
       "rank": "Break Room",
       "spec": "Shadow",
@@ -768,7 +768,7 @@
     },
     {
       "class": "Priest",
-      "level": 57,
+      "level": 58,
       "name": "Noname Pri\u00e9st",
       "rank": "Break Room",
       "spec": "Shadow",
@@ -1183,7 +1183,7 @@
       "name": "Wheres Thetank",
       "rank": "Fresh Peon",
       "spec": "Subtlety",
-      "specChecked": 1798344912,
+      "specChecked": 1798431453,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/wheres-thetank"
     },
     {
@@ -1239,6 +1239,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-28T01:15:09Z",
+  "retrievedAt": "2026-12-28T04:17:33Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
