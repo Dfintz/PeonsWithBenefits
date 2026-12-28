@@ -245,7 +245,7 @@
     },
     {
       "class": "Priest",
-      "level": 41,
+      "level": 42,
       "name": "Dispelvis Decaysley",
       "rank": "Fresh Peon",
       "spec": "Shadow",
@@ -267,7 +267,7 @@
       "name": "Eerikki Winterborn",
       "rank": "Break Room",
       "spec": "Frost",
-      "specChecked": 1798389533,
+      "specChecked": 1798475963,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/eerikki-winterborn"
     },
     {
@@ -326,7 +326,7 @@
     },
     {
       "class": "Mage",
-      "level": 33,
+      "level": 34,
       "name": "Frostbane Trask",
       "rank": "Fresh Peon",
       "spec": "Frost",
@@ -476,7 +476,7 @@
     },
     {
       "class": "Mage",
-      "level": 25,
+      "level": 26,
       "name": "John Grimming",
       "rank": "Break Room",
       "spec": "Frost",
@@ -663,7 +663,7 @@
     },
     {
       "class": "Priest",
-      "level": 46,
+      "level": 47,
       "name": "Medically Insane",
       "rank": "Fresh Peon",
       "spec": "Shadow",
@@ -672,7 +672,7 @@
     },
     {
       "class": "Priest",
-      "level": 22,
+      "level": 23,
       "name": "Meliora Dranaelyn",
       "rank": "Fresh Peon",
       "spec": "Discipline",
@@ -873,7 +873,7 @@
       "signupSeen": 1797811200,
       "signupSpec": "Combat",
       "spec": "Subtlety",
-      "specChecked": 1798389533,
+      "specChecked": 1798475963,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/pille-fjong"
     },
     {
@@ -962,15 +962,6 @@
       "spec": "Fury",
       "specChecked": 1796905481,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/scurrius-theratking"
-    },
-    {
-      "class": "Warlock",
-      "level": 60,
-      "name": "Sir Dailysmoker",
-      "rank": "Peon Plus",
-      "spec": "Affliction",
-      "specChecked": 1798473272,
-      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/sir-dailysmoker"
     },
     {
       "class": "Priest",
@@ -1239,6 +1230,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-28T13:26:28Z",
+  "retrievedAt": "2026-12-28T16:39:23Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
