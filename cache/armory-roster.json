@@ -129,7 +129,7 @@
       "name": "Blet Sian",
       "rank": "Break Room",
       "spec": "Holy",
-      "specChecked": 1798333999,
+      "specChecked": 1798420509,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/blet-sian"
     },
     {
@@ -732,8 +732,8 @@
       "level": 50,
       "name": "Mournwell Lightsbane",
       "rank": "Break Room",
-      "spec": "Holy",
-      "specChecked": 1798333999,
+      "spec": "Shadow",
+      "specChecked": 1798420509,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/mournwell-lightsbane"
     },
     {
@@ -1239,6 +1239,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-27T22:11:30Z",
+  "retrievedAt": "2026-12-28T01:15:09Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
