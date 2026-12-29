@@ -453,7 +453,7 @@
       "name": "Iam Deadinside",
       "rank": "Peon Plus",
       "spec": "Shadow",
-      "specChecked": 1798473272,
+      "specChecked": 1798560877,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/iam-deadinside"
     },
     {
@@ -792,6 +792,9 @@
       "level": 60,
       "name": "Noname Pri\u00e9st",
       "rank": "Break Room",
+      "signupRole": "Healer",
+      "signupSeen": 1798502400,
+      "signupSpec": "Holy",
       "spec": "Holy",
       "specChecked": 1798508243,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/noname-pri%C3%A9st"
@@ -999,7 +1002,7 @@
       "name": "Sira Levila",
       "rank": "Peon Lead",
       "signupRole": "Melee",
-      "signupSeen": 1797465600,
+      "signupSeen": 1798502400,
       "signupSpec": "Subtlety",
       "spec": "Subtlety",
       "specChecked": 1798556064,
