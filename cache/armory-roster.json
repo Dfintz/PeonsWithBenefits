@@ -218,7 +218,7 @@
     },
     {
       "class": "Warlock",
-      "level": 33,
+      "level": 34,
       "name": "Diavolo Hokuspokus",
       "rank": "Fresh Peon",
       "spec": "Demonology",
@@ -263,7 +263,7 @@
     },
     {
       "class": "Warlock",
-      "level": 48,
+      "level": 49,
       "name": "Dorlak Wayforger",
       "rank": "Break Room",
       "spec": "Affliction",
@@ -344,7 +344,7 @@
     },
     {
       "class": "Druid",
-      "level": 48,
+      "level": 49,
       "name": "Gambino Ragehoof",
       "rank": "Break Room",
       "spec": "Feral",
@@ -675,7 +675,7 @@
     },
     {
       "class": "Priest",
-      "level": 49,
+      "level": 50,
       "name": "Medically Insane",
       "rank": "Fresh Peon",
       "spec": "Shadow",
@@ -871,7 +871,7 @@
     },
     {
       "class": "Shaman",
-      "level": 57,
+      "level": 58,
       "name": "Pepis Tatis",
       "rank": "Side Hustle",
       "spec": "Enhancement",
@@ -899,7 +899,7 @@
     },
     {
       "class": "Mage",
-      "level": 47,
+      "level": 48,
       "name": "Prophet Nostradamous",
       "rank": "Peon Plus",
       "spec": "Arcane",
@@ -1120,7 +1120,7 @@
     },
     {
       "class": "Warlock",
-      "level": 40,
+      "level": 41,
       "name": "Unwell Frank",
       "rank": "Peon Plus",
       "spec": "Affliction",
@@ -1251,6 +1251,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-29T11:25:33Z",
+  "retrievedAt": "2026-12-29T14:39:11Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
