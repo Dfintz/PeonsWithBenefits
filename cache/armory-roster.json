@@ -218,7 +218,7 @@
     },
     {
       "class": "Warlock",
-      "level": 31,
+      "level": 32,
       "name": "Diavolo Hokuspokus",
       "rank": "Fresh Peon",
       "spec": "Demonology",
@@ -254,7 +254,7 @@
     },
     {
       "class": "Priest",
-      "level": 44,
+      "level": 45,
       "name": "Dispelvis Decaysley",
       "rank": "Fresh Peon",
       "spec": "Shadow",
@@ -1251,6 +1251,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-29T01:58:36Z",
+  "retrievedAt": "2026-12-29T04:59:06Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
