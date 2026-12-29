@@ -1040,6 +1040,9 @@
       "level": 60,
       "name": "Sukuba Sinstitched",
       "rank": "Peon Plus",
+      "signupRole": "Melee",
+      "signupSeen": 1798502400,
+      "signupSpec": "Combat",
       "spec": "Combat",
       "specChecked": 1798556064,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/sukuba-sinstitched"
