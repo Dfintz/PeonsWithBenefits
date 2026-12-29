@@ -217,6 +217,15 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/detroit-ishorde"
     },
     {
+      "class": "Warlock",
+      "level": 31,
+      "name": "Diavolo Hokuspokus",
+      "rank": "Fresh Peon",
+      "spec": "Demonology",
+      "specChecked": 1798509516,
+      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/diavolo-hokuspokus"
+    },
+    {
       "class": "Shaman",
       "level": 60,
       "name": "Diavolo Noctis",
@@ -245,7 +254,7 @@
     },
     {
       "class": "Priest",
-      "level": 42,
+      "level": 44,
       "name": "Dispelvis Decaysley",
       "rank": "Fresh Peon",
       "spec": "Shadow",
@@ -392,7 +401,7 @@
     },
     {
       "class": "Warrior",
-      "level": 53,
+      "level": 54,
       "name": "Gorgrim Ashmorg",
       "rank": "Break Room",
       "spec": "Fury",
@@ -666,7 +675,7 @@
     },
     {
       "class": "Priest",
-      "level": 48,
+      "level": 49,
       "name": "Medically Insane",
       "rank": "Fresh Peon",
       "spec": "Shadow",
@@ -1093,7 +1102,7 @@
     },
     {
       "class": "Hunter",
-      "level": 50,
+      "level": 51,
       "name": "Turok Nergash",
       "rank": "Break Room",
       "spec": "Marksmanship",
@@ -1242,6 +1251,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-28T22:40:19Z",
+  "retrievedAt": "2026-12-29T01:58:36Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
