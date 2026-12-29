@@ -218,7 +218,7 @@
     },
     {
       "class": "Warlock",
-      "level": 34,
+      "level": 35,
       "name": "Diavolo Hokuspokus",
       "rank": "Fresh Peon",
       "spec": "Demonology",
@@ -335,7 +335,7 @@
     },
     {
       "class": "Mage",
-      "level": 35,
+      "level": 36,
       "name": "Frostbane Trask",
       "rank": "Fresh Peon",
       "spec": "Frost",
@@ -360,7 +360,7 @@
       "signupSeen": 1797811200,
       "signupSpec": "Combat",
       "spec": "Subtlety",
-      "specChecked": 1798479551,
+      "specChecked": 1798565953,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/garth-mar%C3%A9nghi"
     },
     {
@@ -675,7 +675,7 @@
     },
     {
       "class": "Priest",
-      "level": 50,
+      "level": 51,
       "name": "Medically Insane",
       "rank": "Fresh Peon",
       "spec": "Shadow",
@@ -750,7 +750,7 @@
     },
     {
       "class": "Priest",
-      "level": 51,
+      "level": 52,
       "name": "Mournwell Lightsbane",
       "rank": "Break Room",
       "spec": "Shadow",
@@ -759,7 +759,7 @@
     },
     {
       "class": "Warrior",
-      "level": 48,
+      "level": 49,
       "name": "Mystoklin Teknoklin",
       "rank": "Break Room",
       "spec": "Arms",
@@ -1257,6 +1257,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-29T14:39:11Z",
+  "retrievedAt": "2026-12-29T17:39:13Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
