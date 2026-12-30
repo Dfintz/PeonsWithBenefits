@@ -218,7 +218,7 @@
     },
     {
       "class": "Warlock",
-      "level": 35,
+      "level": 36,
       "name": "Diavolo Hokuspokus",
       "rank": "Fresh Peon",
       "spec": "Demonology",
@@ -335,7 +335,7 @@
     },
     {
       "class": "Mage",
-      "level": 37,
+      "level": 38,
       "name": "Frostbane Trask",
       "rank": "Fresh Peon",
       "spec": "Frost",
@@ -1257,6 +1257,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-30T06:53:50Z",
+  "retrievedAt": "2026-12-30T09:54:07Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
