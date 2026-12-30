@@ -1182,6 +1182,9 @@
       "level": 60,
       "name": "Vicar Abracadaver",
       "rank": "Break Room",
+      "signupRole": "Healer",
+      "signupSeen": 1798588800,
+      "signupSpec": "Holy",
       "spec": "Shadow",
       "specChecked": 1798642471,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/vicar-abracadaver"
