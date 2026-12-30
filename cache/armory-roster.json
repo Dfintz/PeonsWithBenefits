@@ -24,7 +24,7 @@
       "name": "Alhun Northborn",
       "rank": "Fresh Peon",
       "spec": "Affliction",
-      "specChecked": 1798502096,
+      "specChecked": 1798590674,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/alhun-northborn"
     },
     {
@@ -42,7 +42,7 @@
       "name": "Aranith Jr",
       "rank": "Peon Plus",
       "signupRole": "Ranged",
-      "signupSeen": 1798502400,
+      "signupSeen": 1798588800,
       "signupSpec": "Arcane",
       "spec": "Frost",
       "specChecked": 1798554292,
@@ -267,7 +267,7 @@
       "name": "Dorlak Wayforger",
       "rank": "Break Room",
       "spec": "Affliction",
-      "specChecked": 1798502096,
+      "specChecked": 1798590674,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/dorlak-wayforger"
     },
     {
@@ -335,16 +335,16 @@
     },
     {
       "class": "Mage",
-      "level": 36,
+      "level": 37,
       "name": "Frostbane Trask",
       "rank": "Fresh Peon",
       "spec": "Frost",
-      "specChecked": 1798502096,
+      "specChecked": 1798590674,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/frostbane-trask"
     },
     {
       "class": "Druid",
-      "level": 49,
+      "level": 50,
       "name": "Gambino Ragehoof",
       "rank": "Break Room",
       "spec": "Feral",
@@ -357,7 +357,7 @@
       "name": "Garth Mar\u00e9nghi",
       "rank": "Peon Plus",
       "signupRole": "Melee",
-      "signupSeen": 1798502400,
+      "signupSeen": 1798588800,
       "signupSpec": "Combat",
       "spec": "Subtlety",
       "specChecked": 1798565953,
@@ -497,7 +497,7 @@
     },
     {
       "class": "Hunter",
-      "level": 45,
+      "level": 46,
       "name": "Joseyybear Lovey",
       "rank": "Break Room",
       "spec": "Beast Mastery",
@@ -519,7 +519,7 @@
       "name": "Kaylie Forever",
       "rank": "Break Room",
       "spec": "Protection",
-      "specChecked": 1798502096,
+      "specChecked": 1798590674,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/kaylie-forever"
     },
     {
@@ -587,7 +587,7 @@
     },
     {
       "class": "Paladin",
-      "level": 44,
+      "level": 45,
       "name": "Lemons Cakes",
       "rank": "Break Room",
       "spec": "Retribution",
@@ -675,7 +675,7 @@
     },
     {
       "class": "Priest",
-      "level": 51,
+      "level": 52,
       "name": "Medically Insane",
       "rank": "Fresh Peon",
       "spec": "Shadow",
@@ -711,7 +711,7 @@
     },
     {
       "class": "Shaman",
-      "level": 57,
+      "level": 58,
       "name": "Mighty Krigon",
       "rank": "Break Room",
       "spec": "Elemental",
@@ -733,7 +733,7 @@
       "name": "Moolaree Moonwhisper",
       "rank": "Peon Plus",
       "signupRole": "Healer",
-      "signupSeen": 1798502400,
+      "signupSeen": 1798588800,
       "signupSpec": "Restoration",
       "spec": "Restoration",
       "specChecked": 1798551533,
@@ -759,7 +759,7 @@
     },
     {
       "class": "Warrior",
-      "level": 49,
+      "level": 50,
       "name": "Mystoklin Teknoklin",
       "rank": "Break Room",
       "spec": "Arms",
@@ -793,7 +793,7 @@
       "name": "Noname Pri\u00e9st",
       "rank": "Break Room",
       "signupRole": "Healer",
-      "signupSeen": 1798502400,
+      "signupSeen": 1798588800,
       "signupSpec": "Holy",
       "spec": "Holy",
       "specChecked": 1798508243,
@@ -874,7 +874,7 @@
     },
     {
       "class": "Shaman",
-      "level": 59,
+      "level": 60,
       "name": "Pepis Tatis",
       "rank": "Side Hustle",
       "spec": "Enhancement",
@@ -902,7 +902,7 @@
     },
     {
       "class": "Mage",
-      "level": 48,
+      "level": 49,
       "name": "Prophet Nostradamous",
       "rank": "Peon Plus",
       "spec": "Arcane",
@@ -1002,7 +1002,7 @@
       "name": "Sira Levila",
       "rank": "Peon Lead",
       "signupRole": "Melee",
-      "signupSeen": 1798502400,
+      "signupSeen": 1798588800,
       "signupSpec": "Subtlety",
       "spec": "Subtlety",
       "specChecked": 1798556064,
@@ -1014,7 +1014,7 @@
       "name": "Sira Levilaz",
       "rank": "Fresh Peon",
       "spec": "Shadow",
-      "specChecked": 1798502096,
+      "specChecked": 1798590674,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/sira-levilaz"
     },
     {
@@ -1041,7 +1041,7 @@
       "name": "Sukuba Sinstitched",
       "rank": "Peon Plus",
       "signupRole": "Melee",
-      "signupSeen": 1798502400,
+      "signupSeen": 1798588800,
       "signupSpec": "Combat",
       "spec": "Combat",
       "specChecked": 1798556064,
@@ -1074,7 +1074,7 @@
       "name": "Tick Tock",
       "rank": "Peon Plus",
       "signupRole": "Ranged",
-      "signupSeen": 1798502400,
+      "signupSeen": 1798588800,
       "signupSpec": "Affliction",
       "spec": "Affliction",
       "specChecked": 1798556064,
@@ -1257,6 +1257,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-29T20:54:24Z",
+  "retrievedAt": "2026-12-30T00:31:14Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
