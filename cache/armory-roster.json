@@ -116,7 +116,7 @@
     },
     {
       "class": "Priest",
-      "level": 55,
+      "level": 56,
       "name": "Blairy Witch",
       "rank": "Break Room",
       "spec": "Shadow",
@@ -276,7 +276,7 @@
       "name": "Eerikki Winterborn",
       "rank": "Break Room",
       "spec": "Frost",
-      "specChecked": 1798650757,
+      "specChecked": 1798737901,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/eerikki-winterborn"
     },
     {
@@ -898,7 +898,7 @@
       "signupSeen": 1797811200,
       "signupSpec": "Combat",
       "spec": "Subtlety",
-      "specChecked": 1798650757,
+      "specChecked": 1798737901,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/pille-fjong"
     },
     {
@@ -1263,6 +1263,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-31T14:14:07Z",
+  "retrievedAt": "2026-12-31T17:25:01Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
