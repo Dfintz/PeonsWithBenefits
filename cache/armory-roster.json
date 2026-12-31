@@ -129,7 +129,7 @@
       "name": "Blet Sian",
       "rank": "Peon Plus",
       "spec": "Holy",
-      "specChecked": 1798593879,
+      "specChecked": 1798681246,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/blet-sian"
     },
     {
@@ -488,7 +488,7 @@
     },
     {
       "class": "Mage",
-      "level": 26,
+      "level": 27,
       "name": "John Grimming",
       "rank": "Break Room",
       "spec": "Frost",
@@ -560,7 +560,7 @@
     },
     {
       "class": "Shaman",
-      "level": 45,
+      "level": 46,
       "name": "Kraft Angel",
       "rank": "Break Room",
       "spec": "Enhancement",
@@ -754,7 +754,7 @@
       "name": "Mournwell Lightsbane",
       "rank": "Break Room",
       "spec": "Shadow",
-      "specChecked": 1798593879,
+      "specChecked": 1798681246,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/mournwell-lightsbane"
     },
     {
@@ -1109,7 +1109,7 @@
     },
     {
       "class": "Hunter",
-      "level": 51,
+      "level": 52,
       "name": "Turok Nergash",
       "rank": "Break Room",
       "spec": "Marksmanship",
@@ -1263,6 +1263,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-30T22:39:27Z",
+  "retrievedAt": "2026-12-31T01:40:46Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
