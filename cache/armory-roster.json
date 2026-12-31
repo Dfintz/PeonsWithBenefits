@@ -632,7 +632,7 @@
     },
     {
       "class": "Priest",
-      "level": 16,
+      "level": 17,
       "name": "Lorilath Hocabre",
       "rank": "Side Hustle",
       "spec": "Shadow",
@@ -759,7 +759,16 @@
     },
     {
       "class": "Warrior",
-      "level": 50,
+      "level": 43,
+      "name": "Musashi Vanguard",
+      "rank": "Break Room",
+      "spec": "Protection",
+      "specChecked": 1798761234,
+      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/musashi-vanguard"
+    },
+    {
+      "class": "Warrior",
+      "level": 51,
       "name": "Mystoklin Teknoklin",
       "rank": "Break Room",
       "spec": "Arms",
@@ -1263,6 +1272,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-31T20:39:18Z",
+  "retrievedAt": "2026-12-31T23:53:54Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
