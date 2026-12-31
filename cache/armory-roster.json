@@ -218,7 +218,7 @@
     },
     {
       "class": "Warlock",
-      "level": 38,
+      "level": 39,
       "name": "Diavolo Hokuspokus",
       "rank": "Side Hustle",
       "spec": "Demonology",
@@ -254,7 +254,7 @@
     },
     {
       "class": "Priest",
-      "level": 46,
+      "level": 48,
       "name": "Dispelvis Decaysley",
       "rank": "Side Hustle",
       "spec": "Shadow",
@@ -479,7 +479,7 @@
     },
     {
       "class": "Paladin",
-      "level": 47,
+      "level": 48,
       "name": "Ji Mbo",
       "rank": "Peon Plus",
       "spec": "Retribution",
@@ -684,7 +684,7 @@
     },
     {
       "class": "Priest",
-      "level": 24,
+      "level": 25,
       "name": "Meliora Dranaelyn",
       "rank": "Side Hustle",
       "spec": "Discipline",
@@ -741,7 +741,7 @@
     },
     {
       "class": "Warrior",
-      "level": 53,
+      "level": 54,
       "name": "Morgruul Strife",
       "rank": "Peon Plus",
       "spec": "Fury",
@@ -1127,7 +1127,7 @@
     },
     {
       "class": "Warlock",
-      "level": 42,
+      "level": 43,
       "name": "Unwell Frank",
       "rank": "Peon Plus",
       "spec": "Affliction",
@@ -1263,6 +1263,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-31T11:12:00Z",
+  "retrievedAt": "2026-12-31T14:14:07Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
