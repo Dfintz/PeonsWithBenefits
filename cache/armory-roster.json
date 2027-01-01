@@ -254,7 +254,7 @@
     },
     {
       "class": "Priest",
-      "level": 50,
+      "level": 51,
       "name": "Dispelvis Decaysley",
       "rank": "Side Hustle",
       "spec": "Shadow",
@@ -488,7 +488,7 @@
     },
     {
       "class": "Mage",
-      "level": 28,
+      "level": 29,
       "name": "John Grimming",
       "rank": "Break Room",
       "spec": "Frost",
@@ -542,7 +542,7 @@
     },
     {
       "class": "Rogue",
-      "level": 18,
+      "level": 20,
       "name": "Kelklet Cerogue",
       "rank": "Break Room",
       "spec": "Combat",
@@ -593,6 +593,15 @@
       "spec": "Affliction",
       "specChecked": 1798745962,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/lam-ram"
+    },
+    {
+      "class": "Priest",
+      "level": 60,
+      "name": "Leeva Maximus",
+      "rank": "Break Room",
+      "spec": "Shadow",
+      "specChecked": 1798828024,
+      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/leeva-maximus"
     },
     {
       "class": "Paladin",
@@ -921,7 +930,7 @@
     },
     {
       "class": "Mage",
-      "level": 50,
+      "level": 51,
       "name": "Prophet Nostradamous",
       "rank": "Peon Plus",
       "spec": "Arcane",
@@ -1154,7 +1163,7 @@
     },
     {
       "class": "Warlock",
-      "level": 52,
+      "level": 53,
       "name": "Vagabond Dz",
       "rank": "Break Room",
       "spec": "Affliction",
@@ -1255,7 +1264,7 @@
     },
     {
       "class": "Mage",
-      "level": 45,
+      "level": 46,
       "name": "Zas Kala",
       "rank": "Break Room",
       "spec": "Arcane",
@@ -1281,6 +1290,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2027-01-01T15:24:37Z",
+  "retrievedAt": "2027-01-01T18:27:04Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
