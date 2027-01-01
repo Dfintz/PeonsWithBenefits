@@ -191,7 +191,7 @@
     },
     {
       "class": "Rogue",
-      "level": 58,
+      "level": 59,
       "name": "Darkveinz Dz",
       "rank": "Break Room",
       "spec": "Combat",
@@ -254,7 +254,7 @@
     },
     {
       "class": "Priest",
-      "level": 48,
+      "level": 49,
       "name": "Dispelvis Decaysley",
       "rank": "Side Hustle",
       "spec": "Shadow",
@@ -497,7 +497,7 @@
     },
     {
       "class": "Hunter",
-      "level": 46,
+      "level": 47,
       "name": "Joseyybear Lovey",
       "rank": "Break Room",
       "spec": "Beast Mastery",
@@ -632,7 +632,7 @@
     },
     {
       "class": "Priest",
-      "level": 17,
+      "level": 18,
       "name": "Lorilath Hocabre",
       "rank": "Side Hustle",
       "spec": "Shadow",
@@ -1246,7 +1246,7 @@
     },
     {
       "class": "Mage",
-      "level": 41,
+      "level": 43,
       "name": "Zas Kala",
       "rank": "Break Room",
       "spec": "Arcane",
@@ -1272,6 +1272,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2026-12-31T23:53:54Z",
+  "retrievedAt": "2027-01-01T02:54:05Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
