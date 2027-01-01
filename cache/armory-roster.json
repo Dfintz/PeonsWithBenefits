@@ -560,7 +560,7 @@
     },
     {
       "class": "Shaman",
-      "level": 46,
+      "level": 47,
       "name": "Kraft Angel",
       "rank": "Break Room",
       "spec": "Enhancement",
@@ -1272,6 +1272,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2027-01-01T02:54:05Z",
+  "retrievedAt": "2027-01-01T05:54:19Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
