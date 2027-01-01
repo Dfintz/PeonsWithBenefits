@@ -254,7 +254,7 @@
     },
     {
       "class": "Priest",
-      "level": 49,
+      "level": 50,
       "name": "Dispelvis Decaysley",
       "rank": "Side Hustle",
       "spec": "Shadow",
@@ -335,7 +335,7 @@
     },
     {
       "class": "Mage",
-      "level": 38,
+      "level": 39,
       "name": "Frostbane Trask",
       "rank": "Side Hustle",
       "spec": "Frost",
@@ -479,7 +479,7 @@
     },
     {
       "class": "Paladin",
-      "level": 48,
+      "level": 49,
       "name": "Ji Mbo",
       "rank": "Peon Plus",
       "spec": "Retribution",
@@ -488,7 +488,7 @@
     },
     {
       "class": "Mage",
-      "level": 27,
+      "level": 28,
       "name": "John Grimming",
       "rank": "Break Room",
       "spec": "Frost",
@@ -539,6 +539,15 @@
       "spec": "Affliction",
       "specChecked": 1798780431,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/kelklet-cepeye"
+    },
+    {
+      "class": "Rogue",
+      "level": 18,
+      "name": "Kelklet Cerogue",
+      "rank": "Break Room",
+      "spec": "Combat",
+      "specChecked": 1798817077,
+      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/kelklet-cerogue"
     },
     {
       "class": "Hunter",
@@ -875,7 +884,7 @@
     },
     {
       "class": "Druid",
-      "level": 27,
+      "level": 30,
       "name": "Paws Jenkins",
       "rank": "Side Hustle",
       "spec": "Feral",
@@ -1246,7 +1255,7 @@
     },
     {
       "class": "Mage",
-      "level": 43,
+      "level": 45,
       "name": "Zas Kala",
       "rank": "Break Room",
       "spec": "Arcane",
@@ -1272,6 +1281,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2027-01-01T12:18:12Z",
+  "retrievedAt": "2027-01-01T15:24:37Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
