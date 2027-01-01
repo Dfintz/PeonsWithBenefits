@@ -116,7 +116,7 @@
     },
     {
       "class": "Priest",
-      "level": 56,
+      "level": 57,
       "name": "Blairy Witch",
       "rank": "Break Room",
       "spec": "Shadow",
@@ -236,7 +236,7 @@
     },
     {
       "class": "Warrior",
-      "level": 55,
+      "level": 56,
       "name": "Dimitron Anton",
       "rank": "Break Room",
       "spec": "Protection",
@@ -254,7 +254,7 @@
     },
     {
       "class": "Priest",
-      "level": 51,
+      "level": 52,
       "name": "Dispelvis Decaysley",
       "rank": "Side Hustle",
       "spec": "Shadow",
@@ -344,7 +344,7 @@
     },
     {
       "class": "Druid",
-      "level": 50,
+      "level": 51,
       "name": "Gambino Ragehoof",
       "rank": "Break Room",
       "spec": "Feral",
@@ -401,7 +401,7 @@
     },
     {
       "class": "Warrior",
-      "level": 55,
+      "level": 56,
       "name": "Gorgrim Ashmorg",
       "rank": "Break Room",
       "spec": "Fury",
@@ -466,6 +466,13 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/integral-gramxi"
     },
     {
+      "class": "Priest",
+      "level": 20,
+      "name": "Isolde Ashmourne",
+      "rank": "Side Hustle",
+      "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/isolde-ashmourne"
+    },
+    {
       "class": "Paladin",
       "level": 60,
       "name": "Ittoryu Kokoro",
@@ -488,7 +495,7 @@
     },
     {
       "class": "Mage",
-      "level": 29,
+      "level": 30,
       "name": "John Grimming",
       "rank": "Break Room",
       "spec": "Frost",
@@ -1290,6 +1297,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2027-01-01T18:27:04Z",
+  "retrievedAt": "2027-01-01T21:38:58Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
