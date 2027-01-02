@@ -218,7 +218,7 @@
     },
     {
       "class": "Warlock",
-      "level": 39,
+      "level": 40,
       "name": "Diavolo Hokuspokus",
       "rank": "Side Hustle",
       "spec": "Demonology",
@@ -236,7 +236,7 @@
     },
     {
       "class": "Warrior",
-      "level": 56,
+      "level": 57,
       "name": "Dimitron Anton",
       "rank": "Break Room",
       "spec": "Protection",
@@ -1297,6 +1297,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2027-01-02T03:54:25Z",
+  "retrievedAt": "2027-01-02T07:12:36Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
