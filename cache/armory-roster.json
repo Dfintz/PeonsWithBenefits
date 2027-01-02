@@ -191,7 +191,7 @@
     },
     {
       "class": "Rogue",
-      "level": 59,
+      "level": 60,
       "name": "Darkveinz Dz",
       "rank": "Break Room",
       "spec": "Combat",
@@ -254,7 +254,7 @@
     },
     {
       "class": "Priest",
-      "level": 52,
+      "level": 53,
       "name": "Dispelvis Decaysley",
       "rank": "Side Hustle",
       "spec": "Shadow",
@@ -369,7 +369,7 @@
       "name": "Giannakhs Rambos",
       "rank": "Break Room",
       "spec": "Fury",
-      "specChecked": 1798774815,
+      "specChecked": 1798862065,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/giannakhs-rambos"
     },
     {
@@ -467,7 +467,7 @@
     },
     {
       "class": "Priest",
-      "level": 20,
+      "level": 21,
       "name": "Isolde Ashmourne",
       "rank": "Side Hustle",
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/isolde-ashmourne"
@@ -481,7 +481,7 @@
       "signupSeen": 1797206400,
       "signupSpec": "Protection",
       "spec": "Protection",
-      "specChecked": 1798774815,
+      "specChecked": 1798862065,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/ittoryu-kokoro"
     },
     {
@@ -1257,7 +1257,7 @@
       "name": "Zakalwe Priest",
       "rank": "Peon Plus",
       "spec": "Shadow",
-      "specChecked": 1798774815,
+      "specChecked": 1798862065,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zakalwe-priest"
     },
     {
@@ -1271,11 +1271,11 @@
     },
     {
       "class": "Mage",
-      "level": 46,
+      "level": 47,
       "name": "Zas Kala",
       "rank": "Break Room",
       "spec": "Arcane",
-      "specChecked": 1798774815,
+      "specChecked": 1798862065,
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zas-kala"
     },
     {
@@ -1297,6 +1297,6 @@
       "url": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/zooka-windwalker"
     }
   ],
-  "retrievedAt": "2027-01-02T00:46:24Z",
+  "retrievedAt": "2027-01-02T03:54:25Z",
   "source": "https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/peons-with-benefits"
 }
